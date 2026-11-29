@@ -34,6 +34,26 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Run advisory zizmor workflow security audit (pinned release)
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmpdir="$(mktemp -d)"
+          trap 'rm -rf "$tmpdir"' EXIT
+          archive="$tmpdir/zizmor.tar.gz"
+          url="https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz"
+          expected="3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43"
+          curl --fail --location --retry 2 --connect-timeout 10 --max-time 60 "$url" --output "$archive"
+          printf '%s  %s\n' "$expected" "$archive" | sha256sum --check -
+          tar -xzf "$archive" -C "$tmpdir"
+          binary="$(find "$tmpdir" -type f -name zizmor -perm /111 -print -quit)"
+          test -n "$binary"
+          version="$("$binary" --version)"
+          printf '%s\n' "$version"
+          grep -Fq '1.33.1' <<< "$version"
+          "$binary" --no-exit-codes --collect=workflows .
+          echo "zizmor v1.33.1 advisory audit completed; findings are non-blocking." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Assert worker dispatch remains disabled
         shell: bash
         env:
