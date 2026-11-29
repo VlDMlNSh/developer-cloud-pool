@@ -2987,3 +2987,24 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-28-pass137-governance-provenance-refresh.md`; checkpoint: `docs/checkpoints/2026-11-28-pass137-governance-provenance-refresh.md`; Platform Intelligence register updated.
 - Next: owner approval-threshold update; independent security review; then bounded, advisory-only zizmor pilot with immutable binary and digest verification. No merge/activation/dispatch.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 138 — 2026-11-29 exact-head revalidation and zizmor pilot readiness
+
+- Default `Основной` HEAD: `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- PR #188 remains OPEN / DRAFT / UNMERGED; current head at revalidation: `50fe4a673afff5386f3076831ffaa5b606b64068`; branch `feat/pass124-readonly-owner-next-controller-2026-11-28`; mergeable=true.
+- Current-head Pool Contract run `46189038292`, job `141115397987`: SUCCESS; all seven reported job steps succeeded.
+- Current-head Isolated D1 Ledger run `46189038294`, job `141115393329`: SUCCESS; all eight reported job steps succeeded.
+- Current numeric test totals for these runs are NOT VERIFIED because detailed logs were not available through the read interface. Do not reuse Pass 137's 182/182 count; that count belongs only to merge-result `82a77557bd8aac4f941a5554a4d2818e96cba57b`.
+- PR formal reviews 0; review comments/threads 0.
+- Active ruleset `#26550182` still has `required_approving_review_count=0`; independent approval is not enforced as a merge prerequisite. Owner action remains: set at least one required approving review, save, then re-read the effective ruleset.
+- Default branch workflow `.github/workflows/next-event-controller.yml` remains NOT_FOUND; live issue_comment controller activation NOT RUN. Independent security review NOT RUN; dispatch-variable metadata NOT VERIFIED.
+- Reuse First: upstream zizmor v1.33.1 release independently re-read; GitHub marks immutable=true, MIT; Linux x86_64 asset digest `sha256:3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43`. PILOT NEXT advisory/read-only. Scanner install/execution NOT RUN; no workflow changed. Scorecard remains DEFERRED pending attestation/data-flow review.
+- Pass 138 changed documentation only; dependencies installed 0; tests added 0; actual active time NOT MEASURED; historical cumulative actual time NOT MEASURED / NOT RECOVERABLE. Remaining estimate 52–95 focused hours, LOW–MEDIUM confidence, unchanged.
+- Paid resources, secret reads, dispatches, provider calls, executor launches, hosted D1 writes, deployments, merges and production mutations: 0.
+- Maturity Stage 2/7 — VERIFIED local integration proof; Stage 3 governance BLOCKED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-29-pass138-exact-head-zizmor-readiness.md`; checkpoint: `docs/checkpoints/2026-11-29-pass138-exact-head-zizmor-readiness.md`.
+- Next: owner raises ruleset approval threshold; independent security review; then checksum-verified advisory zizmor pilot with no secrets, writes, autofix, merge or activation.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
