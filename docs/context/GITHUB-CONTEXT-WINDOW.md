@@ -3008,3 +3008,24 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-29-pass138-exact-head-zizmor-readiness.md`; checkpoint: `docs/checkpoints/2026-11-29-pass138-exact-head-zizmor-readiness.md`.
 - Next: owner raises ruleset approval threshold; independent security review; then checksum-verified advisory zizmor pilot with no secrets, writes, autofix, merge or activation.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 139 — 2026-11-29 checksum-pinned zizmor pilot and security finding triage
+
+- PR #188 remains OPEN / DRAFT / UNMERGED; branch `feat/pass124-readonly-owner-next-controller-2026-11-28`; new PR head after bounded workflow change: `b45f0cfbf9405c51779828de47ec04e4c2202659`; base/default `Основной`: `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Exact merge-result checked out by both current PR CI jobs: `4a3f10beb83ce3f40738744850b335bd91b1e651`.
+- Modified only `.github/workflows/pool-contract-validation.yml`: added advisory zizmor v1.33.1 step. Immutable GitHub release asset downloaded to runner temp; SHA-256 verified `3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43`; executable version verified as 1.33.1; no GH_TOKEN, secrets, write permissions or autofix; temp binary removed on job exit.
+- Scanner run uses `--no-exit-codes --collect=workflows .`; scanner completed successfully in offline mode. Offline mode warning means some network-dependent audits/autofixes are unavailable.
+- Findings: 7 total, 5 suppressed, 2 unsuppressed (1 low, 1 high). Low `adhoc-packages` at `.github/workflows/dsh-runtime-evaluation.yml:61` for npm installation outside lockfile. High `dangerous-triggers` at `.github/workflows/next-event-controller.yml:4` for `issue_comment` trigger (audit confidence Medium). No suppression added. Existing mitigations include exact repo/Issue #96/body/owner ID/OWNER association gates, read-only permissions, fixed dispatch=false/execution_authorized=false outputs, and tests rejecting dispatch=true. Still NOT QUALIFIED pending independent security review; generic high finding is not declared false positive.
+- Pool Contract run `46293756293`, job `141442970535`: SUCCESS; checksum/version/scanner step SUCCESS; YAML parse SUCCESS; pool validator PASS; import graph PASS modules=1 edges=0; CLI tests 5/5; contract tests 42/42.
+- D1 run `46293756347`, job `141442970619`: SUCCESS; 9/9 files, 140/140 tests; Node 24.9.0.
+- Aggregate 187/187 tests on exact merge-result `4a3f10beb83ce3f40738744850b335bd91b1e651`.
+- Active ruleset #26550182 still requires 0 approving reviews; PR formal reviews 0. Owner action remains: configure at least one required approval and re-read effective ruleset.
+- Default-branch workflow `.github/workflows/next-event-controller.yml` remains NOT_FOUND; live issue_comment activation NOT RUN. Independent security review NOT RUN. No provider calls, dispatches or executor launches.
+- Pass 139 actual active time NOT MEASURED; historical cumulative actual time NOT MEASURED / NOT RECOVERABLE. Remaining estimate 52–95 focused hours, LOW–MEDIUM confidence; unchanged. Paid resources 0; secret reads 0; hosted D1 writes 0; deployments 0; merges 0; production mutations 0.
+- Maturity Stage 2/7 VERIFIED local integration proof; Stage 3 governance BLOCKED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-29-pass139-zizmor-pilot-findings.md`; checkpoint: `docs/checkpoints/2026-11-29-pass139-zizmor-pilot-findings.md`.
+- Next: owner approval threshold update; independent security review of the issue_comment trigger and owner-only no-dispatch chain; triage ad-hoc package finding; re-run scanner after review. Do not merge/activate/dispatch or begin Contour B.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
