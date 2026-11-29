@@ -2,13 +2,13 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-28 19:18:56 Europe/Vilnius — Pass 121 live revalidation and workflow provenance composition gate
+Last refreshed: 2026-11-29 19:42:36 Europe/Vilnius — Pass 139 live revalidation and controller-to-D1 trust-boundary audit
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `565404f84b6b86afb4dc2d8fa939341f42df6eca` (GitHub REST commit read-back; tree `0e473eee69b3c799a4ba5284103d3ca30e1bcae8`)
-Working documentation branch: `docs/engineering-excellence-2026-11-23` (PR #169 OPEN/DRAFT/UNMERGED; not canonical)
-Latest daily report commit: `f8889376426208ab1718b63126fde180db31b6b5` (Pass 121; this branch remains unmerged)
-Latest checkpoint commit: `eab4f3124173e54442aa1cf9f4b31092c0b49bc3`
+Working documentation branch: `docs/engineering-excellence-2026-11-23` (PR #169 OPEN/DRAFT/UNMERGED; not canonical; report/checkpoint committed through `855c322f10941f6e656284561a908a5398fc9549` before this Context Window update)
+Latest daily report commit: `9cc11ecea5b0a8c7e586ca8a91d599bc48b9943d` (Pass 139; this branch remains unmerged)
+Latest checkpoint commit: `855c322f10941f6e656284561a908a5398fc9549`
 This document is maintained on the working documentation branch `docs/engineering-excellence-2026-11-23` through PR #169. It is OPEN/DRAFT/UNMERGED and is NOT the default branch or canonical production code. Do not represent it as merged.
 
 ---
@@ -2527,3 +2527,72 @@ Status: VERIFIED (source correction + exact-head CI); independent security revie
 - Checkpoint: [Pass121 checkpoint](../checkpoints/2026-11-28-pass121-live-revalidation-workflow-provenance-composition-gate.md), commit `eab4f3124173e54442aa1cf9f4b31092c0b49bc3`, blob `2720dfb64b2a296e09b6b08b443fd4ca9e2edc1b`.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
 - Next: Pass122 same-run read-only issue_comment workflow → exact Envelope v1 JSON/digest → Workers verifier → local D1 attested adapter integration; isolate legacy adapter; add adversarial tests and exact-head CI. Keep dispatch and execution authorization false.
+
+
+## Pass 139 — Live revalidation and controller-to-D1 trust-boundary audit — 2026-11-29
+
+Status: VERIFIED for live GitHub audit and bounded source review; exact-head PR #188 CI SUCCEEDED; controller-to-D1 runtime composition BLOCKED / NOT RUN; independent review NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+
+### Canonical baseline
+- Default branch `Основной` HEAD `565404f84b6b86afb4dc2d8fa939341f42df6eca`; tree `0e473eee69b3c799a4ba5284103d3ca30e1bcae8`.
+- Repository public, not archived; 17 open Issues and 144 open PRs.
+- Default has five workflows only. `.github/workflows/next-event-controller.yml`, `proofs/d1-ledger` and `web` are absent from default Contents API.
+- Default `issue_comment` workflow runs: 0. Combined default commit statuses: empty.
+- Latest Supervisor run `46284782054`, job `141414829315`, SUCCESS; it only verifies retired legacy dispatch. Four default-branch runs appeared in the first 100 recent repository runs, all Supervisor retired-heartbeat runs.
+- Branch object reports `protected=false`; detailed branch-protection GET returned 403. Classic branch-protection details remain NOT VERIFIED.
+- `POOL_DISPATCH_ENABLED` metadata/value not read: NOT VERIFIED.
+
+### Issues
+- #1 Governance, #22 protected read-only Web Console, #26 account-isolated routing/quotas, #96 owner-only /next and #140 D1 admission remain OPEN.
+- #172 Claude Code-first executor qualification and #173 Jarvis multi-layer roadmap are also open.
+- #22 remains NOT IMPLEMENTED on default. #26 remains NOT QUALIFIED; no live account routing, quota evidence or provider calls were performed.
+
+### PR #188 current controller candidate
+- PR #188 OPEN / DRAFT / UNMERGED; branch `feat/pass124-readonly-owner-next-controller-2026-11-28`.
+- Current HEAD `12a78080ef7b6eb76c989cf919b429d2c94b9a5b`; base is exact default HEAD; 295 ahead / 0 behind; 116 changed files; +14,247 / -16.
+- Since Pass 138 target `50fe4a673afff5386f3076831ffaa5b606b64068`, three commits changed only report/checkpoint/Context Window documentation; no source/workflow change in that interval.
+- Exact-head D1 run `46230803548` / job `141245932784`: SUCCESS; numeric test count NOT VERIFIED.
+- Exact-head Pool Contract run `46230803573` / job `141245940382`: SUCCESS.
+- Formal reviews 0; inline threads 0. `mergeable=true` is not governance approval.
+
+### Pass 139 bounded source review
+- Workflow blob `e8c673349a1ad1ebbc5616fd9541dc38986f4969`; controller blob `67586b5bbfe948e4cdb3a714529494c77dd57182`; API collector blob `ffe88af1f6edfc08255c49a641b5811afc66d882`.
+- Envelope verifier blob `594ef6611f1bc53d0deb4fa1ccd0c6ec077ff55a`; D1 adapter blob `af12b9113de5f67d0242ef19f57c2d6b999270a3`; D1 Worker blob `5429e1abb2049a63562fa411b0d3b041f2f8276b`.
+- Integration test blob `ecf4b627b87c15a5c061d155e616ef2268e2fe36`; Worker import graph blob `28fb721a3a62ee12cf1e330d3498b1f1708a2bc6`.
+- Positive controls: only `issue_comment: created`; exact repo/Issue #96/body/owner checks; read-only contents/issues/actions permissions; immutable action pins; checkout at `github.workflow_sha` with persisted credentials disabled; collector reads event, runner env, GitHub API metadata, default ref and workflow bytes at `GITHUB_WORKFLOW_SHA`, verifying Git blob SHA; dispatch and execution authorization remain false.
+- Blocking: controller workflow has one collect job and only emits envelope/digest/context outputs; it does not call D1 or read back a durable receipt. The D1 Worker is intentionally inert (404), and its import graph forbids the controller/API/D1 event adapter modules. Local collector-backed D1 tests use mocked API responses and a local D1 binding; they do not prove live workflow-to-D1 runtime.
+- API-only fields `issueNodeId`, `commentNodeId`, `workflowId`, `workflowState`, `workflowFileBlobSha` are not independently cross-checked against trusted API evidence at the D1 verifier boundary. They are shape-checked and included in an unkeyed SHA-256 digest; the digest is not a signature. The existing tamper test changes commentNodeId but retains the old digest; no test was found that recomputes the digest after changing API-only fields. This is a source-level security blocker / NOT VERIFIED.
+- Keep PR #188 collector-only, DRAFT and unmerged. Do not activate its workflow.
+
+### Priority PRs #24/#25/#30/#31
+- #24 head `7d3a34a1956c6a793f0bcc05ffaaf76c65c416e3`, 62/157, two exact-head runs SUCCESS, reviews 0.
+- #25 head `8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85`, 29/157, two exact-head PR runs SUCCESS, reviews 0.
+- #30 head `ad9f9ac598a2414b5209b6923094b16be64630ae`, 35/157, one exact-head push run SUCCESS, no PR-triggered run, reviews 0.
+- #31 head `5470fccbc4a5fe80a750f402d70d703757fc4c1d`, 36/157, one exact-head run SUCCESS, reviews 0.
+- All remain OPEN / DRAFT / UNMERGED and are based on old ancestry; historical CI does not qualify them against current default.
+
+### GitHub Read Adapter path branch
+- `fix/github-read-adapter-path-segments-2026-11-06` @ `dee17350864cb49e8c5dd41cf61859d77d3affca`; 38 ahead / 157 behind; 19 files; no associated open PR; exact-head Actions runs 0.
+- Do not transplant the branch wholesale; extract a narrow current-default patch only if still needed.
+
+### Governance
+- Ruleset #26550182 ACTIVE for `refs/heads/Основной`; PR required; required approvals 0; CODEOWNERS review disabled; required status-check rules absent; last-push approval disabled; review-thread resolution required; bypass actors none; deletion and non-fast-forward restricted.
+- No ruleset or branch-protection change. Zero required approvals means independent approval is not enforced as a merge prerequisite.
+
+### Documentation branch
+- PR #169 is the working documentation branch, OPEN / DRAFT / UNMERGED. Before Pass 139 it was at `bcf75c994c0f0626247a3696883a9651a07c9ab9`, 280 ahead / 2 behind, 123 files; exact-head CI 0; formal reviews 0.
+- Pass 139 report and checkpoint are committed there. The PR #188 Context Window still said Pass 136 while its Pass 138 report/checkpoint existed; PR #169 Context Window had stopped at Pass 121. This pass refreshes the unified Context Window on PR #169 only. It does not update PR #188 runtime/code files or merge either branch.
+
+### Runtime and safety
+- Web Console, live controller activation, D1 production binding, worker execution, DSH, Resource Probe, runner availability, account routing and quotas are NOT IMPLEMENTED / NOT RUN / NOT VERIFIED / NOT QUALIFIED as applicable.
+- No secrets, tokens, API keys or values read. No workflow launch/rerun, dispatch, agent, DSH, Resource Probe, provider/model call, hosted D1 write, deployment, merge, production mutation or governance change.
+- Source/runtime changes 0; local tests NOT RUN; active engineering time NOT MEASURED.
+
+### Next bounded step — Pass 140
+1. Do not merge the 295-commit / 116-file PR #188.
+2. Owner-controlled governance action: require at least one approving review in Ruleset #26550182, then re-read the effective ruleset.
+3. Add adversarial tests for API-only field substitution with a recomputed digest; bind those fields to independently trusted provenance.
+4. Keep the controller collector-only until a real least-privilege same-run D1 consumer and durable receipt read-back are implemented and independently reviewed.
+5. Keep dispatch and execution authorization false; no activation, hosted D1, provider call, executor or deployment.
+
+Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
