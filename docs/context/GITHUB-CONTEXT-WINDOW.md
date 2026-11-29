@@ -3029,3 +3029,13 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-29-pass139-zizmor-pilot-findings.md`; checkpoint: `docs/checkpoints/2026-11-29-pass139-zizmor-pilot-findings.md`.
 - Next: owner approval threshold update; independent security review of the issue_comment trigger and owner-only no-dispatch chain; triage ad-hoc package finding; re-run scanner after review. Do not merge/activate/dispatch or begin Contour B.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 139 final documentation-head CI closure and owner sequencing
+- Final documentation PR head before this context update: `3f8892e68b88a1518518c8a454b5c5dbce753e96`.
+- Latest exact-head Pool Contract run `46294001442` / job `141443731425`: SUCCESS; zizmor checksum/version verified; 7 findings (5 suppressed, 2 unsuppressed: 1 low, 1 high); YAML parse and pool validator PASS; import graph PASS; CLI 5/5; contract tests 42/42.
+- Latest exact-head D1 run `46294001405` / job `141443731152`: SUCCESS; 9/9 files, 140/140 tests.
+- Both latest jobs checked out merge-result SHA `40fda9ada0ad1d2d2e272ee8b7ca1848ba840254`; aggregate 187/187 on that same merge-result.
+- Owner sequencing correction from Issue #96 comment `6974279341` (2026-11-18): independent/external reviews are DEFERRED until Cloud Pool is operational; do not request them on current PR stack. This supersedes earlier immediate external-review requests. It does not waive deterministic CI, source/security/provenance gates or final independent acceptance.
+- Ruleset #26550182 still has `required_approving_review_count=0`. Record current truth; do not request owner change during explicitly deferred pre-operational review phase. Revisit governance before ACCEPTED.
+- Owner dependency order: qualify first CODE executor and one permitted free route -> approved integration and default-branch activation of trusted Issue #96 controller -> qualify hosted D1 admission, one-shot approval, leases/fencing, outbox delivery and recovery -> only then enable bounded self-review. Gemini dispatch remains NOT RUN until approved controller and gates qualify.
