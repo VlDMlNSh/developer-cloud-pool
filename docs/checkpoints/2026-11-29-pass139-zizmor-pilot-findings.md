@@ -60,3 +60,12 @@ MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Re-read Issue #96 owner instruction [comment #6974279341](https://github.com/VlDMlNSh/developer-cloud-pool/issues/96#issuecomment-6974279341): independent/external reviews are deferred until Cloud Pool is operational; do not request them on the current PR stack. This supersedes earlier immediate-review suggestions. It does not waive deterministic CI/security/provenance or final independent acceptance.
 - Ruleset #26550182 still requires 0 approvals. Record as current governance state; do not request a ruleset change during the owner-directed pre-operational review deferral. Revisit before ACCEPTED.
 - Owner sequence: qualify first CODE executor and one permitted free route -> approved integration/default-branch activation of trusted Issue #96 controller -> hosted D1 admission, one-shot approval, leases/fencing, outbox and recovery qualification -> only then bounded self-review. Gemini dispatch remains NOT RUN until controller/gates are qualified.
+
+
+## Final exact-head closure
+- Tested PR head: `15e90f02190ac0c9363a62aa915ff7ff8753fbda`.
+- Exact merge-result: `be994ef8d34ce2750de588aa6b5003d03fbebdb4`.
+- Pool Contract run `46294209073` / job `141444372637`: SUCCESS; scanner checksum/version verified; findings 7 total / 5 suppressed / 2 unsuppressed; CLI 5/5; contract 42/42; validator/import graph PASS.
+- D1 run `46294209055` / job `141444372427`: SUCCESS; 9/9 files, 140/140 tests.
+- Aggregate 187/187 on that same merge-result.
+- Next evidence refresh is documentation-only; recheck CI after its commit.
