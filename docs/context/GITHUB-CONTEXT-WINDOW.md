@@ -2236,3 +2236,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 158 — task/attempt admission boundary trace — 2026-11-30
+
+- Frozen default target: `34e8c055d20874966382a9de1b0c4ed341a667d2`; docs branch `docs/pass158-task-attempt-admission-boundary-2026-11-30` created from that exact SHA.
+- PR #208 remains OPEN / DRAFT / UNMERGED, current head `edf2a0ebb1b571592981feb3e95d2d390c3c7b0f`, stacked on PR #188; Pool Contract Validation run `46498085565`, job `142128305793`, SUCCESS; formal reviews 0; API mergeable=false.
+- Read-only source trace: owner issue_comment collector → Pass 155 read-only backend admission composition → D1 atomic qualified admission/prepared attempt → separate D1 executor lease adapter → heartbeat-only Pool Supervisor. No production caller composes these steps.
+- Integration blocker: canonical task identity v2 and migration 0012 admission/receipt bind executor identity and route qualification but do not immutably persist backendId/hostId/runtimeDigest/isolationClass/attestationDigest/validUntil/attestorKeyId. The D1 lease adapter does not consume or verify the Pass 155 decision. A memory-only pre-lease decision would be substitutable/stale.
+- Pass 155 trusted time/attestation adapters remain injected test contracts; production keyring is empty. Lease adapter expects a synchronous trustedClock, while Pass 155 readTrustedTime is awaited; interface mismatch must be explicitly resolved.
+- No runtime/migration/workflow changes, tests run, secret reads, provider calls, dispatches, executor launches, hosted D1 writes, deployments or merges. Audit-only local tests NOT RUN; external independent review NOT RUN.
+- Report: `docs/reports/2026-11-30-pass158-task-attempt-admission-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass158-task-attempt-admission-boundary.md`.
+- Disposition: source-level trace VERIFIED; production backend-to-task/attempt binding NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: design additive forward-only D1 migration and controller-owned adapter contract to bind signed backend evidence and expiry to admission/attempt/lease, then adversarial substitution, expiry, revocation, replay and fencing tests. Keep dispatch=false.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
