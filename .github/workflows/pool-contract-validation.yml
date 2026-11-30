@@ -56,3 +56,11 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/validate-pool-contract.mjs
+
+      - name: Survey gVisor and KVM host capabilities (Pass 151)
+        if: startsWith(github.head_ref, 'feat/pass151-gvisor-kvm-runner-survey-')
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/gvisor-kvm-runner-survey.py
+          python3 scripts/gvisor-kvm-runner-survey.py
