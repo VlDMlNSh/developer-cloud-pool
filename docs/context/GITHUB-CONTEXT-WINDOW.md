@@ -2,15 +2,30 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 150 Docker runner boundary probe.
+Last refreshed: 2026-11-30 — Pass 151 gVisor / KVM capability survey.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (live `refs/heads/Основной` read-back)
-Latest implementation candidate: Pass 150 branch `feat/pass150-docker-runner-boundary-probe-2026-11-30` @ `8f1ff44cb182ac41501dab6a963e3ebde9716c12`; PR #201 OPEN/DRAFT/UNMERGED. Pass 149 PR #199 remains OPEN/DRAFT/UNMERGED at `23cdd23c3621c940d725fe4ab571ee7056bbeaf8`; Pass 148 PR #195 remains OPEN/DRAFT/UNMERGED at `017048bde802ada76f1d589c8abac98a7eceb0ea`; PR #196 remains validation-only OPEN/DRAFT/UNMERGED. Current documentation branch: `docs/pass150-docker-runner-boundary-result-2026-11-30`.
+Latest implementation candidate: Pass 151 branch `feat/pass151-gvisor-kvm-runner-survey-2026-11-30` @ `d4eb07ea78496d7c6410b7022685af232c0d69cb`; PR #203 OPEN/DRAFT/UNMERGED. Pass 150 PR #201 remains OPEN/DRAFT/UNMERGED at `8f1ff44cb182ac41501dab6a963e3ebde9716c12`; Pass 149 PR #199 remains OPEN/DRAFT/UNMERGED at `23cdd23c3621c940d725fe4ab571ee7056bbeaf8`; Pass 148 PR #195 remains OPEN/DRAFT/UNMERGED at `017048bde802ada76f1d589c8abac98a7eceb0ea`; PR #196 remains validation-only OPEN/DRAFT/UNMERGED. Current documentation branch: `docs/pass151-gvisor-kvm-runner-survey-2026-11-30`.
 Pass 136 target at start: PR head `9521094a65cf6bb4fafa5b9b6348110338cf6cba`; exact merge-result `73d4269384cd1cd4c1945dd7f4bd296753a308fe`; D1 140/140 and Pool Contract 42/42 passed on that same merge-result.
 Pass 136 documentation artifacts: `docs/architecture/PLATFORM-INTELLIGENCE-AND-ENGINEERING-OPTIMIZATION-2026-11-28.md`, `docs/reports/2026-11-28-pass136-engineering-optimization-loop.md`, `docs/checkpoints/2026-11-28-pass136-engineering-optimization-loop.md`.
 Maturity: Stage 2 — VERIFIED local integration proof; Stage 3 governance gate BLOCKED. Current estimate to Contour A ACCEPTED: 52–95 additional focused engineering hours. Historical actual hours NOT MEASURED / NOT RECOVERABLE; do not infer from message count or CI duration.
 This document is maintained on the current continuation branch and is NOT merged into the default branch. Do not treat its content as deployed production state. Historical sections below are append-only snapshots; the latest dated Pass section supersedes older operational snapshots.
+
+### Current-state override — Pass 151 (2026-11-30)
+
+- Live default branch `Основной` HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2`. This pass did not change default branch.
+- Pass 151 implementation branch/head: `feat/pass151-gvisor-kvm-runner-survey-2026-11-30` @ `d4eb07ea78496d7c6410b7022685af232c0d69cb`; PR #203 OPEN/DRAFT/UNMERGED.
+- Exact-head Pool Contract Validation run `46489779415`, job `142098916019`: SUCCESS; Python compile PASS; `POOL_CONTRACT_VALIDATION=PASS`; read-only survey step SUCCESS.
+- Actual runner: kernel `7.0.0-1020-azure`, x86_64, AMD SVM flag; KVM and kvm_amd modules present; nested parameter=1; `/dev/kvm` exists but workflow user cannot read/write it; ioctl NOT RUN.
+- runsc absent; Docker runtimes only `io.containerd.runc.v2` and `runc`. Seccomp trap action available; AppArmor enabled; `apparmor_restrict_unprivileged_userns=1`; `unprivileged_userns_clone=1`. Pass 149 previously observed uid_map creation denied with Operation not permitted.
+- Reuse First: gVisor/runsc is Apache-2.0 and active upstream; latest release observed `20261026.0` (2026-10-28). Default systrap does not require KVM; rootless runsc relies on user namespaces. KVM platform BLOCKED by inaccessible device. Rootful Docker integration NOT RUN because it requires daemon mutation/restart.
+- gVisor is a qualification candidate, NOT QUALIFIED on this runner. No container/VM/task code executed; no runtime installation, secrets, provider calls, dispatch, host policy changes, deployment, merge, production mutation or paid resources.
+- PR #203 formal reviews 0; inline review threads 0; independent security review NOT RUN. D1 suite NOT RUN (no D1/ledger changes). Exact `POOL_DISPATCH_ENABLED` setting: CI confirms false for this run; persistent variable configuration is not independently read.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass151-gvisor-kvm-runner-survey.md`; checkpoint: `docs/checkpoints/2026-11-30-pass151-gvisor-kvm-runner-survey.md`.
+- Next: Pass 152 — review gVisor rootless/Docker trust boundary against executor lifecycle and artifact contract; find a no-host-policy-change route or record capability gap.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 ### Current-state override — Pass 150 (2026-11-30)
 
