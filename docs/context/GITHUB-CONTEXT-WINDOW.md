@@ -3335,3 +3335,22 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass153-trusted-backend-attestation-gate.md`; checkpoint: `docs/checkpoints/2026-11-30-pass153-trusted-backend-attestation-gate.md`.
 - Next: resolve PR #188 base metadata/current-default discrepancy; implement actual Ed25519 trusted attestor and D1 lease integration; resolve Zizmor High; qualify approved host and free model route.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## Pass 154 — Ed25519 backend attestation verifier (2026-11-30)
+
+- PR #188 branch `feat/pass124-readonly-owner-next-controller-2026-11-28`; final source/workflow head `7be1747159203cd06ee40081fa560f8382837b08`.
+- Added `scripts/backend-attestation-verifier.mjs` (blob `8624eca9f4a358e9517e03e5c4c7b93e3b432f97`), `scripts/backend-attestation-verifier.test.mjs` (blob `394cf1798103e1ffd9809698c05c878ef95cb4fb`), and `scripts/trusted-backend-attestor-keyring.mjs` (blob `e077d186bd1bd35d12ed6254b8ce63dd70ef660b`). Pool Contract workflow blob `8b55243f1030cdb3cc1fd2baed723dd2faeea226` now invokes the verifier test suite.
+- Reuses Node built-in `node:crypto` Ed25519; no dependency added. The signed payload is a domain-separated fixed-order tuple; SHA-256 digest and Ed25519 signature are checked. Exact own-field/schema, key ID, issuer, key validity and revocation checks fail closed.
+- Production keyring is intentionally empty. `createTrustedBackendAttestationVerifier` uses the controller-owned static empty keyring; no owner-approved backend public key was present or invented. Thus production verifier denies every attestation until an approved key is added through reviewed governance.
+- Local Node 22.16 verifier suite: 6/6 passed, ephemeral keypair generated in memory only. No private key persisted.
+- Exact PR merge-result CI: `547b71b` (full SHA available in Actions checkout log; PR head `7be1747159203cd06ee40081fa560f8382837b08` merged into default `34e8c055d20874966382a9de1b0c4ed341a667d2`). Pool Contract run `46482451634` / job `142073106104` SUCCESS; Ed25519 verifier suite 6/6; overall contract 42/42; `POOL_CONTRACT_VALIDATION=PASS`; Docker smoke `DOCKER_SANDBOX_SMOKE=PASS`. D1 run `46482451693` / job `142073102979` SUCCESS; 9/9 files, 140/140 tests on same merge result.
+- Zizmor remains 7 findings (5 suppressed), including High `dangerous-triggers` and Low `adhoc-packages`; advisory mode does not resolve them. High remains a blocker for live controller activation.
+- PR #188 OPEN/DRAFT/UNMERGED, 0 formal reviews and 0 inline threads; mergeable=true; 161 changed files. PR API base metadata still says `565404f...`, while exact merge-result uses default `34e8c055...`; preserve discrepancy for next governance pass. Do not merge in this pass.
+- PR #191 corrective removal is normally merged at `34e8c055...`. SentinelX inventory remains 0 connected; one offline Mac mini, two disabled hosts; Host 3 identity/capabilities/allowlist NOT VERIFIED. Default-branch owner `/next` controller NOT FOUND; activation NOT RUN.
+- No dependencies, secret/private key reads, provider/model calls, dispatches, executor launches, hosted D1 writes, deployments, merges of PR #188, paid resources or production mutations. Active time NOT MEASURED.
+- Status: Ed25519 verifier IMPLEMENTED; 6/6 local verifier tests and exact merge-result CI VERIFIED; production trust root EMPTY; trusted controller/D1 callsite NOT IMPLEMENTED; executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass154-ed25519-backend-verifier.md`; checkpoint: `docs/checkpoints/2026-11-30-pass154-ed25519-backend-verifier.md`.
+- Next: owner-approved backend attestor public-key ceremony; add reviewed key with validity/revocation; integrate trusted controller/D1 callsite; test rotation/revocation/replay; resolve Zizmor High and qualify an approved executor host.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
