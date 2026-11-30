@@ -68,14 +68,16 @@ def main() -> int:
         "version": command([runsc_path, "--version"]) if runsc_path else None,
         "runtime_registered_in_docker": False,
     }
-    docker = command(["docker", "info", "--format", "{{json .Runtimes}}"])
+    docker = command(["docker", "info", "--format", "{{range $name, $runtime := .Runtimes}}{{$name}} {{end}}"])
     if docker.get("returncode") == 0:
-        try:
-            runtimes = json.loads(str(docker.get("stdout") or "{}"))
-            runsc["runtime_registered_in_docker"] = any("runsc" in name.lower() for name in runtimes)
-            runsc["docker_runtime_names"] = sorted(runtimes.keys())
-        except json.JSONDecodeError:
-            runsc["docker_runtime_inventory"] = "UNPARSEABLE"
+        runtime_names = [
+            line.strip() for line in str(docker.get("stdout") or "").split()
+            if line.strip()
+        ]
+        runsc["runtime_registered_in_docker"] = any(
+            "runsc" in name.lower() for name in runtime_names
+        )
+        runsc["docker_runtime_names"] = sorted(runtime_names)
 
     report = {
         "probe": "pass151-gvisor-kvm-read-only-survey",
