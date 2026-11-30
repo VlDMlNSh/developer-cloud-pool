@@ -5,7 +5,7 @@
 - Working branch / PR: `feat/pass124-readonly-owner-next-controller-2026-11-28` / [PR #188](https://github.com/VlDMlNSh/developer-cloud-pool/pull/188).
 - Verified code/workflow head: `7be1747159203cd06ee40081fa560f8382837b08`.
 - Current default `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
-- Exact merge-result used by both CI jobs: `547b71b` (merge of PR head `7be1747...` into default `34e8c05...`).
+- Exact merge-result used by both CI jobs: `547b71bffe837401156c63761f9b12b3b61449b7` (merge of PR head `7be1747...` into default `34e8c05...`).
 - Bounded scope: reconcile the cryptographic backend attestor, verify current merge-result CI and governance, close stale duplicate validation surfaces, and refresh durable context. No dispatch, executor launch, provider calls, hosted D1 writes, secrets, deployment or production mutation.
 
 ## Implementation read-back
@@ -22,14 +22,14 @@
 
 ## Exact merge-result CI
 - Pool Contract Validation run [46482451634](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46482451634), job `142073106104`: SUCCESS.
-  - Job log checks out `547b71b`, explicitly merging PR #188 head `7be1747159203cd06ee40081fa560f8382837b08` into default `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+  - Job log checks out `547b71bffe837401156c63761f9b12b3b61449b7`, explicitly merging PR #188 head `7be1747159203cd06ee40081fa560f8382837b08` into default `34e8c055d20874966382a9de1b0c4ed341a667d2`.
   - `POOL_DISPATCH_ENABLED: false` observed in the validation job environment.
   - Pool Contract validator PASS; 78 tests across the configured suites, 0 failures.
   - Backend admission policy tests: 10/10 PASS.
   - Ed25519 verifier tests: 6/6 PASS.
   - Docker constrained boundary smoke: `CONTAINER_BOUNDARY_PROBE=PASS`, `DOCKER_SANDBOX_SMOKE=PASS`. This is a synthetic smoke test, not qualification of an untrusted-code runtime.
   - Zizmor v1.33.1 advisory audit executed. Existing High `dangerous-triggers` and Low `adhoc-packages` findings remain unresolved; do not activate the owner controller.
-- Isolated D1 Ledger Proof run [46482451693](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46482451693), job `142073102979`: SUCCESS; 9/9 files, 140/140 tests. Same exact merge-result `547b71b`.
+- Isolated D1 Ledger Proof run [46482451693](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46482451693), job `142073102979`: SUCCESS; 9/9 files, 140/140 tests. Same exact merge-result `547b71bffe837401156c63761f9b12b3b61449b7`.
 - Empty combined status contexts are not counted as a pass; the named Actions runs and their logs are the evidence.
 
 ## Governance and duplicate-branch cleanup
