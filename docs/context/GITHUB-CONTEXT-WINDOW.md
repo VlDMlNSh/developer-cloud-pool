@@ -3406,3 +3406,8 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - PR #188 remains OPEN/DRAFT/UNMERGED; current source/test head `746cfcd...`, later commits are docs-only; 165 changed files, 0 formal reviews/threads; mergeable=true. PR API base SHA is stale at `565404f...` while CI uses current default `34e8c055...`.
 - Zizmor 7 findings (5 suppressed), including High `dangerous-triggers` and Low `adhoc-packages`, remain unresolved. Production trust root EMPTY; no trusted controller/D1 callsite; no host; no activation/dispatch/executor.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: trusted controller-to-D1 verifier binding with empty keyring fail-closed; owner-approved public key ceremony; key rotation/revocation/replay tests; resolve Zizmor High.
+### Pass154 final repository read-back (2026-11-30)
+
+- Latest branch/PR #188 head after documentation-only commits: `2983cdd920a7e765aa96741af04b2f718e39e8df`; source/test head remains `746cfcd488409c49164d43cef04123e252eb13c9`. PR state OPEN/DRAFT/UNMERGED, mergeable=true, 167 changed files / 417 commits, 0 formal reviews, 0 inline threads. Exact CI evidence is on source/test head 746cfcd and exact merge-result ab39414...; later commits are docs-only.
+- PR #188 API base metadata remains stale `565404f...`; latest default `Основной` is `34e8c055d20874966382a9de1b0c4ed341a667d2`; do not merge or synchronize blindly.
+- Pass154 report and checkpoint updated with final RFC vector, verifier/test blob SHAs, exact merge-result, CI IDs and latest PR state.
