@@ -3451,3 +3451,22 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass155-docker-sandbox-evidence-reconciliation.md`; checkpoint: `docs/checkpoints/2026-11-30-pass155-docker-sandbox-evidence-reconciliation.md`.
 - Next: investigate and fix Zizmor High `dangerous-triggers` without enabling dispatch, secrets, merge or untrusted code; separately require owner-approved attestor public key ceremony.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 159 — bind backend signature verification to trusted lease time (2026-11-30)
+
+- Target branch: `feat/pass158-d1-lease-backend-attestation-rebased-2026-11-30`; parent PR #214, stacked on PR #188 head `15c9a421ff096dbdcae46535ee9aef5733889664`.
+- Parent code head before this pass: `e28ebb4efbe2a9b13a5c4eb8d7a62531a1a8ec1b`; Pass 159 source/test commit `0f7402e67960ab0ad3aa8e2611a6af7d6849268c`.
+- Security finding: lease admission sampled trusted time for freshness, but the injected signature verifier callback received only the record. The adapter could not guarantee key notBefore/notAfter/revokedAt checks used the same sample.
+- Fix: call verifier as `verifyBackendAttestation(record, trustedNowMs)`, passing the exact sample already supplied to the policy evaluator. Added a D1 test that captures and asserts this second argument equals `NOW * 1000`.
+- Lease adapter blob `d84d38f858ee73637ef2d1571dc381e336f8f557`; test blob `6e7e010d244b8b7fa71ffa0cff1ab793c1074d1d`. Both files fetched back from branch and confirmed.
+- Reuse First: existing backend policy and Ed25519 verifier; no new dependencies.
+- Local test execution NOT RUN. Exact-head GitHub D1 CI NOT VERIFIED / pending; PR API metadata still reported old head during last read, so reconcile the PR head with branch ref before assigning CI evidence.
+- Production keyring remains empty; no controller-owned production callsite; callback ownership still NOT VERIFIED. `dispatch=false` and `executionAuthorized=false` remain.
+- No secrets, provider calls, dispatch, executor launch, hosted D1 writes, deployment, merge or paid resources. Engineering time NOT MEASURED.
+- PR #214 DRAFT / UNMERGED; independent review NOT RUN. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass159-trusted-time-verifier-binding.md`; checkpoint: `docs/checkpoints/2026-11-30-pass159-trusted-time-verifier-binding.md`.
+- Next: reconcile PR #214 head to `0f7402e...`, inspect exact-head D1 CI; then independent review and controller-owned source/verifier/clock composition.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
