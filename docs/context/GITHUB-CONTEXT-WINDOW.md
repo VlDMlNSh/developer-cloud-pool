@@ -3170,3 +3170,21 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass146-reuse-first-runtime-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass146-reuse-first-runtime-boundary.md`.
 - Next: add a no-secret capability probe on the exact Ubuntu 24.04 GitHub-hosted runner path and benign positive/negative network tests for Bubblewrap. Fail closed if namespace/network capabilities are unavailable; no host-network fallback, credentials, provider calls or dispatch.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 146 — 2026-11-30 synthetic artifact hardlink rejection
+
+- Implementation PR #189: OPEN / DRAFT / UNMERGED, stacked on PR #188. Validation-only PR #190: OPEN / DRAFT / UNMERGED against `Основной`; do not merge the validation PR.
+- Implementation head after source/test change: `2be8add49fd36f3ab4fdf149b8745e0bc5946adf`. Documentation report/checkpoint commits follow on the implementation branch.
+- `scripts/synthetic-executor-harness.test.mjs`: `verifyArtifact` now rejects `stat.nlink !== 1` as `ARTIFACT_HARDLINK_FORBIDDEN`; regression test creates a hardlink from a separate temporary workspace into the artifact workspace and expects rejection.
+- Reuses Node built-in fs/crypto; no new dependencies, permissions, workflow changes, provider calls, secret access, D1 writes or dispatch.
+- Local tests NOT RUN. Exact-head CI for validation PR #190 NOT VERIFIED at checkpoint creation (commit workflow-run lookup returned empty).
+- Formal reviews on PR #189: 0. PR #190 is validation-only and must not be merged.
+- This is defense-in-depth only. Artifact TOCTOU races, process escape beyond process group, network egress denial, OS sandbox/container boundary, resource quotas, secret isolation, cross-tenant isolation, leases/fencing, audit and crash recovery remain NOT PROVEN. Synthetic harness is not a secure executor.
+- Report: `docs/reports/2026-11-30-pass146-artifact-hardlink-guard.md`; checkpoint: `docs/checkpoints/2026-11-30-pass146-artifact-hardlink-guard.md`.
+- No secrets, provider calls, dispatches, executor launches, hosted D1 writes, deployments, merges, production mutations or paid resources.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: verify exact-head CI on PR #190; then test artifact path race resistance and evaluate enforceable free sandbox boundaries. Keep all activation gates fail-closed.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
