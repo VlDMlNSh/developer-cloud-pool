@@ -2,10 +2,10 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-11-30 — Pass 157 controller admission wiring and exact-head evidence audit
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
+Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (GitHub branch API read-back, 2026-11-30)
 Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
 Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
@@ -2236,3 +2236,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 157 — controller admission wiring and exact-head evidence audit (2026-11-30)
+
+- Report: [Pass 157](../reports/2026-11-30-pass157-controller-admission-wiring-audit.md); checkpoint: [Pass 157](../checkpoints/2026-11-30-pass157-controller-admission-wiring-audit.md).
+- Target default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2`. Working documentation branch: `docs/pass157-controller-admission-wiring-audit-2026-11-30`; created from that exact SHA.
+- PR #208 current API head is `edf2a0ebb1b571592981feb3e95d2d390c3c7b0f`; its body cites a successful Pool Contract Validation run `46497708182` on earlier code/test/workflow SHA `14c966eba315b05ec3603d7006b3bc2782cdf2cd`. Current PR-head CI is NOT VERIFIED; do not conflate the historical exact-code run with the current PR head.
+- Pass 155 `evaluateControllerBackendAdmission` is not called by the existing `scripts/owner-next-controller.mjs`. The owner event collector has no validated task/backend identity; integration belongs after immutable task/attempt construction and before durable lease admission/executor launch.
+- Trusted-time and attestation callbacks have no production controller-owned callsite yet; the production Ed25519 keyring is intentionally empty. Dispatch/execution remain fail-closed.
+- Active ruleset `26550182` protects `refs/heads/Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, zero mandatory approvals, no bypass actors. Zero required approvals is not an independent review.
+- No code/runtime changes, secrets, provider calls, dispatches, executor launches, D1 writes, deployments or merges in Pass 157. Tests NOT RUN (read-only audit); actual elapsed time not instrumented.
+- Disposition: audit VERIFIED; backend-admission production wiring NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: identify the trusted task/attempt constructor and D1 lease admission callsite; implement a narrow backend-admission composition there with adapter-ownership, immutable backend binding and fail-closed ordering tests.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
