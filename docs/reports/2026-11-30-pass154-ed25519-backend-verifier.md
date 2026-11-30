@@ -5,7 +5,7 @@
 - PR #188 working branch: feat/pass124-readonly-owner-next-controller-2026-11-28.
 - Latest PR #188 head after source/test changes: 746cfcd488409c49164d43cef04123e252eb13c9. Subsequent report/checkpoint/Context Window commits are documentation-only.
 - Starting PR head: e6e504be94cc118091c4228c78387cd5c63697e8.
-- Final source/workflow/test head: 746cfcd488409c49164d43cef04123e252eb13c9.
+- Final source/workflow/test head: 746cfcd488409c49164d43cef04123e252eb13c9. Later commits through current PR head 4f43c3ca2cf8fb3ed29269b0811b1461ca2bf826 are documentation-only.
 - Current default HEAD observed: 34e8c055d20874966382a9de1b0c4ed341a667d2. PR API base SHA still reports 565404f84b6b86afb4dc2d8fa939341f42df6eca; the exact CI merge-result logs explicitly identify 34e8c055... as the default parent.
 - Bounded scope: implement a pure Ed25519 verifier, empty controller-owned trust root, adversarial tests and CI integration. No controller dispatch, scheduler integration, real host operation, provider route, hosted D1 write or production action.
 
@@ -14,7 +14,7 @@
 - No new packages, third-party crypto dependencies, services or paid resources.
 
 ## Implementation
-- Added scripts/backend-attestation-verifier.mjs (GitHub blob 8624eca9f4a358e9517e03e5c4c7b93e3b432f97).
+- Added scripts/backend-attestation-verifier.mjs (final GitHub blob 91d6d6014792afbc6ee0ec19b94e1444b34fdf21).
 - Added scripts/trusted-backend-attestor-keyring.mjs (blob e077d186bd1bd35d12ed6254b8ce63dd70ef660b). The production keyring is intentionally empty. It must remain empty until an owner-approved public key and issuer are verified out of band and added through reviewed governance.
 - Added scripts/backend-attestation-verifier.test.mjs (blob 15299bc7c6fd2f5ff58cfe39b5bc09feb7fe9bcf). Tests include RFC 8032 §7.1 Ed25519 TEST 1 as a published known-answer vector, plus end-to-end generated ephemeral Ed25519 keypairs in memory. No private key or fixed test private key is committed. The RFC vector confirms a valid empty-message signature and rejects a modified message.
 - Canonical signed bytes are a fixed ordered tuple domain-separated by cloud-pool.executor-backend-attestation/v1. The tuple includes schema/issuer/key ID/backend/host/profile/qualification/isolation/runtime digest/time bounds and exact ordered capability/evidence entries. SHA-256 digest is checked against attestationDigest; Ed25519 signature verifies over the exact UTF-8 tuple bytes.
@@ -29,7 +29,8 @@
 - Ephemeral test signing keys are generated per test process and kept in memory only. No secret files, environment secrets, provider credentials or key material were read.
 
 ## Exact merge-result CI
-- PR #188 head: 7be1747159203cd06ee40081fa560f8382837b08.
+- PR #188 source/workflow head before RFC-vector test amendment: 7be1747159203cd06ee40081fa560f8382837b08.
+- PR #188 final code/test head for the RFC-vector amendment: 746cfcd488409c49164d43cef04123e252eb13c9.
 - Exact merge-result: ab39414bacff9931b96a529d66ddca7421ac6f77 (merge of PR head 746cfcd488409c49164d43cef04123e252eb13c9 into default 34e8c055d20874966382a9de1b0c4ed341a667d2).
 - Pool Contract Validation run 46483039226 / job 142075232908: SUCCESS. Log confirms checkout of exact merge-result ab39414...; backend Ed25519 verifier suite 7/7 (including RFC vector), POOL_CONTRACT_VALIDATION=PASS, existing contract 42/42, Docker boundary and DOCKER_SANDBOX_SMOKE=PASS.
 - Isolated D1 Ledger Proof run 46483037431 / job 142075169184: SUCCESS on the same exact merge-result ab39414...; 9/9 files, 140/140 tests. This is local Workers-runtime proof, not hosted D1 qualification.
