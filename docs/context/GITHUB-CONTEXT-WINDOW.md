@@ -3476,3 +3476,11 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Job logs: Node 24.9.0, `npm ci` SUCCESS, `npm run check` SUCCESS, Vitest 9/9 files and 144/144 tests PASS; `test/lease-fencing.test.ts` 24/24.
 - Isolated D1 proof CI is VERIFIED. This does not verify production callback ownership, actual host attestation source, non-empty trust root, durable attestation digest persistence, executor runtime, or dispatch.
 - PR #215 remains Draft; formal review still outstanding. Contour A remains BLOCKED / NOT ACCEPTED.
+
+
+### Pass 158 exact-head verification addendum (2026-11-30)
+
+- Latest exact-head D1 workflow run [46502387121](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46502387121), job `142143549528`: SUCCESS on PR #215 head `3f54122f59815e3c33718724e6e1efe3bd03e49d`; synthetic merge-result `50d4a4b60cd7d09b0ab12fb9746dd35210f20f64`.
+- Job log: Node 24.9.0; `npm ci` SUCCESS; `npm run check` SUCCESS; Vitest 9/9 files, 144/144 tests; lease-fencing suite 24/24. This run includes the final conditional UPDATE fence binding task target SHA and profile.
+- PR #215 remains Draft and has no independent review yet. The code is still an isolated local D1 proof; controller-owned production fetch/verifier composition, non-empty owner-approved trust keyring, durable attestation evidence persistence, qualified executor and UI/routing continuity remain NOT VERIFIED.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
