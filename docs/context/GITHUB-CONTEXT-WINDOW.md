@@ -2268,3 +2268,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Report: `docs/reports/2026-11-30-pass158-task-identity-admission-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass158-task-identity-admission-boundary.md`.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 159 — D1 task identity and pre-lease admission source audit (2026-11-30)
+
+- Corrects Pass 158: a task identity constructor already exists on the PR #188 implementation branch. `proofs/d1-ledger/src/task-identity.mjs` blob `6c7b50a9aa18a461ff05926d076333ad52023f83` defines canonical identity v2 (repositoryId, issueNumber, targetSha, profile, executorId) and SHA-256 task key.
+- `admit-qualified-task.mjs` blob `f4c788c1d5231cdce3a84d006b07407971ef6491` recomputes/binds that key and commits the prepared attempt, admission, outbox and receipt.
+- `acquire-attempt-lease.mjs` blob `0b4798a8a0a38484682165ef8c5265807a04e27b` authenticates executor principal, checks task executor/current attempt, trusted clock and fencing, then mutates lease. Correct pre-lease extension point: after principal and primary task/attempt readback, before trusted-time sample and conditional lease update.
+- Remaining gap is not task construction but trust mapping: D1 uses executorId, while Pass155 attestation uses backendId/hostId/runtime identity. No controller-owned mapping or production attestation source callback currently proves which attested backend a given executorId represents. Do not trust backend/host identity supplied by task payload.
+- Implementation package is on PR #188 feature branch, not observed default HEAD `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #188 current head observed `15c9a421ff096dbdcae46535ee9aef5733889664`; exact current-head CI NOT VERIFIED in Pass159; formal independent review NOT RUN/NOT VERIFIED.
+- Pass159: read-only source audit VERIFIED; tests NOT RUN; no code changes, secrets, provider calls, dispatch, executor launches, hosted D1 writes, deployment, merge, paid resources or dependencies. Actual engineering time NOT MEASURED.
+- Next: define controller-owned executor-principal -> backendId/hostId/runtime binding and integrate Pass155 verifier at the pre-lease boundary, deny-only, with negative tests for missing/mismatched/revoked/expired evidence, empty keyring and adapter failure.
+- Report: `docs/reports/2026-11-30-pass159-d1-task-identity-prelease-audit.md`; checkpoint: `docs/checkpoints/2026-11-30-pass159-d1-task-identity-prelease-audit.md`.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
