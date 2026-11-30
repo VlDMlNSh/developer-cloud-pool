@@ -24,6 +24,30 @@ const REQUIRED_EVIDENCE = Object.freeze([
   "auditTrail"
 ]);
 
+const REQUIRED_REQUEST_FIELDS = Object.freeze([
+  "taskId",
+  "profileId",
+  "targetSha",
+  "backendId"
+]);
+
+const REQUIRED_RECORD_FIELDS = Object.freeze([
+  "schemaVersion",
+  "issuer",
+  "signatureVerified",
+  "backendId",
+  "hostId",
+  "profileId",
+  "qualificationStatus",
+  "isolationClass",
+  "runtimeDigest",
+  "observedAt",
+  "validUntil",
+  "capabilities",
+  "evidence",
+  "attestationDigest"
+]);
+
 const deny = (reason) => ({
   decision: "DENY",
   dispatch: false,
@@ -31,13 +55,33 @@ const deny = (reason) => ({
   reason
 });
 
+function isPlainRecord(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  try {
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === Object.prototype || prototype === null;
+  } catch {
+    return false;
+  }
+}
+
+function hasOwn(value, key) {
+  return Object.prototype.hasOwnProperty.call(value, key);
+}
+
+function hasOwnFields(value, fields) {
+  return fields.every((field) => hasOwn(value, field));
+}
+
 /**
  * Evaluate a controller-fetched, signature-verified backend qualification
  * record. This pure function is not an authenticator and MUST NOT be called
- * with agent-supplied records or task-provided capabilities.
+ * with agent-supplied records or task-provided capabilities. The caller must
+ * establish signature/provenance before passing the record here.
  */
 export function evaluateExecutorBackendAdmission(request, record, trustedNow) {
-  if (!request || typeof request !== "object" ||
+  if (!isPlainRecord(request) ||
+      !hasOwnFields(request, REQUIRED_REQUEST_FIELDS) ||
       !ID.test(request.taskId || "") ||
       request.profileId !== "jarvis-code-sandbox-v1" ||
       !GIT_SHA.test(request.targetSha || "") ||
@@ -49,7 +93,11 @@ export function evaluateExecutorBackendAdmission(request, record, trustedNow) {
     return deny("TRUSTED_TIME_UNAVAILABLE");
   }
 
-  if (!record || typeof record !== "object") return deny("BACKEND_ATTESTATION_MISSING");
+  if (!isPlainRecord(record) ||
+      !hasOwnFields(record, REQUIRED_RECORD_FIELDS)) {
+    return deny("BACKEND_ATTESTATION_MISSING");
+  }
+
   if (record.schemaVersion !== 1 ||
       record.issuer !== "pool-backend-attestor-v1" ||
       record.signatureVerified !== true) {
@@ -85,13 +133,17 @@ export function evaluateExecutorBackendAdmission(request, record, trustedNow) {
     return deny("BACKEND_ATTESTATION_STALE_OR_EXPIRED");
   }
 
-  if (!record.capabilities || typeof record.capabilities !== "object" ||
-      REQUIRED_CAPABILITIES.some((key) => record.capabilities[key] !== true)) {
+  if (!isPlainRecord(record.capabilities) ||
+      REQUIRED_CAPABILITIES.some((key) =>
+        !hasOwn(record.capabilities, key) || record.capabilities[key] !== true
+      )) {
     return deny("BACKEND_CAPABILITIES_INCOMPLETE");
   }
 
-  if (!record.evidence || typeof record.evidence !== "object" ||
-      REQUIRED_EVIDENCE.some((key) => !SHA256.test(record.evidence[key] || ""))) {
+  if (!isPlainRecord(record.evidence) ||
+      REQUIRED_EVIDENCE.some((key) =>
+        !hasOwn(record.evidence, key) || !SHA256.test(record.evidence[key] || "")
+      )) {
     return deny("BACKEND_EVIDENCE_INCOMPLETE");
   }
 
