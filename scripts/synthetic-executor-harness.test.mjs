@@ -198,7 +198,8 @@ test("artifact verifier rejects symlinks and oversized files", (t) => {
   try {
     fs.writeFileSync(path.join(root, "large.bin"), Buffer.alloc(MAX_ARTIFACT_BYTES + 1));
     assert.throws(() => verifyArtifact(root, "large.bin", "0".repeat(64)), /ARTIFACT_TOO_LARGE/);
-    const outside = path.join(root, "outside.txt");
+    const outsideRoot = createTaskWorkspace();
+    const outside = path.join(outsideRoot, "outside.txt");
     fs.writeFileSync(outside, "outside");
     const hardlink = path.join(root, "hardlink.txt");
     try {
@@ -219,6 +220,7 @@ test("artifact verifier rejects symlinks and oversized files", (t) => {
     }
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
+    if (typeof outsideRoot !== "undefined") fs.rmSync(outsideRoot, { recursive: true, force: true });
   }
 });
 
