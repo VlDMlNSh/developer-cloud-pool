@@ -2236,3 +2236,29 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 158 — trusted task / lease integration map (2026-11-30)
+
+Last refreshed: 2026-11-30 (Pass 158 source/API audit). This update is on working branch `docs/pass158-task-lease-admission-integration-map-2026-11-30`; it is NOT on the default branch.
+
+- Default target HEAD observed: `34e8c055d20874966382a9de1b0c4ed341a667d2`. Working branch was created from this exact SHA.
+- Pass 158 is VERIFIED only as a source/API integration map. No code/runtime mutation, tests, D1 writes, secret reads, provider calls, dispatches, executor launches, merges or deployments.
+- PR #188 owner /next collector: OPEN/DRAFT/UNMERGED, head `9efd9f494becd4980e2a7906321b3d56a90b6903`; source event collector does not yet have validated immutable task/backend identity.
+- PR #208 backend admission composition: OPEN/DRAFT/UNMERGED, head `edf2a0ebb1b571592981feb3e95d2d390c3c7b0f`; exact-head Pool Contract Validation run `46498085565` SUCCESS; formal reviews 0. Composition is deny-only and no production controller-owned adapters/callsite were verified.
+- PR #152 D1 atomic admission proof binds approval/task/executor/admission/outbox/receipt; PR #163 adds injected-authenticator lease adapter and SQL migration 0014 fencing; PR #165 adds evidence-only issuer-bound indeterminate reconciliation. These remain unmerged synthetic proof branches, not hosted D1/production integration.
+- Correct integration seam: after trusted immutable task/attempt/backend identity construction, before D1 admission/lease and executor launch. Do not attach backend admission to the source-event collector.
+- Reuse First: compose existing task identity v2, D1 admission/lease and backend verifier proofs. No new dependency selected.
+- Tests this pass: NOT RUN (read-only audit); docs branch CI: NOT RUN. Actual elapsed time and remaining hours not measured/estimated.
+- Active ruleset ID 26550182 was previously read as PR-required/no-bypass/zero mandatory approvals; re-read before promotion. Independent review remains a distinct gate.
+- Detailed report: `docs/reports/2026-11-30-pass158-task-lease-admission-integration-map.md`; checkpoint: `docs/checkpoints/2026-11-30-pass158-task-lease-admission-integration-map.md`.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: DEFERRED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 158 PR/governance read-back
+- PR #211: https://github.com/VlDMlNSh/developer-cloud-pool/pull/211 — OPEN/DRAFT/UNMERGED; head at PR creation `630088a15b8f9bfa1b70d0b769afba4c98954534`; 3 commits, 3 files, 111 additions, 0 deletions; compare to target showed 3 ahead / 0 behind.
+- No formal reviews; workflow-runs query returned an empty list and combined status contexts were empty: CI NOT RUN / NOT VERIFIED for this docs-only branch.
+- Ruleset 26550182 re-read: active on `refs/heads/Основной`, PR required, no bypass actors, zero required approvals. Do not treat this as independent review.
