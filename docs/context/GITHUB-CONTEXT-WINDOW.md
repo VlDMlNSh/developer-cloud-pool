@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 154 Ed25519 backend attestor CI/governance reconciliation.
+Last refreshed: 2026-11-30 — Pass 155 read-only controller admission composition
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
@@ -3411,3 +3411,21 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Latest branch/PR #188 head after documentation-only commits: `2983cdd920a7e765aa96741af04b2f718e39e8df`; source/test head remains `746cfcd488409c49164d43cef04123e252eb13c9`. PR state OPEN/DRAFT/UNMERGED, mergeable=true, 167 changed files / 417 commits, 0 formal reviews, 0 inline threads. Exact CI evidence is on source/test head 746cfcd and exact merge-result ab39414...; later commits are docs-only.
 - PR #188 API base metadata remains stale `565404f...`; latest default `Основной` is `34e8c055d20874966382a9de1b0c4ed341a667d2`; do not merge or synchronize blindly.
 - Pass154 report and checkpoint updated with final RFC vector, verifier/test blob SHAs, exact merge-result, CI IDs and latest PR state.
+---
+
+## Pass 155 — read-only controller backend-admission composition (2026-11-30)
+
+- Implementation base: PR #188 branch head `7be5d093521fe24105621fa696392b868e690af1`; implementation branch `feat/pass155-readonly-controller-admission-composition-2026-11-30`.
+- Added `scripts/controller-backend-admission.mjs`: read-only composition validates request shape before trusted-source access, obtains trusted time through an injected controller-owned adapter, fetches attestation by backend ID through an injected controller-owned adapter, uses the built-in verifier bound to the intentionally empty controller keyring, then evaluates existing admission policy.
+- Result is frozen, labelled `READ_ONLY_DENY_ONLY`, and hard-codes `dispatch=false` and `executionAuthorized=false`. No persistence, dispatch, worker launch, network adapter, environment variable, or task-supplied trust root was added.
+- Added `scripts/controller-backend-admission.test.mjs` for empty production keyring denial, missing source adapters, trusted-time failure/invalid time, attestation-source errors, task-supplied attestation ignored, lookup by backend identity, and malformed request rejected before trusted-source reads.
+- Added the test to `.github/workflows/pool-contract-validation.yml`. Workflow change does not enable dispatch.
+- Boundary: injected adapters are a contract for future controller-owned callsites; no production adapter/callsite exists yet. This module is not evidence that a trusted attestation source or trusted clock is deployed. Production keyring remains empty; real attestations are denied.
+- No live key provisioned; no secrets/private keys read; no Gemini/Claude dispatch; no executor launch; no D1 writes; no deployment or merge; no paid resources.
+- Local execution NOT RUN (no checked-out repository runtime attached); exact-head CI NOT VERIFIED pending PR checks.
+- Jarvis independent review NOT RUN and deferred until Jarvis is started. Not represented as a current pre-merge review.
+- Status: code changes SUCCEEDED; source read-back and test wiring VERIFIED; exact-head CI NOT VERIFIED; trusted adapters NOT VERIFIED; CODE executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Actual engineering time NOT MEASURED.
+- Report: `docs/reports/2026-11-30-pass155-readonly-controller-admission-composition.md`; checkpoint: `docs/checkpoints/2026-11-30-pass155-readonly-controller-admission-composition.md`.
+- Next: observe exact-head Pool Contract CI, fix failures, then implement trusted controller-owned adapters and audit persistence only after their source/time trust contracts are defined. Keep dispatch and execution authorization false.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
