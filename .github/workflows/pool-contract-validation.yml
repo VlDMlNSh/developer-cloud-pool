@@ -88,6 +88,7 @@ jobs:
           node --test scripts/synthetic-executor-harness.test.mjs
           node --test scripts/container-sandbox-smoke.test.mjs
           node --test scripts/executor-backend-policy.test.mjs
+          node --test scripts/executor-backend-attestation.test.mjs
 
       - name: Run isolated Docker sandbox boundary smoke probe
         shell: bash
