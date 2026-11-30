@@ -3373,3 +3373,24 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Status: verifier and merge-result CI VERIFIED; production trust/callsite/runtime NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: design and test trusted verifier binding into controller-to-D1 admission/lease path; resolve Zizmor High before activation.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 154 final-head reconciliation — RFC 8032 and exact CI (2026-11-30)
+
+- Supersedes earlier Pass 154 verification counts for the final working branch. Tested PR #188 head `746cfcd488409c49164d43cef04123e252eb13c9`; canonical default `34e8c055d20874966382a9de1b0c4ed341a667d2`; exact merge-result `ab39414bacff9931b96a529d66ddca7421ac6f77` (commit parents verify default then PR head).
+- Final verifier blob `91d6d6014792afbc6ee0ec19b94e1444b34fdf21`; final test blob `15299bc7c6fd2f5ff58cfe39b5bc09feb7fe9bcf`; empty controller keyring blob `e077d186bd1bd35d12ed6254b8ce63dd70ef660b`; workflow blob `8b55243f1030cdb3cc1fd2baed723dd2faeea226`.
+- Added `verifyEd25519SignatureBytes` and RFC 8032 section 7.1 Ed25519 TEST 1 published known-answer vector. The final verifier suite is 7/7 PASS; generated test keypairs remain ephemeral.
+- Pool Contract run `46483039226` / job `142075232908`: SUCCESS; groups 3+5+42+7+5+10+7 = 79/79 PASS, zero failures; `POOL_CONTRACT_VALIDATION=PASS`; Docker boundary and `DOCKER_SANDBOX_SMOKE=PASS`.
+- D1 run `46483037431` / job `142075169184`: SUCCESS; 9/9 test files, 140/140 Workers-runtime tests. Both jobs checked out exact merge-result `ab39414...`. Combined observed cases: 219 passed.
+- The earlier Pass 154 report/checkpoint remains the first implementation snapshot (6 tests); this final-head addendum and current Context Window are authoritative for the tested revision.
+- `TRUSTED_BACKEND_ATTESTOR_KEYS` remains intentionally empty; production verifier denies all until owner-approved public key/issuer is verified out of band and added through reviewed governance. No callsite or D1 lease/fencing integration yet.
+- PR #188 remains OPEN/DRAFT/UNMERGED, head `746cfcd...`, mergeable/clean, 165 files / 409 commits, 0 reviews / 0 inline comments. Ruleset #26550182 requires 0 approvals; independent review/gate remains missing. PR base metadata still reports stale `565404f...`; exact CI parent is canonical `34e8c055...`.
+- Temporary validation PR #192/#193 are closed unmerged; temporary conflicting PR #194 closed unmerged as SUPERSEDED. No merge or bypass.
+- Zizmor High `dangerous-triggers` and Low `adhoc-packages` remain unresolved; default controller workflow NOT FOUND; live activation NOT RUN. Real executor and free model route NOT QUALIFIED.
+- No new deps, secrets/private keys, provider calls, dispatch, executor launches, hosted D1 writes, deploys, production changes or paid resources. Actual engineering time NOT MEASURED.
+- Status: Ed25519 primitive and exact-head CI VERIFIED; trust root/callsite/runtime NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report addendum: `docs/reports/2026-11-30-pass154-final-head-verification-addendum.md`; checkpoint: `docs/checkpoints/2026-11-30-pass154-final-head-verification-addendum.md`.
+- Next: owner-controlled key ceremony; controller/D1 lease and fencing binding; replay/revocation negative tests; resolve Zizmor High and strengthen independent approval ruleset.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
