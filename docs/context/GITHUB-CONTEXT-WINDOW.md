@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 153 GitHub runner free-tier and public-repository trust-boundary assessment
+Last refreshed: 2026-11-30 — Pass 154 backend admission and attestor trust-root integration audit
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (live `refs/heads/Основной` read-back)
@@ -3332,4 +3332,26 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Actual engineering time NOT MEASURED. No runtime performance/provisioning measurements were performed.
 - Report: `docs/reports/2026-11-30-pass153-github-runner-free-tier-security.md`; checkpoint: `docs/checkpoints/2026-11-30-pass153-github-runner-free-tier-security.md`.
 - Next: continue trusted synthetic contract improvements or resolve the dedicated isolated executor capability via a separately authorized free substrate; do not register persistent self-hosted runners on this public repo.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 154 — backend admission and attestor trust-root integration audit (2026-11-30)
+
+- Target default branch `Основной` HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (direct commit read-back). The Pass 153 documentation PR #206 head remains `27d9e769bae926fde6679b1420d95f4239b3165f`, OPEN/DRAFT/UNMERGED.
+- Correction to initial Pass154 observation: the backend admission policy is not absent from the project; it is present on the long-running implementation PR #188 branch `feat/pass124-readonly-owner-next-controller-2026-11-28` @ `7be5d093521fe24105621fa696392b868e690af1`. It is absent from default branch because #188 remains unmerged. Corrective PR #191 is MERGED through normal PR flow; it removes only an accidentally direct-committed duplicate test file from default. No bypass was used in the correction.
+- PR #188 current state OPEN/DRAFT/UNMERGED, mergeable=true, formal reviews 0. Latest Pool Contract run `46483709446` and isolated D1 run `46483709645`: SUCCESS. Pool Contract job `142077588231`: workflow security audit, dispatch-disabled assertion, read-only runner capability survey, YAML parse, contract validator, and Docker boundary smoke all SUCCESS. These results do not mean unresolved advisory zizmor findings were cleared or that CODE executor is qualified.
+- Admission policy source blob `41d854c4023d68e423d57deb96a1a41e76efc785`; tests blob `7021069b0f4d147f0f620f761768a3b74b68ec92`. It enforces fixed profile `jarvis-code-sandbox-v1`, request/backend/host identity, immutable target/runtime digests, trusted-time window, QUALIFIED status, `microvm|dedicated-host` isolation, required capabilities and evidence, plain-record/own-property checks, and mandatory injected signature verifier. Result always has `dispatch=false` and `executionAuthorized=false`.
+- Pass 153 Ed25519 verifier is implemented on the same #188 branch: source blob `91d6d6014792afbc6ee0ec19b94e1444b34fdf21`; tests blob `15299bc7c6fd2f5ff58cfe39b5bc09feb7fe9bcf`. It defines a domain-separated canonical tuple, SHA-256 digest, Ed25519 verification, strict key/record schemas, key validity/revocation checks and RFC 8032 test vector. Tests generate ephemeral key pairs. This verifies crypto implementation behavior against test keys; it does not establish production trust.
+- Controller-owned keyring blob `e077d186bd1bd35d12ed6254b8ce63dd70ef660b` exports an intentionally empty frozen object. Therefore default production verifier rejects all backend attestations. No owner-approved public trust root is provisioned (correctly not invented).
+- Critical integration gap: `scripts/pool-supervisor.mjs` is still heartbeat-only; `.github/workflows/pool-supervisor.yml` only checks legacy dispatch retirement; `.github/workflows/pool-worker.yml` is inert/retired. No trusted controller callsite currently fetches backend attestations, obtains trusted time, invokes the keyring-backed verifier and then evaluates admission. No dispatch/authorization is granted by the evaluator. Admission integration is therefore NOT VERIFIED / NOT QUALIFIED.
+- Validation-only PR #192 for Pass153 Ed25519 was CLOSED / UNMERGED as described by its own body; its exact-head CI evidence should not be treated as a merge. Latest current #188 branch is 7be5d093...; current branch files above were read directly from that branch.
+- Reuse First: Node.js built-in `node:crypto` Ed25519 is reused; no crypto dependency added. Do not populate keyring from task, API, issue comment, runner or agent input. Owner-approved trust root requires independent out-of-band authentication and reviewed change.
+- No secrets, private keys, provider calls, model calls, dispatch, executor launch, hosted D1 write, deployment, merge or paid resources in Pass154. D1 new suite NOT RUN by this audit. Gemini/Claude NOT RUN.
+- Current detailed ruleset and persistent `POOL_DISPATCH_ENABLED` value: NOT VERIFIED in this pass. CI proves only the observed run's disabled-or-unset guard.
+- Status: policy source/test implementation VERIFIED on PR #188 branch; Ed25519 verifier implementation/tests VERIFIED on PR #188 branch; production trust root intentionally EMPTY; controller callsite NOT VERIFIED; CODE executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Actual engineering time NOT MEASURED.
+- Report: `docs/reports/2026-11-30-pass154-backend-admission-trust-root-audit.md`; checkpoint: `docs/checkpoints/2026-11-30-pass154-backend-admission-trust-root-audit.md`.
+- Next: build a read-only trusted controller composition path that sources attestations and trusted time only from controller-owned inputs, uses the empty-by-default keyring, returns deny-only admission evidence, and never dispatches. Before any live key, require owner-approved out-of-band trust-root process and independent review.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
