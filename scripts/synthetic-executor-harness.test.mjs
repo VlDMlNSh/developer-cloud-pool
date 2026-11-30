@@ -195,10 +195,11 @@ test("artifact verifier accepts exact digest and rejects traversal", () => {
 
 test("artifact verifier rejects symlinks and oversized files", (t) => {
   const root = createTaskWorkspace();
+  let outsideRoot;
   try {
     fs.writeFileSync(path.join(root, "large.bin"), Buffer.alloc(MAX_ARTIFACT_BYTES + 1));
     assert.throws(() => verifyArtifact(root, "large.bin", "0".repeat(64)), /ARTIFACT_TOO_LARGE/);
-    const outsideRoot = createTaskWorkspace();
+    outsideRoot = createTaskWorkspace();
     const outside = path.join(outsideRoot, "outside.txt");
     fs.writeFileSync(outside, "outside");
     const hardlink = path.join(root, "hardlink.txt");
