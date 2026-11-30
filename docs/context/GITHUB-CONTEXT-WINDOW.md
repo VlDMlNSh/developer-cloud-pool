@@ -3468,3 +3468,11 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - No secrets, provider calls, dispatches, executor launches, hosted D1 writes, deployments or production mutations. Dispatch and execution authorization remain false.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: exact-head D1 CI, independent review, then trusted controller-owned adapter composition and durable audit linkage.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 158 verification addendum (2026-11-30)
+
+- Exact PR #215 D1 workflow run [46502128196](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46502128196), job `142142644940`: SUCCESS. Run's pull_request metadata identifies PR head `8e7e106188c7541ff57c0767db74786e1c4ffcee`; synthetic merge-result SHA `2d23f5a06acba2fbf3c9afa9393683c808bd1ad6`.
+- Job logs: Node 24.9.0, `npm ci` SUCCESS, `npm run check` SUCCESS, Vitest 9/9 files and 144/144 tests PASS; `test/lease-fencing.test.ts` 24/24.
+- Isolated D1 proof CI is VERIFIED. This does not verify production callback ownership, actual host attestation source, non-empty trust root, durable attestation digest persistence, executor runtime, or dispatch.
+- PR #215 remains Draft; formal review still outstanding. Contour A remains BLOCKED / NOT ACCEPTED.
