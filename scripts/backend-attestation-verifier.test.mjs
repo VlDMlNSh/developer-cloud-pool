@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { generateKeyPairSync, sign } from "node:crypto";
+import { createPublicKey, generateKeyPairSync, sign } from "node:crypto";
 import {
   buildBackendAttestationSigningBytes,
   computeBackendAttestationDigest,
   createTrustedBackendAttestationVerifier,
   verifyBackendAttestationSignature,
+  verifyEd25519SignatureBytes,
   ATTESTATION_ISSUER,
   TRUSTED_BACKEND_ATTESTOR_KEYS
 } from "./backend-attestation-verifier.mjs";
@@ -66,6 +67,28 @@ const request = {
   targetSha: "b".repeat(40),
   backendId: "backend-microvm-01"
 };
+
+test("matches RFC 8032 section 7.1 Ed25519 TEST 1", () => {
+  // Published RFC test vector; no private key or signing operation is needed.
+  const publicKeyRaw = Buffer.from(
+    "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+    "hex"
+  );
+  const publicKeyDer = Buffer.concat([
+    Buffer.from("302a300506032b6570032100", "hex"),
+    publicKeyRaw
+  ]);
+  const publicKeyPem = createPublicKey({ key: publicKeyDer, format: "der", type: "spki" })
+    .export({ type: "spki", format: "pem" });
+  const signature = Buffer.from(
+    "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e06522490155" +
+    "5fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b",
+    "hex"
+  ).toString("base64url");
+
+  assert.equal(verifyEd25519SignatureBytes(Buffer.alloc(0), signature, publicKeyPem), true);
+  assert.equal(verifyEd25519SignatureBytes(Buffer.from("x"), signature, publicKeyPem), false);
+});
 
 test("accepts a correctly signed Ed25519 backend attestation from the trusted key registry", () => {
   const record = signedRecord();
