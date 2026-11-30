@@ -2,11 +2,11 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-11-30 — Pass 160 backend attestation / D1 lease boundary audit
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
+Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (read-back 2026-11-30)
+Documentation continuation branch: `docs/pass160-backend-attestation-lease-audit-2026-11-30` (working branch; PR pending)
 Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
@@ -2234,5 +2234,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Formal independent/external review: NOT RUN. PR #168 remains OPEN / DRAFT / UNMERGED. No dispatch, hosted D1, deployment, provider calls, merge, or execution authorization.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 160 — backend attestation at D1 lease boundary (2026-11-30)
+
+- Report: `docs/reports/2026-11-30-pass160-backend-attestation-lease-audit.md`.
+- Checkpoint: `docs/checkpoints/2026-11-30-pass160-backend-attestation-lease-audit.md`.
+- Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- PR #215 head `7110336998bc919dd783119b3de8f0d460b39f50`, stacked on PR #188 base `d1ef4d88f2075a58035cb6dd908d04666745801e`; base chain targets older default SHA `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- D1 merge-result `bc9aea658e22f2332cc2f4aba63deb165fb9e81e`; run `46501923612`, job `142141918122`: SUCCESS, 9/9 files and 144/144 tests. Pool Contract Validation for PR #215: NOT VERIFIED.
+- Source review confirms attestation fetch/verification is a precondition to D1 lease write; backend/host bind to authenticated principal and task SHA/profile come from D1.
+- Production trust keyring remains empty; verifier/fetch callbacks are injected and test callbacks are synthetic. Cryptographic signature verification and controller-owned composition NOT VERIFIED. Policy checks digest format but does not itself recompute canonical signed bytes.
+- PR #215 and #188 remain OPEN/DRAFT/UNMERGED; 0 formal reviews and 0 inline threads. No merge, dispatch, execution authorization, hosted D1 writes, secret access, provider calls or deployment.
+- Pass 160 status: bounded audit VERIFIED; overall Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: Pass 161 — canonical controller-owned backend attestation trust contract, current-default reconciliation, and negative-first cryptographic/controller-to-D1 integration tests.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
