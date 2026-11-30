@@ -34,7 +34,8 @@ const REQUIRED_REQUEST_FIELDS = Object.freeze([
 const REQUIRED_RECORD_FIELDS = Object.freeze([
   "schemaVersion",
   "issuer",
-  "signatureVerified",
+  "keyId",
+  "signature",
   "backendId",
   "hostId",
   "profileId",
@@ -79,7 +80,7 @@ function hasOwnFields(value, fields) {
  * with agent-supplied records or task-provided capabilities. The caller must
  * establish signature/provenance before passing the record here.
  */
-export function evaluateExecutorBackendAdmission(request, record, trustedNow) {
+export function evaluateExecutorBackendAdmission(request, record, trustedNow, verifyAttestation) {
   if (!isPlainRecord(request) ||
       !hasOwnFields(request, REQUIRED_REQUEST_FIELDS) ||
       !ID.test(request.taskId || "") ||
@@ -103,9 +104,22 @@ export function evaluateExecutorBackendAdmission(request, record, trustedNow) {
 
   if (record.schemaVersion !== 1 ||
       record.issuer !== "pool-backend-attestor-v1" ||
-      record.signatureVerified !== true) {
+      !ID.test(record.keyId || "") ||
+      typeof record.signature !== "string" ||
+      !/^[A-Za-z0-9_-]{80,128}$/.test(record.signature)) {
     return deny("BACKEND_ATTESTATION_UNTRUSTED");
   }
+
+  if (typeof verifyAttestation !== "function") {
+    return deny("BACKEND_SIGNATURE_VERIFIER_UNAVAILABLE");
+  }
+  let signatureValid = false;
+  try {
+    signatureValid = verifyAttestation(record) === true;
+  } catch {
+    return deny("BACKEND_SIGNATURE_VERIFICATION_FAILED");
+  }
+  if (!signatureValid) return deny("BACKEND_SIGNATURE_VERIFICATION_FAILED");
 
   if (record.backendId !== request.backendId ||
       record.profileId !== request.profileId ||
