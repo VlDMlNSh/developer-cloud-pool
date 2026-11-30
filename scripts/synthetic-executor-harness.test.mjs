@@ -230,6 +230,7 @@ test("artifact verifier opens with no-follow and reads from the verified descrip
   const root = createTaskWorkspace();
   const outsideRoot = createTaskWorkspace();
   const originalReadFileSync = fs.readFileSync;
+  const originalLstatSync = fs.lstatSync;
   let descriptorRead = false;
   try {
     const data = Buffer.from("descriptor-bound-artifact");
@@ -244,7 +245,13 @@ test("artifact verifier opens with no-follow and reads from the verified descrip
     };
 
     const digest = crypto.createHash("sha256").update(data).digest("hex");
+    // Simulate a symlink appearing after the pathname precheck: force that check to miss it.
+    fs.lstatSync = function (target, ...args) {
+      if (path.resolve(String(target)) === path.resolve(link)) return { isSymbolicLink: () => false };
+      return originalLstatSync.call(fs, target, ...args);
+    };
     assert.throws(() => verifyArtifact(root, "link.txt", digest), /ARTIFACT_SYMLINK_FORBIDDEN/);
+    fs.lstatSync = originalLstatSync;
     fs.readFileSync = originalReadFileSync;
 
     fs.writeFileSync(path.join(root, "result.bin"), data);
@@ -255,6 +262,7 @@ test("artifact verifier opens with no-follow and reads from the verified descrip
     else throw error;
   } finally {
     fs.readFileSync = originalReadFileSync;
+    fs.lstatSync = originalLstatSync;
     fs.rmSync(root, { recursive: true, force: true });
     fs.rmSync(outsideRoot, { recursive: true, force: true });
   }
