@@ -2,7 +2,7 @@
 
 Date: 2026-11-30
 
-Status: **IMPLEMENTED in isolated D1 proof; CI PENDING; production controller composition NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED.**
+Status: **IMPLEMENTED and D1 CI VERIFIED on PR #215 exact head; production controller composition NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED.**
 
 ## Target and bounded scope
 
@@ -81,6 +81,6 @@ Updated the D1 proof workflow on the PR #188 feature branch to include that bran
 5. Qualify a real executor host and complete no-secret/no-provider-call sandbox lifecycle/fault-injection qualification.
 6. Keep dispatch and execution authorization disabled until all Contour A acceptance gates pass.
 
-**Disposition:** Pass 158 implementation SUCCEEDED as a code change; verification PENDING; production qualification NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+**Disposition:** Pass 158 implementation SUCCEEDED; isolated D1 verification VERIFIED (144/144); production qualification NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
