@@ -35,3 +35,10 @@
 Read-only inspect the approved executor host inventory and governance boundary, without connecting or issuing commands. If no already-authorized host with a documented isolation capability exists, keep execution blocked and continue only synthetic control-plane qualification. No host changes, secrets, dispatch, provider calls or provisioning.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## SentinelX executor-host inventory read-back (same pass)
+- Read-only SentinelX host inventory: Free plan, one active-host slot, zero connected/operational hosts, one enrolled host offline (`Voktors-Mac-mini.local`; last connection 2026-11-17), and two hosts disabled by user in dashboard (`mh-dev-01`, `mh-dev-02`).
+- No online host was available for capability/allowlist inspection. No command, browser session, file read, or host mutation was attempted. Offline host capabilities and approved writable/read paths remain NOT VERIFIED.
+- The existing offline Mac mini is not treated as an authorized executor until it reconnects and its host ID, capabilities, exec mode, command allowlist and file_ops boundaries are revalidated. Disabled hosts are not targetable unless re-enabled by the owner in dashboard; no enablement was attempted.
+- Result: no already-connected authorized isolated executor host is currently available. Continue synthetic/control-plane work only; do not dispatch or run untrusted code.
