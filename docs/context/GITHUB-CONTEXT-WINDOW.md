@@ -3252,3 +3252,15 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass149-capability-probe-ci-reconciliation.md`; checkpoint: `docs/checkpoints/2026-11-30-pass149-capability-probe-ci-reconciliation.md`.
 - Next: obtain fresh Pool Contract Validation on current PR head and inspect probe output/test before any Bubblewrap egress pilot.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 150 — sandbox backend fit reassessment (2026-11-30)
+
+- PR #188 head at pass start `5e615816ccfd837f32bda3692967ace4f2662b36`; base/default `Основной` `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Reuse First: Microsoft MXC's documented Linux default is Bubblewrap and therefore shares the user-namespace prerequisite unavailable on standard hosted Ubuntu; Anthropic sandbox-runtime documents EPERM for nested user namespaces/Bubblewrap in constrained environments; Firecracker requires KVM, `/dev/kvm` and (for VMs) nested virtualization, none evidenced on GitHub-hosted runners.
+- Decision: no backend qualified for untrusted execution on standard GitHub-hosted Ubuntu 24.04. Keep Actions runners limited to static/synthetic CI. Require a backend capability contract and fail-closed selection; no weaker or implicit fallback.
+- Pass 150 is research/documentation only; no new CI, host access, commands, secrets, provider calls, dispatch, provisioning, deployment or paid resources. PR #188 remains OPEN/DRAFT/UNMERGED; independent review NOT RUN. Actual time NOT MEASURED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass150-sandbox-backend-fit.md`; checkpoint: `docs/checkpoints/2026-11-30-pass150-sandbox-backend-fit.md`.
+- Next: read-only inspect approved executor host inventory and governance boundary without connecting or issuing commands; if no already-authorized capable host exists, continue synthetic control-plane qualification only. Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
