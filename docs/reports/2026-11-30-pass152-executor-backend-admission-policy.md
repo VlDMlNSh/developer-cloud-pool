@@ -1,61 +1,60 @@
 # Pass 152 — fail-closed executor backend admission policy (2026-11-30)
 
 ## Target and scope
-- Cloud Pool PR #188 working branch: `feat/pass124-readonly-owner-next-controller-2026-11-28`.
-- Starting branch head observed after Pass 151: `bc3d8db482acbb74016989acb671a0e764f15d02`.
-- Default branch HEAD before this pass: `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
-- Bounded scope: add a pure fail-closed evaluator for trusted executor-backend qualification records, adversarial unit tests, and Pool Contract CI integration. No runtime dispatch, host access, provider route, secrets, D1 writes, deployment or production mutation.
+- Repository: VlDMlNSh/developer-cloud-pool.
+- PR #188 working branch: feat/pass124-readonly-owner-next-controller-2026-11-28.
+- Final inspected source/test head before documentation commits: 18854dd95406150a4cb39b778d55852b23a3a6e0.
+- Policy blob: 5ff0e57b83dffbe375cc966a114567aa4822ddf7.
+- Test blob: 2c9eb3caf874f115308a15c071e13e86b21b0c74.
+- PR API still reports base 565404f84b6b86afb4dc2d8fa939341f42df6eca; latest Основной branch API read is b239d336cd1ea68e08851a82f40e1a7274e39a6f. This ref/base mismatch remains unresolved; do not merge or force-sync.
+- Scope: implement and test a pure, fail-closed backend admission policy. No scheduler integration, signer/issuer implementation, real backend launch, provider call, D1 write, deployment or production mutation.
+
+## Reuse First
+- Reused the existing Node.js runtime, Node built-ins, node:test and Pool Contract Validation workflow.
+- No external executor framework, runtime dependency, package or service was added.
+- No new paid resource or provider route.
 
 ## Implementation
-- Added `scripts/executor-backend-policy.mjs` (commit `5b6081d11c9634599df78f1a401e5642e9049862`; current branch blob `a4e4d526bfd833322088fc296b21175f95bc7b15`).
-- Added `scripts/executor-backend-policy.test.mjs` on PR #188 branch (commit `bc02158724bdfa07dd15a677e0031d9f728a723d`; blob `9fc5fd6311037749a2e81cebb8f4354763ba582a`).
-- Updated `.github/workflows/pool-contract-validation.yml` to run the new tests (commit `f262dd801f5ffdc5e9dfdfd4ddec6509f97c99f0`; blob `f59769710977f0faaa2aa3a6233268b2ba8545b3`).
-- The evaluator accepts only the fixed `jarvis-code-sandbox-v1` profile, immutable target SHA, matching backend identity, controller-trusted signature-verification marker, `QUALIFIED` status, fresh/valid attestation, immutable runtime SHA-256 digest, all required isolation/security capabilities, and digest-bound evidence references.
-- A shared-kernel container is explicitly rejected as a CODE execution boundary; the required isolation class is `microvm` or `dedicated-host`.
-- Even on `ADMISSION_ELIGIBLE`, the result keeps `dispatch=false` and `executionAuthorized=false`. This module does not dispatch, authenticate the issuer cryptographically, fetch the trusted registry record, or prove the host. It must only receive an already authenticated, signature-verified record from a trusted controller-owned registry. Caller-supplied or agent-supplied records are not trusted.
-- Seven test groups cover valid record, absent/unsigned/mismatched/unqualified record, shared-kernel denial, missing capabilities, stale/expired/future/overlong attestation, invalid runtime/evidence/attestation digests and malformed requests/time.
+- Added scripts/executor-backend-policy.mjs with evaluateExecutorBackendAdmission(request, record, trustedNow).
+- Rejects invalid task ID/profile/target SHA/backend ID, missing trusted time, absent or malformed attestation, wrong issuer/schema/signature flag, backend/host/profile mismatch, non-QUALIFIED status, unsupported isolation class, invalid runtime digest, stale/future/expired/overlong attestation, incomplete capabilities, incomplete digest evidence and invalid attestation digest.
+- Permitted isolation classes are limited to microvm and dedicated-host; shared-kernel containers are denied.
+- Required capabilities: kernel isolation, ephemeral workspace, process-tree containment, network egress denial, filesystem isolation, non-root execution, resource limits, secret isolation and audit provenance.
+- Required evidence digests: runtime probe, egress-deny proof, process-containment proof, independent review and audit trail.
+- Eligible output is advisory only: decision=ADMISSION_ELIGIBLE, dispatch=false, executionAuthorized=false.
+- Additional hardening requires plain own-field records for request/attestation and own properties for every capability/evidence key. Prototype-inherited values and arrays cannot satisfy admission.
+- Added three structural/adversarial test cases to the initial seven: inherited request/record fields, inherited capability/evidence fields, and array/non-plain containers. Final suite contains 10 Node test cases.
+- The policy function does not verify cryptographic signatures or fetch a trusted registry. signatureVerified=true is a caller-supplied assertion at this layer. Its caller must independently establish signature/provenance; no verified production callsite or authoritative attestor/registry integration is evidenced. This policy is not an execution authorization or executor launch path.
 
-## CI and verification
-- Exact-head CI for the new policy code is **NOT VERIFIED**. PR #188 head `bc02158724bdfa07dd15a677e0031d9f728a723d` returned no associated workflow runs; combined status contexts were empty.
-- The latest verified Docker runtime smoke remains the earlier exact merge-result `dd9584ddea0a74bc1b735b0c9c8ba5f82bbfc3b8`: Pool Contract run `46478174031` success with `DOCKER_SANDBOX_SMOKE=PASS`; D1 run `46478174042` success, 9/9 files and 140/140 tests. It does not qualify an untrusted CODE executor.
-- Previous Pass 149 runner evidence remains controlling: standard Ubuntu hosted runner lacks the required unprivileged user/mount/PID/network namespaces and Bubblewrap; shared-kernel Docker smoke is a constrained test only, not the accepted untrusted-code runtime.
+## Verification
+- Local Node replay: node --test executor-backend-policy.test.mjs on Node v22.16.0: 10/10 passed, zero failed/skipped.
+- Local Git blob verification: policy git hash-object 5ff0e57b83dffbe375cc966a114567aa4822ddf7 matches GitHub policy blob; test git hash-object 2c9eb3caf874f115308a15c071e13e86b21b0c74 matches GitHub test blob.
+- Pool Contract Validation run 46479093302 is SUCCESS and its log shows the policy test command and POOL_CONTRACT_VALIDATION=PASS; however it checked out merge-result 048c9f67eb771af3f09f936a501fc034e9a021f2 (PR code head f262dd8... merged into current default b239d336...). At that point the test file was also present on the default branch due the separate accidental commit described below. It does not qualify the current final policy/test blobs.
+- D1 run 46479093284 is SUCCESS, 9/9 files and 140/140 tests, on the same older merge-result. It is a local Workers-runtime proof and not a hosted D1 or executor qualification.
+- Exact-head Actions checks and workflow runs for final PR #188 source/test head 18854dd95406150a4cb39b778d55852b23a3a6e0: NOT VERIFIED / no run returned. The previous green runs do not apply to the final hardening commits.
+- Independent security review: NOT RUN.
 
-## Governance incident and remediation
-- During this pass, the test file was inadvertently created without the feature-branch argument. GitHub created commit `b239d336cd1ea68e08851a82f40e1a7274e39a6f` directly on the default branch `Основной`, parent `565404f84b6b86afb4dc2d8fa939341f42df6eca`. This was an unintended direct default-branch commit and is recorded explicitly; no merge/bypass was intended.
-- A corrective branch `fix/pass152-remove-unintended-default-branch-test` was created from that commit; it deletes only the accidentally committed test file.
-- Corrective PR #191: https://github.com/VlDMlNSh/developer-cloud-pool/pull/191
-  - Head `d7465d637781d54cdf5a565d80d2dbf4747270b3`; base `b239d336cd1ea68e08851a82f40e1a7274e39a6f`.
-  - PR remains OPEN / DRAFT / UNMERGED; mergeable=true.
-  - Pool Contract Validation run `46479292910`, job `142061923162`: SUCCESS; checked out exact merge-result `7881a05` merging corrective head into `b239d336...`; workflow validation and `POOL_CONTRACT_VALIDATION=PASS`.
-  - The correction is not yet applied to default branch; until PR #191 is reviewed and merged, the accidental test file remains present on `Основной`.
-- PR #188 now has head `bc02158724bdfa07dd15a677e0031d9f728a723d`, but GitHub reports `mergeable=false` and its base SHA is still `565404f...`, behind the current default ref `b239d336...`. No exact-head CI was returned for this PR head. The branch needs to be synchronized with the current default after the corrective PR is resolved.
-- PR #188 remains OPEN / DRAFT / UNMERGED; formal reviews 0; inline review threads 0. Do not merge either PR from this pass.
+## Governance and blockers
+- PR #188 remains OPEN / DRAFT / UNMERGED; formal reviews: 0; mergeability: false.
+- Active ruleset 26550182 targets refs/heads/Основной, requires a PR and review-thread resolution, but currently sets required approving reviews to 0 and CODEOWNERS review false. Classic branch protection API says disabled. Do not treat this as independent review.
+- An unintended direct default-branch commit b239d336cd1ea68e08851a82f40e1a7274e39a6f added scripts/executor-backend-policy.test.mjs. Corrective PR #191 removes that file through a normal PR; it remains OPEN / DRAFT / UNMERGED with head d7465d637781d54cdf5a565d80d2dbf4747270b3 and base b239d336.... Its CI run 46479292910 / job 142061923162 passed on merge-result 7881a05...; PR #191 still needs normal governance closure. No bypass or merge was attempted.
+- PR #188 API base SHA still differs from current default branch SHA; synchronization is blocked pending PR #191 / controlled reconciliation.
+- No connected SentinelX host exists; prior Pass 151 read-only inventory found 0 connected hosts, one offline Mac mini, two user-disabled hosts. Host identity/capabilities/allowlist are NOT VERIFIED.
+- The default branch still lacks .github/workflows/next-event-controller.yml; live owner controller activation NOT RUN.
+- Existing Zizmor High dangerous-triggers and Low adhoc-packages findings remain unresolved; CI does not suppress/clear them.
 
-## Runtime and host gate
-- SentinelX inventory (read-only): connected hosts 0; Free plan active-host limit 1, active 0, available 1.
-- One enrolled Mac mini host is offline (`Voktors-Mac-mini.local`, agent 0.23.30; last connected 2026-11-17); `mh-dev-01` and `mh-dev-02` are user-disabled.
-- No connected server 3 was verified. No host was contacted, pinged, queried for capabilities, or issued commands. Host 3 identity/capabilities/allowlist NOT VERIFIED.
-- Real CODE executor remains BLOCKED / NOT QUALIFIED; free model route NOT QUALIFIED; Claude Code + ECC + FCC profile NOT QUALIFIED; Gemini roles NOT RUN.
-
-## Governance and outstanding findings
-- Default-branch `.github/workflows/next-event-controller.yml` remains NOT FOUND at the last read; live owner /next activation NOT RUN.
-- Active ruleset #26550182 requires PR and review-thread resolution but 0 approvals; CODEOWNERS review is not required.
-- Zizmor unsuppressed High `dangerous-triggers` and Low `adhoc-packages` findings remain unresolved from prior passes.
-- No external review requested, per owner sequencing. Final independent qualification is still mandatory before ACCEPTED.
-
-## Metrics and status
-- Active engineering time: NOT MEASURED. Historical cumulative actual time: NOT MEASURED / NOT RECOVERABLE.
-- New dependencies: 0. Secrets read: 0. Provider/model calls: 0. Dispatches: 0. Executor launches: 0. Hosted D1 writes: 0. Paid resources: 0. Deployments: 0. Production mutations: 0.
-- Backend admission evaluator: IMPLEMENTED; unit test source added; test execution NOT VERIFIED.
-- Docker smoke: VERIFIED for one constrained hosted-runner test only.
-- PR #191 remediation: CI VERIFIED; default-branch correction pending review/merge.
-- PR #188: mergeable=false / exact-head CI NOT VERIFIED after base drift.
+## Metrics and safety
+- New dependencies: 0. Paid resources: 0.
+- Secret reads: 0. Provider/model calls: 0. Dispatches: 0. Real executor launches: 0.
+- Hosted D1 writes: 0. Deployments: 0. Merges: 0. Production mutations: 0.
+- Active engineering time and historical cumulative time: NOT MEASURED.
+- Pass status: policy implementation SUCCEEDED; local test replay VERIFIED; final exact-head CI NOT VERIFIED; backend attestor integration NOT IMPLEMENTED / NOT VERIFIED; CODE executor NOT QUALIFIED.
 - Contour A: BLOCKED / NOT ACCEPTED. Contour B: DEFERRED.
 
-## Next bounded step
-1. Resolve corrective PR #191 through normal owner review/merge; do not bypass governance.
-2. Synchronize PR #188 with the current default branch, preserving the complete existing diff; then run exact-head Pool Contract and D1 CI.
-3. Verify the seven backend-policy test groups and adversarially test trusted-registry integration. Do not treat the boolean signature marker as cryptographic verification.
-4. Continue synthetic lease/fencing, cancellation and recovery integration only. No executor dispatch until an approved host and real isolation boundary are verified.
+## Next bounded pass
+1. Resolve PR #191 through ordinary governance; do not merge it without the applicable checks and reviews.
+2. Reconcile PR #188 base with the actual default HEAD and obtain exact-head Pool Contract CI on the final policy/test commit.
+3. Independently define and implement the cryptographic attestor/registry read boundary; do not let task or agent input set signatureVerified or capabilities.
+4. Only then integrate the policy into a trusted admission callsite. Continue lease/fencing/cancellation/recovery synthetic tests separately.
+5. Keep execution blocked until a real approved host, runtime isolation and network controls are verified; no untrusted code execution.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
