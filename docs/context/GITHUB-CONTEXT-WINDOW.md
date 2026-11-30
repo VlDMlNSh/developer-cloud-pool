@@ -2,10 +2,10 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-11-30 — Pass 157 controller admission wiring and exact-head evidence audit
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
+Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (GitHub branch API read-back, 2026-11-30)
 Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
 Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
@@ -2236,3 +2236,51 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 157 — controller admission wiring and exact-head evidence audit (2026-11-30)
+
+- Report: [Pass 157](../reports/2026-11-30-pass157-controller-admission-wiring-audit.md); checkpoint: [Pass 157](../checkpoints/2026-11-30-pass157-controller-admission-wiring-audit.md).
+- Target default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2`. Working documentation branch: `docs/pass157-controller-admission-wiring-audit-2026-11-30`; created from that exact SHA.
+- PR #208 current API head is `edf2a0ebb1b571592981feb3e95d2d390c3c7b0f`; its body cites a successful Pool Contract Validation run `46497708182` on earlier code/test/workflow SHA `14c966eba315b05ec3603d7006b3bc2782cdf2cd`. Current PR-head CI is NOT VERIFIED; do not conflate the historical exact-code run with the current PR head.
+- Pass 155 `evaluateControllerBackendAdmission` is not called by the existing `scripts/owner-next-controller.mjs`. The owner event collector has no validated task/backend identity; integration belongs after immutable task/attempt construction and before durable lease admission/executor launch.
+- Trusted-time and attestation callbacks have no production controller-owned callsite yet; the production Ed25519 keyring is intentionally empty. Dispatch/execution remain fail-closed.
+- Active ruleset `26550182` protects `refs/heads/Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, zero mandatory approvals, no bypass actors. Zero required approvals is not an independent review.
+- No code/runtime changes, secrets, provider calls, dispatches, executor launches, D1 writes, deployments or merges in Pass 157. Tests NOT RUN (read-only audit); actual elapsed time not instrumented.
+- Disposition: audit VERIFIED; backend-admission production wiring NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: identify the trusted task/attempt constructor and D1 lease admission callsite; implement a narrow backend-admission composition there with adapter-ownership, immutable backend binding and fail-closed ordering tests.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 158 — task identity and executor admission boundary (2026-11-30)
+
+- Default target remains `34e8c055d20874966382a9de1b0c4ed341a667d2`; this is a docs-only continuation from the default branch.
+- Read back owner collector `scripts/owner-next-controller.mjs` (blob `67586b5bbfe948e4cdb3a714529494c77dd57182`), API envelope collector `scripts/owner-next-api-envelope.mjs` (blob `ffe88af1f6edfc08255c49a641b5811afc66d882`), and D1 owner envelope `proofs/d1-ledger/src/owner-next-envelope.mjs` (blob `594ef6611f1bc53d0deb4fa1ccd0c6ec077ff55a`).
+- Owner /next validates event provenance and emits an evidence envelope; it does not construct a qualified task/attempt/backend identity. Do not inject backend admission at the issue-comment event layer.
+- PR #208 Pass 155 composition is still stacked on PR #188 and has no production callsite. Current observed head `edf2a0ebb1b571592981feb3e95d2d390c3c7b0f`; exact-head Pool Contract run `46498085565`, job `142128305793`, SUCCESS. Reviews 0; inline threads 0. Empty controller keyring remains intentional.
+- Issue #172 lifecycle remains PLANNED / NOT IMPLEMENTED / NOT QUALIFIED. No qualified executor host established.
+- Pass 158: read-only boundary audit VERIFIED; tests NOT RUN; no code changes, secrets, provider calls, dispatch, executor launches, hosted D1 writes, deployment, merge, paid resources or dependencies. Actual engineering time NOT MEASURED.
+- Next: inspect D1 proof package and Issue #140/172 for a controller-owned immutable task/attempt constructor and pre-lease boundary. Add deny-only backend admission there only if trusted identity is available; otherwise implement the minimal pure constructor separately.
+- Report: `docs/reports/2026-11-30-pass158-task-identity-admission-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass158-task-identity-admission-boundary.md`.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 159 — D1 task identity and pre-lease admission source audit (2026-11-30)
+
+- Corrects Pass 158: a task identity constructor already exists on the PR #188 implementation branch. `proofs/d1-ledger/src/task-identity.mjs` blob `6c7b50a9aa18a461ff05926d076333ad52023f83` defines canonical identity v2 (repositoryId, issueNumber, targetSha, profile, executorId) and SHA-256 task key.
+- `admit-qualified-task.mjs` blob `f4c788c1d5231cdce3a84d006b07407971ef6491` recomputes/binds that key and commits the prepared attempt, admission, outbox and receipt.
+- `acquire-attempt-lease.mjs` blob `0b4798a8a0a38484682165ef8c5265807a04e27b` authenticates executor principal, checks task executor/current attempt, trusted clock and fencing, then mutates lease. Correct pre-lease extension point: after principal and primary task/attempt readback, before trusted-time sample and conditional lease update.
+- Remaining gap is not task construction but trust mapping: D1 uses executorId, while Pass155 attestation uses backendId/hostId/runtime identity. No controller-owned mapping or production attestation source callback currently proves which attested backend a given executorId represents. Do not trust backend/host identity supplied by task payload.
+- Implementation package is on PR #188 feature branch, not observed default HEAD `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #188 current head observed `15c9a421ff096dbdcae46535ee9aef5733889664`; exact current-head CI NOT VERIFIED in Pass159; formal independent review NOT RUN/NOT VERIFIED.
+- Pass159: read-only source audit VERIFIED; tests NOT RUN; no code changes, secrets, provider calls, dispatch, executor launches, hosted D1 writes, deployment, merge, paid resources or dependencies. Actual engineering time NOT MEASURED.
+- Next: define controller-owned executor-principal -> backendId/hostId/runtime binding and integrate Pass155 verifier at the pre-lease boundary, deny-only, with negative tests for missing/mismatched/revoked/expired evidence, empty keyring and adapter failure.
+- Report: `docs/reports/2026-11-30-pass159-d1-task-identity-prelease-audit.md`; checkpoint: `docs/checkpoints/2026-11-30-pass159-d1-task-identity-prelease-audit.md`.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
