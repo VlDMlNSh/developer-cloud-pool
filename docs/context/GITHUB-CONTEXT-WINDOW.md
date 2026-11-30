@@ -3153,3 +3153,20 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass145-process-group-and-network-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass145-process-group-and-network-boundary.md`.
 - Next: Reuse First evaluation and test of an authorized runtime boundary for both process containment and network egress denial; no provider calls, dispatch, merge, deploy or Contour B.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 146 — Reuse First runtime-boundary selection (2026-11-30)
+
+- Target PR #188 branch `feat/pass124-readonly-owner-next-controller-2026-11-28`; observed starting HEAD `83aec0211e2df617eb30ac53249e231e2ab96eef`; default branch `Основной` HEAD `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Reconciled PR #188 OPEN/DRAFT/UNMERGED, formal reviews 0; exact-head Pool Contract run #46475031926 SUCCESS and D1 run #46475031957 SUCCESS at starting HEAD. These do not qualify a sandbox.
+- Reuse First: Bubblewrap is the preferred first prototype candidate for user/mount/PID/network namespace isolation, minimal filesystem mounts and seccomp integration; upstream API license metadata returned NOASSERTION, so exact LICENSE review and immutable pin are prerequisites. NsJail (Apache-2.0) is the fallback/comparison for namespaces, cgroups/rlimits and seccomp. gVisor remains a stronger-boundary research option requiring runtime integration. Microsoft MXC (MIT) is a reference implementation only, not adopted.
+- No GitHub runner namespace/seccomp/cgroup capability probe or sandbox egress test was executed. Process containment beyond POSIX process groups and network deny remain NOT VERIFIED. No untrusted model code executed.
+- Active ruleset #26550182 targets `refs/heads/Основной`; PR required, review-thread resolution required, approving review count 0 and CODEOWNERS review false. Formal independent review remains separate and outstanding.
+- Default-branch `.github/workflows/next-event-controller.yml` remains NOT_FOUND; live owner controller NOT RUN. Secrets/provider calls/dispatches/real executor launches/hosted D1 writes/deployments/merges/production mutations/paid resources: 0.
+- Engineering time: not instrumented; active/cumulative hours NOT MEASURED. No invented time added.
+- Status: OSS source review VERIFIED only; sandbox/runtime fit NOT VERIFIED; CODE executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass146-reuse-first-runtime-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass146-reuse-first-runtime-boundary.md`.
+- Next: add a no-secret capability probe on the exact Ubuntu 24.04 GitHub-hosted runner path and benign positive/negative network tests for Bubblewrap. Fail closed if namespace/network capabilities are unavailable; no host-network fallback, credentials, provider calls or dispatch.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
