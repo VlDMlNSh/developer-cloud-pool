@@ -499,7 +499,7 @@ describe("authenticated D1 attempt lease adapter", () => {
       }, authenticateBySubject, trustedClock, authority),
       acquireAttemptLease(env.POOL_DB, {
         ...request, authContext: { syntheticSubject: "worker-beta" }
-      }, authenticateBySubject, trustedClock)
+      }, authenticateBySubject, trustedClock, authority)
     ]);
     const results = [alpha, beta];
     expect(results.filter(result => result.decision === "LEASE_ACQUIRED")).toHaveLength(1);
