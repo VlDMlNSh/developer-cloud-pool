@@ -126,5 +126,5 @@ test("arrays and non-plain request or attestation containers fail closed", () =>
   assert.equal(evaluateExecutorBackendAdmission([], qualifiedRecord(), NOW).reason,
     "REQUEST_INVALID");
   assert.equal(evaluateExecutorBackendAdmission(request, [], NOW).reason,
-    "BACKEND_ATTESTATION_MISSING");
+    "BACKEND_ATTESTATION_UNTRUSTED");
 });
