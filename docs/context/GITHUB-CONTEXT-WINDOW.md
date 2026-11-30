@@ -3394,3 +3394,15 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report addendum: `docs/reports/2026-11-30-pass154-final-head-verification-addendum.md`; checkpoint: `docs/checkpoints/2026-11-30-pass154-final-head-verification-addendum.md`.
 - Next: owner-controlled key ceremony; controller/D1 lease and fencing binding; replay/revocation negative tests; resolve Zizmor High and strengthen independent approval ruleset.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+---
+
+## Pass 154 — RFC 8032 known-answer vector and final exact-head CI correction (2026-11-30)
+
+- Corrects earlier Pass154 notes that reported six Ed25519 tests / merge-result `547b71b...`. The verifier was then factored to expose `verifyEd25519SignatureBytes`, and the test suite added RFC 8032 §7.1 Ed25519 TEST 1 (empty message/public key/signature known-answer vector). Local Node v22.16 run: 7/7 passed. RFC: https://www.rfc-editor.org/rfc/rfc8032.html.
+- Final verifier blob: `91d6d6014792afbc6ee0ec19b94e1444b34fdf21`; final test blob: `15299bc7c6fd2f5ff58cfe39b5bc09feb7fe9bcf`; empty keyring blob: `e077d186bd1bd35d12ed6254b8ce63dd70ef660b`; Pool Contract workflow blob `8b55243f1030cdb3cc1fd2baed723dd2faeea226`.
+- Final code/test head: `746cfcd488409c49164d43cef04123e252eb13c9`. Exact merge-result: `ab39414bacff9931b96a529d66ddca7421ac6f77`, merging that head into default `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Pool Contract run `46483039226` / job `142075232908`: SUCCESS; RFC Ed25519 verifier suite 7/7; overall contract 42/42; `POOL_CONTRACT_VALIDATION=PASS`; Docker boundary/smoke PASS. D1 run `46483037431` / job `142075169184`: SUCCESS, 9/9 files and 140/140 tests on the same exact merge-result.
+- Report updated: `docs/reports/2026-11-30-pass154-ed25519-backend-verifier.md`; checkpoint updated: `docs/checkpoints/2026-11-30-pass154-ed25519-backend-verifier.md`.
+- PR #188 remains OPEN/DRAFT/UNMERGED; current source/test head `746cfcd...`, later commits are docs-only; 165 changed files, 0 formal reviews/threads; mergeable=true. PR API base SHA is stale at `565404f...` while CI uses current default `34e8c055...`.
+- Zizmor 7 findings (5 suppressed), including High `dangerous-triggers` and Low `adhoc-packages`, remain unresolved. Production trust root EMPTY; no trusted controller/D1 callsite; no host; no activation/dispatch/executor.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: trusted controller-to-D1 verifier binding with empty keyring fail-closed; owner-approved public key ceremony; key rotation/revocation/replay tests; resolve Zizmor High.
