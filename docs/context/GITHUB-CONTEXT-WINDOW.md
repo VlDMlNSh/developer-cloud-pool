@@ -3484,3 +3484,11 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Job log: Node 24.9.0; `npm ci` SUCCESS; `npm run check` SUCCESS; Vitest 9/9 files, 144/144 tests; lease-fencing suite 24/24. This run includes the final conditional UPDATE fence binding task target SHA and profile.
 - PR #215 remains Draft and has no independent review yet. The code is still an isolated local D1 proof; controller-owned production fetch/verifier composition, non-empty owner-approved trust keyring, durable attestation evidence persistence, qualified executor and UI/routing continuity remain NOT VERIFIED.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+
+
+### Pass 158 governance read-back (2026-11-30)
+
+- PR #215 remains OPEN / DRAFT / UNMERGED; formal reviews 0 and review threads 0. Latest PR API reports `mergeable_state=dirty`. Compare API reports 12 commits ahead / 0 behind its stacked base, so the mergeability discrepancy remains NOT VERIFIED/reconciled. No merge attempted.
+- PR #188 also remains OPEN / DRAFT / UNMERGED with 0 formal reviews and 0 review threads. Its base-branch D1 and Pool Contract workflows `46501845026` / `46501844861` both SUCCESS on head `d1ef4d88f2075a58035cb6dd908d04666745801e`.
+- Exact D1 proof code/test CI for Pass 158 remains SUCCESS: run `46502387121`, job `142143549528`, PR #215 code/test head `3f54122f59815e3c33718724e6e1efe3bd03e49d`, 9/9 files and 144/144 tests. Later PR commits update docs only.
+- Do not promote/merge either stacked PR without resolving mergeability, independent review and governance gates.
