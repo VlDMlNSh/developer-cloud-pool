@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - "Основной"
+      - "feat/pass124-readonly-owner-next-controller-2026-11-28"
     paths:
       - "proofs/d1-ledger/**"
       - ".github/workflows/d1-ledger-proof-validation.yml"
