@@ -184,7 +184,8 @@ export async function acquireAttemptLease(
              lease_expires_at = ?, lease_attempt_id = current_attempt_id,
              updated_at = ?
        WHERE task_key = ? AND executor_id = ? AND state = 'pending'
-         AND current_attempt_id = ? AND lease_generation = ?
+         AND current_attempt_id = ? AND target_sha = ? AND profile = ?
+         AND lease_generation = ?
          AND EXISTS (
            SELECT 1 FROM pool_attempts a
             WHERE a.attempt_id = pool_tasks.current_attempt_id
@@ -194,7 +195,7 @@ export async function acquireAttemptLease(
     `).bind(
       principal.subject, expectedGeneration, leaseExpiresAt,
       leaseNow, input.taskKey, principal.executorId, input.attemptId,
-      current.lease_generation
+      current.target_sha, current.profile, current.lease_generation
     ).run();
 
     const readDb = db.withSession("first-primary");
