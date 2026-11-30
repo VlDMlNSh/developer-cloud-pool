@@ -3316,3 +3316,22 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Status: backend admission policy IMPLEMENTED; local 10/10 replay VERIFIED; exact-head CI NOT VERIFIED; cryptographic attestor/callsite NOT VERIFIED; executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: resolve PR #191 through ordinary governance; reconcile PR #188 base with actual default HEAD; obtain exact-head Pool Contract CI; only then integrate the policy behind a cryptographically verified attestor and trusted controller callsite.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## Pass 153 — trusted backend attestation gate and governance recovery (2026-11-30)
+
+- Target PR #188 HEAD at verification: `6a3d0fd75939f6884d7c1f1b14e30abbeaba1663`; current default `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Backend policy hardened: removed boolean `signatureVerified`; now requires `keyId`, structurally valid signature field and injected `verifyAttestation(record)`. Missing verifier, false result or thrown verifier fail closed. Shared-kernel container remains rejected. Policy blob `41d854c4023d68e423d57deb96a1a41e76efc785`; test blob `7021069b0f4d147f0f620f761768a3b74b68ec92`.
+- 10 policy test groups passed locally (10/10). Exact-head Pool Contract run `46480907125`, job `142067679984`, SUCCESS on merge-result `068c5bd34f483db606eec95310ff3934c941c5ed`; policy 10/10, contract 42/42, Docker smoke PASS. D1 run `46480907136`, job `142067628521`, SUCCESS on same merge-result; 9/9 files, 140/140 tests.
+- Signature verifier is still an interface only; tests use a stub. Actual Ed25519/WebCrypto verifier, trusted key registry, canonical signed payload, rotation/revocation and controller-owned trust source NOT IMPLEMENTED / NOT VERIFIED. No dispatch authorization is returned.
+- Corrective PR #191 was merged normally after confirming exact-head CI, single-file diff, ruleset and zero unresolved review threads. Merge commit/default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2`. The accidental test file is absent from default branch; intended copy remains in PR #188.
+- PR #188 remains OPEN/DRAFT/UNMERGED, head `6a3d0fd75939f6884d7c1f1b14e30abbeaba1663`, GitHub mergeable=true. PR base metadata still reports `565404f84b6b86afb4dc2d8fa939341f42df6eca`, while exact CI merge-result used current default `34e8c055d20874966382a9de1b0c4ed341a667d2`; retain this metadata discrepancy for the next audit. PR has 0 reviews and 0 review threads; do not merge the 156-file PR in this pass.
+- Zizmor advisory audit: 7 findings (5 suppressed), including High `dangerous-triggers` at `.github/workflows/next-event-controller.yml` and one Low finding. Must resolve before live controller activation.
+- Default-branch owner /next controller NOT FOUND; Gemini batch controller NOT FOUND; activation/dispatch NOT RUN.
+- SentinelX Free inventory: 0 connected, one offline Mac mini, two disabled hosts, one available slot. Server 3 identity/capabilities/allowlist NOT VERIFIED. No host contacted or executed.
+- New dependencies 0; secrets read 0; provider/model calls 0; dispatches 0; executor launches 0; hosted D1 writes 0; deployments/production mutations 0; paid resources 0. Actual time NOT MEASURED.
+- Status: policy interface IMPLEMENTED and CI VERIFIED; cryptographic attestor NOT IMPLEMENTED; real CODE executor NOT QUALIFIED; free model route NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass153-trusted-backend-attestation-gate.md`; checkpoint: `docs/checkpoints/2026-11-30-pass153-trusted-backend-attestation-gate.md`.
+- Next: resolve PR #188 base metadata/current-default discrepancy; implement actual Ed25519 trusted attestor and D1 lease integration; resolve Zizmor High; qualify approved host and free model route.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
