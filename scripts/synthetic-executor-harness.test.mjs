@@ -252,11 +252,11 @@ test("artifact verifier opens with no-follow and reads from the verified descrip
     };
     assert.throws(() => verifyArtifact(root, "link.txt", digest), /ARTIFACT_SYMLINK_FORBIDDEN/);
     fs.lstatSync = originalLstatSync;
-    fs.readFileSync = originalReadFileSync;
 
     fs.writeFileSync(path.join(root, "result.bin"), data);
     assert.equal(verifyArtifact(root, "result.bin", digest).sha256, digest);
     assert.equal(descriptorRead, true, "artifact bytes must be read through an integer file descriptor");
+    fs.readFileSync = originalReadFileSync;
   } catch (error) {
     if (error.code === "ARTIFACT_NOFOLLOW_UNSUPPORTED") t.skip("O_NOFOLLOW is unavailable on this platform");
     else throw error;
