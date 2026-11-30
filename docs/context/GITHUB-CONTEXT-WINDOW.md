@@ -3476,3 +3476,21 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Job logs: Node 24.9.0, `npm ci` SUCCESS, `npm run check` SUCCESS, Vitest 9/9 files and 144/144 tests PASS; `test/lease-fencing.test.ts` 24/24.
 - Isolated D1 proof CI is VERIFIED. This does not verify production callback ownership, actual host attestation source, non-empty trust root, durable attestation digest persistence, executor runtime, or dispatch.
 - PR #215 remains Draft; formal review still outstanding. Contour A remains BLOCKED / NOT ACCEPTED.
+
+
+---
+
+## Pass 159 — trusted-time verifier binding (2026-11-30)
+
+- Frozen parent PR #215 head `3f54122f59815e3c33718724e6e1efe3bd03e49d`; isolated Pass 159 branch `feat/pass159-trusted-time-verifier-binding-2026-11-30`.
+- Finding: D1 lease admission sampled trusted time for freshness/lease timestamps but did not pass the same sample into the injected signature verifier, whose key validity/revocation checks otherwise depend on a captured clock.
+- Fix: wrap verifier as `(record) => authority.verifyBackendAttestation(record, trustedNowMs)`; this is the exact sample passed to policy evaluation. Added a D1 test asserting the verifier receives `NOW * 1000` and that dispatch/execution authorization remain false.
+- Source commit `2b73fd32e9f2855e346f54f93e9f33cfe3bddf37`, blob `00e4ed6be4cd0845bb83810433b0d9cdcba87a43`; test commit `018d19f74a7491775bc328de73795f96a6c26213`, blob `6e7e010d244b8b7fa71ffa0cff1ab793c1074d1d`.
+- Reuse First: existing policy + Ed25519 verifier; dependencies 0. Source/test read-back VERIFIED.
+- Local tests NOT RUN. Exact-head CI PENDING / NOT VERIFIED. Parent #215 run `46502387121` job `142143549528` succeeded on earlier SHA `50d4a4b...`, not this pass.
+- Parent PR #215 advanced during the pass; isolated branch is based on the observed immutable SHA to avoid concurrent-write races.
+- Production keyring empty; controller-owned production callsite NOT VERIFIED; no secrets, provider calls, dispatch, executor, hosted D1 writes, deployment, merge, production mutation or paid resources.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Engineering time NOT MEASURED.
+- Report: `docs/reports/2026-11-30-pass159-trusted-time-verifier-binding.md`; checkpoint: `docs/checkpoints/2026-11-30-pass159-trusted-time-verifier-binding.md`.
+- Next: draft PR + exact-head D1 CI; independent security review; controller-owned source/keyring/clock composition.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
