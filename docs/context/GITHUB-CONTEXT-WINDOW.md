@@ -3415,3 +3415,20 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 ### Pass 150 SentinelX host inventory read-back
 - SentinelX read-only inventory: Free plan, one active slot, zero connected/operational hosts; one enrolled Mac mini offline since 2026-11-17; two hosts disabled by user in dashboard. No online host available for capabilities/exec-mode/allowlist inspection. No host commands, file reads, connections or mutations attempted.
 - No already-connected authorized executor is currently available. Offline host identity/capabilities/allowlists remain NOT VERIFIED; disabled hosts remain untargetable until owner re-enables them in dashboard. Continue synthetic/control-plane work only; no dispatch/untrusted code.
+
+
+## Pass 155 — trusted backend attestation to D1 lease boundary audit (2026-11-30)
+
+- PR #188 target head at audit: `2d82028b7600bbeb88f96b36461e5584f7172dd5`; default `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`; exact merge-result CI: `dd9df3f079303983a7279ed91bbdbd3da9cc49c7`.
+- Pool Contract run `46497763619` / job `142127160232`: SUCCESS, 42/42 contract tests, policy 10/10, Ed25519 7/7 including RFC8032 vector, Docker boundary smoke PASS; dispatch false.
+- D1 run `46497763568` / job `142127157678`: SUCCESS, 9/9 files and 140/140 tests on same merge-result.
+- Source audit verified Ed25519 verifier blob `91d6d6014792afbc6ee0ec19b94e1444b34fdf21`, empty controller-owned keyring `e077d186bd1bd35d12ed6254b8ce63dd70ef660b`, policy `41d854c4023d68e423d57deb96a1a41e76efc785`, D1 lease adapter `0b4798a8a0a38484682165ef8c5265807a04e27b`, lease tests `e5d51bdac5171ceaafdda452e2e90a323c3be024`, admission adapter `f4c788c1d5231cdce3a84d006b07407971ef6491`.
+- Finding F-155-01 HIGH: D1 acquireAttemptLease verifies authenticated executor principal and trusted time but does not accept or invoke a backend attestation/verifier. Its positive lease test supplies no attestation. Backend Ed25519 proof is not composed into the D1 lease boundary. admitQualifiedTask checks route qualification, not executor backend attestation.
+- Remediation contract: require controller-fetched attestation and controller-owned verifier at lease boundary; bind backend/host/profile to authenticated principal; validate key validity/revocation/attestation age with trusted time; fail before writes; add adversarial D1 tests. Keep empty production keyring and dispatch/execution false.
+- Zizmor v1.33.1 still reports High `dangerous-triggers` and Low `adhoc-packages`; audit remains advisory/no-exit-codes. High blocks live controller activation.
+- PR #188 OPEN/DRAFT/UNMERGED; 0 reviews / 0 inline threads; base metadata stale `565404f...`, while exact CI merged current default `34e8c05...`. No automatic merge.
+- Report: `docs/reports/2026-11-30-pass155-d1-lease-attestation-boundary-audit.md`; checkpoint: `docs/checkpoints/2026-11-30-pass155-d1-lease-attestation-boundary-audit.md`.
+- Secrets/private keys/provider calls/dispatch/executor launches/hosted D1 writes/deployments/production mutations/paid resources: 0. Actual active time NOT MEASURED.
+- Status: source audit VERIFIED; F-155-01 HIGH/BLOCKED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: implement fail-closed D1 lease attestation gate with adversarial local D1 tests, no production key and no dispatch.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
