@@ -3411,3 +3411,7 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Latest branch/PR #188 head after documentation-only commits: `2983cdd920a7e765aa96741af04b2f718e39e8df`; source/test head remains `746cfcd488409c49164d43cef04123e252eb13c9`. PR state OPEN/DRAFT/UNMERGED, mergeable=true, 167 changed files / 417 commits, 0 formal reviews, 0 inline threads. Exact CI evidence is on source/test head 746cfcd and exact merge-result ab39414...; later commits are docs-only.
 - PR #188 API base metadata remains stale `565404f...`; latest default `Основной` is `34e8c055d20874966382a9de1b0c4ed341a667d2`; do not merge or synchronize blindly.
 - Pass154 report and checkpoint updated with final RFC vector, verifier/test blob SHAs, exact merge-result, CI IDs and latest PR state.
+
+### Pass 150 SentinelX host inventory read-back
+- SentinelX read-only inventory: Free plan, one active slot, zero connected/operational hosts; one enrolled Mac mini offline since 2026-11-17; two hosts disabled by user in dashboard. No online host available for capabilities/exec-mode/allowlist inspection. No host commands, file reads, connections or mutations attempted.
+- No already-connected authorized executor is currently available. Offline host identity/capabilities/allowlists remain NOT VERIFIED; disabled hosts remain untargetable until owner re-enables them in dashboard. Continue synthetic/control-plane work only; no dispatch/untrusted code.
