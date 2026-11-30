@@ -3264,3 +3264,19 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Pass 150 is research/documentation only; no new CI, host access, commands, secrets, provider calls, dispatch, provisioning, deployment or paid resources. PR #188 remains OPEN/DRAFT/UNMERGED; independent review NOT RUN. Actual time NOT MEASURED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: `docs/reports/2026-11-30-pass150-sandbox-backend-fit.md`; checkpoint: `docs/checkpoints/2026-11-30-pass150-sandbox-backend-fit.md`.
 - Next: read-only inspect approved executor host inventory and governance boundary without connecting or issuing commands; if no already-authorized capable host exists, continue synthetic control-plane qualification only. Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 151 — approved executor host inventory and capability gate (2026-11-30)
+
+- Target PR #188 branch `feat/pass124-readonly-owner-next-controller-2026-11-28`; starting code head `d148d93ee37494021cc37820b15e746034964aa6`; default `Основной` `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Read-only SentinelX inventory: connected hosts 0; Free plan one active slot available. One enrolled Mac mini host offline (agent 0.23.30; last connected 2026-11-17); two enrolled hosts disabled by user (mh-dev-01/0.19.3, mh-dev-02/0.22.0). No connected executor target; Host 3 identity/capabilities/allowlist NOT VERIFIED.
+- No host ping/capability call/commands/file access/provisioning/enrollment/host changes/secrets. No executor launched.
+- Docker smoke correction at `d148d93ee37494021cc37820b15e746034964aa6` verified by exact merge-result `dd9584ddea0a74bc1b735b0c9c8ba5f82bbfc3b8`: Pool Contract run `46478174031` job `142057918175` SUCCESS with `DOCKER_SANDBOX_SMOKE=PASS`; D1 run `46478174042` job `142057917351` SUCCESS, 9/9 files and 140/140 tests. This does not establish a general untrusted-code sandbox; Pass 149 hosted Ubuntu namespace limitation remains.
+- PR #188 OPEN/DRAFT/UNMERGED; formal reviews 0; independent security review NOT RUN. Default-branch `.github/workflows/next-event-controller.yml` NOT FOUND; live owner controller NOT RUN.
+- No secrets, provider/model calls, dispatch, executor launch, hosted D1 writes, deployment, merge or paid resources. Actual engineering time NOT MEASURED.
+- Status: host inventory VERIFIED; host 3 capabilities NOT VERIFIED; executor BLOCKED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass151-approved-executor-host-inventory.md`; checkpoint: `docs/checkpoints/2026-11-30-pass151-approved-executor-host-inventory.md`.
+- Next: synthetic control-plane qualification for backend capability admission, leases/fencing, cancellation and recovery; no untrusted execution until an approved host is online and verified.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
