@@ -2,15 +2,27 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 143 synthetic executor harness v1.
+Last refreshed: 2026-11-30 — Pass 148 descriptor-bound artifact verification.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `565404f84b6b86afb4dc2d8fa939341f42df6eca` (verified by current PR base and exact merge-result CI)
-Current continuation branch: `feat/pass124-readonly-owner-next-controller-2026-11-28`; PR #188 OPEN/DRAFT/UNMERGED.
+Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (live `refs/heads/Основной` read-back)
+Current implementation candidate: `feat/pass148-artifact-descriptor-verification-2026-11-30` @ `017048bde802ada76f1d589c8abac98a7eceb0ea`; PR #195 OPEN/DRAFT/UNMERGED, stacked on PR #189 / PR #188. Current documentation branch: `docs/pass148-descriptor-bound-artifact-verification-2026-11-30` @ `061da3a51d264f51eae1853a2c35ba23d6ec03f8`; PR #198 OPEN/DRAFT/UNMERGED.
 Pass 136 target at start: PR head `9521094a65cf6bb4fafa5b9b6348110338cf6cba`; exact merge-result `73d4269384cd1cd4c1945dd7f4bd296753a308fe`; D1 140/140 and Pool Contract 42/42 passed on that same merge-result.
 Pass 136 documentation artifacts: `docs/architecture/PLATFORM-INTELLIGENCE-AND-ENGINEERING-OPTIMIZATION-2026-11-28.md`, `docs/reports/2026-11-28-pass136-engineering-optimization-loop.md`, `docs/checkpoints/2026-11-28-pass136-engineering-optimization-loop.md`.
 Maturity: Stage 2 — VERIFIED local integration proof; Stage 3 governance gate BLOCKED. Current estimate to Contour A ACCEPTED: 52–95 additional focused engineering hours. Historical actual hours NOT MEASURED / NOT RECOVERABLE; do not infer from message count or CI duration.
 This document is maintained on the current continuation branch and is NOT merged into the default branch. Do not treat its content as deployed production state. Historical sections below are append-only snapshots; the latest dated Pass section supersedes older operational snapshots.
+
+### Current-state override — Pass 148 (2026-11-30)
+
+- Default branch live HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Current implementation head: `017048bde802ada76f1d589c8abac98a7eceb0ea`; PR #195 OPEN/DRAFT/UNMERGED; current branch base is Pass 146 branch `ac1f9fe93cbcf9332760da9d5832b6fd0ea55eca`.
+- Current validation PR #196 OPEN/DRAFT/UNMERGED; exact validated merge-result `03a5f2680b613526a966e9f638e31612317a3c19`; validation-only, do not merge. Duplicate validation PR #197 CLOSED/UNMERGED.
+- PR #188 remains OPEN/DRAFT/UNMERGED; its head has advanced to `7be5d093521fe24105621fa696392b868e690af1`. PR #189 remains OPEN/DRAFT/UNMERGED and its base branch has advanced since the PR's recorded base SHA; refresh stacked PR merge bases before any integration decision.
+- Current documentation branch is `docs/pass148-descriptor-bound-artifact-verification-2026-11-30`; PR #198 OPEN/DRAFT/UNMERGED.
+- Pass 148 exact merge-result CI: Pool Contract run `46483614612` and D1 proof run `46483614639`, both SUCCESS on `03a5f268...`; contract validator PASS, 42/42 contract tests, 8/8 synthetic harness tests.
+- Independent security review NOT RUN; PR #195 formal reviews 0; no merge authorization. Current exact `POOL_DISPATCH_ENABLED` value NOT VERIFIED; CI only confirms it is not literal true.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+
 
 ---
 
