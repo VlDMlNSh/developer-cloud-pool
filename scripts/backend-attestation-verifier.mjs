@@ -116,6 +116,28 @@ export function computeBackendAttestationDigest(record) {
 }
 
 /**
+ * Verify a raw Ed25519 signature over exact message bytes. Signature input is
+ * canonical unpadded base64url containing exactly 64 bytes.
+ */
+export function verifyEd25519SignatureBytes(message, signatureBase64Url, publicKeyPem) {
+  try {
+    if (!(Buffer.isBuffer(message) || message instanceof Uint8Array) ||
+        typeof signatureBase64Url !== "string" ||
+        typeof publicKeyPem !== "string" || publicKeyPem.length < 1 || publicKeyPem.length > 4096) {
+      return false;
+    }
+    const signatureBytes = Buffer.from(signatureBase64Url, "base64url");
+    if (signatureBytes.length !== SIGNATURE_BYTES ||
+        signatureBytes.toString("base64url") !== signatureBase64Url) return false;
+    const publicKey = createPublicKey(publicKeyPem);
+    if (publicKey.asymmetricKeyType !== "ed25519") return false;
+    return verifySignature(null, Buffer.from(message), publicKey, signatureBytes) === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Verify a controller-fetched attestation against an explicit trusted keyring.
  * The keyring is trust material and must come only from controller-owned,
  * reviewed configuration. A caller must never pass a task/agent-supplied map.
@@ -152,17 +174,11 @@ export function verifyBackendAttestationSignature(record, keyRegistry, trustedNo
       return false;
     }
 
-    const signatureBytes = Buffer.from(record.signature, "base64url");
-    if (signatureBytes.length !== SIGNATURE_BYTES ||
-        signatureBytes.toString("base64url") !== record.signature) return false;
-
     const signingBytes = buildBackendAttestationSigningBytes(record);
     const expectedDigest = createHash("sha256").update(signingBytes).digest("hex");
     if (expectedDigest !== record.attestationDigest) return false;
 
-    const publicKey = createPublicKey(keyRecord.publicKeyPem);
-    if (publicKey.asymmetricKeyType !== "ed25519") return false;
-    return verifySignature(null, signingBytes, publicKey, signatureBytes) === true;
+    return verifyEd25519SignatureBytes(signingBytes, record.signature, keyRecord.publicKeyPem);
   } catch {
     return false;
   }
