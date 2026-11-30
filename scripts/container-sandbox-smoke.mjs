@@ -77,6 +77,28 @@ function docker(args, timeoutMs = 20_000) {
   return String(result.stdout || "").trim();
 }
 
+function dockerAttach(args, timeoutMs = 20_000) {
+  const result = spawnSync("docker", args, {
+    encoding: "utf8",
+    timeout: timeoutMs,
+    maxBuffer: 1024 * 1024,
+    shell: false,
+    stdio: ["ignore", "pipe", "pipe"],
+    env: {
+      PATH: process.env.PATH || "/usr/bin:/bin",
+      HOME: process.env.HOME || "/home/runner",
+      DOCKER_CONFIG: process.env.DOCKER_CONFIG || "/tmp/cloud-pool-empty-docker-config"
+    }
+  });
+  if (result.error?.code === "ETIMEDOUT") throw new Error("DOCKER_COMMAND_TIMEOUT");
+  if (result.error) throw new Error("DOCKER_COMMAND_ERROR: " + result.error.code);
+  return {
+    status: result.status,
+    stdout: String(result.stdout || ""),
+    stderr: String(result.stderr || "")
+  };
+}
+
 export function main() {
   if (process.platform !== "linux") throw new Error("LINUX_RUNNER_REQUIRED");
   docker(["version", "--format", "{{.Server.Version}}"], 15_000);
@@ -92,11 +114,10 @@ export function main() {
     const inspect = JSON.parse(docker(["inspect", id], 20_000))[0];
     verifyContainerConfig(inspect);
     console.log("CONTAINER_CONFIG=PASS");
-    docker(["start", id], 10_000);
-    const exitCode = Number(docker(["wait", id], 20_000));
+    const attached = dockerAttach(["start", "--attach", id], 20_000);
     const state = JSON.parse(docker(["inspect", "--format", "{{json .State}}", id], 10_000));
-    const logs = docker(["logs", "--details", id], 10_000);
-    console.log("CONTAINER_EXIT_CODE=" + exitCode);
+    console.log("CONTAINER_START_ATTACH_STATUS=" + attached.status);
+    console.log("CONTAINER_EXIT_CODE=" + state.ExitCode);
     console.log("CONTAINER_STATE=" + JSON.stringify({
       status: state.Status,
       exitCode: state.ExitCode,
@@ -104,14 +125,19 @@ export function main() {
       oomKilled: state.OOMKilled,
       finishedAt: state.FinishedAt
     }));
-    console.log("CONTAINER_LOGS_BEGIN");
-    console.log(logs || "<empty>");
-    console.log("CONTAINER_LOGS_END");
-    if (exitCode !== 0) {
-      throw new Error("CONTAINER_BOUNDARY_PROBE_FAILED exit=" + exitCode +
-        " oomKilled=" + state.OOMKilled + " error=" + state.Error);
+    console.log("CONTAINER_STDOUT_BEGIN");
+    console.log(attached.stdout || "<empty>");
+    console.log("CONTAINER_STDOUT_END");
+    console.log("CONTAINER_STDERR_BEGIN");
+    console.log(attached.stderr || "<empty>");
+    console.log("CONTAINER_STDERR_END");
+    if (attached.status !== 0 || state.ExitCode !== 0) {
+      throw new Error("CONTAINER_BOUNDARY_PROBE_FAILED cli=" + attached.status +
+        " exit=" + state.ExitCode + " oomKilled=" + state.OOMKilled +
+        " error=" + state.Error);
     }
-    assert.ok(logs.includes("CONTAINER_BOUNDARY_PROBE=PASS"), "probe success marker missing");
+    assert.ok(attached.stdout.includes("CONTAINER_BOUNDARY_PROBE=PASS"),
+      "probe success marker missing from attached stdout");
     console.log("DOCKER_SANDBOX_SMOKE=PASS");
   } finally {
     try { docker(["rm", "--force", id], 10_000); }
