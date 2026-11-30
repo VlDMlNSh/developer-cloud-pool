@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 152 gVisor executor trust-boundary assessment
+Last refreshed: 2026-11-30 — Pass 153 GitHub runner free-tier and public-repository trust-boundary assessment
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (live `refs/heads/Основной` read-back)
@@ -3311,4 +3311,25 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Governance/ruleset detailed current read-back and exact persistent `POOL_DISPATCH_ENABLED` value: NOT VERIFIED in this pass. Do not activate dispatch.
 - Report: `docs/reports/2026-11-30-pass152-gvisor-executor-trust-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass152-gvisor-executor-trust-boundary.md`.
 - Next: evaluate whether a free, owner-authorized dedicated runner substrate can be provisioned without billing/secret mixing; if not, document Contour A's hosting/runtime gap and continue with only safe synthetic contract work. No untrusted execution.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 153 — GitHub runner free-tier and public-repository trust-boundary assessment (2026-11-30)
+
+- Target default branch `Основной` HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2`; repository is public; default branch remains unchanged. Latest published-to-GitHub working documentation base: Pass 152 branch @ `ed77c401a579d54d06ea136dd32852230a37123d` (PR #205 OPEN/DRAFT/UNMERGED).
+- Official pricing correction: GitHub's Dec 16, 2025 Actions pricing announcement was subsequently UPDATED to say the proposed self-hosted runner platform fee is POSTPONED. The original $0.002/min proposal is not an effective charge on this evidence. The same update explicitly says standard GitHub-hosted and self-hosted runner usage on public repositories remains free. Generic billing docs also list public standard hosted jobs as free and self-hosted jobs as free. Do not repeat the superseded original announcement as current pricing.
+- Larger GitHub-hosted runners are unavailable to GitHub Free accounts (Team/Enterprise only), and the pricing reference says larger runners are not free for public repositories. They are rejected under the project's no-paid-resource constraint.
+- Current free standard public GitHub-hosted Linux runner path is the viable baseline for trusted CI and synthetic tests. Existing Pool Contract Validation uses `ubuntu-24.04`, contents:read, pinned checkout action and `persist-credentials:false`; dispatch gate rejects only literal true and logs disabled-or-unset. That workflow's current file blob on Pass152 docs base is `6cbffe3ca7ff93a7ae19a9428b157ebd0df418a0`. This proves the static CI job definition, not persistent variable state or execution isolation for arbitrary workloads.
+- Security decision: DO NOT attach a persistent self-hosted runner to this public repository for untrusted PR/task execution. GitHub's Secure Use guidance warns self-hosted runners are not guaranteed ephemeral/clean and may be persistently compromised by untrusted workflow code; GitHub recommends almost never using them with public repositories. A one-time owner-managed self-hosted runner would not satisfy disposable-task isolation, verified teardown or hostile-input safety.
+- GitHub-hosted standard jobs provide a fresh VM per job (except lightweight ubuntu-slim container profile); this remains the preferred trusted CI substrate. Pass149/150/151 show the current standard Ubuntu runner does not provide the required unprivileged userns/KVM/runsc capability for a qualified gVisor execution boundary. Do not attempt to elevate privileges or reconfigure the host from a workflow.
+- Dedicated disposable worker substrate remains NOT FOUND / NOT VERIFIED within the no-cost and no-secret-mixing constraints. No evidence of a suitable owner-authorized external free host was found in this pass. Do not repurpose the administrative Mac mini / SentinelX host: it is not the approved pool runtime. No self-hosted runner registration was attempted.
+- Reuse First: retain GitHub-hosted ubuntu-24.04 for trusted CI, static validation and synthetic tests; do not introduce a self-hosted runner into the public repo. Reject GitHub larger runners because they are not a free-tier option. No new runtime/dependency selected.
+- Governance: current detailed ruleset and persistent `POOL_DISPATCH_ENABLED` setting remain NOT VERIFIED. Workflow-level assertion for a single run is not proof of persistent variable state. No dispatch, secrets, provider calls or model execution.
+- No code changes, runner registration, runner launch, runtime install, host policy change, workflow privilege change, deployment, merge, production mutation or paid resource creation. D1 NOT RUN. Gemini roles NOT RUN. Claude Code NOT RUN.
+- Status: pricing/free-tier source review VERIFIED; standard GitHub-hosted CI baseline VERIFIED at design/workflow level; dedicated executor substrate NOT VERIFIED; CODE executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Actual engineering time NOT MEASURED. No runtime performance/provisioning measurements were performed.
+- Report: `docs/reports/2026-11-30-pass153-github-runner-free-tier-security.md`; checkpoint: `docs/checkpoints/2026-11-30-pass153-github-runner-free-tier-security.md`.
+- Next: continue trusted synthetic contract improvements or resolve the dedicated isolated executor capability via a separately authorized free substrate; do not register persistent self-hosted runners on this public repo.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
