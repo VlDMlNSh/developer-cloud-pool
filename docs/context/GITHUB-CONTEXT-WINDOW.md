@@ -3186,3 +3186,22 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass147-bubblewrap-license-provenance.md`; checkpoint: `docs/checkpoints/2026-11-30-pass147-bubblewrap-license-provenance.md`.
 - Next: credential-free Ubuntu 24.04 runner capability probe and benign positive/negative egress tests; fail closed, no host-network fallback.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 148 — no-secret runner isolation capability probe (2026-11-30)
+
+- This diagnostic-probe work is recorded as Pass 148 because Pass 147 was independently recorded on the branch for Bubblewrap LGPL-2.1 and release-provenance correction. Preserve that Pass 147 record; do not conflate the two.
+- Target PR #188 branch `feat/pass124-readonly-owner-next-controller-2026-11-28`; code HEAD `9699efae9c6caceda3780b99ee11f42060cdf139`; subsequent docs-only branch head before this checkpoint `19ffd48399babc73b8c815a9ca3e0714dac84f0d`; default `Основной` HEAD `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Added diagnostic-only `scripts/probe-sandbox-capabilities.mjs`: detects user namespace, combined mount/PID namespace, network namespace, Bubblewrap binary presence, cgroup v2 controllers and process seccomp state. Missing capabilities are reported, never silently replaced by host execution.
+- Added parser/unit tests and wired the probe into Pool Contract Validation. Import is side-effect-free; live probe only runs when invoked directly.
+- Read-back caught and corrected a literal-newline workflow formatting defect. Final source/workflow content was re-read.
+- Exact-head CI for code HEAD `9699efae9c6caceda3780b99ee11f42060cdf139`: NOT VERIFIED / NOT RUN. No GitHub Actions run/check run for that SHA was returned; a separate Freebuff Web check suite was queued and is not Actions evidence. Unit tests are committed but no observed runner execution yet.
+- Runner capability values, Bubblewrap availability, network namespace support, process containment and egress deny remain NOT VERIFIED. No sandboxed workload or untrusted model code was run.
+- Secrets/provider calls/dispatches/real executor launches/hosted D1 writes/deployments/merges/production mutations/paid resources: 0. Engineering time not instrumented.
+- PR #188 remains OPEN/DRAFT/UNMERGED, formal reviews 0. Active ruleset #26550182 requires PR and review-thread resolution but 0 approvals; independent review remains outstanding.
+- Status: probe implementation committed; probe execution NOT VERIFIED; CODE executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass148-runner-capability-probe.md`; checkpoint: `docs/checkpoints/2026-11-30-pass148-runner-capability-probe.md`.
+- Next: reconcile the missing exact-head Actions run and obtain a fresh Pool Contract run; inspect the actual runner capability report before selecting or qualifying a sandbox.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
