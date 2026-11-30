@@ -3223,7 +3223,7 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 
 ---
 
-## Pass 148 — Ubuntu 24.04 runner capability result (2026-11-30)
+## Pass 149 — Ubuntu 24.04 runner capability result (2026-11-30)
 
 - Target PR #188 head `19ffd48399babc73b8c815a9ca3e0714dac84f0d`; exact merge-result CI SHA `510d45beeb67e59e5867601c88be13bd2864ffbb`; default `Основной` `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
 - Exact hosted image: Ubuntu 24.04.5 LTS, `ubuntu-24.04` image release `20261122.23.1`. User, mount/PID and network namespaces unavailable; `unshare` failed writing `/proc/self/uid_map` with `Operation not permitted`. Bubblewrap absent. cgroup v2 present. Seccomp mode 0 / filters 0. Egress deny test NOT RUN; untrusted code executed=false.
@@ -3232,5 +3232,5 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Bubblewrap on standard GitHub-hosted Ubuntu 24.04 is BLOCKED. Do not install and assume capabilities, use host-network fallback, or switch runtime/runner implicitly. Sandbox process containment and egress deny NOT VERIFIED.
 - PR #188 remains OPEN/DRAFT/UNMERGED; formal reviews 0; independent security review NOT RUN. Default-branch owner /next controller NOT FOUND; live activation NOT RUN.
 - No secrets, provider/model calls, dispatch, executor launch, hosted D1 writes, deployment, merge or paid resources. Actual engineering time NOT MEASURED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Report: `docs/reports/2026-11-30-pass148-runner-capability-result.md`; checkpoint: `docs/checkpoints/2026-11-30-pass148-runner-capability-result.md`.
+- Report: `docs/reports/2026-11-30-pass149-runner-capability-result.md`; checkpoint: `docs/checkpoints/2026-11-30-pass149-runner-capability-result.md`.
 - Next: assess a demonstrably isolated runner architecture without provisioning or executing untrusted code. Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
