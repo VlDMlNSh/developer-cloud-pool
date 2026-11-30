@@ -3415,6 +3415,8 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 
 ## Pass 155 — read-only controller backend-admission composition (2026-11-30)
 
+- PR #208: OPEN / DRAFT / UNMERGED; head `14c966eba315b05ec3603d7006b3bc2782cdf2cd`; base `feat/pass124-readonly-owner-next-controller-2026-11-28`; mergeability reported false on latest read-back (conflict state NOT VERIFIED).
+
 - Implementation base: PR #188 branch head `7be5d093521fe24105621fa696392b868e690af1`; implementation branch `feat/pass155-readonly-controller-admission-composition-2026-11-30`.
 - Added `scripts/controller-backend-admission.mjs`: read-only composition validates request shape before trusted-source access, obtains trusted time through an injected controller-owned adapter, fetches attestation by backend ID through an injected controller-owned adapter, uses the built-in verifier bound to the intentionally empty controller keyring, then evaluates existing admission policy.
 - Result is frozen, labelled `READ_ONLY_DENY_ONLY`, and hard-codes `dispatch=false` and `executionAuthorized=false`. No persistence, dispatch, worker launch, network adapter, environment variable, or task-supplied trust root was added.
@@ -3422,9 +3424,9 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Added the test to `.github/workflows/pool-contract-validation.yml`. Workflow change does not enable dispatch.
 - Boundary: injected adapters are a contract for future controller-owned callsites; no production adapter/callsite exists yet. This module is not evidence that a trusted attestation source or trusted clock is deployed. Production keyring remains empty; real attestations are denied.
 - No live key provisioned; no secrets/private keys read; no Gemini/Claude dispatch; no executor launch; no D1 writes; no deployment or merge; no paid resources.
-- Local execution NOT RUN (no checked-out repository runtime attached); exact-head CI NOT VERIFIED pending PR checks.
+- Local execution NOT RUN separately. Exact-head Pool Contract Validation run `46497708182`, job `142126969194`: SUCCESS at head `14c966eba315b05ec3603d7006b3bc2782cdf2cd`; new controller composition tests 6/6 passed; workflow syntax, pool validator, advisory zizmor scan and Docker boundary smoke passed.
 - Jarvis independent review NOT RUN and deferred until Jarvis is started. Not represented as a current pre-merge review.
-- Status: code changes SUCCEEDED; source read-back and test wiring VERIFIED; exact-head CI NOT VERIFIED; trusted adapters NOT VERIFIED; CODE executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Status: code changes SUCCEEDED; source read-back/test wiring VERIFIED; exact-head CI VERIFIED; trusted adapters NOT VERIFIED; CODE executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Actual engineering time NOT MEASURED.
 - Report: `docs/reports/2026-11-30-pass155-readonly-controller-admission-composition.md`; checkpoint: `docs/checkpoints/2026-11-30-pass155-readonly-controller-admission-composition.md`.
 - Next: observe exact-head Pool Contract CI, fix failures, then implement trusted controller-owned adapters and audit persistence only after their source/time trust contracts are defined. Keep dispatch and execution authorization false.
