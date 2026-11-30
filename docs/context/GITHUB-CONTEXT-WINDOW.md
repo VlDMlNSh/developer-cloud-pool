@@ -3068,3 +3068,24 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass140-code-executor-reuse-first.md`; checkpoint: `docs/checkpoints/2026-11-30-pass140-code-executor-reuse-first.md`.
 - Next: define minimal credential-free executor contract; compare mini-SWE-agent/SWE-ReX and OpenHands at pinned revisions; run synthetic no-provider-call isolation/resource test on ephemeral GitHub runner; then separately qualify a permitted free model route.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 141 — 2026-11-30 minimal isolated CODE executor contract
+
+- PR #188 HEAD at pass start: `cd1167d8402a2259cc4ec4ec6b4aeb37785cd5865`; default branch `Основной`: `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Exact merge-result CI SHA: `a44d14e` (merge of `cd1167d8402a2259cc4ec4b6aeb37785cd5865` into default).
+- Pool Contract run `46467957028`, job `142021761816`: SUCCESS; dispatch invariant, YAML/security checks PASS; CLI 5/5 and contract 42/42.
+- D1 Ledger run `46467957161`, job `142021723855`: SUCCESS on same merge-result.
+- PR #188 OPEN/DRAFT/UNMERGED; formal reviews 0. Owner comment #6974279341 defers external review until operational readiness. Default-branch trusted issue_comment controller remains NOT FOUND; live activation NOT RUN.
+- Defined minimum executor contract: trusted canonical envelope, immutable repo/target SHA/profile, approval/expiry/digest/replay checks; per-task disposable workspace; no provider secrets/write token; network-deny default; fixed runtime digest; controller-owned CPU/RAM/disk/process/time/output limits; non-root/read-only root/dropped capabilities/seccomp-equivalent; structured results and SHA-256 artifact manifest; strict export path/symlink/special-file validation; process-tree kill and verified teardown; durable audit; lease/fencing and idempotent recovery.
+- Defined adversarial test matrix: envelope mutation/replay, authority, cross-task isolation, path/symlink escapes, process timeout/child survival, network deny, secret canaries, artifact tamper/overflow, crash/recovery and resource measurements.
+- Reuse First: mini-SWE-agent MIT v2.4.6 surfaced; upstream dependency metadata excludes compromised LiteLLM 1.82.7/1.82.8. Reuse agent loop only after dependency/SBOM review; do not treat it as sandbox. SWE-ReX MIT v1.4.0 candidate adapter; host/backend qualification pending. OpenHands Docker sandbox recommended, but self-hosting docs warn exposed server grants filesystem/command/network access; reuse UI/control patterns, defer runtime pending hardened host/ingress.
+- Contract DESIGNED / NOT IMPLEMENTED; synthetic runner NOT RUN; CODE executor NOT QUALIFIED; free model route NOT QUALIFIED; Gemini NOT RUN. DSH remains NOT QUALIFIED; zizmor high `dangerous-triggers` and low `adhoc-packages` findings unsuppressed.
+- No source/runtime/dependency/test changes; no secrets, provider calls, dispatches, executor launches, hosted D1 writes, deployments, merges, production mutations or paid resources.
+- Active time NOT MEASURED; historical actual NOT MEASURED / NOT RECOVERABLE; remaining estimate 52–95 focused hours (LOW–MEDIUM).
+- Stage 2/7 VERIFIED local integration proof; Stage 3 runtime/governance BLOCKED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass141-code-executor-contract.md`; checkpoint: `docs/checkpoints/2026-11-30-pass141-code-executor-contract.md`.
+- Next: implement a synthetic ephemeral GitHub runner harness with no secrets/provider calls/write permissions; verify workspace isolation, process-tree teardown, artifact integrity, bounded output and network-deny default; measure resource usage. No model dispatch.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
