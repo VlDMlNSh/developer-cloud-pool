@@ -60,6 +60,7 @@ def main() -> int:
             root = Path(temp)
             out = root / "artifact"
             out.mkdir()
+            out.chmod(0o777)  # only the isolated synthetic artifact mount is writable
             canary = root / "host-only-canary.txt"
             canary.write_text("host-only synthetic canary\n", encoding="utf-8")
 
