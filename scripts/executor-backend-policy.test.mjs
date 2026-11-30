@@ -101,7 +101,7 @@ test("inherited request and attestation fields are not accepted as trusted own f
 
   const inheritedRecord = Object.create(qualifiedRecord());
   assert.equal(evaluateExecutorBackendAdmission(request, inheritedRecord, NOW).reason,
-    "BACKEND_ATTESTATION_MISSING");
+    "BACKEND_ATTESTATION_UNTRUSTED");
 });
 
 test("inherited capability and evidence fields cannot satisfy qualification", () => {
