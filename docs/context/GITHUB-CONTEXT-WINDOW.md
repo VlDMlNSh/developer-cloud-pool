@@ -3205,3 +3205,17 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass148-runner-capability-probe.md`; checkpoint: `docs/checkpoints/2026-11-30-pass148-runner-capability-probe.md`.
 - Next: reconcile the missing exact-head Actions run and obtain a fresh Pool Contract run; inspect the actual runner capability report before selecting or qualifying a sandbox.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 148 — Bubblewrap signed-tag provenance verification (2026-11-30)
+
+- Starting PR #188 head: `19ffd48399babc73b8c815a9ca3e0714dac84f0d`; default HEAD `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Verified upstream annotated tag `v0.13.1`: tag object `46ec5c413a3c1da265624ddac3a715b4d1bc487d`, source commit `362936aea0d5c6e70f7af75d2d44b5a914cb4ba2`. GitHub reports tag-object signature `verified=true`, reason `valid`, verified at `2026-10-14T12:18:47Z`. Tagger: Alexander Larsson.
+- The underlying commit object is separately reported unsigned (`verified=false)); do not conflate commit signature state with the independently verified annotated tag signature.
+- Release asset SHA-256: `0e85c8702248b8dd64144f594147553650cdd0e4c951690345faace79c217c4d`; GitHub release remains `immutable=false`. Digest was read from upstream metadata, not independently recomputed from a downloaded asset.
+- Bubblewrap license remains LGPL-2.1. Candidate pinned to the verified tag/source commit for pilot evaluation only; no dependency adoption, redistribution or runtime execution.
+- No source/runtime changes, asset download, runner probe, sandbox test, egress test, secret/provider/dispatch/executor/D1/deploy/merge/paid operation.
+- Signed annotated-tag metadata VERIFIED; asset digest recomputation NOT RUN; runner isolation NOT VERIFIED; CODE executor NOT QUALIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass148-bubblewrap-signed-tag-provenance.md`; checkpoint: `docs/checkpoints/2026-11-30-pass148-bubblewrap-signed-tag-provenance.md`.
+- Next: implement and run credential-free Ubuntu 24.04 runner capability and benign egress probe; fail closed on unavailable namespaces/network controls.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
