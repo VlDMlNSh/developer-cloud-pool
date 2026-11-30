@@ -16,3 +16,6 @@ Date: 2026-11-30
 - Contour A: BLOCKED / NOT ACCEPTED. Contour B: DEFERRED.
 - Detailed report: `docs/reports/2026-11-30-pass158-task-lease-admission-integration-map.md`.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+- PR #211: https://github.com/VlDMlNSh/developer-cloud-pool/pull/211 — OPEN/DRAFT/UNMERGED; initial head `630088a15b8f9bfa1b70d0b769afba4c98954534`; no formal reviews; no workflow runs or combined status contexts were returned for this documentation-only head (CI NOT RUN / NOT VERIFIED).
+- Active ruleset ID 26550182 was re-read: enforcement active on `refs/heads/Основной`, PR required, no bypass actors, 0 required approvals; this is not independent review evidence.
