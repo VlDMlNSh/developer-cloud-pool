@@ -1,0 +1,119 @@
+const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+const SHA256 = /^[a-f0-9]{64}$/;
+const GIT_SHA = /^[a-f0-9]{40}$/;
+const MAX_ATTESTATION_AGE_MS = 24 * 60 * 60 * 1000;
+const CLOCK_SKEW_MS = 60 * 1000;
+
+const REQUIRED_CAPABILITIES = Object.freeze([
+  "kernelIsolation",
+  "ephemeralWorkspace",
+  "processTreeContainment",
+  "networkEgressDeny",
+  "filesystemIsolation",
+  "nonRootExecution",
+  "resourceLimits",
+  "secretIsolation",
+  "auditProvenance"
+]);
+
+const REQUIRED_EVIDENCE = Object.freeze([
+  "runtimeProbe",
+  "egressDeny",
+  "processContainment",
+  "independentReview",
+  "auditTrail"
+]);
+
+const deny = (reason) => ({
+  decision: "DENY",
+  dispatch: false,
+  executionAuthorized: false,
+  reason
+});
+
+/**
+ * Evaluate a controller-fetched, signature-verified backend qualification
+ * record. This pure function is not an authenticator and MUST NOT be called
+ * with agent-supplied records or task-provided capabilities.
+ */
+export function evaluateExecutorBackendAdmission(request, record, trustedNow) {
+  if (!request || typeof request !== "object" ||
+      !ID.test(request.taskId || "") ||
+      request.profileId !== "jarvis-code-sandbox-v1" ||
+      !GIT_SHA.test(request.targetSha || "") ||
+      !ID.test(request.backendId || "")) {
+    return deny("REQUEST_INVALID");
+  }
+
+  if (!Number.isSafeInteger(trustedNow) || trustedNow <= 0) {
+    return deny("TRUSTED_TIME_UNAVAILABLE");
+  }
+
+  if (!record || typeof record !== "object") return deny("BACKEND_ATTESTATION_MISSING");
+  if (record.schemaVersion !== 1 ||
+      record.issuer !== "pool-backend-attestor-v1" ||
+      record.signatureVerified !== true) {
+    return deny("BACKEND_ATTESTATION_UNTRUSTED");
+  }
+
+  if (record.backendId !== request.backendId ||
+      record.profileId !== request.profileId ||
+      !ID.test(record.backendId || "") ||
+      !ID.test(record.hostId || "")) {
+    return deny("BACKEND_IDENTITY_MISMATCH");
+  }
+
+  if (record.qualificationStatus !== "QUALIFIED") {
+    return deny("BACKEND_NOT_QUALIFIED");
+  }
+
+  if (!["microvm", "dedicated-host"].includes(record.isolationClass)) {
+    return deny("KERNEL_ISOLATION_REQUIRED");
+  }
+
+  if (!SHA256.test(record.runtimeDigest || "")) {
+    return deny("RUNTIME_DIGEST_INVALID");
+  }
+
+  if (!Number.isSafeInteger(record.observedAt) ||
+      !Number.isSafeInteger(record.validUntil) ||
+      record.observedAt > trustedNow + CLOCK_SKEW_MS ||
+      record.validUntil <= trustedNow ||
+      record.validUntil <= record.observedAt ||
+      record.validUntil - record.observedAt > MAX_ATTESTATION_AGE_MS ||
+      trustedNow - record.observedAt > MAX_ATTESTATION_AGE_MS) {
+    return deny("BACKEND_ATTESTATION_STALE_OR_EXPIRED");
+  }
+
+  if (!record.capabilities || typeof record.capabilities !== "object" ||
+      REQUIRED_CAPABILITIES.some((key) => record.capabilities[key] !== true)) {
+    return deny("BACKEND_CAPABILITIES_INCOMPLETE");
+  }
+
+  if (!record.evidence || typeof record.evidence !== "object" ||
+      REQUIRED_EVIDENCE.some((key) => !SHA256.test(record.evidence[key] || ""))) {
+    return deny("BACKEND_EVIDENCE_INCOMPLETE");
+  }
+
+  if (!SHA256.test(record.attestationDigest || "")) {
+    return deny("BACKEND_ATTESTATION_DIGEST_INVALID");
+  }
+
+  return {
+    decision: "ADMISSION_ELIGIBLE",
+    dispatch: false,
+    executionAuthorized: false,
+    taskId: request.taskId,
+    targetSha: request.targetSha,
+    backendId: record.backendId,
+    hostId: record.hostId,
+    profileId: record.profileId,
+    runtimeDigest: record.runtimeDigest,
+    isolationClass: record.isolationClass,
+    attestationDigest: record.attestationDigest,
+    validUntil: record.validUntil,
+    requiredCapabilities: REQUIRED_CAPABILITIES.slice()
+  };
+}
+
+export { REQUIRED_CAPABILITIES, REQUIRED_EVIDENCE };
