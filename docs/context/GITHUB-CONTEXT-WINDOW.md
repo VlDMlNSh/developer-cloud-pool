@@ -6,11 +6,28 @@ Last refreshed: 2026-11-30 — Pass 148 descriptor-bound artifact verification.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (live `refs/heads/Основной` read-back)
-Current implementation candidate: `feat/pass148-artifact-descriptor-verification-2026-11-30` @ `017048bde802ada76f1d589c8abac98a7eceb0ea`; PR #195 OPEN/DRAFT/UNMERGED, stacked on PR #189 / PR #188. Current documentation branch: `docs/pass148-descriptor-bound-artifact-verification-2026-11-30` @ `061da3a51d264f51eae1853a2c35ba23d6ec03f8`; PR #198 OPEN/DRAFT/UNMERGED.
+Latest implementation candidate: Pass 149 branch `feat/pass149-bubblewrap-hosted-runner-probe-2026-11-30` @ `23cdd23c3621c940d725fe4ab571ee7056bbeaf8`; PR #199 OPEN/DRAFT/UNMERGED. Pass 148 implementation PR #195 remains OPEN/DRAFT/UNMERGED at `017048bde802ada76f1d589c8abac98a7eceb0ea`; PR #196 remains validation-only OPEN/DRAFT/UNMERGED. Current documentation branch: `docs/pass149-bubblewrap-runner-capability-result-2026-11-30`.
 Pass 136 target at start: PR head `9521094a65cf6bb4fafa5b9b6348110338cf6cba`; exact merge-result `73d4269384cd1cd4c1945dd7f4bd296753a308fe`; D1 140/140 and Pool Contract 42/42 passed on that same merge-result.
 Pass 136 documentation artifacts: `docs/architecture/PLATFORM-INTELLIGENCE-AND-ENGINEERING-OPTIMIZATION-2026-11-28.md`, `docs/reports/2026-11-28-pass136-engineering-optimization-loop.md`, `docs/checkpoints/2026-11-28-pass136-engineering-optimization-loop.md`.
 Maturity: Stage 2 — VERIFIED local integration proof; Stage 3 governance gate BLOCKED. Current estimate to Contour A ACCEPTED: 52–95 additional focused engineering hours. Historical actual hours NOT MEASURED / NOT RECOVERABLE; do not infer from message count or CI duration.
 This document is maintained on the current continuation branch and is NOT merged into the default branch. Do not treat its content as deployed production state. Historical sections below are append-only snapshots; the latest dated Pass section supersedes older operational snapshots.
+
+### Current-state override — Pass 149 (2026-11-30)
+
+- Default branch live HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Pass 149 implementation branch/head: `feat/pass149-bubblewrap-hosted-runner-probe-2026-11-30` @ `23cdd23c3621c940d725fe4ab571ee7056bbeaf8`; PR #199 OPEN/DRAFT/UNMERGED.
+- PR #199 exact merge-result: `e7a2a38f10b1d6f3e0899c91702129a805b14b3d`; both Pool Contract and Bubblewrap Probe jobs checked out this exact SHA.
+- Pool Contract Validation run `46486241538`: SUCCESS; `POOL_CONTRACT_VALIDATION=PASS`.
+- Bubblewrap capability probe run `46486241779`: workflow/job SUCCESS; structured runner capability result **BLOCKED**.
+- Bubblewrap v0.13.1 built from checksum-pinned upstream release without setuid. Actual Ubuntu 24.04 runner observation: AppArmor enabled; `apparmor_restrict_unprivileged_userns=1`; all unshare namespace probes failed on `/proc/self/uid_map: Operation not permitted`; Bubblewrap network setup failed with `Failed RTM_NEWADDR: Operation not permitted`.
+- cgroup v2 present but not delegated writable; host seccomp mode 0; host NoNewPrivs 0. No system policy or cgroup changes were attempted.
+- PR #199 formal reviews 0; inline threads 0. Independent security review NOT RUN.
+- Current exact `POOL_DISPATCH_ENABLED` value NOT VERIFIED; CI only asserts it is not literal true.
+- No secrets, provider calls, model calls, dispatch, untrusted code execution, external destinations inside sandbox, hosted D1 writes, deployments, merges, production writes or paid resources.
+- Bubblewrap is **not qualified** on this GitHub-hosted runner profile. Do not weaken AppArmor/sysctl policy or use host-network fallback.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
+- Next: Pass 150 — evaluate Docker daemon/container isolation as a distinct candidate, specifically daemon authority, Docker socket separation, `--network none`, read-only rootfs, dropped capabilities, no-new-privileges and enforceable resource limits; only benign synthetic probes.
+
 
 ### Current-state override — Pass 148 (2026-11-30)
 
