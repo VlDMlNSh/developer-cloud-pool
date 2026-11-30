@@ -2,15 +2,31 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 148 descriptor-bound artifact verification.
+Last refreshed: 2026-11-30 — Pass 150 Docker runner boundary probe.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (live `refs/heads/Основной` read-back)
-Latest implementation candidate: Pass 149 branch `feat/pass149-bubblewrap-hosted-runner-probe-2026-11-30` @ `23cdd23c3621c940d725fe4ab571ee7056bbeaf8`; PR #199 OPEN/DRAFT/UNMERGED. Pass 148 implementation PR #195 remains OPEN/DRAFT/UNMERGED at `017048bde802ada76f1d589c8abac98a7eceb0ea`; PR #196 remains validation-only OPEN/DRAFT/UNMERGED. Current documentation branch: `docs/pass149-bubblewrap-runner-capability-result-2026-11-30`.
+Latest implementation candidate: Pass 150 branch `feat/pass150-docker-runner-boundary-probe-2026-11-30` @ `8f1ff44cb182ac41501dab6a963e3ebde9716c12`; PR #201 OPEN/DRAFT/UNMERGED. Pass 149 PR #199 remains OPEN/DRAFT/UNMERGED at `23cdd23c3621c940d725fe4ab571ee7056bbeaf8`; Pass 148 PR #195 remains OPEN/DRAFT/UNMERGED at `017048bde802ada76f1d589c8abac98a7eceb0ea`; PR #196 remains validation-only OPEN/DRAFT/UNMERGED. Current documentation branch: `docs/pass150-docker-runner-boundary-result-2026-11-30`.
 Pass 136 target at start: PR head `9521094a65cf6bb4fafa5b9b6348110338cf6cba`; exact merge-result `73d4269384cd1cd4c1945dd7f4bd296753a308fe`; D1 140/140 and Pool Contract 42/42 passed on that same merge-result.
 Pass 136 documentation artifacts: `docs/architecture/PLATFORM-INTELLIGENCE-AND-ENGINEERING-OPTIMIZATION-2026-11-28.md`, `docs/reports/2026-11-28-pass136-engineering-optimization-loop.md`, `docs/checkpoints/2026-11-28-pass136-engineering-optimization-loop.md`.
 Maturity: Stage 2 — VERIFIED local integration proof; Stage 3 governance gate BLOCKED. Current estimate to Contour A ACCEPTED: 52–95 additional focused engineering hours. Historical actual hours NOT MEASURED / NOT RECOVERABLE; do not infer from message count or CI duration.
 This document is maintained on the current continuation branch and is NOT merged into the default branch. Do not treat its content as deployed production state. Historical sections below are append-only snapshots; the latest dated Pass section supersedes older operational snapshots.
+
+### Current-state override — Pass 150 (2026-11-30)
+
+- Default branch live HEAD remains `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Pass 150 implementation branch/head: `feat/pass150-docker-runner-boundary-probe-2026-11-30` @ `8f1ff44cb182ac41501dab6a963e3ebde9716c12`; PR #201 OPEN/DRAFT/UNMERGED.
+- PR #201 exact merge-result: `f7eafe2d0ab7298a7fd41faf991f55592799f143`.
+- Pool Contract Validation run `46488963121` SUCCESS; Docker Runner Boundary Probe run `46488963177` SUCCESS. Both checked out the exact merge-result above.
+- Docker Engine 28.0.4 / containerd 2.4.2 / runc 1.5.3; cgroup v2; AppArmor and built-in seccomp; daemon rootless=false.
+- All 11 constrained-container config checks passed: network none, read-only rootfs, cap-drop ALL, no-new-privileges, non-root UID, PID=32, memory=128 MiB, CPU=0.5, private PID namespace, no privileged mode, only the explicit artifact bind mount. In-container CapEff=0, NoNewPrivs=1, no Docker socket or host canary; artifact export PASS.
+- Probe state is `PROBE_PASS_NOT_SANDBOX_QUALIFICATION`, not QUALIFIED. The job itself has root-equivalent Docker daemon authority and the container shares the host kernel; arbitrary untrusted code remains NOT QUALIFIED.
+- PR #201 formal reviews 0; inline review threads 0; independent security review NOT RUN. No secrets, provider/model calls, dispatch, untrusted task code, policy changes, deployment, merge, production mutation or paid resources.
+- D1 suite NOT RUN (no D1/ledger changes). Exact `POOL_DISPATCH_ENABLED` value remains NOT VERIFIED.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
+- Next: Pass 151 — read-only Reuse First/capability survey for gVisor/runsc and KVM/hardware virtualization on free GitHub-hosted runners.
+- Report: `docs/reports/2026-11-30-pass150-docker-runner-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass150-docker-runner-boundary.md`.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 ### Current-state override — Pass 149 (2026-11-30)
 
