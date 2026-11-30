@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 154 Ed25519 backend attestor CI/governance reconciliation.
+Last refreshed: 2026-11-30 — Pass 155 read-only controller admission composition
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
@@ -3411,3 +3411,27 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Latest branch/PR #188 head after documentation-only commits: `2983cdd920a7e765aa96741af04b2f718e39e8df`; source/test head remains `746cfcd488409c49164d43cef04123e252eb13c9`. PR state OPEN/DRAFT/UNMERGED, mergeable=true, 167 changed files / 417 commits, 0 formal reviews, 0 inline threads. Exact CI evidence is on source/test head 746cfcd and exact merge-result ab39414...; later commits are docs-only.
 - PR #188 API base metadata remains stale `565404f...`; latest default `Основной` is `34e8c055d20874966382a9de1b0c4ed341a667d2`; do not merge or synchronize blindly.
 - Pass154 report and checkpoint updated with final RFC vector, verifier/test blob SHAs, exact merge-result, CI IDs and latest PR state.
+---
+
+## Pass 155 — read-only controller backend-admission composition (2026-11-30)
+
+- PR #208: OPEN / DRAFT / UNMERGED; head `14c966eba315b05ec3603d7006b3bc2782cdf2cd`; base `feat/pass124-readonly-owner-next-controller-2026-11-28`; mergeability reported false on latest read-back (conflict state NOT VERIFIED).
+
+- Implementation base: PR #188 branch head `7be5d093521fe24105621fa696392b868e690af1`; implementation branch `feat/pass155-readonly-controller-admission-composition-2026-11-30`.
+- Added `scripts/controller-backend-admission.mjs`: read-only composition validates request shape before trusted-source access, obtains trusted time through an injected controller-owned adapter, fetches attestation by backend ID through an injected controller-owned adapter, uses the built-in verifier bound to the intentionally empty controller keyring, then evaluates existing admission policy.
+- Result is frozen, labelled `READ_ONLY_DENY_ONLY`, and hard-codes `dispatch=false` and `executionAuthorized=false`. No persistence, dispatch, worker launch, network adapter, environment variable, or task-supplied trust root was added.
+- Added `scripts/controller-backend-admission.test.mjs` for empty production keyring denial, missing source adapters, trusted-time failure/invalid time, attestation-source errors, task-supplied attestation ignored, lookup by backend identity, and malformed request rejected before trusted-source reads.
+- Added the test to `.github/workflows/pool-contract-validation.yml`. Workflow change does not enable dispatch.
+- Boundary: injected adapters are a contract for future controller-owned callsites; no production adapter/callsite exists yet. This module is not evidence that a trusted attestation source or trusted clock is deployed. Production keyring remains empty; real attestations are denied.
+- No live key provisioned; no secrets/private keys read; no Gemini/Claude dispatch; no executor launch; no D1 writes; no deployment or merge; no paid resources.
+- Local execution NOT RUN separately. Exact-head Pool Contract Validation run `46497708182`, job `142126969194`: SUCCESS at head `14c966eba315b05ec3603d7006b3bc2782cdf2cd`; new controller composition tests 6/6 passed; workflow syntax, pool validator, advisory zizmor scan and Docker boundary smoke passed.
+- Jarvis independent review NOT RUN and deferred until Jarvis is started. Not represented as a current pre-merge review.
+- Status: code changes SUCCEEDED; source read-back/test wiring VERIFIED; exact-head CI VERIFIED; trusted adapters NOT VERIFIED; CODE executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Actual engineering time NOT MEASURED.
+- Report: `docs/reports/2026-11-30-pass155-readonly-controller-admission-composition.md`; checkpoint: `docs/checkpoints/2026-11-30-pass155-readonly-controller-admission-composition.md`.
+- Next: observe exact-head Pool Contract CI, fix failures, then implement trusted controller-owned adapters and audit persistence only after their source/time trust contracts are defined. Keep dispatch and execution authorization false.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+- Final PR #208 read-back: OPEN / DRAFT / UNMERGED, head `7b465ba617252f689381eda25809e9ec51371c80`, base `feat/pass124-readonly-owner-next-controller-2026-11-28`, mergeable=true, 0 formal reviews. Implementation/test/workflow code head `14c966eba315b05ec3603d7006b3bc2782cdf2cd`; later commits are docs-only.
+- Exact code/test/workflow-head Pool Contract Validation run `46497708182`, job `142126969194`: SUCCESS. New controller composition suite 6/6 passed; pool validator, YAML syntax, advisory zizmor scan and Docker boundary smoke passed.
+- PR #188 base branch was updated to include its own feature branch in Pool Contract Validation pull_request filters, allowing stacked PR #208 validation. PR #188 current head `2d82028b7600bbeb88f96b36461e5584f7172dd5`, OPEN/DRAFT/UNMERGED. Its Pool Contract run `46497763619` and Isolated D1 Ledger Proof run `46497763568`: SUCCESS.
+- Jarvis review remains NOT RUN and deferred until Jarvis startup, as requested. No independent review is claimed as completed.
