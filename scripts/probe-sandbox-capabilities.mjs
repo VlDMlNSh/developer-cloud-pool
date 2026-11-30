@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 
 function runUnshare(args) {
   try {
@@ -46,5 +47,7 @@ export function collectSandboxCapabilities({ readFile = fs.readFileSync, exists 
   };
 }
 
-const result = collectSandboxCapabilities();
-process.stdout.write(JSON.stringify(result, null, 2) + "\n");
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const result = collectSandboxCapabilities();
+  process.stdout.write(JSON.stringify(result, null, 2) + "\n");
+}
