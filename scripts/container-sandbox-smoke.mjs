@@ -94,9 +94,23 @@ export function main() {
     console.log("CONTAINER_CONFIG=PASS");
     docker(["start", id], 10_000);
     const exitCode = Number(docker(["wait", id], 20_000));
-    const logs = docker(["logs", id], 10_000);
-    if (logs) console.log(logs);
-    assert.equal(exitCode, 0, "container boundary probe must pass");
+    const state = JSON.parse(docker(["inspect", "--format", "{{json .State}}", id], 10_000));
+    const logs = docker(["logs", "--details", id], 10_000);
+    console.log("CONTAINER_EXIT_CODE=" + exitCode);
+    console.log("CONTAINER_STATE=" + JSON.stringify({
+      status: state.Status,
+      exitCode: state.ExitCode,
+      error: state.Error,
+      oomKilled: state.OOMKilled,
+      finishedAt: state.FinishedAt
+    }));
+    console.log("CONTAINER_LOGS_BEGIN");
+    console.log(logs || "<empty>");
+    console.log("CONTAINER_LOGS_END");
+    if (exitCode !== 0) {
+      throw new Error("CONTAINER_BOUNDARY_PROBE_FAILED exit=" + exitCode +
+        " oomKilled=" + state.OOMKilled + " error=" + state.Error);
+    }
     assert.ok(logs.includes("CONTAINER_BOUNDARY_PROBE=PASS"), "probe success marker missing");
     console.log("DOCKER_SANDBOX_SMOKE=PASS");
   } finally {
