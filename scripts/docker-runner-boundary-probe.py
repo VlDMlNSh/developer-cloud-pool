@@ -6,7 +6,6 @@ This is not a sandbox qualification and never runs task/model-supplied code.
 from __future__ import annotations
 
 import json
-import os
 import shlex
 import subprocess
 import sys
@@ -117,11 +116,17 @@ def main() -> int:
                 "non_root_user": config.get("User") == "65532:65532",
                 "private_pid_namespace_default": host.get("PidMode") in (None, ""),
                 "only_artifact_bind_mount": (
-                    len(mounts) == 1
-                    and mounts[0].get("Destination") == "/out"
-                    and mounts[0].get("Type") == "bind"
-                    and mounts[0].get("RW") is True
-                    and Path(mounts[0].get("Source", "/nonexistent")).resolve() == out.resolve()
+                    len([item for item in mounts if item.get("Type") == "bind"]) == 1
+                    and all(
+                        item.get("Destination") == "/out"
+                        and item.get("RW") is True
+                        and Path(item.get("Source", "/nonexistent")).resolve() == out.resolve()
+                        for item in mounts if item.get("Type") == "bind"
+                    )
+                    and all(
+                        item.get("Type") == "tmpfs" and item.get("Destination") == "/tmp"
+                        for item in mounts if item.get("Type") != "bind"
+                    )
                 ),
                 "no_privileged_mode": host.get("Privileged") is False,
             }
