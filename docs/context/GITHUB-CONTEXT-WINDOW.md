@@ -3205,3 +3205,17 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
 - Next bounded pass: inspect artifact descriptor/TOCTOU resistance and identify a free, enforceable sandbox boundary; do not run untrusted code.
 - Updated checkpoint: `docs/checkpoints/2026-11-30-pass146-artifact-hardlink-guard.md`; report: `docs/reports/2026-11-30-pass146-artifact-hardlink-guard.md`.
+
+
+## Pass 147 artifact descriptor / TOCTOU audit — 2026-11-30
+
+- Target SHA: `ac1f9fe93cbcf9332760da9d5832b6fd0ea55eca`; working docs branch `docs/pass147-artifact-descriptor-race-audit-2026-11-30`.
+- Pass 146 code remains in PR #189 OPEN/DRAFT/UNMERGED; exact merge-result validation through PR #190 was SUCCESS on `8d51fac599cd373af32ee0ab4a4e78a3386662af` (D1 run 46476313819; Pool Contract run 46476314126).
+- Pass 147 source audit identified a TOCTOU gap: path component lstat checks, final lstat and subsequent readFile are separate path operations; a concurrent writer can replace a path between checks. nlink is only a point-in-time snapshot; parent directory ancestry is not pinned.
+- Recommended remediation: open final file once with no-follow semantics, fstat and hash/read via the same descriptor; require an immutable/inaccessible workspace during verification or a separately qualified OS path-resolution primitive for parent ancestry.
+- Reuse First: Node built-in fs descriptor APIs; no new dependency.
+- No runtime change; local tests NOT RUN; remediation PLANNED / NOT IMPLEMENTED; independent review NOT RUN.
+- No secret/provider/dispatch/executor/hosted-D1/deployment/merge/production/paid-resource actions.
+- Synthetic harness remains non-secure and must not execute untrusted model-generated code. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass147-artifact-descriptor-race-audit.md`; checkpoint: `docs/checkpoints/2026-11-30-pass147-artifact-descriptor-race-audit.md`.
+- Next: isolated implementation of descriptor-bound verification and deterministic tests.
