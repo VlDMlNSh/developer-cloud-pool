@@ -3047,3 +3047,24 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - D1 run `46294209055` / job `141444372427`: SUCCESS; 9/9 files, 140/140 tests.
 - Aggregate 187/187 tests on exact merge-result `be994ef8d34ce2750de588aa6b5003d03fbebdb4`.
 - This final context refresh is documentation-only; PR CI is re-triggered because the PR includes workflow changes, and must be checked again after this commit.
+
+
+---
+
+## Pass 140 — 2026-11-30 CODE executor Reuse First and free-route qualification
+
+- Target PR #188 head at pass start: `d4e93282b9b5d87909415d924ab9ac4923726063`; default branch `Основной`: `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Latest exact-head Pool Contract run `46294364680`, job `141444859805`: SUCCESS; CLI 5/5, contract 42/42, YAML and validator PASS, import graph PASS.
+- Latest exact-head D1 run `46294364681`, job `141444859566`: SUCCESS; 9/9 files, 140/140 tests. Both checked out exact merge-result `5bbf7d71d90be49ff9309f38a0bad36022e91a8e`; aggregate 187/187.
+- PR #188 remains OPEN/DRAFT/UNMERGED; formal reviews 0. Owner comment #6974279341 defers independent/external reviews until Cloud Pool is operational; none requested.
+- Default branch workflow `.github/workflows/next-event-controller.yml` remains NOT_FOUND; live activation NOT RUN.
+- Inspected DSH evaluation workflow blob `df8a3788cd8ff4ba5c5b1009298f6bd81b80344d`: manual-only, read-only permission, isolated DSH_HOME, telemetry disabled, no credentials/model calls, resource guard and timeout. However, it performs ad-hoc npm install of `@deepseek-ai/dsh@0.2.1-rc.5` without a lockfile/integrity (zizmor low finding). Upstream SAFETY.md states DSH is experimental/developer-preview and not security-audited; it can execute generated commands and load plugins. **PILOT BLOCKED / NOT QUALIFIED** as a trusted CODE executor.
+- Reuse First: OpenHands MIT/self-hosted Agent Server with Docker sandbox — **REUSE architecture patterns, DEFER runtime** until an authorized persistent free host is qualified. SWE-agent/SWE-ReX MIT with Docker/remote execution backends; upstream recommends mini-SWE-agent for new work — **DEFER** until free backend and runtime fit are evidenced.
+- Free model route NOT QUALIFIED; provider account/quota/eligibility NOT VERIFIED. Gemini dispatch NOT RUN.
+- Existing zizmor findings remain open/unsuppressed: high `dangerous-triggers` in issue_comment controller; low `adhoc-packages` in DSH install. Offline scan remains advisory.
+- No source/workflow/dependency/test changes; no secrets, provider calls, dispatches, executor launches, hosted D1 writes, deployments, merges, production mutations or paid resources.
+- Active time NOT MEASURED; historical actual time NOT MEASURED / NOT RECOVERABLE; remaining estimate 52–95 focused hours (LOW–MEDIUM confidence).
+- Stage 2/7 VERIFIED local integration proof; Stage 3 runtime/governance BLOCKED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass140-code-executor-reuse-first.md`; checkpoint: `docs/checkpoints/2026-11-30-pass140-code-executor-reuse-first.md`.
+- Next: define minimal credential-free executor contract; compare mini-SWE-agent/SWE-ReX and OpenHands at pinned revisions; run synthetic no-provider-call isolation/resource test on ephemeral GitHub runner; then separately qualify a permitted free model route.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
