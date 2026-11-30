@@ -1,0 +1,22 @@
+# Pass 154 checkpoint — Ed25519 executor backend attestation verifier (2026-11-30)
+
+- Branch: `feat/pass154-ed25519-backend-attestor-2026-11-30`.
+- Base: PR #188 current head `e6e504be94cc118091c4228c78387cd5c63697e8`.
+- Default `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Added dependency-free Ed25519 verifier module `scripts/executor-backend-attestation.mjs`, blob `74ff281d68828da7f1417530508d8591b334de6c`.
+- Added 10 adversarial/signature tests in `scripts/executor-backend-attestation.test.mjs`, blob `4ba5634e81a7d8bf43c7f61cfcc13af0146b7c14`.
+- Updated Pool Contract workflow to execute the new tests; workflow blob `47a9be701c4e44eda9366b4b135a36a6673273f5`.
+- Reuse First: Node built-in `node:crypto` plus existing policy capability/evidence contract; new dependencies 0.
+- Ed25519 verifier checks exact schema, canonical payload digest, domain separation, issuer/key-ID binding, allowlisted Ed25519 public key, canonical 64-byte base64url signature and signature validity.
+- Empty trust-key list denies all. No production keys, authenticated registry, root verification, key rotation/revocation, trusted callsite or D1 lease integration exists yet.
+- Validation-only PR #192 head `8fd1a9dd870c8871009fa789e64870794eb86193`; exact merge-result `77e7ef048155fc66168b00e0fb91331a95d08359`.
+- Pool Contract run `46481759440`, job `142070672960`: SUCCESS; 82/82 test cases across grouped Node suites, 10/10 Ed25519 tests, 10/10 backend policy tests, `POOL_CONTRACT_VALIDATION=PASS`, Docker smoke PASS.
+- D1 run `46481758869`, job `142070671905`: SUCCESS; 9/9 files, 140/140 Workers-runtime tests.
+- Source/test/workflow content in the implementation branch is blob-identical to the validation branch that CI exercised. Local clone/test NOT RUN because `github.com` DNS resolution failed in the execution container.
+- PR #188 OPEN/DRAFT/UNMERGED, 0 reviews; ruleset #26550182 requires 0 approvals. Default controller workflow NOT FOUND; Zizmor High `dangerous-triggers` unresolved.
+- No secrets/provider calls/dispatch/real executor/hosted D1/deploy/merge/production mutations/paid resources. Actual time NOT MEASURED.
+- Ed25519 verifier: IMPLEMENTED / CI VERIFIED. Trust roots/callsite/D1 binding: NOT IMPLEMENTED / NOT VERIFIED. Executor NOT QUALIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: owner-controlled authenticated trust registry, controller-only verification callsite, and negative-first D1 lease/fencing integration tests.
+- Report: `docs/reports/2026-11-30-pass154-ed25519-backend-attestor.md`.
+- Context Window: `docs/context/GITHUB-CONTEXT-WINDOW.md`.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
