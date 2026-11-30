@@ -2252,3 +2252,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Disposition: audit VERIFIED; backend-admission production wiring NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: identify the trusted task/attempt constructor and D1 lease admission callsite; implement a narrow backend-admission composition there with adapter-ownership, immutable backend binding and fail-closed ordering tests.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 158 — task identity and executor admission boundary (2026-11-30)
+
+- Default target remains `34e8c055d20874966382a9de1b0c4ed341a667d2`; this is a docs-only continuation from the default branch.
+- Read back owner collector `scripts/owner-next-controller.mjs` (blob `67586b5bbfe948e4cdb3a714529494c77dd57182`), API envelope collector `scripts/owner-next-api-envelope.mjs` (blob `ffe88af1f6edfc08255c49a641b5811afc66d882`), and D1 owner envelope `proofs/d1-ledger/src/owner-next-envelope.mjs` (blob `594ef6611f1bc53d0deb4fa1ccd0c6ec077ff55a`).
+- Owner /next validates event provenance and emits an evidence envelope; it does not construct a qualified task/attempt/backend identity. Do not inject backend admission at the issue-comment event layer.
+- PR #208 Pass 155 composition is still stacked on PR #188 and has no production callsite. Current observed head `edf2a0ebb1b571592981feb3e95d2d390c3c7b0f`; exact-head Pool Contract run `46498085565`, job `142128305793`, SUCCESS. Reviews 0; inline threads 0. Empty controller keyring remains intentional.
+- Issue #172 lifecycle remains PLANNED / NOT IMPLEMENTED / NOT QUALIFIED. No qualified executor host established.
+- Pass 158: read-only boundary audit VERIFIED; tests NOT RUN; no code changes, secrets, provider calls, dispatch, executor launches, hosted D1 writes, deployment, merge, paid resources or dependencies. Actual engineering time NOT MEASURED.
+- Next: inspect D1 proof package and Issue #140/172 for a controller-owned immutable task/attempt constructor and pre-lease boundary. Add deny-only backend admission there only if trusted identity is available; otherwise implement the minimal pure constructor separately.
+- Report: `docs/reports/2026-11-30-pass158-task-identity-admission-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass158-task-identity-admission-boundary.md`.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
