@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 142 exact-head CI and activation-gate revalidation.
+Last refreshed: 2026-11-30 — Pass 143 synthetic executor harness v1.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `565404f84b6b86afb4dc2d8fa939341f42df6eca` (verified by current PR base and exact merge-result CI)
@@ -3101,3 +3101,17 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Active and historical actual hours NOT MEASURED / NOT RECOVERABLE. Remaining estimate 52–95 focused hours (LOW–MEDIUM), unchanged. Stage 2/7 VERIFIED; Stage 3 BLOCKED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: `docs/reports/2026-11-30-pass142-exact-head-ci-revalidation.md`; checkpoint: `docs/checkpoints/2026-11-30-pass142-exact-head-ci-revalidation.md`.
 - Next: bounded synthetic ephemeral-runner harness, after workflow contract inspection; no secrets, provider calls, write permissions or production integration.
+
+
+## Pass 143 — synthetic executor harness v1 (2026-11-30)
+
+- PR #188 final code/workflow head: `009525c7e7b7aa36f659a80e6d6930a540fd382f`; default HEAD `565404f84b6b86afb4dc2d8fa939341f42df6eca`; exact CI merge-result `1e479f8ded0463a87343c87d59defdb7554185db`.
+- Added `scripts/synthetic-executor-harness.test.mjs` using Node built-ins only; integrated into Pool Contract Validation. Tests cover unique task workspace, traversal/symlink rejection, artifact size/SHA-256, bounded output, argv-only child invocation, direct-child timeout and non-zero exit.
+- Pool Contract Validation run [46471859155](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46471859155), job 142035546182: SUCCESS; existing contract tests 42/42; new harness 5/5; Worker import graph PASS.
+- D1 Ledger Proof run [46471859401](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46471859401), job 142035543708: SUCCESS; 9/9 files, 140/140 tests. Both jobs checked out exact merge-result `1e479f8...`.
+- Harness is not a secure executor. Process-tree termination, OS network deny, host/cross-tenant isolation, resource quotas, secret isolation, leases/fencing, audit and crash recovery remain NOT PROVEN. No local tests; CI only.
+- Advisory zizmor High `dangerous-triggers` remains unsuppressed. Active ruleset `Основной — verified` requires 0 approving reviews and review-thread resolution; classic branch protection API says disabled. PR remains OPEN/DRAFT/UNMERGED, latest mergeable=true, reviews/threads 0. No merge.
+- No secrets, provider calls, dispatches, real executor launches, hosted D1 writes, deployments, merges, production mutations, new dependencies or paid resources.
+- Active/cumulative actual hours NOT MEASURED / NOT RECOVERABLE. Remaining estimate 52–95 focused hours (LOW–MEDIUM), unchanged. Stage 2/7 VERIFIED; Stage 3 BLOCKED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass143-synthetic-executor-harness-v1.md`; checkpoint: `docs/checkpoints/2026-11-30-pass143-synthetic-executor-harness-v1.md`.
+- Next: add process-tree teardown and artifact-manifest validation; investigate network-deny controls. No model/provider calls or production integration.
