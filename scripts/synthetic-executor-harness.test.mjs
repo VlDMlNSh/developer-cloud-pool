@@ -70,6 +70,28 @@ export function runBoundedChild(args, timeoutMs = PROCESS_TIMEOUT_MS) {
   return boundOutput(result.stdout);
 }
 
+export function verifyArtifactManifest(root, manifest, maxTotalBytes = MAX_ARTIFACT_BYTES) {
+  if (!Array.isArray(manifest) || manifest.length === 0) throw new Error("MANIFEST_INVALID");
+  const seen = new Set();
+  let totalBytes = 0;
+  const verified = manifest.map((entry) => {
+    if (!entry || typeof entry !== "object" ||
+        typeof entry.path !== "string" ||
+        !Number.isSafeInteger(entry.size) || entry.size < 0 ||
+        typeof entry.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(entry.sha256)) {
+      throw new Error("MANIFEST_ENTRY_INVALID");
+    }
+    if (seen.has(entry.path)) throw new Error("MANIFEST_DUPLICATE_PATH");
+    seen.add(entry.path);
+    const actual = verifyArtifact(root, entry.path, entry.sha256, maxTotalBytes);
+    if (actual.size !== entry.size) throw new Error("MANIFEST_SIZE_MISMATCH");
+    totalBytes += actual.size;
+    if (totalBytes > maxTotalBytes) throw new Error("MANIFEST_TOTAL_TOO_LARGE");
+    return actual;
+  });
+  return { artifacts: verified, totalBytes };
+}
+
 test("task workspaces are unique and do not share files", () => {
   const first = createTaskWorkspace();
   const second = createTaskWorkspace();
@@ -129,4 +151,28 @@ test("output is bounded and child process timeout is enforced", () => {
 test("child execution is argument-vector only and nonzero exit fails closed", () => {
   assert.throws(() => runBoundedChild("node -e process.exit(0)"), /CHILD_ARGUMENTS_INVALID/);
   assert.throws(() => runBoundedChild([process.execPath, "-e", "process.exit(7)"]), /CHILD_EXIT_NONZERO/);
+});
+
+test("artifact manifest validates every digest, size, uniqueness and total budget", () => {
+  const root = createTaskWorkspace();
+  try {
+    const first = Buffer.from("manifest-one");
+    const second = Buffer.from("manifest-two");
+    fs.writeFileSync(path.join(root, "one.bin"), first);
+    fs.writeFileSync(path.join(root, "two.bin"), second);
+    const digest = (value) => crypto.createHash("sha256").update(value).digest("hex");
+    const manifest = [
+      { path: "one.bin", size: first.length, sha256: digest(first) },
+      { path: "two.bin", size: second.length, sha256: digest(second) }
+    ];
+    const result = verifyArtifactManifest(root, manifest);
+    assert.equal(result.artifacts.length, 2);
+    assert.equal(result.totalBytes, first.length + second.length);
+    assert.throws(() => verifyArtifactManifest(root, [...manifest, manifest[0]]), /MANIFEST_DUPLICATE_PATH/);
+    assert.throws(() => verifyArtifactManifest(root, [{ ...manifest[0], size: 999 }]), /MANIFEST_SIZE_MISMATCH/);
+    assert.throws(() => verifyArtifactManifest(root, manifest, 4), /MANIFEST_TOTAL_TOO_LARGE/);
+    assert.throws(() => verifyArtifactManifest(root, [{ ...manifest[0], sha256: "bad" }]), /MANIFEST_ENTRY_INVALID/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
