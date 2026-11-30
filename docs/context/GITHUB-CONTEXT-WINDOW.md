@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-28 — Pass 136 Engineering Optimization Loop and maturity/effort scale.
+Last refreshed: 2026-11-30 — Pass 142 exact-head CI and activation-gate revalidation.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `565404f84b6b86afb4dc2d8fa939341f42df6eca` (verified by current PR base and exact merge-result CI)
@@ -3089,3 +3089,15 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass141-code-executor-contract.md`; checkpoint: `docs/checkpoints/2026-11-30-pass141-code-executor-contract.md`.
 - Next: implement a synthetic ephemeral GitHub runner harness with no secrets/provider calls/write permissions; verify workspace isolation, process-tree teardown, artifact integrity, bounded output and network-deny default; measure resource usage. No model dispatch.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 142 — exact-head CI and activation-gate revalidation (2026-11-30)
+
+- Revalidated PR #188 candidate HEAD `be61b9052700b2b91e447d89f61c197e25e862e7` through exact Actions job logs. Both jobs checked out merge-result `d2a9f49`, explicitly identifying PR head `be61b9052700b2b91e447d89f61c197e25e862e7` and default parent `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- D1 run [46470838036](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46470838036), job 142031933525: SUCCESS. Pool Contract run [46470838139](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46470838139), job 142031934771: SUCCESS.
+- PR #188 remains OPEN / DRAFT / UNMERGED; formal reviews 0; inline threads 0. Mergeability/effective governance metadata NOT VERIFIED.
+- Fresh default-branch read of `.github/workflows/next-event-controller.yml`: NOT_FOUND. Live controller activation NOT RUN.
+- No runtime code/dependencies/tests changed. Local tests NOT RUN. Secrets/provider calls/dispatches/executor launches/hosted D1 writes/deployments/merges/production mutations/paid resources: 0.
+- Active and historical actual hours NOT MEASURED / NOT RECOVERABLE. Remaining estimate 52–95 focused hours (LOW–MEDIUM), unchanged. Stage 2/7 VERIFIED; Stage 3 BLOCKED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass142-exact-head-ci-revalidation.md`; checkpoint: `docs/checkpoints/2026-11-30-pass142-exact-head-ci-revalidation.md`.
+- Next: bounded synthetic ephemeral-runner harness, after workflow contract inspection; no secrets, provider calls, write permissions or production integration.
