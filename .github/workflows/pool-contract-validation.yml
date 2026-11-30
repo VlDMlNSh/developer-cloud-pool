@@ -27,7 +27,7 @@ jobs:
   validate:
     name: Validate workflow syntax and security invariants
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Checkout source without persisting credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -86,3 +86,12 @@ jobs:
           node scripts/validate-pool-contract.mjs
           node --test scripts/owner-next-api-attestation-envelope.test.mjs scripts/owner-next-api-envelope.test.mjs scripts/owner-next-controller.test.mjs scripts/check-worker-import-graph.test.mjs
           node --test scripts/synthetic-executor-harness.test.mjs
+          node --test scripts/container-sandbox-smoke.test.mjs
+
+      - name: Run isolated Docker sandbox boundary smoke probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker_config="$RUNNER_TEMP/cloud-pool-empty-docker-config"
+          mkdir -p "$docker_config"
+          DOCKER_CONFIG="$docker_config" node scripts/container-sandbox-smoke.mjs
