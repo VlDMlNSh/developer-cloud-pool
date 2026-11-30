@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { env } from "cloudflare:workers";
 import { acquireAttemptLease } from "../src/acquire-attempt-lease.mjs";
+import { REQUIRED_CAPABILITIES, REQUIRED_EVIDENCE } from "../../../scripts/executor-backend-policy.mjs";
 
 const NOW = 1_800_000_000;
 const TASK_KEY = "a".repeat(64);
@@ -239,12 +240,85 @@ describe("authenticated D1 attempt lease adapter", () => {
     authenticated: true,
     subject: context.syntheticSubject,
     executorId: expected.executorId,
-    capabilityProfile: expected.capabilityProfile
+    capabilityProfile: expected.capabilityProfile,
+    backendId: "backend-microvm-01",
+    hostId: "host-approved-01"
+  });
+  const attestation = () => ({
+    schemaVersion: 1,
+    issuer: "pool-backend-attestor-v1",
+    keyId: "test-attestor-key",
+    signature: "A".repeat(86),
+    backendId: "backend-microvm-01",
+    hostId: "host-approved-01",
+    profileId: "jarvis-code-sandbox-v1",
+    qualificationStatus: "QUALIFIED",
+    isolationClass: "microvm",
+    runtimeDigest: "d".repeat(64),
+    observedAt: NOW * 1000 - 60_000,
+    validUntil: NOW * 1000 + 60 * 60_000,
+    capabilities: Object.fromEntries(REQUIRED_CAPABILITIES.map(key => [key, true])),
+    evidence: Object.fromEntries(REQUIRED_EVIDENCE.map(key => [key, "e".repeat(64)])),
+    attestationDigest: "f".repeat(64)
+  });
+  const authority = {
+    fetchBackendAttestation: async () => attestation(),
+    verifyBackendAttestation: () => true
+  };
+
+  it("denies a missing backend attestation before any D1 lease write", async () => {
+    await seedAttempt();
+    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, trustedClock, {
+      fetchBackendAttestation: async () => null,
+      verifyBackendAttestation: () => true
+    });
+    expect(result).toMatchObject({ decision: "DENY", reason: "BACKEND_ATTESTATION_MISSING", dispatch: false, executionAuthorized: false });
+    const task = await env.POOL_DB.prepare("SELECT state, lease_generation FROM pool_tasks WHERE task_key = ?").bind(TASK_KEY).first();
+    expect(task).toMatchObject({ state: "pending", lease_generation: 0 });
+  });
+
+  it("denies an invalid backend signature before any D1 lease write", async () => {
+    await seedAttempt();
+    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, trustedClock, {
+      fetchBackendAttestation: async () => attestation(),
+      verifyBackendAttestation: () => false
+    });
+    expect(result).toMatchObject({ decision: "DENY", reason: "BACKEND_SIGNATURE_VERIFICATION_FAILED", dispatch: false, executionAuthorized: false });
+    const task = await env.POOL_DB.prepare("SELECT state, lease_generation FROM pool_tasks WHERE task_key = ?").bind(TASK_KEY).first();
+    expect(task).toMatchObject({ state: "pending", lease_generation: 0 });
+  });
+
+  it("binds the signed backend and host to the authenticated principal", async () => {
+    await seedAttempt();
+    const wrongBackend = attestation();
+    wrongBackend.backendId = "backend-substituted";
+    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, trustedClock, {
+      fetchBackendAttestation: async () => wrongBackend,
+      verifyBackendAttestation: () => true
+    });
+    expect(result).toMatchObject({ decision: "DENY", reason: "BACKEND_IDENTITY_MISMATCH", dispatch: false, executionAuthorized: false });
+    const task = await env.POOL_DB.prepare("SELECT state, lease_generation FROM pool_tasks WHERE task_key = ?").bind(TASK_KEY).first();
+    expect(task).toMatchObject({ state: "pending", lease_generation: 0 });
+  });
+
+  it("denies when the attestation source or verifier is unavailable", async () => {
+    await seedAttempt();
+    const sourceFailure = await acquireAttemptLease(env.POOL_DB, request, authenticate, trustedClock, {
+      fetchBackendAttestation: async () => { throw new Error("source unavailable"); },
+      verifyBackendAttestation: () => true
+    });
+    expect(sourceFailure).toMatchObject({ decision: "DENY", reason: "BACKEND_ATTESTATION_SOURCE_UNAVAILABLE" });
+    const verifierMissing = await acquireAttemptLease(env.POOL_DB, request, authenticate, trustedClock, {
+      fetchBackendAttestation: async () => attestation()
+    });
+    expect(verifierMissing).toMatchObject({ decision: "DENY", reason: "LEASE_AUTHORITY_UNAVAILABLE" });
+    const task = await env.POOL_DB.prepare("SELECT state, lease_generation FROM pool_tasks WHERE task_key = ?").bind(TASK_KEY).first();
+    expect(task).toMatchObject({ state: "pending", lease_generation: 0 });
   });
 
   it("ignores a caller-supplied future timestamp and uses the trusted clock", async () => {
     await seedAttempt();
-    const result = await acquireAttemptLease(env.POOL_DB, { ...request, now: NOW + 1_000_000 }, authenticate, trustedClock);
+    const result = await acquireAttemptLease(env.POOL_DB, { ...request, now: NOW + 1_000_000 }, authenticate, trustedClock, authority);
     expect(result).toMatchObject({ decision: "LEASE_ACQUIRED", leaseExpiresAt: NOW + 60 });
     const row = await env.POOL_DB.prepare("SELECT updated_at, lease_expires_at FROM pool_tasks WHERE task_key = ?").bind(TASK_KEY).first();
     expect(row).toMatchObject({ updated_at: NOW, lease_expires_at: NOW + 60 });
@@ -252,13 +326,13 @@ describe("authenticated D1 attempt lease adapter", () => {
 
   it("ignores a caller-supplied past timestamp and uses the trusted clock", async () => {
     await seedAttempt();
-    const result = await acquireAttemptLease(env.POOL_DB, { ...request, now: 1 }, authenticate, trustedClock);
+    const result = await acquireAttemptLease(env.POOL_DB, { ...request, now: 1 }, authenticate, trustedClock, authority);
     expect(result).toMatchObject({ decision: "LEASE_ACQUIRED", leaseExpiresAt: NOW + 60 });
   });
 
   it("fails closed when the trusted clock returns an invalid value", async () => {
     await seedAttempt();
-    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, () => Number.NaN);
+    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, () => Number.NaN, authority);
     expect(result).toMatchObject({ decision: "DENY", reason: "TRUSTED_CLOCK_INVALID", dispatch: false });
     const row = await env.POOL_DB.prepare("SELECT state, lease_generation FROM pool_tasks WHERE task_key = ?").bind(TASK_KEY).first();
     expect(row).toMatchObject({ state: "pending", lease_generation: 0 });
@@ -266,7 +340,7 @@ describe("authenticated D1 attempt lease adapter", () => {
 
   it("fails closed when the trusted clock moves behind persisted task time", async () => {
     await seedAttempt();
-    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, () => NOW - 1);
+    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, () => NOW - 1, authority);
     expect(result).toMatchObject({ decision: "DENY", reason: "TRUSTED_CLOCK_ROLLBACK", dispatch: false });
     const row = await env.POOL_DB.prepare("SELECT state, lease_generation FROM pool_tasks WHERE task_key = ?").bind(TASK_KEY).first();
     expect(row).toMatchObject({ state: "pending", lease_generation: 0 });
@@ -274,13 +348,13 @@ describe("authenticated D1 attempt lease adapter", () => {
 
   it("fails closed when the trusted clock throws", async () => {
     await seedAttempt();
-    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, () => { throw new Error("clock unavailable"); });
+    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, () => { throw new Error("clock unavailable"); }, authority);
     expect(result).toMatchObject({ decision: "DENY", reason: "TRUSTED_CLOCK_UNAVAILABLE", dispatch: false });
   });
 
   it("acquires the prepared attempt only after trusted principal binding and primary readback", async () => {
     await seedAttempt();
-    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, trustedClock);
+    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, trustedClock, authority);
     expect(result).toMatchObject({
       decision: "LEASE_ACQUIRED",
       taskKey: TASK_KEY,
@@ -300,8 +374,10 @@ describe("authenticated D1 attempt lease adapter", () => {
       authenticated: true,
       subject: "worker-alpha",
       executorId: "executor-other",
-      capabilityProfile: "jarvis-code-sandbox-v1"
-    }), trustedClock);
+      capabilityProfile: "jarvis-code-sandbox-v1",
+      backendId: "backend-microvm-01",
+      hostId: "host-approved-01"
+    }), trustedClock, authority);
     expect(result).toMatchObject({ decision: "DENY", reason: "EXECUTOR_PRINCIPAL_BINDING_INVALID", dispatch: false });
     const task = await env.POOL_DB.prepare(
       "SELECT state, lease_generation FROM pool_tasks WHERE task_key = ?"
@@ -320,7 +396,7 @@ describe("authenticated D1 attempt lease adapter", () => {
     const result = await acquireAttemptLease(env.POOL_DB, {
       ...request,
       executorId: "executor-other"
-    }, authenticate, trustedClock);
+    }, authenticate, trustedClock, authority);
     expect(result).toMatchObject({ decision: "DENY", reason: "TASK_EXECUTOR_OR_ATTEMPT_MISMATCH", dispatch: false });
     const task = await env.POOL_DB.prepare(
       "SELECT state, lease_generation FROM pool_tasks WHERE task_key = ?"
@@ -353,7 +429,7 @@ describe("authenticated D1 attempt lease adapter", () => {
         };
       }
     };
-    const result = await acquireAttemptLease(faultDb, request, authenticate, trustedClock);
+    const result = await acquireAttemptLease(faultDb, request, authenticate, trustedClock, authority);
     expect(lostAcknowledgement).toBe(true);
     expect(result).toMatchObject({
       decision: "LEASE_ALREADY_COMMITTED",
@@ -393,7 +469,7 @@ describe("authenticated D1 attempt lease adapter", () => {
         };
       }
     };
-    const result = await acquireAttemptLease(faultDb, request, authenticate, trustedClock);
+    const result = await acquireAttemptLease(faultDb, request, authenticate, trustedClock, authority);
     expect(rejectedWrite).toBe(true);
     expect(result).toMatchObject({
       decision: "DENY",
@@ -413,12 +489,14 @@ describe("authenticated D1 attempt lease adapter", () => {
       authenticated: true,
       subject: context.syntheticSubject,
       executorId: expected.executorId,
-      capabilityProfile: expected.capabilityProfile
+      capabilityProfile: expected.capabilityProfile,
+      backendId: "backend-microvm-01",
+      hostId: "host-approved-01"
     });
     const [alpha, beta] = await Promise.all([
       acquireAttemptLease(env.POOL_DB, {
         ...request, authContext: { syntheticSubject: "worker-alpha" }
-      }, authenticateBySubject, trustedClock),
+      }, authenticateBySubject, trustedClock, authority),
       acquireAttemptLease(env.POOL_DB, {
         ...request, authContext: { syntheticSubject: "worker-beta" }
       }, authenticateBySubject, trustedClock)
