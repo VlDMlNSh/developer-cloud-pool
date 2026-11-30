@@ -11,7 +11,7 @@ function validInspect() {
       Tmpfs: { "/tmp": "rw,noexec,nosuid,nodev,size=16m,uid=65532,gid=65532" },
       Binds: [], Devices: []
     },
-    Config: { User: "65532:65532", WorkingDir: "/tmp", Env: ["HOME=/tmp", "NODE_VERSION=22.23.5"] },
+    Config: { Image: SANDBOX_IMAGE, User: "65532:65532", WorkingDir: "/tmp", Env: ["HOME=/tmp", "NODE_VERSION=22.23.5"] },
     Mounts: [{ Type: "tmpfs", Destination: "/tmp" }]
   };
 }
@@ -56,4 +56,13 @@ test("container inspect rejects credentials and missing resource controls", () =
   assert.throws(() => verifyContainerConfig(noPids));
   const capabilities = validInspect(); capabilities.HostConfig.CapDrop = [];
   assert.throws(() => verifyContainerConfig(capabilities));
+});
+
+test("container inspect rejects image substitution and host namespaces", () => {
+  const image = validInspect(); image.Config.Image = "node:latest";
+  assert.throws(() => verifyContainerConfig(image));
+  const pid = validInspect(); pid.HostConfig.PidMode = "host";
+  assert.throws(() => verifyContainerConfig(pid));
+  const ipc = validInspect(); ipc.HostConfig.IpcMode = "host";
+  assert.throws(() => verifyContainerConfig(ipc));
 });
