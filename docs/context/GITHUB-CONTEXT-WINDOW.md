@@ -2,15 +2,27 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 143 synthetic executor harness v1.
+Last refreshed: 2026-11-30 — Pass 148 descriptor-bound artifact verification.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `565404f84b6b86afb4dc2d8fa939341f42df6eca` (verified by current PR base and exact merge-result CI)
-Current continuation branch: `feat/pass124-readonly-owner-next-controller-2026-11-28`; PR #188 OPEN/DRAFT/UNMERGED.
+Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (live `refs/heads/Основной` read-back)
+Current implementation candidate: `feat/pass148-artifact-descriptor-verification-2026-11-30` @ `017048bde802ada76f1d589c8abac98a7eceb0ea`; PR #195 OPEN/DRAFT/UNMERGED, stacked on PR #189 / PR #188. Current documentation branch: `docs/pass148-descriptor-bound-artifact-verification-2026-11-30` @ `061da3a51d264f51eae1853a2c35ba23d6ec03f8`; PR #198 OPEN/DRAFT/UNMERGED.
 Pass 136 target at start: PR head `9521094a65cf6bb4fafa5b9b6348110338cf6cba`; exact merge-result `73d4269384cd1cd4c1945dd7f4bd296753a308fe`; D1 140/140 and Pool Contract 42/42 passed on that same merge-result.
 Pass 136 documentation artifacts: `docs/architecture/PLATFORM-INTELLIGENCE-AND-ENGINEERING-OPTIMIZATION-2026-11-28.md`, `docs/reports/2026-11-28-pass136-engineering-optimization-loop.md`, `docs/checkpoints/2026-11-28-pass136-engineering-optimization-loop.md`.
 Maturity: Stage 2 — VERIFIED local integration proof; Stage 3 governance gate BLOCKED. Current estimate to Contour A ACCEPTED: 52–95 additional focused engineering hours. Historical actual hours NOT MEASURED / NOT RECOVERABLE; do not infer from message count or CI duration.
 This document is maintained on the current continuation branch and is NOT merged into the default branch. Do not treat its content as deployed production state. Historical sections below are append-only snapshots; the latest dated Pass section supersedes older operational snapshots.
+
+### Current-state override — Pass 148 (2026-11-30)
+
+- Default branch live HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Current implementation head: `017048bde802ada76f1d589c8abac98a7eceb0ea`; PR #195 OPEN/DRAFT/UNMERGED; current branch base is Pass 146 branch `ac1f9fe93cbcf9332760da9d5832b6fd0ea55eca`.
+- Current validation PR #196 OPEN/DRAFT/UNMERGED; exact validated merge-result `03a5f2680b613526a966e9f638e31612317a3c19`; validation-only, do not merge. Duplicate validation PR #197 CLOSED/UNMERGED.
+- PR #188 remains OPEN/DRAFT/UNMERGED; its head has advanced to `7be5d093521fe24105621fa696392b868e690af1`. PR #189 remains OPEN/DRAFT/UNMERGED and its base branch has advanced since the PR's recorded base SHA; refresh stacked PR merge bases before any integration decision.
+- Current documentation branch is `docs/pass148-descriptor-bound-artifact-verification-2026-11-30`; PR #198 OPEN/DRAFT/UNMERGED.
+- Pass 148 exact merge-result CI: Pool Contract run `46483614612` and D1 proof run `46483614639`, both SUCCESS on `03a5f268...`; contract validator PASS, 42/42 contract tests, 8/8 synthetic harness tests.
+- Independent security review NOT RUN; PR #195 formal reviews 0; no merge authorization. Current exact `POOL_DISPATCH_ENABLED` value NOT VERIFIED; CI only confirms it is not literal true.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+
 
 ---
 
@@ -3219,3 +3231,25 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Synthetic harness remains non-secure and must not execute untrusted model-generated code. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: `docs/reports/2026-11-30-pass147-artifact-descriptor-race-audit.md`; checkpoint: `docs/checkpoints/2026-11-30-pass147-artifact-descriptor-race-audit.md`.
 - Next: isolated implementation of descriptor-bound verification and deterministic tests.
+
+
+---
+
+## Pass 148 — 2026-11-30 descriptor-bound artifact verification
+
+- Implementation PR #195: OPEN / DRAFT / UNMERGED; branch `feat/pass148-artifact-descriptor-verification-2026-11-30`; current head `017048bde802ada76f1d589c8abac98a7eceb0ea`; stacked on Pass 146 PR #189 / Pass 124 PR #188. Do not merge pending independent security review and full stack governance.
+- Validation-only PR #196: OPEN / DRAFT / UNMERGED; targets default `Основной` @ `34e8c055d20874966382a9de1b0c4ed341a667d2`; exact merge-result `03a5f2680b613526a966e9f638e31612317a3c19`. Do not merge. Duplicate validation PR #197 was closed unmerged.
+- `scripts/synthetic-executor-harness.test.mjs`: artifact verification now opens final component with `O_RDONLY | O_NOFOLLOW`, fails closed if `O_NOFOLLOW` is unavailable, fstats same descriptor before/after read, checks regular file/dev/ino/mode/nlink/size/mtimeNs/ctimeNs, and hashes bytes read through that same descriptor. Existing hardlink rejection remains.
+- Regression coverage simulates a final-component symlink missed by the path precheck and proves open-with-no-follow rejects it; descriptor-read spy proves content read via fd. Initial test run exposed a test-spy lifecycle bug (read spy restored too early); corrected in commit `017048b...` and revalidated.
+- Reuse First: Node.js built-in `fs.openSync`, `fs.constants.O_NOFOLLOW`, `fs.fstatSync`, descriptor-based `fs.readFileSync` and existing `crypto`; no dependency added.
+- Exact-head Pool Contract Validation run `46483614612`, job `142077203341`: SUCCESS on exact merge-result `03a5f268...`; `POOL_CONTRACT_VALIDATION=PASS`; 42/42 contract tests and 8/8 synthetic harness tests, zero failures/skips. Descriptor/no-follow regression passed.
+- Exact-head Isolated D1 Ledger Proof run `46483614639`, job `142077202624`: SUCCESS; checked out same merge-result `03a5f268...`. This is local Workers-runtime migration/authority proof only, not hosted D1 qualification.
+- Earlier pre-correction Pool Contract run `46483529745` FAILED on head `06093c9...` because the test spy was restored before the positive descriptor-read assertion; superseded by corrected exact-head successful run above. Earlier D1 run `46483529829` succeeded on old head; superseded by corrected-head D1 run above.
+- Governance: ruleset #26550182 re-read active for `refs/heads/Основной`, requires PR, zero required approvals, thread resolution, no bypass actors. Project's independent security review remains mandatory and is NOT RUN; PR #195 formal reviews: 0; review threads: 0. Current exact `POOL_DISPATCH_ENABLED` variable value NOT VERIFIED (CI only confirms it is not literal true).
+- Scope limitations: final-component symlink/path replacement is narrowed; parent-directory ancestry is not pinned; concurrent in-place writer races are not eliminated solely by fstat snapshots; workspace immutability / writer shutdown or separately qualified OS primitive remains required. No sandbox qualification is claimed; synthetic harness must not execute untrusted model-generated code.
+- Local test execution: NOT RUN (no local checkout); GitHub-hosted exact merge-result CI: VERIFIED.
+- No secrets read, provider calls, dispatches, executor launches, hosted D1 writes, deployment, merge, production mutation or paid resources.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
+- Next: independently review the implementation and qualify immutable workspace lifecycle / OS-enforced sandbox and network isolation without executing untrusted code.
+- Report: `docs/reports/2026-11-30-pass148-artifact-descriptor-verification.md`; checkpoint: `docs/checkpoints/2026-11-30-pass148-artifact-descriptor-verification.md`.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
