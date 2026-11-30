@@ -4,7 +4,7 @@ Date: 2026-11-30
 Status: VERIFIED — design and CI refresh; executor NOT IMPLEMENTED / NOT QUALIFIED.
 
 ## Target and CI
-- PR #188 head at start: `cd1167d8402a2259cc4ec6b4aeb37785cd5865`.
+- PR #188 head at start: `cd1167d4d8402a2259cc4ec6b4aeb37785cd5865`.
 - Default branch `Основной`: `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
 - Exact merge-result: `a44d14e` (merge of PR head into default).
 - Pool Contract run 46467957028 / job 142021761816: SUCCESS; CLI 5/5 and contract 42/42; worker dispatch invariant, YAML/security checks passed.
