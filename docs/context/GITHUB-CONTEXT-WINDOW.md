@@ -3188,3 +3188,20 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: verify exact-head CI on PR #190; then test artifact path race resistance and evaluate enforceable free sandbox boundaries. Keep all activation gates fail-closed.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 146 exact merge-result CI closure — 2026-11-30
+
+- Implementation PR #189 remains OPEN / DRAFT / UNMERGED; code/test head: `2be8add49fd36f3ab4fdf149b8745e0bc5946adf`.
+- Validation-only PR #190 remains OPEN / DRAFT / UNMERGED and MUST NOT be merged. It targets default branch `Основной` @ `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Exact PR #190 merge-result: `8d51fac599cd373af32ee0ab4a4e78a3386662af`; runner logs for both validation jobs explicitly show checkout of this SHA.
+- D1 Ledger Proof run [46476313819](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46476313819), job `142051314805`: SUCCESS.
+- Pool Contract Validation run [46476314126](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46476314126), job `142051316618`: SUCCESS; `POOL_CONTRACT_VALIDATION=PASS`; 42/42 Node tests; synthetic executor harness 7/7; zero failures/skips. Hardlink regression is subtest 3 and passed.
+- D1 run also SUCCESS on the same merge-result; this is local Workers-runtime migration/authority proof only, not hosted D1 qualification.
+- PR #189 and #190 formal reviews: 0; independent security review NOT RUN. CI does not qualify the synthetic harness as a secure executor.
+- Reuse First: no dependency added; Node.js built-in `fs.lstatSync().nlink` and existing crypto/test APIs reused.
+- Local execution NOT RUN. No secret reads, provider calls, dispatch, executor launch, hosted D1 writes, deployment, merge, production mutation or paid resources.
+- Residual risks: artifact path TOCTOU, hostile concurrent filesystem mutation, namespace/container isolation, process escape, network egress denial, resource limits, secret isolation and cross-tenant isolation remain NOT VERIFIED.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
+- Next bounded pass: inspect artifact descriptor/TOCTOU resistance and identify a free, enforceable sandbox boundary; do not run untrusted code.
+- Updated checkpoint: `docs/checkpoints/2026-11-30-pass146-artifact-hardlink-guard.md`; report: `docs/reports/2026-11-30-pass146-artifact-hardlink-guard.md`.
