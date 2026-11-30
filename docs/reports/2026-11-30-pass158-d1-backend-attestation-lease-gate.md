@@ -57,7 +57,7 @@ Updated the D1 proof workflow on the PR #188 feature branch to include that bran
 - Authority adapters remain injected seams. Production controller-owned composition that fetches from a trusted registry and closes the verifier over the approved keyring is NOT VERIFIED.
 - Production keyring remains empty; default verifier denies all backend attestations until an owner-approved out-of-band key ceremony and reviewed keyring update.
 - Zizmor High `dangerous-triggers` from the controller workflow remains a separate activation blocker.
-- PR #215 remains OPEN / DRAFT / UNMERGED. The PR API currently reports mergeability as unknown during recalculation; no merge was attempted.
+- PR #215 remains OPEN / DRAFT / UNMERGED. Latest PR API read-back: PR #215 remains OPEN / DRAFT / UNMERGED and reports mergeable_state=dirty. Compare API reports head 12 commits ahead and 0 behind the stacked base; mergeability conflict/status is not reconciled in this pass. No merge was attempted.
 
 ## Safety and metrics
 
