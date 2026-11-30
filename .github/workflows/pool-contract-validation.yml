@@ -5,6 +5,7 @@ on:
     branches:
       - "Основной"
       - "feat/pass111-d1-attested-receipt-2026-11-27"
+      - "feat/pass124-readonly-owner-next-controller-2026-11-28"
     paths:
       - ".github/workflows/**"
       - "scripts/**"
