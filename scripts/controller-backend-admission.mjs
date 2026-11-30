@@ -23,6 +23,9 @@ export async function evaluateControllerBackendAdmission({
 } = {}) {
   const taskId = request && typeof request.taskId === "string" ? request.taskId : null;
 
+  const requestCheck = evaluateExecutorBackendAdmission(request, null, 1, () => false);
+  if (requestCheck.reason === "REQUEST_INVALID") return deny("REQUEST_INVALID", taskId);
+
   if (typeof fetchBackendAttestation !== "function" ||
       typeof readTrustedTime !== "function") {
     return deny("CONTROLLER_TRUSTED_SOURCE_UNAVAILABLE", taskId);
