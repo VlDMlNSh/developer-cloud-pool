@@ -40,6 +40,7 @@ export function verifyArtifact(root, relativePath, expectedSha256, maxBytes = MA
   const file = resolveArtifactPath(root, relativePath);
   const stat = fs.lstatSync(file);
   if (!stat.isFile() || stat.isSymbolicLink()) throw new Error("ARTIFACT_NOT_REGULAR_FILE");
+  if (stat.nlink !== 1) throw new Error("ARTIFACT_HARDLINK_FORBIDDEN");
   if (stat.size > maxBytes) throw new Error("ARTIFACT_TOO_LARGE");
   const digest = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
   if (digest !== expectedSha256) throw new Error("ARTIFACT_DIGEST_MISMATCH");
@@ -194,11 +195,22 @@ test("artifact verifier accepts exact digest and rejects traversal", () => {
 
 test("artifact verifier rejects symlinks and oversized files", (t) => {
   const root = createTaskWorkspace();
+  let outsideRoot;
   try {
     fs.writeFileSync(path.join(root, "large.bin"), Buffer.alloc(MAX_ARTIFACT_BYTES + 1));
     assert.throws(() => verifyArtifact(root, "large.bin", "0".repeat(64)), /ARTIFACT_TOO_LARGE/);
-    const outside = path.join(root, "outside.txt");
+    outsideRoot = createTaskWorkspace();
+    const outside = path.join(outsideRoot, "outside.txt");
     fs.writeFileSync(outside, "outside");
+    const hardlink = path.join(root, "hardlink.txt");
+    try {
+      fs.linkSync(outside, hardlink);
+      const hardlinkDigest = crypto.createHash("sha256").update(fs.readFileSync(outside)).digest("hex");
+      assert.throws(() => verifyArtifact(root, "hardlink.txt", hardlinkDigest), /ARTIFACT_HARDLINK_FORBIDDEN/);
+    } catch (error) {
+      if (error.code !== "EPERM" && error.code !== "ENOSYS" && error.code !== "EOPNOTSUPP") throw error;
+      t.skip("hardlink creation unavailable on this runner");
+    }
     const link = path.join(root, "link.txt");
     try {
       fs.symlinkSync(outside, link);
@@ -209,6 +221,7 @@ test("artifact verifier rejects symlinks and oversized files", (t) => {
     }
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
+    if (typeof outsideRoot !== "undefined") fs.rmSync(outsideRoot, { recursive: true, force: true });
   }
 });
 
