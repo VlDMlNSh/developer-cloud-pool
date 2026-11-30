@@ -1,18 +1,17 @@
-# Pass 152 checkpoint — executor backend admission policy (2026-11-30)
+# Pass 152 checkpoint — backend admission and verifier interface (2026-11-30)
 
-- PR #188 branch feat/pass124-readonly-owner-next-controller-2026-11-28; latest source/test head before documentation commits: 18854dd95406150a4cb39b778d55852b23a3a6e0.
-- Policy blob 5ff0e57b83dffbe375cc966a114567aa4822ddf7; test blob 2c9eb3caf874f115308a15c071e13e86b21b0c74.
-- Added pure fail-closed backend admission: fixed task profile/SHA/backend identity; signed-qualified assertion; approved isolation class (microVM/dedicated host); fresh time-bounded attestation; pinned runtime digest; mandatory kernel/network/process/filesystem/resource/secret/audit capabilities and evidence digests.
-- Policy output never authorizes execution: dispatch=false, executionAuthorized=false. Function is not the signer/verifier/registry; cryptographic verification and trusted callsite remain NOT IMPLEMENTED / NOT VERIFIED.
-- Hardened own-property semantics: reject inherited request/record fields, inherited capability/evidence values and arrays/non-plain objects.
-- Local Node 22.16 replay: 10/10 test cases PASS. git hash-object for both policy and test files matches the GitHub blob SHAs above.
-- Old Pool Contract run 46479093302 SUCCESS on older merge-result 048c9f6; its log ran the test file, but default branch already contained the same test via an accidental direct commit. D1 run 46479093284 SUCCESS (9/9 files, 140/140) on the same older merge result. Neither run is exact-head CI for final source/test head 18854dd.
-- Exact-head CI for final source/test head: NOT VERIFIED; no check run/workflow run returned.
-- Governance: PR #188 OPEN/DRAFT/UNMERGED, 0 formal reviews, mergeable=false. PR base still 565404... while current default branch HEAD is b239d336...; do not merge/rebase automatically.
-- Accidental default-branch test addition is being corrected by PR #191 (OPEN/DRAFT/UNMERGED); its validation run 46479292910 succeeded, but correction remains unmerged.
-- SentinelX inventory from Pass 151 remains 0 connected hosts; host capabilities/allowlist NOT VERIFIED. Default-branch owner controller NOT_FOUND; activation NOT RUN.
-- No dependencies, secrets, provider/model calls, dispatches, real executor launches, hosted D1 writes, deployment, merge, paid resources or production mutation. Active time NOT MEASURED.
+- PR #188 branch feat/pass124-readonly-owner-next-controller-2026-11-28; final checked branch head 6a3d0fd75939f6884d7c1f1b14e30abbeaba1663.
+- Policy blob 41d854c4023d68e423d57deb96a1a41e76efc785; test blob 7021069b0f4d147f0f620f761768a3b74b68ec92.
+- Fail-closed policy validates fixed CODE task profile, identity/ref/digests, time bounds, microVM/dedicated-host isolation, capabilities and evidence. Plain-record/own-property checks reject prototype inheritance and arrays.
+- Verifier interface requires keyId + signature and injected verifyAttestation callback; absent verifier, false result and throw fail closed. The evaluator does not implement actual cryptographic verification or key registry; tests use a fake verifier callback. Trusted verifier and controller callsite NOT VERIFIED.
+- Exact PR merge-result: 068c5bd34f483db606eec95310ff3934c941c5ed (PR head 6a3d0fd... + default 34e8c055...).
+- Pool Contract run 46480907125 / job 142067679984 SUCCESS; backend admission tests 10/10; POOL_CONTRACT_VALIDATION=PASS; Docker boundary and smoke PASS. Zizmor High dangerous-triggers / Low adhoc-packages still visible and unresolved.
+- D1 run 46480907136 / job 142067628521 SUCCESS; 9/9 files and 140/140 Workers-runtime tests.
+- PR #191 corrective removal of accidental default-branch test addition merged by commit 34e8c055... using normal PR flow.
+- PR #188 OPEN/DRAFT/UNMERGED, mergeable=true, 0 formal reviews; independent security review NOT RUN. PR API base field still 565404... while exact runner merge parent is 34e8c055....
+- SentinelX connected hosts 0; host capabilities/allowlist NOT VERIFIED. Default-branch owner controller absent; live activation NOT RUN.
+- No secrets, provider/model calls, dispatch, executor launches, hosted D1 writes, deployments, paid resources or production mutations.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: resolve PR #191 normally; synchronize PR #188 with actual default HEAD; obtain final exact-head CI; implement and independently verify cryptographic attestor/callsite before any execution path.
+- Next: implement and independently test root-trusted signature verification/key rotation and trusted controller registry callsite; keep dispatch disabled.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
