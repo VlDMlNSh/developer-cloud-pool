@@ -32,10 +32,12 @@ No new OSS runtime added. Reused Node.js built-in filesystem and crypto APIs alr
 
 - Source diff committed: `2be8add49fd36f3ab4fdf149b8745e0bc5946adf`.
 - Local test execution: NOT RUN (no repository checkout/runtime test execution performed in this pass).
-- Exact-head CI for validation PR #190: NOT VERIFIED; commit workflow-run lookup returned an empty result at the time of this report.
-- PR #189 formal reviews: 0.
-- PR #190 validation-only; never merge it.
-- The hardlink test is pending CI confirmation. No success claim is made.
+- Exact validation merge-result: `8d51fac599cd373af32ee0ab4a4e78a3386662af` (PR #190 merge of implementation head `2be8add49fd36f3ab4fdf149b8745e0bc5946adf` into default `565404f84b6b86afb4dc2d8fa939341f42df6eca`).
+- D1 Ledger Proof run [46476313819](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46476313819), job `142051314805`: SUCCESS; runner log explicitly checked out exact merge-result `8d51fac...`.
+- Pool Contract Validation run [46476314126](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46476314126), job `142051316618`: SUCCESS; runner log checked out exact merge-result; `POOL_CONTRACT_VALIDATION=PASS`; 42/42 Node tests, synthetic executor harness 7/7, zero failures/skips.
+- Hardlink regression test passed as subtest 3 on the exact merge-result.
+- Formal reviews: PR #189 = 0; PR #190 = 0. Exact CI does not replace independent review/governance.
+- PR #190 is validation-only; never merge it.
 
 ## Safety and governance
 
@@ -50,7 +52,5 @@ No new OSS runtime added. Reused Node.js built-in filesystem and crypto APIs alr
 
 ## Next
 
-1. Read exact-head jobs for PR #190 and confirm the hardlink test passes on the merge-result.
-2. If CI fails, correct the fixture/test and rerun exact-head CI.
-3. Continue with artifact-export race resistance and sandbox boundary qualification; do not claim the synthetic harness is a secure executor.
-4. Keep all activation and dispatch gates fail-closed.
+1. Continue with artifact-export race resistance and sandbox boundary qualification; do not claim the synthetic harness is a secure executor.
+2. Keep all activation and dispatch gates fail-closed.
