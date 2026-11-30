@@ -48,15 +48,16 @@ Updated the D1 proof workflow on the PR #188 feature branch to include that bran
 
 ## Verification ledger
 
-- PR #215 head before documentation update: `7110336998bc919dd783119b3de8f0d460b39f50`.
-- D1 workflow run `46501923612` was observed IN_PROGRESS on that exact code head. Final conclusion not yet available at report creation.
-- No local test runner was available through the GitHub-only execution surface; local tests are NOT RUN in this pass.
-- The test suite is not yet VERIFIED until the exact-head D1 Actions run completes SUCCESS.
-- Pool Contract Validation is not required by the current changed-file path filter for these two D1 source/test files; no claim is made for it.
-- Formal independent review: NOT RUN / absent.
-- The authority adapters remain injected seams. A production controller-owned composition that fetches records from a trusted registry and closes the verifier over the approved keyring is NOT VERIFIED.
-- Production keyring remains empty; therefore the current default verifier denies all backend attestations until an owner-approved out-of-band key ceremony and reviewed keyring update.
+- Final code/test PR #215 head: `3f54122f59815e3c33718724e6e1efe3bd03e49d`. Later commits on the PR branch changed documentation only.
+- Exact-head D1 workflow run [46502387121](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46502387121), job `142143549528`: SUCCESS on that PR head; GitHub merge-result SHA `50d4a4b60cd7d09b0ab12fb9746dd35210f20f64`.
+- Job logs confirm Node 24.9.0, `npm ci` SUCCESS, `npm run check` SUCCESS, Vitest 9/9 files and 144/144 tests passed; `test/lease-fencing.test.ts` 24/24.
+- Local tests were NOT RUN in this pass; hosted exact-head D1 CI is VERIFIED.
+- Pool Contract Validation was not triggered for the D1-only file changes under its current path filter. PR #188 base branch's own D1 and Pool Contract runs `46501845026` and `46501844861` both completed SUCCESS on base head `d1ef4d88f2075a58035cb6dd908d04666745801e`.
+- Formal independent review: NOT RUN / absent (PR #215 has 0 submitted reviews and 0 review threads; PR #188 also has 0).
+- Authority adapters remain injected seams. Production controller-owned composition that fetches from a trusted registry and closes the verifier over the approved keyring is NOT VERIFIED.
+- Production keyring remains empty; default verifier denies all backend attestations until an owner-approved out-of-band key ceremony and reviewed keyring update.
 - Zizmor High `dangerous-triggers` from the controller workflow remains a separate activation blocker.
+- PR #215 remains OPEN / DRAFT / UNMERGED. The PR API currently reports mergeability as unknown during recalculation; no merge was attempted.
 
 ## Safety and metrics
 
