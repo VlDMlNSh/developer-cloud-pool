@@ -16,13 +16,13 @@ Date: 2026-11-30
 
 ## Security boundary / limitations
 
-Adapters are injected contracts and must be instantiated only by trusted controller-owned code. This pass does not implement a production adapter, trusted clock, attestation source, persistence layer, or supervisor callsite. The production keyring remains empty; real attestations therefore fail closed. This module is not an executor and does not authorize execution.
+Adapters are injected contracts and must be instantiated only by trusted controller-owned code. The Pool Contract Validation pull_request base filter was extended on PR #188's branch to include that controller feature branch; PR #208 also carries the test invocation, so the stacked PR receives its own CI run. This pass does not implement a production adapter, trusted clock, attestation source, persistence layer, or supervisor callsite. The production keyring remains empty; real attestations therefore fail closed. This module is not an executor and does not authorize execution.
 
 ## Validation
 
 - GitHub source read-back confirms module, tests and workflow test invocation are present.
 - Local tests: NOT RUN (no local repository runtime attached).
-- Exact-head GitHub CI: NOT VERIFIED pending PR run.
+- Exact-head Pool Contract Validation: SUCCESS — run `46497708182`, job `142126969194`, exact head `14c966eba315b05ec3603d7006b3bc2782cdf2cd`. The new controller composition suite passed 6/6 tests; workflow syntax, pool validator, advisory zizmor scan, and Docker boundary smoke also passed.
 - Jarvis review: NOT RUN; deferred until Jarvis is started.
 - Gemini roles: NOT RUN. Claude Code: NOT RUN.
 
@@ -34,9 +34,9 @@ Adapters are injected contracts and must be instantiated only by trusted control
 
 ## Status
 
-- Code changes: SUCCEEDED.
+- Code changes: SUCCEEDED; exact-head CI: VERIFIED.
 - GitHub source read-back / CI wiring: VERIFIED.
-- Exact-head CI: NOT VERIFIED pending run.
+- Exact-head CI: VERIFIED — `46497708182` SUCCESS.
 - Trusted controller adapters: NOT VERIFIED.
 - CODE executor: NOT QUALIFIED.
 - Contour A: BLOCKED / NOT ACCEPTED.
