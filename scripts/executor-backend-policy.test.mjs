@@ -92,3 +92,39 @@ test("malformed task requests and missing trusted time fail closed", () => {
   assert.equal(evaluateExecutorBackendAdmission({ ...request, profileId: "arbitrary" }, qualifiedRecord(), NOW).reason, "REQUEST_INVALID");
   assert.equal(evaluateExecutorBackendAdmission(request, qualifiedRecord(), null).reason, "TRUSTED_TIME_UNAVAILABLE");
 });
+
+
+test("inherited request and attestation fields are not accepted as trusted own fields", () => {
+  const inheritedRequest = Object.create(request);
+  assert.equal(evaluateExecutorBackendAdmission(inheritedRequest, qualifiedRecord(), NOW).reason,
+    "REQUEST_INVALID");
+
+  const inheritedRecord = Object.create(qualifiedRecord());
+  assert.equal(evaluateExecutorBackendAdmission(request, inheritedRecord, NOW).reason,
+    "BACKEND_ATTESTATION_MISSING");
+});
+
+test("inherited capability and evidence fields cannot satisfy qualification", () => {
+  const inheritedCapabilities = Object.create(
+    Object.fromEntries(REQUIRED_CAPABILITIES.map((key) => [key, true]))
+  );
+  const capabilityRecord = qualifiedRecord();
+  capabilityRecord.capabilities = inheritedCapabilities;
+  assert.equal(evaluateExecutorBackendAdmission(request, capabilityRecord, NOW).reason,
+    "BACKEND_CAPABILITIES_INCOMPLETE");
+
+  const inheritedEvidence = Object.create(
+    Object.fromEntries(REQUIRED_EVIDENCE.map((key) => [key, DIGEST]))
+  );
+  const evidenceRecord = qualifiedRecord();
+  evidenceRecord.evidence = inheritedEvidence;
+  assert.equal(evaluateExecutorBackendAdmission(request, evidenceRecord, NOW).reason,
+    "BACKEND_EVIDENCE_INCOMPLETE");
+});
+
+test("arrays and non-plain request or attestation containers fail closed", () => {
+  assert.equal(evaluateExecutorBackendAdmission([], qualifiedRecord(), NOW).reason,
+    "REQUEST_INVALID");
+  assert.equal(evaluateExecutorBackendAdmission(request, [], NOW).reason,
+    "BACKEND_ATTESTATION_MISSING");
+});
