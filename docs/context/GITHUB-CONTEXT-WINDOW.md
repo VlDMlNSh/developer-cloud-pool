@@ -3432,3 +3432,22 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Status: source audit VERIFIED; F-155-01 HIGH/BLOCKED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: implement fail-closed D1 lease attestation gate with adversarial local D1 tests, no production key and no dispatch.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 155 — Docker sandbox evidence reconciliation (2026-11-30)
+
+- PR #188 branch `feat/pass124-readonly-owner-next-controller-2026-11-28`; inspected PR/head `742dde9b386c770524bb666465a56a5f2cf8332f`; default `Основной` HEAD `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Exact-head Pool Contract run #46500587508 / job #142137236087 SUCCESS. Logs: `POOL_CONTRACT_VALIDATION=PASS`; core contracts 42/42; Ed25519 verifier 7/7; Docker policy tests 10/10; `CONTAINER_BOUNDARY_PROBE=PASS`; `DOCKER_SANDBOX_SMOKE=PASS`.
+- Exact-head D1 Ledger run #46500588072 / job #142137202440 SUCCESS; 9/9 files, 140/140 tests. This is local Workers-runtime proof, not hosted production D1.
+- Docker smoke used immutable Node 22.23.5 Bookworm slim digest `sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb`; Docker reported built-in seccomp, AppArmor, cgroupns; container config verified, exit 0, UID 65532, loopback only, no default route, external TCP denied, read-only rootfs, tmpfs /tmp, 256 MiB memory, 64 PIDs, <=1 CPU.
+- Host runner probe on same job: user/mount+PID/network namespaces unavailable (`uid_map: Operation not permitted`); Bubblewrap absent; cgroup v2 cpu/memory/pids present; host process seccomp mode 0 / filters 0. Docker daemon seccomp result is distinct and must not be used to claim host process seccomp.
+- Probe egress field itself remains NOT_RUN; separate Docker smoke egress test did run and denied external TCP. No untrusted code.
+- Zizmor 1.33.1 advisory findings persist: High `dangerous-triggers`, Low `adhoc-packages`, 7 total / 5 suppressed per prior report. Advisory non-blocking mode is not security clearance.
+- PR #188 OPEN/DRAFT/UNMERGED, 0 formal reviews, 0 inline threads. Active ruleset #26550182 has 0 required approvals and CODEOWNERS review false, review-thread resolution required. PR base metadata stale `565404f...`; default current `34e8c055...`.
+- Production trust root empty; verifier not bound to trusted controller/D1 admission callsite. SentinelX 0 online hosts; host 3 NOT VERIFIED. Live owner controller/Gemini dispatch/provider calls/executor launches/hosted D1 writes/deployments/merges/production mutations: 0.
+- Status: narrow Docker smoke VERIFIED; exact-head Pool Contract and D1 CI VERIFIED; Bubblewrap/unshare unavailable; hostile workload containment/real executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass155-docker-sandbox-evidence-reconciliation.md`; checkpoint: `docs/checkpoints/2026-11-30-pass155-docker-sandbox-evidence-reconciliation.md`.
+- Next: investigate and fix Zizmor High `dangerous-triggers` without enabling dispatch, secrets, merge or untrusted code; separately require owner-approved attestor public key ceremony.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
