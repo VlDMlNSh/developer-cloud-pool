@@ -155,7 +155,7 @@ test("invalid Unicode and nested values cannot be hashed as an attestation", () 
   const { record } = signedFixture();
   assert.throws(() => computeExecutorBackendAttestationDigest({
     ...record,
-    hostId: "\ud800"
+    qualificationStatus: "\ud800"
   }), /ATTESTATION_UNICODE_INVALID/);
   assert.throws(() => computeExecutorBackendAttestationDigest({
     ...record,
