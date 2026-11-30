@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 151 gVisor / KVM capability survey.
+Last refreshed: 2026-11-30 — Pass 152 gVisor executor trust-boundary assessment
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (live `refs/heads/Основной` read-back)
@@ -397,8 +397,7 @@ Source comparison used: Cloud Pool Context Window blob 0dcba5a910070fcdc59cf3f07
 ### 17.3 PR #15 workflow_run remediation
 - PR #15 remains OPEN/DRAFT/UNMERGED at head c57f2ab3f2b91bf6b3e413640f65ec518008b75e, base 64d2636d4500127e635c214ccfb722c6b3fcda80. Formal reviews: zero.
 - PR #15 removes workflow_run and associated event fields/handler. It retains scheduled reconciliation, issue-label wakeups and manual workflow_dispatch. This reduces the privileged trigger surface but does not repair direct Worker workflow_dispatch, owner approval provenance, Worker report write authority, or the single-use dispatch model.
-- PR #15 scheduled recovery still returns a stale claim to pool:ready when no matching run appears after 15 minutes. ADR #12 explicitly identifies this as incompatible with single-use approval; ambiguous dispatch must move to needs-review and require fresh owner approval. Do not integrate PR #15 as complete authorization remediation.
-- PR #15 latest-head Pool Contract Validation run 42038004176 completed SUCCESS; independent review NOT RUN. This is static contract CI only. No Supervisor/Worker runtime was run.
+- PR #15 scheduled recovery still returns a stale claim to pool:ready when no matching run appears after 15 minutes. ADR #12 explicitly identifies this as incompatible with single-use approval; ambiguous dispatch must move to needs-review and require fresh owner approval. Do not integrate PR #15 as complete authorization remediation.- PR #15 latest-head Pool Contract Validation run 42038004176 completed SUCCESS; independent review NOT RUN. This is static contract CI only. No Supervisor/Worker runtime was run.
 
 ### 17.4 PR #12 caller-boundary design status
 - PR #12 remains OPEN/DRAFT/UNMERGED at head 6c053bacff29ca8efb5fdb759edd44fcd416b749; formal reviews zero.
@@ -797,8 +796,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 - Retrieved complete GitHub Actions job log for scheduled Supervisor run `42250028848`, job `128002343563` using the GitHub workflow-job-logs API. This resolves the prior execution-mode uncertainty: environment metadata explicitly showed `POOL_DISPATCH_ENABLED: false`, and stdout printed `Pool Supervisor heartbeat only: dispatch is disabled pending default-branch governance and owner approval.` The job checked out exact default SHA `197ba98d0dc7d8437d759dd25bee8750d02e59ae`; supervisor step succeeded. No queue processing or Worker dispatch occurred in this run. This is direct evidence for this one run only, not a guarantee of the current variable value at all future times.
 - The log also showed the job token had Actions: write and Issues: write, reinforcing the need to reduce Supervisor permissions in the integrated design. No token value was inspected or retained.
-- Created implementation branch `fix/integrated-pool-authorization-2026-11-06` directly from immutable default SHA `197ba98d0dc7d8437d759dd25bee8750d02e59ae`. Branch creation succeeded.
-- Carried the negative-first production contract test and its read-only CI workflow from the design branch onto the implementation branch as test-first artifacts. Test commit: `986a6314a4b4ba4ace492038f125972cfe629b13`; workflow commit: `4c4941ea6fdad254f0b3e09f5ab6e734b9e1d893`. Read-back confirmed test blob `6bf7cf9583766fb57972a0b82ec27cc2b6e90eeb` and workflow blob `b6d1877c9452906d7350b90f98f69e628bc915fd`. No production workflow/script was modified; CI has not run on this branch because no PR was opened.
+- Created implementation branch `fix/integrated-pool-authorization-2026-11-06` directly from immutable default SHA `197ba98d0dc7d8437d759dd25bee8750d02e59ae`. Branch creation succeeded.- Carried the negative-first production contract test and its read-only CI workflow from the design branch onto the implementation branch as test-first artifacts. Test commit: `986a6314a4b4ba4ace492038f125972cfe629b13`; workflow commit: `4c4941ea6fdad254f0b3e09f5ab6e734b9e1d893`. Read-back confirmed test blob `6bf7cf9583766fb57972a0b82ec27cc2b6e90eeb` and workflow blob `b6d1877c9452906d7350b90f98f69e628bc915fd`. No production workflow/script was modified; CI has not run on this branch because no PR was opened.
 - Durable single-use consume remains a hard design gate. The Git refs endpoint returned 404 for a repository-wide tag-ref listing; this is an endpoint/connector limitation and does not establish that tags are absent. Tag ruleset support and create-if-absent + anti-update/delete behavior are NOT VERIFIED. Need use the rulesets API and a disposable test namespace with a non-production credential path to prove semantics before implementation. If GitHub tag refs cannot supply an immutable single-use primitive under available permissions/rulesets, redesign; do not substitute comments or Actions concurrency.
 - No Worker/DSH dispatch, provider/model call, secret read, variable/ruleset mutation, deployment, paid resource or production change occurred.
 
@@ -1197,8 +1195,7 @@ The PRs are independent local/static proofs, not an integrated production author
 - Re-read Issue #38 and identified a required three-design comparison not explicitly completed in the initial integrated protocol ADR.
 - Updated [integrated claim/lease/outbox threat model](../architecture/2026-11-08-integrated-claim-lease-outbox-threat-model.md), blob SHA `31c951b76e18741410a1349281a578438d53f25a`, update commit `d09d04fe86de1e0d077693f6741e6bf210afe84a`.
 - Added comparison: A) serialized Supervisor + Issue labels (rejected as authoritative CAS); B) dedicated state repository + immutable reservation refs (candidate only, requires separate narrow writer identity and delete/recreate protections; do not grant Contents: write to current Supervisor); C) conditional-write D1 (preferred candidate, not production-selected/qualified).
-- Explicit fail-closed decision rule: if neither B nor C proves one-winner contention, immutable binding, replay resistance, recovery, audit and least privilege, record NO QUALIFIED CLAIM BACKEND and keep dispatch disabled; no labels or paid fallback.
-- Added comparative test matrix, remote D1 eligibility/qualification gates, ref reservation adversarial tests and Issue #38 traceability.
+- Explicit fail-closed decision rule: if neither B nor C proves one-winner contention, immutable binding, replay resistance, recovery, audit and least privilege, record NO QUALIFIED CLAIM BACKEND and keep dispatch disabled; no labels or paid fallback.- Added comparative test matrix, remote D1 eligibility/qualification gates, ref reservation adversarial tests and Issue #38 traceability.
 - Report: [durable claim alternatives review](../reports/2026-11-08-durable-claim-alternatives-review.md).
 - This remains documentation-only. Option B proof NOT RUN; remote D1 qualification NOT RUN; account Free/no-card entitlement NOT VERIFIED; independent review NOT RUN. Issue #38 remains OPEN. PR #27 exact-head CI and reviews require current verification.
 - Status: design comparison UPDATED; implementation NOT RUN; backend qualification NOT RUN; independent review NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Dispatch remains fail-closed.
@@ -1599,7 +1596,6 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Next: fix Issue #62 on the PR branch, add the regression test, rerun exact-head CI, then audit the stacked PR chain and authority boundaries.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
-
 ## 2026-11-11 — PR #61 latest-head recheck
 
 - PR #61 advanced from audited head `9b8e35566dfd1aa42df967d5ee65a1759fdcd7c7` to `27017a22b2ae8710803034759bc308d730a0ad39` during this pass.
@@ -1996,7 +1992,6 @@ PR #71 head remains `40a49acabd12aa178d3aa136244fb4f42231fbde`; compare to curre
 - Next: verify PR #67 exact-head D1 workflow and branch ancestry/stack policy; then choose a bounded implementation branch and implement migration 0011 + batch adapter + adversarial Workers-runtime tests, keeping dispatch false.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
-
 
 ## PR #67 ancestry reconciliation and implementation branch — 2026-11-15
 
@@ -2398,7 +2393,6 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: Workers-native strict WebCrypto envelope verifier and trusted Actions context cross-check, followed by migration 0018 and coordinated binder/approval/receipt/replay changes. Keep dispatch=false.
 - Canonical MediaHub map (Contour B deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
-
 ## CI evidence and PR gate — 2026-11-26
 
 - Draft PR #178: https://github.com/VlDMlNSh/developer-cloud-pool/pull/178
@@ -2797,7 +2791,6 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Both logs show exact merge-result `a1a6e41eb16bcd63d72f18bbb3cf7ee5911cc1bf`.
 - Two intermediate CI attempts failed due incorrect regex escaping in newly added assertions; diagnosed from logs and fixed. Final exact merge-result CI passed. No production code was weakened.
 - Local tests NOT RUN; hosted D1 NOT RUN; live controller NOT RUN.
-
 ### 23.6 Governance, blockers and metrics
 - Default-branch Contents read for `.github/workflows/next-event-controller.yml` remains NOT_FOUND. GitHub requires an issue_comment workflow to exist on default branch before it can trigger.
 - Live controller execution NOT RUN. Dispatch/execution remain false.
@@ -3197,7 +3190,6 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 ---
 
 ## Pass 145 — POSIX process-group teardown and network isolation feasibility (2026-11-30)
-
 - Starting PR #188 HEAD `efd40e46c5d43085da0878109eba1806c0213c7b`; default HEAD `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
 - Added POSIX process-group runner in `scripts/synthetic-executor-harness.test.mjs`: async `spawn`, detached session/group, SIGTERM then SIGKILL after 100 ms; group cleanup also occurs after direct-child close. Windows explicitly unsupported by this helper.
 - Fixed Pass 144 aggregate-manifest test defect: per-file size validation now uses per-file cap independently; manifest total budget is checked after validating files.
@@ -3300,4 +3292,23 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
 - Next: independently review the implementation and qualify immutable workspace lifecycle / OS-enforced sandbox and network isolation without executing untrusted code.
 - Report: `docs/reports/2026-11-30-pass148-artifact-descriptor-verification.md`; checkpoint: `docs/checkpoints/2026-11-30-pass148-artifact-descriptor-verification.md`.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## Pass 152 — gVisor executor trust-boundary assessment (2026-11-30)
+
+- Target default branch `Основной` HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (commit read-back confirms this is the current known target; repository metadata identifies `Основной` as default). The default-branch Context Window remains stale and does not contain the Pass 151/152 updates. This pass updates only the documentation continuation branch; it does not publish to default.
+- Pass 151 implementation PR #203 remains OPEN/DRAFT/UNMERGED at `d4eb07ea78496d7c6410b7022685af232c0d69cb`; base `Основной` @ `34e8c055...`. Exact-head Pool Contract Validation run `46489779415`, job `142098916019`: SUCCESS; workflow syntax/security checks, pool contract validator and read-only gVisor/KVM survey steps completed successfully. Combined status contexts were empty; do not treat empty contexts as CI failure or pass. Formal reviews 0.
+- Pass 151 docs PR #204 remains OPEN/DRAFT/UNMERGED at `3bd6dae35f7079871c2a44c1ca1bba473f7a071d`, stacked on Pass 150 docs branch; formal reviews 0.
+- Source review: Pass 148 descriptor-bound artifact verification opens the final file with `O_NOFOLLOW`, fstats before/after and hashes bytes read from the same descriptor. It narrows final-component symlink replacement but does not pin parent-directory ancestry or prevent hostile concurrent in-place writes; an immutable workspace / writer shutdown or separately qualified OS path-resolution primitive remains required.
+- Source review: Pass 150 Docker probe uses rootful Docker daemon; its own report warns that workflow-job access to that daemon is host-root-equivalent. Container controls (network none, read-only root, cap-drop ALL, no-new-privileges, non-root, resource limits) are defense-in-depth only; shared host kernel and daemon authority remain outside that boundary.
+- gVisor rootless path is blocked/not verified on the observed runner because Pass 149 saw unprivileged user namespace creation denied (`uid_map: Operation not permitted`); Pass 151 confirms `runsc` absent and not registered. KVM path blocked because `/dev/kvm` is inaccessible to workflow user. Rootful Docker + runsc integration was NOT RUN because it requires installing/configuring runsc and changing/restarting the host Docker daemon; direct privileged runsc setup likewise lacks an authorized, isolated host boundary.
+- Reuse First decision: REUSE gVisor/runsc as an upstream OCI runtime candidate; do not build a custom syscall sandbox. However no no-host-policy-change route is presently evidenced on standard GitHub-hosted Ubuntu 24.04. Rootless route depends on unavailable user namespaces; KVM route depends on inaccessible /dev/kvm; rootful Docker route requires host daemon mutation and retains host-root-equivalent daemon authority. No route is QUALIFIED.
+- Required external capability gap: a dedicated, disposable, owner-authorized runner image/host where runsc is preinstalled and pinned, runtime registration is immutable and controlled outside the untrusted job, task execution has kernel/syscall + filesystem + network egress isolation, cgroup/resource enforcement, secret-free task identity, artifact export, verified teardown and independent attestation. This must not be approximated by changing shared GitHub-hosted runner policy in a PR job.
+- No code changes, no dependency additions, no runtime installation, no Docker daemon mutation/restart, no host policy changes, no container/VM/task code execution, no secrets/provider calls/dispatch, no deployment/merge/production mutation/paid resources. D1 NOT RUN (no ledger changes). Gemini roles NOT RUN; Claude NOT RUN.
+- Status: source trust-boundary assessment VERIFIED; gVisor runtime fit NOT QUALIFIED; CODE executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Governance/ruleset detailed current read-back and exact persistent `POOL_DISPATCH_ENABLED` value: NOT VERIFIED in this pass. Do not activate dispatch.
+- Report: `docs/reports/2026-11-30-pass152-gvisor-executor-trust-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass152-gvisor-executor-trust-boundary.md`.
+- Next: evaluate whether a free, owner-authorized dedicated runner substrate can be provisioned without billing/secret mixing; if not, document Contour A's hosting/runtime gap and continue with only safe synthetic contract work. No untrusted execution.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
