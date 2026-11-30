@@ -3,7 +3,7 @@
 - Working branch / PR: `feat/pass124-readonly-owner-next-controller-2026-11-28` / PR #188.
 - Verified code/workflow head: `7be1747159203cd06ee40081fa560f8382837b08`.
 - Default `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
-- Exact merge-result CI SHA: `547b71b` (PR head merged with current default).
+- Exact merge-result CI SHA: `547b71bffe837401156c63761f9b12b3b61449b7` (PR head merged with current default).
 - Ed25519 verifier: `scripts/backend-attestation-verifier.mjs`, Node built-in crypto, canonical tuple/SHA-256, Ed25519, issuer/key ID allowlist, key validity and revocation checks.
 - Trust root: `scripts/trusted-backend-attestor-keyring.mjs` is intentionally empty. No production trust key exists.
 - Attestor tests: 6/6 PASS; policy tests: 10/10 PASS.
