@@ -2256,3 +2256,9 @@ Last refreshed: 2026-11-30 (Pass 158 source/API audit). This update is on workin
 - Detailed report: `docs/reports/2026-11-30-pass158-task-lease-admission-integration-map.md`; checkpoint: `docs/checkpoints/2026-11-30-pass158-task-lease-admission-integration-map.md`.
 - Contour A: BLOCKED / NOT ACCEPTED. Contour B: DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 158 PR/governance read-back
+- PR #211: https://github.com/VlDMlNSh/developer-cloud-pool/pull/211 — OPEN/DRAFT/UNMERGED; head at PR creation `630088a15b8f9bfa1b70d0b769afba4c98954534`; 3 commits, 3 files, 111 additions, 0 deletions; compare to target showed 3 ahead / 0 behind.
+- No formal reviews; workflow-runs query returned an empty list and combined status contexts were empty: CI NOT RUN / NOT VERIFIED for this docs-only branch.
+- Ruleset 26550182 re-read: active on `refs/heads/Основной`, PR required, no bypass actors, zero required approvals. Do not treat this as independent review.
