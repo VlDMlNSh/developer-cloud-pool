@@ -3,12 +3,13 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import test from "node:test";
 
 const MAX_ARTIFACT_BYTES = 64 * 1024;
 const MAX_OUTPUT_BYTES = 4 * 1024;
 const PROCESS_TIMEOUT_MS = 750;
+const PROCESS_KILL_GRACE_MS = 100;
 
 export function createTaskWorkspace(parent = os.tmpdir()) {
   return fs.mkdtempSync(path.join(parent, "cloud-pool-task-"));
@@ -55,19 +56,91 @@ export function runBoundedChild(args, timeoutMs = PROCESS_TIMEOUT_MS) {
   if (!Array.isArray(args) || args.length === 0 || args.some((item) => typeof item !== "string")) {
     throw new Error("CHILD_ARGUMENTS_INVALID");
   }
-  const result = spawnSync(args[0], args.slice(1), {
-    encoding: "utf8",
-    timeout: timeoutMs,
-    maxBuffer: MAX_OUTPUT_BYTES,
+  if (process.platform === "win32") throw new Error("PROCESS_GROUP_UNSUPPORTED");
+  const child = spawn(args[0], args.slice(1), {
+    detached: true,
     shell: false,
     stdio: ["ignore", "pipe", "pipe"],
     env: { PATH: process.env.PATH || "" }
   });
-  if (result.error?.code === "ETIMEDOUT") throw new Error("CHILD_TIMEOUT");
-  if (result.error?.code === "ENOBUFS") throw new Error("CHILD_OUTPUT_TOO_LARGE");
-  if (result.error) throw new Error("CHILD_EXECUTION_ERROR: " + result.error.code);
-  if (result.status !== 0) throw new Error("CHILD_EXIT_NONZERO: " + result.status);
-  return boundOutput(result.stdout);
+
+  return new Promise((resolve, reject) => {
+    const stdout = [];
+    const stderr = [];
+    let outputBytes = 0;
+    let failure = null;
+    let terminating = false;
+    let killSent = false;
+    let closed = false;
+    let settled = false;
+    let timeoutHandle;
+    let killHandle;
+
+    const signalGroup = (signal) => {
+      if (!child.pid) return;
+      try {
+        process.kill(-child.pid, signal);
+      } catch (error) {
+        if (error.code !== "ESRCH") throw error;
+      }
+    };
+
+    const finish = () => {
+      if (settled || !closed || (terminating && !killSent)) return;
+      settled = true;
+      clearTimeout(timeoutHandle);
+      clearTimeout(killHandle);
+      if (failure) reject(failure);
+      else resolve(boundOutput(Buffer.concat(stdout).toString("utf8")));
+    };
+
+    const terminateGroup = (reason = null) => {
+      if (terminating) return;
+      terminating = true;
+      if (reason) failure = reason;
+      clearTimeout(timeoutHandle);
+      try {
+        signalGroup("SIGTERM");
+      } catch {
+        failure = new Error("CHILD_PROCESS_GROUP_TERMINATION_FAILED");
+      }
+      killHandle = setTimeout(() => {
+        try {
+          signalGroup("SIGKILL");
+        } catch {
+          failure = new Error("CHILD_PROCESS_GROUP_KILL_FAILED");
+        }
+        killSent = true;
+        finish();
+      }, PROCESS_KILL_GRACE_MS);
+    };
+
+    const collect = (target, chunk) => {
+      if (failure) return;
+      outputBytes += chunk.length;
+      if (outputBytes > MAX_OUTPUT_BYTES) {
+        terminateGroup(new Error("CHILD_OUTPUT_TOO_LARGE"));
+        return;
+      }
+      target.push(chunk);
+    };
+
+    child.stdout.on("data", (chunk) => collect(stdout, chunk));
+    child.stderr.on("data", (chunk) => collect(stderr, chunk));
+    child.once("error", () => {
+      failure = new Error("CHILD_EXECUTION_ERROR");
+      closed = true;
+      killSent = true;
+      finish();
+    });
+    child.once("close", (code) => {
+      closed = true;
+      if (!failure && code !== 0) failure = new Error("CHILD_EXIT_NONZERO: " + code);
+      terminateGroup();
+      finish();
+    });
+    timeoutHandle = setTimeout(() => terminateGroup(new Error("CHILD_TIMEOUT")), timeoutMs);
+  });
 }
 
 export function verifyArtifactManifest(root, manifest, maxTotalBytes = MAX_ARTIFACT_BYTES) {
@@ -83,7 +156,7 @@ export function verifyArtifactManifest(root, manifest, maxTotalBytes = MAX_ARTIF
     }
     if (seen.has(entry.path)) throw new Error("MANIFEST_DUPLICATE_PATH");
     seen.add(entry.path);
-    const actual = verifyArtifact(root, entry.path, entry.sha256, maxTotalBytes);
+    const actual = verifyArtifact(root, entry.path, entry.sha256, MAX_ARTIFACT_BYTES);
     if (actual.size !== entry.size) throw new Error("MANIFEST_SIZE_MISMATCH");
     totalBytes += actual.size;
     if (totalBytes > maxTotalBytes) throw new Error("MANIFEST_TOTAL_TOO_LARGE");
@@ -139,18 +212,18 @@ test("artifact verifier rejects symlinks and oversized files", (t) => {
   }
 });
 
-test("output is bounded and child process timeout is enforced", () => {
+test("output is bounded and child process timeout is enforced", async () => {
   assert.equal(boundOutput("ok"), "ok");
   assert.throws(() => boundOutput("x".repeat(MAX_OUTPUT_BYTES + 1)), /OUTPUT_TOO_LARGE/);
-  assert.throws(
-    () => runBoundedChild([process.execPath, "-e", "setTimeout(() => {}, 5000)"], 100),
+  await assert.rejects(
+    runBoundedChild([process.execPath, "-e", "setTimeout(() => {}, 5000)"], 100),
     /CHILD_TIMEOUT/
   );
 });
 
-test("child execution is argument-vector only and nonzero exit fails closed", () => {
+test("child execution is argument-vector only and nonzero exit fails closed", async () => {
   assert.throws(() => runBoundedChild("node -e process.exit(0)"), /CHILD_ARGUMENTS_INVALID/);
-  assert.throws(() => runBoundedChild([process.execPath, "-e", "process.exit(7)"]), /CHILD_EXIT_NONZERO/);
+  await assert.rejects(runBoundedChild([process.execPath, "-e", "process.exit(7)"]), /CHILD_EXIT_NONZERO/);
 });
 
 test("artifact manifest validates every digest, size, uniqueness and total budget", () => {
@@ -172,6 +245,39 @@ test("artifact manifest validates every digest, size, uniqueness and total budge
     assert.throws(() => verifyArtifactManifest(root, [{ ...manifest[0], size: 999 }]), /MANIFEST_SIZE_MISMATCH/);
     assert.throws(() => verifyArtifactManifest(root, manifest, 4), /MANIFEST_TOTAL_TOO_LARGE/);
     assert.throws(() => verifyArtifactManifest(root, [{ ...manifest[0], sha256: "bad" }]), /MANIFEST_ENTRY_INVALID/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+
+test("timeout terminates the detached process group, including a SIGTERM-resistant descendant", async (t) => {
+  if (process.platform === "win32") {
+    t.skip("POSIX process-group signaling is unavailable on Windows");
+    return;
+  }
+  const root = createTaskWorkspace();
+  const pidFile = path.join(root, "descendant.pid");
+  const marker = path.join(root, "descendant-survived.txt");
+  try {
+    const descendant = [
+      'process.on("SIGTERM", () => {});',
+      'setTimeout(() => require("node:fs").writeFileSync(' + JSON.stringify(marker) + ', "survived"), 1800);'
+    ].join("");
+    const parent = [
+      'const { spawn } = require("node:child_process");',
+      'const fs = require("node:fs");',
+      'const child = spawn(process.execPath, ["-e", ' + JSON.stringify(descendant) + '], { stdio: "ignore" });',
+      'fs.writeFileSync(' + JSON.stringify(pidFile) + ', String(child.pid));',
+      'setTimeout(() => {}, 5000);'
+    ].join("");
+    await assert.rejects(
+      runBoundedChild([process.execPath, "-e", parent], 700),
+      /CHILD_TIMEOUT/
+    );
+    assert.equal(fs.existsSync(pidFile), true, "descendant must have started before timeout");
+    await new Promise((resolve) => setTimeout(resolve, 1400));
+    assert.equal(fs.existsSync(marker), false, "descendant must not execute delayed action after group kill");
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
