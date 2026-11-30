@@ -3280,3 +3280,22 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass151-approved-executor-host-inventory.md`; checkpoint: `docs/checkpoints/2026-11-30-pass151-approved-executor-host-inventory.md`.
 - Next: synthetic control-plane qualification for backend capability admission, leases/fencing, cancellation and recovery; no untrusted execution until an approved host is online and verified.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 152 — fail-closed executor backend admission policy (2026-11-30)
+
+- Added `scripts/executor-backend-policy.mjs` and seven adversarial test groups; workflow integration in `.github/workflows/pool-contract-validation.yml`. Code/test/workflow commits: `5b6081d11c9634599df78f1a401e5642e9049862`, `bc02158724bdfa07dd15a677e0031d9f728a723d`, `f262dd801f5ffdc5e9dfdfd4ddec6509f97c99f0`. Latest PR #188 head `bc02158724bdfa07dd15a677e0031d9f728a723d`.
+- Policy is pure/fail-closed: only trusted signature-verified registry record, fixed CODE profile, matching backend identity, fresh attestation, pinned runtime digest, all kernel/network/process/filesystem/resource/secret/audit capabilities, digest-bound evidence. Shared-kernel Docker is denied; require microVM or dedicated host. Even eligible result keeps dispatch=false and executionAuthorized=false. It does not perform cryptographic verification or registry lookup itself.
+- Exact-head CI for policy code NOT VERIFIED: no runs/check contexts returned at PR #188 head. Seven tests are committed but NOT RUN/NOT VERIFIED.
+- Governance incident: one test file was inadvertently created without the feature-branch parameter, resulting in direct default-branch commit `b239d336cd1ea68e08851a82f40e1a7274e39a6f` (parent `565404f...`). This was unintended. Corrective PR #191 deletes only that file: head `d7465d637781d54cdf5a565d80d2dbf4747270b3`, base `b239d336...`, OPEN/DRAFT/UNMERGED. Pool Contract run `46479292910` job `142061923162` SUCCESS on exact merge-result `7881a05`; default correction still awaits normal owner review/merge.
+- PR #188 head `bc021587...`, base remains `565404f...`, GitHub reports mergeable=false after default ref advanced to `b239d336...`; exact-head CI NOT VERIFIED. Must synchronize after PR #191 resolution; no merge/bypass.
+- Latest Docker smoke proof remains Pass 151 exact merge-result `dd9584d...`: Docker network none/loopback-only, no default route/external TCP, read-only rootfs, tmpfs, non-root UID, 256 MiB, one CPU, 64 PIDs. This is a constrained smoke test, not a qualified untrusted-code runtime.
+- SentinelX inventory: 0 connected hosts; one offline Mac mini, two user-disabled hosts; Free plan one slot. No host 3 identity/capabilities/allowlist verified; no host contacted.
+- Zizmor High `dangerous-triggers` and Low `adhoc-packages` remain unresolved. Default-branch owner controller NOT_FOUND; activation NOT RUN. PR #188 reviews 0.
+- No secrets/provider calls/dispatches/executor launches/hosted D1 writes/deployments/paid resources/production mutations. Active/cumulative actual time NOT MEASURED.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Real CODE executor and free model route NOT QUALIFIED; Gemini NOT RUN.
+- Report: `docs/reports/2026-11-30-pass152-executor-backend-admission-policy.md`; checkpoint: `docs/checkpoints/2026-11-30-pass152-executor-backend-admission-policy.md`.
+- Next: owner resolves PR #191; synchronize PR #188 with default; verify exact-head CI for backend policy; continue synthetic lease/fencing/cancellation/recovery. No untrusted execution until approved host and runtime boundary qualify.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
