@@ -37,7 +37,7 @@
 - Zizmor v1.33.1 remains advisory (`--no-exit-codes`): 7 findings total (5 suppressed), including one High dangerous-triggers and one Low adhoc-packages. Green CI does not clear them; High remains a blocker for live controller activation.
 
 ## Governance, host and activation status
-- PR #188 remains OPEN / DRAFT / UNMERGED; head 746cfcd488409c49164d43cef04123e252eb13c9; mergeable=true; 165 changed files; 0 submitted reviews and 0 inline review threads. Do not merge this large PR from this pass.
+- PR #188 remains OPEN / DRAFT / UNMERGED; latest branch/PR head 2983cdd920a7e765aa96741af04b2f718e39e8df (docs-only commits after final code/test head 746cfcd488409c49164d43cef04123e252eb13c9); mergeable=true; 167 changed files / 417 commits; 0 submitted reviews and 0 inline review threads. Exact CI qualifies the code/test head, while later commits are documentation-only. Do not merge this large PR from this pass.
 - PR #191 corrective change remains merged normally at 34e8c055d20874966382a9de1b0c4ed341a667d2. The unintended default-branch test addition is removed.
 - PR API base.sha still reports 565404f..., but CI merge-result logs show actual default parent 34e8c055...; retain this metadata discrepancy for next governance audit.
 - SentinelX inventory remains 0 connected hosts; one Mac mini offline, two hosts user-disabled. Host 3 identity/capabilities/allowlist NOT VERIFIED. No host contacted or commands executed.
