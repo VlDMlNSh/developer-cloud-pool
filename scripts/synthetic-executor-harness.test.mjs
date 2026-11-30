@@ -36,15 +36,48 @@ export function resolveArtifactPath(root, relativePath) {
   return candidate;
 }
 
+function sameArtifactSnapshot(before, after) {
+  return before.dev === after.dev &&
+    before.ino === after.ino &&
+    before.mode === after.mode &&
+    before.nlink === after.nlink &&
+    before.size === after.size &&
+    before.mtimeNs === after.mtimeNs &&
+    before.ctimeNs === after.ctimeNs;
+}
+
 export function verifyArtifact(root, relativePath, expectedSha256, maxBytes = MAX_ARTIFACT_BYTES) {
   const file = resolveArtifactPath(root, relativePath);
-  const stat = fs.lstatSync(file);
-  if (!stat.isFile() || stat.isSymbolicLink()) throw new Error("ARTIFACT_NOT_REGULAR_FILE");
-  if (stat.nlink !== 1) throw new Error("ARTIFACT_HARDLINK_FORBIDDEN");
-  if (stat.size > maxBytes) throw new Error("ARTIFACT_TOO_LARGE");
-  const digest = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
-  if (digest !== expectedSha256) throw new Error("ARTIFACT_DIGEST_MISMATCH");
-  return { path: relativePath, size: stat.size, sha256: digest };
+  const noFollow = fs.constants.O_NOFOLLOW;
+  if (typeof noFollow !== "number") throw new Error("ARTIFACT_NOFOLLOW_UNSUPPORTED");
+
+  let descriptor;
+  try {
+    descriptor = fs.openSync(file, fs.constants.O_RDONLY | noFollow);
+  } catch (error) {
+    if (error && error.code === "ELOOP") throw new Error("ARTIFACT_SYMLINK_FORBIDDEN");
+    throw new Error("ARTIFACT_OPEN_FAILED");
+  }
+
+  try {
+    const before = fs.fstatSync(descriptor, { bigint: true });
+    if (!before.isFile()) throw new Error("ARTIFACT_NOT_REGULAR_FILE");
+    if (before.nlink !== 1n) throw new Error("ARTIFACT_HARDLINK_FORBIDDEN");
+    if (before.size > BigInt(maxBytes)) throw new Error("ARTIFACT_TOO_LARGE");
+
+    // Read and hash through the same descriptor that was opened with O_NOFOLLOW.
+    const bytes = fs.readFileSync(descriptor);
+    const after = fs.fstatSync(descriptor, { bigint: true });
+    if (!sameArtifactSnapshot(before, after) || BigInt(bytes.length) !== after.size) {
+      throw new Error("ARTIFACT_CHANGED_DURING_READ");
+    }
+
+    const digest = crypto.createHash("sha256").update(bytes).digest("hex");
+    if (digest !== expectedSha256) throw new Error("ARTIFACT_DIGEST_MISMATCH");
+    return { path: relativePath, size: bytes.length, sha256: digest };
+  } finally {
+    fs.closeSync(descriptor);
+  }
 }
 
 export function boundOutput(value, maxBytes = MAX_OUTPUT_BYTES) {
@@ -193,7 +226,41 @@ test("artifact verifier accepts exact digest and rejects traversal", () => {
   }
 });
 
-test("artifact verifier rejects symlinks and oversized files", (t) => {
+test("artifact verifier opens with no-follow and reads from the verified descriptor", (t) => {
+  const root = createTaskWorkspace();
+  const outsideRoot = createTaskWorkspace();
+  const originalReadFileSync = fs.readFileSync;
+  let descriptorRead = false;
+  try {
+    const data = Buffer.from("descriptor-bound-artifact");
+    const outside = path.join(outsideRoot, "outside.txt");
+    const link = path.join(root, "link.txt");
+    fs.writeFileSync(outside, data);
+    fs.symlinkSync(outside, link);
+
+    fs.readFileSync = function (target, ...args) {
+      if (Number.isInteger(target)) descriptorRead = true;
+      return originalReadFileSync.call(fs, target, ...args);
+    };
+
+    const digest = crypto.createHash("sha256").update(data).digest("hex");
+    assert.throws(() => verifyArtifact(root, "link.txt", digest), /ARTIFACT_SYMLINK_FORBIDDEN/);
+    fs.readFileSync = originalReadFileSync;
+
+    fs.writeFileSync(path.join(root, "result.bin"), data);
+    assert.equal(verifyArtifact(root, "result.bin", digest).sha256, digest);
+    assert.equal(descriptorRead, true, "artifact bytes must be read through an integer file descriptor");
+  } catch (error) {
+    if (error.code === "ARTIFACT_NOFOLLOW_UNSUPPORTED") t.skip("O_NOFOLLOW is unavailable on this platform");
+    else throw error;
+  } finally {
+    fs.readFileSync = originalReadFileSync;
+    fs.rmSync(root, { recursive: true, force: true });
+    fs.rmSync(outsideRoot, { recursive: true, force: true });
+  }
+});
+
+test("artifact verifier rejects symlinks, hardlinks and oversized files", (t) => {
   const root = createTaskWorkspace();
   let outsideRoot;
   try {
