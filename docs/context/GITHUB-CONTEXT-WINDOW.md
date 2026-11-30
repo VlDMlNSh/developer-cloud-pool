@@ -3132,3 +3132,24 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass144-artifact-manifest-validation.md`; checkpoint: `docs/checkpoints/2026-11-30-pass144-artifact-manifest-validation.md`.
 - Next: verify exact-head CI; then process-group termination/descendant-survival tests and assess enforceable network deny.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 145 — POSIX process-group teardown and network isolation feasibility (2026-11-30)
+
+- Starting PR #188 HEAD `efd40e46c5d43085da0878109eba1806c0213c7b`; default HEAD `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Added POSIX process-group runner in `scripts/synthetic-executor-harness.test.mjs`: async `spawn`, detached session/group, SIGTERM then SIGKILL after 100 ms; group cleanup also occurs after direct-child close. Windows explicitly unsupported by this helper.
+- Fixed Pass 144 aggregate-manifest test defect: per-file size validation now uses per-file cap independently; manifest total budget is checked after validating files.
+- Added SIGTERM-resistant descendant test with delayed sentinel. Exact CI source head `5605c253a54d7b56c06011b9c442ff78ada5163c`; exact merge-result `bc63a6fd0f6822471685cda038bea20b65dd8515`.
+- Pool Contract run `46474563078`, job `142045116644`: SUCCESS; CLI 5/5, contract 42/42, harness 7/7; Worker import graph PASS; POOL_CONTRACT_VALIDATION=PASS. D1 run `46474563100`, job `142045115700`: SUCCESS; 9/9 files, 140/140 tests. Both jobs log exact checkout of merge-result `bc63a6f...`.
+- Process-group kill only proves same-PGID descendant termination on tested Ubuntu runner. Escape to another session/group, PID namespace, cgroup/resource enforcement, containers/VM, seccomp, secrets and cross-tenant boundaries remain NOT PROVEN. Synthetic only; no untrusted model code executed; CODE executor NOT QUALIFIED.
+- Network research: standard GitHub-hosted runners have public internet by default. GitHub-managed VNET outbound controls are Team-plan and larger-runner features, incompatible with the current free-only target. No firewall/network namespace deny was implemented or tested; network isolation NOT PROVEN. Standard shared runners are CI/synthetic-only, not a trusted executor substrate.
+- Zizmor: 7 findings (5 suppressed; 1 low ad-hoc package install; 1 high dangerous issue_comment trigger). No suppression added. Default-branch `.github/workflows/next-event-controller.yml` still NOT_FOUND; live activation NOT RUN.
+- PR #188 OPEN/DRAFT/UNMERGED, mergeable=true at source-head verification; formal reviews 0, inline review threads 0. Active ruleset #26550182: zero required approvals, review-thread resolution required; classic branch protection reported disabled.
+- External review remains deferred until operational readiness per owner sequencing; final independent qualification still required. Gemini roles NOT RUN; free model route and CODE executor NOT QUALIFIED.
+- Secrets/provider calls/dispatches/real executor launches/hosted D1 writes/deployments/merges/production mutations/paid resources: 0.
+- Active/cumulative actual hours NOT MEASURED / NOT RECOVERABLE. Remaining estimate 52–95 focused hours (LOW–MEDIUM). Stage 2/7 VERIFIED; Stage 3 BLOCKED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass145-process-group-and-network-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass145-process-group-and-network-boundary.md`.
+- Next: Reuse First evaluation and test of an authorized runtime boundary for both process containment and network egress denial; no provider calls, dispatch, merge, deploy or Contour B.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
