@@ -3451,3 +3451,15 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass155-docker-sandbox-evidence-reconciliation.md`; checkpoint: `docs/checkpoints/2026-11-30-pass155-docker-sandbox-evidence-reconciliation.md`.
 - Next: investigate and fix Zizmor High `dangerous-triggers` without enabling dispatch, secrets, merge or untrusted code; separately require owner-approved attestor public key ceremony.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 156 — Zizmor dangerous-triggers root cause and event redesign (2026-11-30)
+
+- PR #188 head at audit `d1ef4d88f2075a58035cb6dd908d04666745801e`; base metadata `565404f...`; canonical default from Context Window `34e8c055d20874966382a9de1b0c4ed341a667d2`. No rebase/merge.
+- Exact Pool Contract run `46501844861` / job `142141647229` SUCCESS. Log reproduces High `dangerous-triggers` at `.github/workflows/next-event-controller.yml:4:3` (`issue_comment`) and Low `adhoc-packages` at `.github/workflows/dsh-runtime-evaluation.yml:61:11`; 7 findings / 5 suppressed / 1 low / 1 high. Audit is `--no-exit-codes`; green job does not mean clean audit. Controller currently has exact owner/issue/comment checks, read-only permissions, immutable workflow SHA checkout and no dispatch, but Zizmor flags trigger class irrespective of actor gate.
+- Official Zizmor remediation recommends a privileged-user label workflow. Preferred design: replace `issue_comment` with `issues: [labeled]`, fixed label `owner-next-requested`, Issue #96/non-PR, sender numeric owner ID 157891068 and OWNER association; bind delivery/issue/label/sender/workflow/run identities for replay/idempotency. Preserve read-only scopes and false dispatch/execution outputs. `workflow_dispatch` is fallback UX; reject suppression and dangerous trigger relays.
+- Pass 156 is read-only research/documentation; no source/workflow code changed. High remains OPEN/BLOCKED; Low separate. PR #188 OPEN/DRAFT/UNMERGED. No secrets/provider calls/dispatch/executor/hosted D1 writes/deploy/merge/paid resources. Actual time NOT MEASURED.
+- Report `docs/reports/2026-11-30-pass156-zizmor-dangerous-trigger-remediation.md`; checkpoint `docs/checkpoints/2026-11-30-pass156-zizmor-dangerous-trigger-remediation.md`.
+- Next: implement owner-added-label migration and adversarial tests on PR branch, then run pinned Zizmor strict. No merge/activation. Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
