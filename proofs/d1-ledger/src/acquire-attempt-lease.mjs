@@ -1,3 +1,5 @@
+import { evaluateExecutorBackendAdmission } from "../../../scripts/executor-backend-policy.mjs";
+
 const EXECUTOR_ID = /^[A-Za-z0-9._:-]{1,128}$/;
 const SAFE_ID = /^[A-Za-z0-9._:-]{1,128}$/;
 const deny = (reason) => ({
@@ -57,14 +59,29 @@ async function readLease(db, taskKey) {
 }
 
 /**
- * Local D1 lease adapter. The caller must inject an authenticator backed by
- * the trusted controller/runtime; this module never treats caller-supplied
- * executor or owner strings as authentication. No dispatch is performed.
+ * D1 lease adapter with a mandatory backend-attestation precondition.
+ *
+ * authenticateExecutor, fetchBackendAttestation and verifyBackendAttestation
+ * are authority adapters: production callers MUST bind them in controller-
+ * owned code. The authenticator must derive backendId/hostId from its trusted
+ * principal mapping; the fetcher must read controller-approved attestation
+ * state; the verifier must close over the controller-owned keyring. None may
+ * accept trust material from input, task data or executor artifacts.
+ *
+ * The adapter samples its trusted clock once after fetching the record and
+ * uses that instant for attestation policy (milliseconds) and lease time
+ * (seconds). It never dispatches or authorizes execution.
  */
-export async function acquireAttemptLease(db, input, authenticateExecutor, trustedClock) {
+export async function acquireAttemptLease(
+  db, input, authenticateExecutor, trustedClock, authority
+) {
   if (!valid(input)) return deny("INVALID_LEASE_REQUEST");
   if (!db || typeof db.prepare !== "function" || typeof db.withSession !== "function" ||
-      typeof authenticateExecutor !== "function" || typeof trustedClock !== "function") return deny("LEASE_AUTHORITY_UNAVAILABLE");
+      typeof authenticateExecutor !== "function" || typeof trustedClock !== "function" ||
+      !authority || typeof authority.fetchBackendAttestation !== "function" ||
+      typeof authority.verifyBackendAttestation !== "function") {
+    return deny("LEASE_AUTHORITY_UNAVAILABLE");
+  }
 
   let principal;
   try {
@@ -81,18 +98,21 @@ export async function acquireAttemptLease(db, input, authenticateExecutor, trust
   if (!principal || principal.authenticated !== true ||
       !EXECUTOR_ID.test(principal.executorId || "") ||
       !SAFE_ID.test(principal.subject || "") ||
+      !SAFE_ID.test(principal.backendId || "") ||
+      !SAFE_ID.test(principal.hostId || "") ||
       principal.executorId !== input.executorId ||
       principal.capabilityProfile !== "jarvis-code-sandbox-v1") {
     return deny("EXECUTOR_PRINCIPAL_BINDING_INVALID");
   }
 
   let updateAttempted = false;
+  let backendAdmission;
   let leaseNow;
   let leaseExpiresAt;
   try {
     const primary = db.withSession("first-primary");
     const current = await primary.prepare(`
-      SELECT t.task_key, t.executor_id, t.state, t.current_attempt_id,
+      SELECT t.task_key, t.executor_id, t.target_sha, t.profile, t.state, t.current_attempt_id,
              t.lease_generation, t.lease_owner, t.lease_expires_at, t.updated_at,
              a.created_at AS attempt_created_at, a.status AS attempt_status, a.lease_generation AS attempt_generation
         FROM pool_tasks t
@@ -106,15 +126,54 @@ export async function acquireAttemptLease(db, input, authenticateExecutor, trust
         current.lease_owner !== null || current.lease_expires_at !== null) {
       return deny("TASK_NOT_LEASE_ACQUIRABLE");
     }
+    if (current.profile !== principal.capabilityProfile ||
+        !/^[a-f0-9]{40}$/.test(current.target_sha || "")) {
+      return deny("TASK_PROFILE_OR_TARGET_BINDING_INVALID");
+    }
 
-    const expectedGeneration = current.lease_generation + 1;
-    if (!Number.isSafeInteger(expectedGeneration) || expectedGeneration < 1 ||
-        current.attempt_generation !== 0) return deny("LEASE_GENERATION_INVALID");
+    let backendAttestation;
+    try {
+      backendAttestation = await authority.fetchBackendAttestation({
+        backendId: principal.backendId,
+        hostId: principal.hostId,
+        executorId: principal.executorId,
+        subject: principal.subject,
+        profileId: principal.capabilityProfile,
+        taskKey: input.taskKey,
+        attemptId: input.attemptId,
+        targetSha: current.target_sha
+      });
+    } catch {
+      return deny("BACKEND_ATTESTATION_SOURCE_UNAVAILABLE");
+    }
+    if (!backendAttestation) return deny("BACKEND_ATTESTATION_MISSING");
 
     try { leaseNow = trustedClock(); } catch { return deny("TRUSTED_CLOCK_UNAVAILABLE"); }
     if (!Number.isSafeInteger(leaseNow) || leaseNow <= 0) return deny("TRUSTED_CLOCK_INVALID");
     if (!Number.isSafeInteger(current.updated_at) || !Number.isSafeInteger(current.attempt_created_at) ||
         leaseNow < current.updated_at || leaseNow < current.attempt_created_at) return deny("TRUSTED_CLOCK_ROLLBACK");
+
+    const trustedNowMs = leaseNow * 1000;
+    if (!Number.isSafeInteger(trustedNowMs)) return deny("TRUSTED_CLOCK_INVALID");
+    try {
+      backendAdmission = evaluateExecutorBackendAdmission({
+        taskId: input.taskKey,
+        profileId: principal.capabilityProfile,
+        targetSha: current.target_sha,
+        backendId: principal.backendId
+      }, backendAttestation, trustedNowMs, authority.verifyBackendAttestation);
+    } catch {
+      return deny("BACKEND_ADMISSION_EVALUATION_FAILED");
+    }
+    if (backendAdmission.decision !== "ADMISSION_ELIGIBLE" ||
+        backendAttestation.hostId !== principal.hostId ||
+        backendAttestation.backendId !== principal.backendId) {
+      return deny(backendAdmission.reason || "BACKEND_IDENTITY_MISMATCH");
+    }
+
+    const expectedGeneration = current.lease_generation + 1;
+    if (!Number.isSafeInteger(expectedGeneration) || expectedGeneration < 1 ||
+        current.attempt_generation !== 0) return deny("LEASE_GENERATION_INVALID");
     leaseExpiresAt = leaseNow + input.ttlSeconds;
     if (!Number.isSafeInteger(leaseExpiresAt)) return deny("TRUSTED_CLOCK_INVALID");
 
@@ -149,6 +208,9 @@ export async function acquireAttemptLease(db, input, authenticateExecutor, trust
       attemptId: input.attemptId,
       executorId: principal.executorId,
       leaseOwner: principal.subject,
+      backendId: backendAdmission.backendId,
+      hostId: backendAdmission.hostId,
+      attestationDigest: backendAdmission.attestationDigest,
       leaseGeneration: expectedGeneration,
       leaseExpiresAt,
       dispatch: false,
@@ -170,6 +232,9 @@ export async function acquireAttemptLease(db, input, authenticateExecutor, trust
         attemptId: input.attemptId,
         executorId: principal.executorId,
         leaseOwner: principal.subject,
+        backendId: backendAdmission.backendId,
+        hostId: backendAdmission.hostId,
+        attestationDigest: backendAdmission.attestationDigest,
         leaseGeneration: expectedGeneration,
         leaseExpiresAt,
         dispatch: false,

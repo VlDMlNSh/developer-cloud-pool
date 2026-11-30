@@ -3451,3 +3451,20 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass155-docker-sandbox-evidence-reconciliation.md`; checkpoint: `docs/checkpoints/2026-11-30-pass155-docker-sandbox-evidence-reconciliation.md`.
 - Next: investigate and fix Zizmor High `dangerous-triggers` without enabling dispatch, secrets, merge or untrusted code; separately require owner-approved attestor public key ceremony.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 158 — D1 backend-attestation lease gate (2026-11-30)
+
+- Report: [Pass 158](../reports/2026-11-30-pass158-d1-backend-attestation-lease-gate.md); checkpoint: [Pass 158](../checkpoints/2026-11-30-pass158-d1-backend-attestation-lease-gate.md).
+- Default HEAD observed: `34e8c055d20874966382a9de1b0c4ed341a667d2`. Parent feature branch head at implementation start: `d1ef4d88f2075a58035cb6dd908d04666745801e`.
+- PR #215 (Draft) adds mandatory backend attestation evaluation to `proofs/d1-ledger/src/acquire-attempt-lease.mjs`, before D1 lease write. Authenticated principal supplies trusted executor/backend/host/profile; target SHA/profile are read from D1; controller-owned fetch/verifier adapters are required; one trusted time sample drives attestation policy and lease TTL; primary readback/fencing preserved.
+- D1 tests now cover missing attestation, verifier denial, backend substitution, source/verifier unavailable and preserve existing lease/recovery/concurrency checks. Test fixtures are synthetic; verifier callback is a test seam. The real Ed25519 verifier is separately tested; production keyring remains intentionally empty.
+- D1 workflow pull_request target filter now includes `feat/pass124-readonly-owner-next-controller-2026-11-28` to permit stacked D1 PR validation. This workflow change is on the PR #188 feature branch and remains subject to its review/CI.
+- Run `46501923612` was observed IN_PROGRESS on earlier code head `7110336998bc919dd783119b3de8f0d460b39f50`; re-read current head and latest run before claiming success.
+- Pass 157 clarification: owner-event collector is not the lease boundary; actual backend admission belongs at D1 lease acquisition as identified by Pass 155.
+- Local tests NOT RUN; CI pending at checkpoint creation; independent review NOT RUN; production controller-owned adapter composition and durable attestation evidence linkage NOT VERIFIED.
+- No secrets, provider calls, dispatches, executor launches, hosted D1 writes, deployments or production mutations. Dispatch and execution authorization remain false.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: exact-head D1 CI, independent review, then trusted controller-owned adapter composition and durable audit linkage.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
