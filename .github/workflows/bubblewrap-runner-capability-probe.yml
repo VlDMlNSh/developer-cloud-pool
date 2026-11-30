@@ -1,0 +1,76 @@
+name: Bubblewrap Runner Capability Probe (No Secrets)
+
+on:
+  pull_request:
+    branches:
+      - "Основной"
+    paths:
+      - ".github/workflows/bubblewrap-runner-capability-probe.yml"
+      - "scripts/sandbox-capability-probe.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bubblewrap-capability-probe-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Probe Ubuntu 24.04 namespace and network boundary
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout source without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Build pinned Bubblewrap upstream release (ephemeral)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install --yes --no-install-recommends \
+            build-essential meson ninja-build pkg-config libcap-dev
+
+          archive="$RUNNER_TEMP/bubblewrap-0.13.1.tar.xz"
+          source_dir="$RUNNER_TEMP/bubblewrap-0.13.1"
+          build_dir="$RUNNER_TEMP/bubblewrap-build"
+          install_dir="$RUNNER_TEMP/bubblewrap-install"
+          curl --fail --location --retry 2 --connect-timeout 10 --max-time 120 \
+            "https://github.com/containers/bubblewrap/releases/download/v0.13.1/bubblewrap-0.13.1.tar.xz" \
+            --output "$archive"
+          printf '%s  %s\n' \
+            "0e85c8702248b8dd64144f594147553650cdd0e4c951690345faace79c217c4d" \
+            "$archive" | sha256sum --check -
+          tar -xJf "$archive" -C "$RUNNER_TEMP"
+
+          meson setup "$build_dir" "$source_dir" \
+            --prefix "$install_dir" \
+            -Dtests=false \
+            -Dselinux=disabled \
+            -Dman=disabled \
+            -Dbash_completion=disabled \
+            -Dzsh_completion=disabled
+          meson compile -C "$build_dir"
+          meson install -C "$build_dir"
+
+          bwrap="$install_dir/bin/bwrap"
+          test -x "$bwrap"
+          if [[ -u "$bwrap" ]]; then
+            echo "::error::The probe refuses a setuid Bubblewrap binary."
+            exit 1
+          fi
+          "$bwrap" --version
+          printf 'Bubblewrap v0.13.1 archive SHA-256 verified; binary built without setuid.\n' \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record namespace, filesystem and network isolation evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I scripts/sandbox-capability-probe.py \
+            --bwrap "$RUNNER_TEMP/bubblewrap-install/bin/bwrap"
