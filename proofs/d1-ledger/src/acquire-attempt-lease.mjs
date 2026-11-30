@@ -106,6 +106,7 @@ export async function acquireAttemptLease(
   }
 
   let updateAttempted = false;
+  let backendAdmission;
   let leaseNow;
   let leaseExpiresAt;
   try {
@@ -154,7 +155,6 @@ export async function acquireAttemptLease(
 
     const trustedNowMs = leaseNow * 1000;
     if (!Number.isSafeInteger(trustedNowMs)) return deny("TRUSTED_CLOCK_INVALID");
-    let backendAdmission;
     try {
       backendAdmission = evaluateExecutorBackendAdmission({
         taskId: input.taskKey,
@@ -232,6 +232,9 @@ export async function acquireAttemptLease(
         attemptId: input.attemptId,
         executorId: principal.executorId,
         leaseOwner: principal.subject,
+        backendId: backendAdmission.backendId,
+        hostId: backendAdmission.hostId,
+        attestationDigest: backendAdmission.attestationDigest,
         leaseGeneration: expectedGeneration,
         leaseExpiresAt,
         dispatch: false,
