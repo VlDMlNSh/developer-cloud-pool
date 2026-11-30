@@ -66,7 +66,14 @@ jobs:
           fi
           echo "Dispatch gate: disabled or unset." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Probe runner isolation capabilities (read only; no workload execution)\n        shell: bash\n        run: |\n          set -euo pipefail\n          node scripts/probe-sandbox-capabilities.mjs | tee sandbox-capability-report.json\n          node --test scripts/probe-sandbox-capabilities.test.mjs\n\n      - name: Parse workflow YAML syntax
+      - name: Probe runner isolation capabilities (read only; no workload execution)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/probe-sandbox-capabilities.mjs | tee sandbox-capability-report.json
+          node --test scripts/probe-sandbox-capabilities.test.mjs
+
+      - name: Parse workflow YAML syntax
         shell: bash
         run: |
           set -euo pipefail
