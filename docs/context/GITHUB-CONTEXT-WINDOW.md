@@ -3170,3 +3170,19 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass146-reuse-first-runtime-boundary.md`; checkpoint: `docs/checkpoints/2026-11-30-pass146-reuse-first-runtime-boundary.md`.
 - Next: add a no-secret capability probe on the exact Ubuntu 24.04 GitHub-hosted runner path and benign positive/negative network tests for Bubblewrap. Fail closed if namespace/network capabilities are unavailable; no host-network fallback, credentials, provider calls or dispatch.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 147 — Bubblewrap license and artifact-provenance correction (2026-11-30)
+
+- Starting PR #188 branch HEAD: `c5f489a3606cce2751e4fd518a9de0c664736579`; default `Основной`: `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Reuse First follow-up fetched the exact upstream `containers/bubblewrap/COPYING` file: license is **GNU LGPL-2.1**. This supersedes the prior Pass 146 uncertainty from API metadata `NOASSERTION`; do not describe Bubblewrap as MIT/permissive.
+- Latest observed Bubblewrap release is `v0.13.1`, asset `bubblewrap-0.13.1.tar.xz`, published SHA-256 `0e85c8702248b8dd64144f594147553650cdd0e4c951690345faace79c217c4d`; GitHub release metadata reports `immutable=false`. Digest is integrity evidence, not signed provenance.
+- Bubblewrap upstream explicitly states it is a sandbox-construction tool, not a complete security policy; arguments and host/kernel capabilities determine the boundary. New network namespace is documented as loopback-only.
+- Decision: Bubblewrap remains conditional ADAPT/PILOT candidate, pending legal compatibility, immutable source pin, artifact verification and actual runner capability/e2e tests. NsJail exact LICENSE fetched as Apache-2.0; fallback/comparison only, not selected.
+- No code/runtime/dependency change; no runner probe; no sandbox/e2gress test; no untrusted code; no secrets/provider calls/dispatch/executor launch/hosted D1 write/deploy/merge/paid resource.
+- Bubblewrap runner fit, namespaces, seccomp, cgroup and network deny: NOT VERIFIED. CODE executor NOT QUALIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass147-bubblewrap-license-provenance.md`; checkpoint: `docs/checkpoints/2026-11-30-pass147-bubblewrap-license-provenance.md`.
+- Next: credential-free Ubuntu 24.04 runner capability probe and benign positive/negative egress tests; fail closed, no host-network fallback.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
