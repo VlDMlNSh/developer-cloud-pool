@@ -3335,3 +3335,26 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass153-trusted-backend-attestation-gate.md`; checkpoint: `docs/checkpoints/2026-11-30-pass153-trusted-backend-attestation-gate.md`.
 - Next: resolve PR #188 base metadata/current-default discrepancy; implement actual Ed25519 trusted attestor and D1 lease integration; resolve Zizmor High; qualify approved host and free model route.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 154 — Ed25519 executor backend attestation verifier (2026-11-30)
+
+- Implementation branch `feat/pass154-ed25519-backend-attestor-2026-11-30`, based on current PR #188 head `e6e504be94cc118091c4228c78387cd5c63697e8`; default `Основной` `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Added dependency-free `scripts/executor-backend-attestation.mjs` (blob `74ff281d68828da7f1417530508d8591b334de6c`) using Node built-in `node:crypto` Ed25519 verification and SHA-256; reuses policy capability/evidence constants.
+- Added `scripts/executor-backend-attestation.test.mjs` (blob `4ba5634e81a7d8bf43c7f61cfcc13af0146b7c14`) and Pool Contract workflow invocation (blob `47a9be701c4e44eda9366b4b135a36a6673273f5`).
+- Verifier uses exact schema checks, fixed-profile canonical JSON serialization, domain-separated payload digest and signature bytes, issuer/key-ID allowlist matching, Ed25519 public key enforcement, and canonical base64url 64-byte signature validation. Empty trusted-key registry denies all.
+- Reuse First: Node.js built-in crypto; no third-party runtime dependency. Canonicalization is a fixed-schema subset; RFC 8785 reference is documented in the report.
+- Validation-only PR #192: head `8fd1a9dd870c8871009fa789e64870794eb86193`, base default `34e8c055d20874966382a9de1b0c4ed341a667d2`, exact merge-result `77e7ef048155fc66168b00e0fb91331a95d08359`. Do not merge this temporary validation PR.
+- Pool Contract run `46481759440`, job `142070672960`: SUCCESS; 82/82 grouped test cases, including 10/10 Ed25519 verifier tests and 10/10 backend policy tests; `POOL_CONTRACT_VALIDATION=PASS`; Docker sandbox smoke `DOCKER_SANDBOX_SMOKE=PASS`.
+- D1 run `46481758869`, job `142070671905`: SUCCESS; 9/9 files and 140/140 Workers-runtime tests. Both jobs checked out exact merge-result `77e7ef0...`.
+- The implementation branch carries blob-identical source, test and workflow contents to the code exercised by PR #192. Local clone/test NOT RUN because the execution container could not resolve `github.com`.
+- Important limits: no production trust roots, authenticated registry, key rotation/revocation, trusted controller callsite or D1 lease binding. The supplied key list must be from an independently authenticated owner-approved registry; do not take it from agent/task data. The verifier primitive alone does not qualify or authorize an executor.
+- PR #191 corrective change remains merged at default HEAD `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #188 is still OPEN/DRAFT/UNMERGED at head `e6e504be94cc118091c4228c78387cd5c63697e8`, base metadata `565404f84b6b86afb4dc2d8fa939341f42df6eca`, mergeable=true, 394 commits / 158 files; formal reviews 0.
+- Ruleset #26550182 remains active but has 0 required approving reviews and no CODEOWNERS review. Default `.github/workflows/next-event-controller.yml` remains NOT FOUND; Zizmor High `dangerous-triggers` remains unresolved. No controller activation.
+- Secrets/provider calls/dispatches/real executor launches/hosted D1 writes/deployments/production mutations/paid resources: 0. New dependencies: 0. Active time NOT MEASURED.
+- Status: Ed25519 verifier primitive IMPLEMENTED / CI VERIFIED; production trust registry and callsite NOT IMPLEMENTED / NOT VERIFIED; executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass154-ed25519-backend-attestor.md`; checkpoint: `docs/checkpoints/2026-11-30-pass154-ed25519-backend-attestor.md`.
+- Next: define owner-controlled authenticated trust roots with rotation/revocation; bind verifier to trusted controller and existing D1 lease/fencing chain; prove invalid/revoked/replayed records cannot acquire execution authority. Keep dispatch=false.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
