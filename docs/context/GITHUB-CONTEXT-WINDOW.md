@@ -2,14 +2,14 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 143 synthetic executor harness v1.
+Last refreshed: 2026-11-30 — Pass 154 Ed25519 backend attestor CI/governance reconciliation.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `565404f84b6b86afb4dc2d8fa939341f42df6eca` (verified by current PR base and exact merge-result CI)
+Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
 Current continuation branch: `feat/pass124-readonly-owner-next-controller-2026-11-28`; PR #188 OPEN/DRAFT/UNMERGED.
 Pass 136 target at start: PR head `9521094a65cf6bb4fafa5b9b6348110338cf6cba`; exact merge-result `73d4269384cd1cd4c1945dd7f4bd296753a308fe`; D1 140/140 and Pool Contract 42/42 passed on that same merge-result.
 Pass 136 documentation artifacts: `docs/architecture/PLATFORM-INTELLIGENCE-AND-ENGINEERING-OPTIMIZATION-2026-11-28.md`, `docs/reports/2026-11-28-pass136-engineering-optimization-loop.md`, `docs/checkpoints/2026-11-28-pass136-engineering-optimization-loop.md`.
-Maturity: Stage 2 — VERIFIED local integration proof; Stage 3 governance gate BLOCKED. Current estimate to Contour A ACCEPTED: 52–95 additional focused engineering hours. Historical actual hours NOT MEASURED / NOT RECOVERABLE; do not infer from message count or CI duration.
+Maturity: Stage 2 — VERIFIED local integration proof; Stage 3 governance gate BLOCKED. Current estimate to Contour A ACCEPTED: 52–95 additional focused engineering hours (last estimate; refresh after next integrated qualification). Historical actual hours NOT MEASURED / NOT RECOVERABLE; do not infer from message count or CI duration.
 This document is maintained on the current continuation branch and is NOT merged into the default branch. Do not treat its content as deployed production state. Historical sections below are append-only snapshots; the latest dated Pass section supersedes older operational snapshots.
 
 ---
@@ -3353,4 +3353,23 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Status: Ed25519 verifier IMPLEMENTED; 6/6 local verifier tests and exact merge-result CI VERIFIED; production trust root EMPTY; trusted controller/D1 callsite NOT IMPLEMENTED; executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: `docs/reports/2026-11-30-pass154-ed25519-backend-verifier.md`; checkpoint: `docs/checkpoints/2026-11-30-pass154-ed25519-backend-verifier.md`.
 - Next: owner-approved backend attestor public-key ceremony; add reviewed key with validity/revocation; integrate trusted controller/D1 callsite; test rotation/revocation/replay; resolve Zizmor High and qualify an approved executor host.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## Pass 154 — Ed25519 backend attestor integration and current-head reconciliation (2026-11-30)
+
+- PR #188 code/workflow head: `7be1747159203cd06ee40081fa560f8382837b08`; default `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`; exact CI merge-result: `547b71b`.
+- Added controller-owned Ed25519 verifier in `scripts/backend-attestation-verifier.mjs` (blob `8624eca9f4a358e9517e03e5c4c7b93e3b432f97`) and intentionally empty immutable keyring in `scripts/trusted-backend-attestor-keyring.mjs` (blob `e077d186bd1bd35d12ed6254b8ce63dd70ef660b`). Built-in Node crypto only; canonical signing tuple, SHA-256, issuer/key ID, key validity/revocation checks. Empty keyring means production verification denies all until a reviewed out-of-band trust root exists.
+- Test blob `394cf1798103e1ffd9809698c05c878ef95cb4fb`: six Ed25519 test groups pass; generated ephemeral test keys only. Policy tests 10/10.
+- Pool Contract run `46482451634` / job `142073106104`: SUCCESS on merge-result `547b71b`; 78 configured tests passed, `POOL_DISPATCH_ENABLED=false` observed, Docker constrained smoke PASS. Zizmor High `dangerous-triggers` and Low `adhoc-packages` findings remain unresolved.
+- D1 run `46482451693` / job `142073102979`: SUCCESS, 9/9 files and 140/140 tests on the same merge-result.
+- Source diff shows no production/controller callsite binding verifier to D1 admission/lease; this is NOT VERIFIED. `dispatch=false` and `executionAuthorized=false` remain invariant.
+- Ruleset #26550182 active: exact `refs/heads/Основной`, PR required, 0 approvals, review-thread resolution required, deletion/non-fast-forward restrictions, no bypass. Classic branch-protection endpoint 403 / NOT VERIFIED.
+- PR #188 remains OPEN/DRAFT/UNMERGED, 0 reviews/threads. PR base metadata is stale at `565404f...` while CI used current default `34e8c05...`; no automatic merge.
+- PR #192 and #193 closed unmerged as stale/duplicate validation surfaces; canonical verifier remains in PR #188.
+- Default-branch owner controller NOT FOUND; live activation NOT RUN. No connected approved executor host; CODE executor/free model route NOT QUALIFIED; Gemini NOT RUN.
+- Secrets/provider calls/dispatch/executor launches/hosted D1 writes/deployments/production mutations/paid resources: 0. Actual time NOT MEASURED.
+- Status: verifier and merge-result CI VERIFIED; production trust/callsite/runtime NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: design and test trusted verifier binding into controller-to-D1 admission/lease path; resolve Zizmor High before activation.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
