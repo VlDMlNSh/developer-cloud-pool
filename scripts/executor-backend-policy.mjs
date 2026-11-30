@@ -93,9 +93,12 @@ export function evaluateExecutorBackendAdmission(request, record, trustedNow) {
     return deny("TRUSTED_TIME_UNAVAILABLE");
   }
 
+  if (record === null || record === undefined) {
+    return deny("BACKEND_ATTESTATION_MISSING");
+  }
   if (!isPlainRecord(record) ||
       !hasOwnFields(record, REQUIRED_RECORD_FIELDS)) {
-    return deny("BACKEND_ATTESTATION_MISSING");
+    return deny("BACKEND_ATTESTATION_UNTRUSTED");
   }
 
   if (record.schemaVersion !== 1 ||
