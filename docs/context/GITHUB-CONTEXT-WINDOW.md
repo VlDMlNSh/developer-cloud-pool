@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 154 Ed25519 backend attestor CI/governance reconciliation.
+Last refreshed: 2026-11-30 — Pass 157 label event replay design and v1 compatibility reconciliation.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
@@ -3463,3 +3463,17 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Pass 156 is read-only research/documentation; no source/workflow code changed. High remains OPEN/BLOCKED; Low separate. PR #188 OPEN/DRAFT/UNMERGED. No secrets/provider calls/dispatch/executor/hosted D1 writes/deploy/merge/paid resources. Actual time NOT MEASURED.
 - Report `docs/reports/2026-11-30-pass156-zizmor-dangerous-trigger-remediation.md`; checkpoint `docs/checkpoints/2026-11-30-pass156-zizmor-dangerous-trigger-remediation.md`.
 - Next: implement owner-added-label migration and adversarial tests on PR branch, then run pinned Zizmor strict. No merge/activation. Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 157 — owner-label migration compatibility and replay-identity design (2026-11-30)
+
+- PR #188 head `873d41c4fc98576cc4bbd3ac4e5cc03d606dae3f`; observed default `Основной` HEAD `34e8c055d20874966382a9de1b0c4ed341a667d2`; exact merge-result CI `03aaddf...`.
+- Exact Pool Contract run `46502396651` / job `142143610102` SUCCESS, 42/42 tests; Zizmor 1.33.1 still reports High `dangerous-triggers` on `issue_comment` and Low `adhoc-packages`; run uses `--no-exit-codes`. Exact D1 run `46502396640` / job `142143582847` SUCCESS, 9 files / 140 tests. Empty combined status contexts are not pass evidence.
+- Reuse/compatibility inspection: workflow, API collector, v1 Node canonical attestation, Workers verifier, trusted Actions context, D1 integration and tests all hardcode `issue_comment` and comment IDs/body. A YAML-only change to `issues.labeled` would break or bypass trust cross-checks.
+- Replay gap: Actions context exposes the webhook payload but not HTTP delivery headers; GitHub documents `X-GitHub-Delivery` as an HTTP delivery header. No authoritative unique label-added event ID/replay identity has yet been proven. Run ID alone is not original webhook delivery identity; static issue+label+actor key blocks legitimate future requests unless a monotonic request generation is defined.
+- Decision: no partial label migration. Keep controller unchanged/read-only/non-dispatching and High finding open. Next prove unique label timeline event correlation through Issues Events REST/GraphQL or select explicitly owner-operated read-only `workflow_dispatch` with fixed inputs. If no replay-safe identity, keep NOT RUN. Any migration needs attestation schema v2, Node/Workers digest parity, D1 receipt/idempotency migration and adversarial replay tests.
+- PR #188 OPEN/DRAFT/UNMERGED; 0 formal reviews/threads; default workflow NOT FOUND; live controller NOT RUN. No secrets/providers/dispatch/executor/hosted D1/deploy/merge/paid resources. Actual time NOT MEASURED; independent security review NOT RUN. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report `docs/reports/2026-11-30-pass157-label-event-replay-design.md`; checkpoint `docs/checkpoints/2026-11-30-pass157-label-event-replay-design.md`.
+- Next: inspect supported Issues Events REST/GraphQL schema and API permission scope; prove deterministic correlation/replay behavior before any event migration. Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
