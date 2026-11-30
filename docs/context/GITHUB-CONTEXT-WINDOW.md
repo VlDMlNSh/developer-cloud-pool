@@ -3074,7 +3074,7 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 
 ## Pass 141 — 2026-11-30 minimal isolated CODE executor contract
 
-- PR #188 HEAD at pass start: `cd1167d8402a2259cc4ec4ec6b4aeb37785cd5865`; default branch `Основной`: `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- PR #188 HEAD at pass start: `cd1167d4d8402a2259cc4ec6b4aeb37785cd5865`; default branch `Основной`: `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
 - Exact merge-result CI SHA: `a44d14e` (merge of `cd1167d8402a2259cc4ec4b6aeb37785cd5865` into default).
 - Pool Contract run `46467957028`, job `142021761816`: SUCCESS; dispatch invariant, YAML/security checks PASS; CLI 5/5 and contract 42/42.
 - D1 Ledger run `46467957161`, job `142021723855`: SUCCESS on same merge-result.
