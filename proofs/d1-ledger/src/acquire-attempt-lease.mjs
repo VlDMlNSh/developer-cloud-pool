@@ -161,7 +161,8 @@ export async function acquireAttemptLease(
         profileId: principal.capabilityProfile,
         targetSha: current.target_sha,
         backendId: principal.backendId
-      }, backendAttestation, trustedNowMs, authority.verifyBackendAttestation);
+      }, backendAttestation, trustedNowMs,
+      (record) => authority.verifyBackendAttestation(record, trustedNowMs));
     } catch {
       return deny("BACKEND_ADMISSION_EVALUATION_FAILED");
     }
