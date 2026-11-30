@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { execFileSync } from "node:child_process";
 import { collectSandboxCapabilities, parseSeccompStatus } from "./probe-sandbox-capabilities.mjs";
 
 test("seccomp status parser handles present and absent kernel fields", () => {
@@ -25,4 +26,13 @@ test("capability report distinguishes missing facilities without authorizing exe
   assert.equal(report.untrustedCodeExecuted, false);
   assert.equal(report.secretsAccessed, false);
   assert.match(report.egressDenyTest, /^NOT_RUN:/);
+});
+
+test("importing the capability probe does not execute host capability checks", () => {
+  const output = execFileSync(process.execPath, [
+    "--input-type=module",
+    "-e",
+    'import "./scripts/probe-sandbox-capabilities.mjs"'
+  ], { encoding: "utf8" });
+  assert.equal(output, "");
 });
