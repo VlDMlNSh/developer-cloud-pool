@@ -352,6 +352,24 @@ describe("authenticated D1 attempt lease adapter", () => {
     expect(result).toMatchObject({ decision: "DENY", reason: "TRUSTED_CLOCK_UNAVAILABLE", dispatch: false });
   });
 
+  it("passes the exact trusted clock sample to backend signature verification", async () => {
+    await seedAttempt();
+    let verifierNow;
+    const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, trustedClock, {
+      ...authority,
+      verifyBackendAttestation: (_record, trustedNowMs) => {
+        verifierNow = trustedNowMs;
+        return true;
+      }
+    });
+    expect(verifierNow).toBe(NOW * 1000);
+    expect(result).toMatchObject({
+      decision: "LEASE_ACQUIRED",
+      dispatch: false,
+      executionAuthorized: false
+    });
+  });
+
   it("acquires the prepared attempt only after trusted principal binding and primary readback", async () => {
     await seedAttempt();
     const result = await acquireAttemptLease(env.POOL_DB, request, authenticate, trustedClock, authority);
