@@ -87,6 +87,7 @@ jobs:
           node --test scripts/owner-next-api-attestation-envelope.test.mjs scripts/owner-next-api-envelope.test.mjs scripts/owner-next-controller.test.mjs scripts/check-worker-import-graph.test.mjs
           node --test scripts/synthetic-executor-harness.test.mjs
           node --test scripts/container-sandbox-smoke.test.mjs
+          node --test scripts/executor-backend-policy.test.mjs
 
       - name: Run isolated Docker sandbox boundary smoke probe
         shell: bash
