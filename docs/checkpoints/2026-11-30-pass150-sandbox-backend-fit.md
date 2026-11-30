@@ -9,3 +9,5 @@
 - Next: read-only inspect authorized executor host inventory/governance; no connection or commands. If no approved capable host exists, continue synthetic control-plane qualification only.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+- SentinelX read-only inventory: Free plan, 1 active slot, 0 connected hosts, 1 enrolled Mac mini offline since 2026-11-17, 2 user-disabled hosts. No host capabilities/allowlist could be inspected; no host command or mutation attempted. No already-connected authorized executor available.
