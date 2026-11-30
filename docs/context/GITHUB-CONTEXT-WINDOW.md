@@ -3234,3 +3234,21 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - No secrets, provider/model calls, dispatch, executor launch, hosted D1 writes, deployment, merge or paid resources. Actual engineering time NOT MEASURED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: `docs/reports/2026-11-30-pass149-runner-capability-result.md`; checkpoint: `docs/checkpoints/2026-11-30-pass149-runner-capability-result.md`.
 - Next: assess a demonstrably isolated runner architecture without provisioning or executing untrusted code. Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 149 — capability-probe import isolation and CI reconciliation (2026-11-30)
+
+- Target PR #188 branch `feat/pass124-readonly-owner-next-controller-2026-11-28`; probe implementation `9699efae9c6caceda3780b99ee11f42060cdf139`; current code/test head at pass close `e0c9bf39ed6a1ffa7827be0e29bbb4758d744f03`; default `Основной` HEAD `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Added regression test proving importing `probe-sandbox-capabilities.mjs` is side-effect-free.
+- D1 Ledger #46476355927 SUCCESS at probe implementation SHA; Pool Contract #46476355837 CANCELLED. At later PR SHA `d5535742139de9d64e12e6073196b1cd320b0b3c`, D1 #46476562118 SUCCESS (job #142052193038), Pool Contract #46476562174 CANCELLED while pending.
+- At current code/test SHA `e0c9bf39ed6a1ffa7827be0e29bbb4758d744f03`, no GitHub Actions run/check run was returned; only an unrelated queued Freebuff Web check suite. New import-isolation test execution NOT VERIFIED.
+- Earlier Pool Contract #46475031926 is for pre-probe SHA `83aec0211e2df617eb30ac53249e231e2ab96eef`; it does not qualify this probe.
+- Runner capability values, Bubblewrap availability, process containment, seccomp/cgroup enforcement and egress deny remain NOT VERIFIED. No untrusted code or egress attempt.
+- PR #188 OPEN/DRAFT/UNMERGED; formal reviews 0. Ruleset #26550182 has 0 required approvals and CODEOWNERS review false; review-thread resolution required.
+- Secrets/provider calls/dispatches/real executor launches/hosted D1 writes/deployments/merges/paid resources: 0. Engineering time NOT MEASURED.
+- Status: probe committed; import regression test committed but NOT VERIFIED; D1 local proof VERIFIED at d553; Pool Contract NOT VERIFIED; CODE executor NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass149-capability-probe-ci-reconciliation.md`; checkpoint: `docs/checkpoints/2026-11-30-pass149-capability-probe-ci-reconciliation.md`.
+- Next: obtain fresh Pool Contract Validation on current PR head and inspect probe output/test before any Bubblewrap egress pilot.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
