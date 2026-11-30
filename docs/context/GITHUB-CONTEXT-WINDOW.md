@@ -3115,3 +3115,20 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Active/cumulative actual hours NOT MEASURED / NOT RECOVERABLE. Remaining estimate 52–95 focused hours (LOW–MEDIUM), unchanged. Stage 2/7 VERIFIED; Stage 3 BLOCKED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: `docs/reports/2026-11-30-pass143-synthetic-executor-harness-v1.md`; checkpoint: `docs/checkpoints/2026-11-30-pass143-synthetic-executor-harness-v1.md`.
 - Next: add process-tree teardown and artifact-manifest validation; investigate network-deny controls. No model/provider calls or production integration.
+
+
+---
+
+## Pass 144 — synthetic artifact manifest validation (2026-11-30)
+
+- Starting PR #188 HEAD `1d07199891fd3e7df6f3abc2e00ccf4da5ecd490`; default HEAD `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+- Closed Pass 143 CI wait: both runs checked out exact merge-result `b20429f8e8db4f6de7c614c43a7438787fe63168`. D1 run `46472180575`: 9/9 files, 140/140 tests, SUCCESS. Pool Contract run `46472180841`: SUCCESS; synthetic harness 5/5.
+- Added `verifyArtifactManifest` and one test to `scripts/synthetic-executor-harness.test.mjs`; rejects malformed entries, bad digest format, duplicate paths, size mismatch, aggregate byte-budget overflow; verifies each file using existing path/symlink/regular-file/SHA-256 checks.
+- Source commit `fbe7c5bc953ed60e4644287f6942ca180af1c430`; no new dependencies. CI for this new head PENDING at documentation time.
+- Default branch `.github/workflows/next-event-controller.yml` remains NOT_FOUND; live activation NOT RUN. Ruleset `#26550182` active; branch protection detail endpoint returned 403, classic branch protection reported disabled. Formal PR reviews 0; inline threads 0. Zizmor High `dangerous-triggers` remains unresolved.
+- Process-tree termination, network egress deny, cross-host/tenant isolation, resource quotas, secret isolation, leases/fencing, audit and crash recovery remain NOT PROVEN. Harness is synthetic, not a secure executor.
+- Gemini NOT RUN; no secrets/provider calls/dispatches/executor launches/hosted D1 writes/deployments/merges/production mutations/paid resources.
+- Active and historical actual hours NOT MEASURED / NOT RECOVERABLE; remaining estimate 52–95 focused hours, LOW–MEDIUM confidence. Stage 2/7 VERIFIED; Stage 3 BLOCKED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: `docs/reports/2026-11-30-pass144-artifact-manifest-validation.md`; checkpoint: `docs/checkpoints/2026-11-30-pass144-artifact-manifest-validation.md`.
+- Next: verify exact-head CI; then process-group termination/descendant-survival tests and assess enforceable network deny.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
