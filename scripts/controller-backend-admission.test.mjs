@@ -102,10 +102,12 @@ test("task-provided attestation fields are ignored; lookup is keyed only by back
 });
 
 test("malformed request is rejected by the admission evaluator", async () => {
+  let trustedTimeReads = 0;
+  let attestationReads = 0;
   const result = await evaluateControllerBackendAdmission({
     request: { ...request, targetSha: "main" },
-    readTrustedTime: async () => NOW,
-    fetchBackendAttestation: async () => ({
+    readTrustedTime: async () => { trustedTimeReads += 1; return NOW; },
+    fetchBackendAttestation: async () => { attestationReads += 1; return ({
       schemaVersion: 1,
       issuer: "pool-backend-attestor-v1",
       keyId: "fake",
@@ -121,9 +123,11 @@ test("malformed request is rejected by the admission evaluator", async () => {
       capabilities: {},
       evidence: {},
       attestationDigest: "a".repeat(64)
-    })
+    }); }
   });
   assert.equal(result.reason, "REQUEST_INVALID");
+  assert.equal(trustedTimeReads, 0);
+  assert.equal(attestationReads, 0);
   assert.equal(result.dispatch, false);
   assert.equal(result.executionAuthorized, false);
 });
