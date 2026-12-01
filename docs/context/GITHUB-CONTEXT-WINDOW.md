@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — Pass 163 owner-label event correlation proof and exact merge-result CI.
+Last refreshed: 2026-12-01 — Pass 164 four-agent wave contract and owner-directed operating model.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
@@ -3552,4 +3552,20 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - No secrets/key provisioning/provider calls/dispatch/executor/hosted D1/deploy/merge/production mutation/paid resources. Actual time NOT MEASURED.
 - Contour A BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: [Pass163](../reports/2026-12-01-pass163-owner-label-event-correlation-probe.md); checkpoint: [Pass163](../checkpoints/2026-12-01-pass163-owner-label-event-correlation-probe.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 164 — four-agent wave contract and owner-directed operating model (2026-12-01)
+
+- Owner's latest direction: every eligible ChatGPT `/next` is to be supplemented by four isolated Gemini roles; longer campaigns should run as bounded, checkpointed slices up to 24-hour TTL, with later providers behind separate adapters. This supersedes the Nov 17 preference that Gemini was optional; qualification gates remain unchanged.
+- Existing PR #107 is an unmerged fake-client candidate; approved `.github/workflows/gemini-batch-dispatch-controller.yml` NOT FOUND. Secret metadata/account/project ownership NOT VERIFIED; values not read. No live Gemini calls or dispatch.
+- Added pure four-agent wave plan contract + tests; exact four distinct tasks, shared immutable target SHA, fixed roles, named credential slots only, SHA-256 task digests, 60–3600s child timeout, 24h max campaign TTL, bounded output and all authority flags false. This is planning-only, no network/dispatch.
+- Wired new suite into Pool Contract Validation. Code/test head `c510a954207f52f0728a064ccf44f9e7d50f8c2c`; CI PENDING at checkpoint.
+- 24-hour campaign must be multiple checkpointed jobs; GitHub-hosted per-job ceiling 6h; free public standard hosted runners. Gemini quotas apply per project, not per key. Free-tier prompts may be used to improve Google products; only public/non-sensitive inputs until privacy gate.
+- Zizmor HIGH `dangerous-triggers` remains open; current trigger not changed. Independent security review NOT RUN; PR reviews 0.
+- No secrets, provider calls, dispatch, executor, hosted D1 writes, deployment, merge, production mutation or paid resources. Actual time NOT MEASURED.
+- Report: `docs/reports/2026-12-01-pass164-four-agent-wave-contract.md`; architecture: `docs/architecture/2026-12-01-four-agent-cloud-pool-operating-model.md`; checkpoint: `docs/checkpoints/2026-12-01-pass164-four-agent-wave-contract.md`.
+- Contour A BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
