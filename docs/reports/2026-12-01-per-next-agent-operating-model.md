@@ -39,3 +39,13 @@ After gates close, each /next cycle should refresh both repositories and exact-h
 Refresh Cloud Pool open PRs/issues and exact-head CI; verify effective rulesets and the latest Cloud Pool Context Window; then select the next bounded Contour A engineering slice. Separately close the MediaHub controller dispatch gates before any owner /next bridge trigger.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## Addendum — fourth Gemini role implementation and exact-head CI (2026-12-01)
+
+- In response to the owner confirming four Gemini keys from distinct accounts, a fourth role was added as a candidate in MediaHub PR #760: https://github.com/VlDMlNSh/mediahub-os/pull/760.
+- Agent 4 is Architecture & OSS Reuse Research and maps only to `GEMINI_API_KEY_4`. The workflow includes HMAC authorization, a secret-presence preflight, a unique dispatch-ID-bound branch, and the same PR provenance validator. The role is restricted to research/evidence/checkpoint output; no runtime edits, provider fan-out, merge or deployment.
+- PR #760 head `56bfc1b9ef324e100b4b9bd6d770d0247e8301ed` exact-head CI is SUCCESS: Gemini workflow contract validation run `46698173987` (actionlint + 53 tests, no failures/errors); no-secret controller probe `46698174049` (dispatch jobs skipped); Astra Verify `46698174088`; provider contract `46698174173`; AI Factory `46698174152`; Astra runtime validation `46698174305` — all SUCCESS.
+- PR #760 remains OPEN/DRAFT/UNMERGED with zero formal reviews. No Gemini child dispatch, provider calls, secret reads, deployment, merge, or Contour A qualification occurred.
+- The owner reports four different-account API keys. `GEMINI_API_KEY_4` Secret existence, account identity and quota separation remain NOT VERIFIED; no secret values were read. Existing Controller admission gates remain blocking.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
