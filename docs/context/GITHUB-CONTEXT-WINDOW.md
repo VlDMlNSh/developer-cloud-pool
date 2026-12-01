@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — Pass 162 Pass155/158–161 verifier-controller integration.
+Last refreshed: 2026-12-01 — Pass 162 exact merge-result CI closure and Zizmor finding.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
@@ -3527,7 +3527,11 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - PR #217 exact-head Check Suite `126279900931` was observed QUEUED at `c7557ebb68663d6fe2abde0d2e0c8f7b828713fe`; no completed run/status contexts were returned. This does not verify Pass161.
 - PR #188 base HEAD remains old relative to default branch: default `Основной` HEAD `34e8c055d20874966382a9de1b0c4ed341a667d2`; PR #188 metadata base remains `565404f84b6b86afb4dc2d8fa939341f42df6eca`. Current-base integration to default remains outstanding under Issue #140.
 - Production keyring remains empty; trusted source/clock adapters remain controller-injected contracts, not deployed production bindings. No key ceremony, secrets, provider calls, dispatch, executor launch, hosted D1 writes, deployment, merge or paid resources.
-- Local tests NOT RUN (GitHub-only execution); integration PR exact-head CI PENDING / NOT VERIFIED; independent review NOT RUN; production qualification NOT VERIFIED.
+- D1 merge-result CI [46692247606](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46692247606): SUCCESS, 9/9 files and 145/145 tests; merge result `987fa08ea2cda8d52e93c6be0e2c55bb0d170403`.
+- Pool Contract merge-result CI [46692247484](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46692247484): SUCCESS; policy 10/10, verifier 8/8, controller admission 6/6, YAML 7/7, pool validator PASS, import graph PASS, Docker smoke PASS. Both runs identify PR head `c129f9257ded1d0bf06d0de0153c95ac2265e55e` and checkout the same merge result.
+- Advisory Zizmor v1.33.1 reports 7 findings (5 suppressed, 1 LOW, 1 HIGH `dangerous-triggers` in owner issue_comment workflow); CI is non-blocking and the HIGH finding remains open as an activation/security blocker.
+- PR #218 remains OPEN/DRAFT, formal reviews 0. Independent review NOT RUN; production qualification NOT VERIFIED. Local tests NOT RUN separately.
+- No secret values read, key provisioning, provider calls, dispatch, executor, hosted D1 writes, deploy, merge, production mutation or paid resources.
 - Contour A remains BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: [Pass162](../reports/2026-12-01-pass162-controller-verifier-time-contract.md); checkpoint: [Pass162](../checkpoints/2026-12-01-pass162-controller-verifier-time-contract.md).
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
