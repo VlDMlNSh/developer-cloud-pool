@@ -2421,3 +2421,14 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: [Pass 172 runner probe](../reports/2026-12-01-pass172-github-hosted-runner-probe.md). Checkpoint: [Pass 172 checkpoint](../checkpoints/2026-12-01-pass172-github-hosted-runner-probe.md).
 - Next: diagnose why PR #224 did not create an Actions run; obtain real runner probe output; only then proceed to controller/lease gates.
+
+
+### Pass 172 evidence correction — final GitHub-hosted runner results
+
+- PR #224 final head: `3d6f5e0555247b626d2336f9bd1514dac3524c3c`; base default SHA remains `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Runner Resource Probe #46721792130 SUCCESS; Pool Contract Validation #46721792055 SUCCESS.
+- Measured on ephemeral Ubuntu 24.04.5: 4 vCPU, 15 GiB RAM (~14 GiB available), 145 GiB root disk (85–88 GiB free), kernel 7.0.0; Node 22.23.5; Python 3.12.3.
+- Isolation probe: `/dev/kvm` present; bubblewrap unavailable; user namespaces unavailable; mount namespaces unavailable. This is a material blocker for bwrap-based isolation; KVM alone does not establish Firecracker readiness.
+- Contract workflow verified dispatch disabled, YAML parse PASS and pool validator PASS. No agent binaries, model SDKs, provider credentials or model calls.
+- AI agents remain NOT RUN; controller/admission/lease/fencing/recovery and free provider route remain unqualified.
+- Updated report/checkpoint links below.
