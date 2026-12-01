@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — Pass 162 exact merge-result CI closure and Zizmor finding.
+Last refreshed: 2026-12-01 — Pass 163 owner-label event correlation proof and exact merge-result CI.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
@@ -3534,4 +3534,22 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - No secret values read, key provisioning, provider calls, dispatch, executor, hosted D1 writes, deploy, merge, production mutation or paid resources.
 - Contour A remains BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: [Pass162](../reports/2026-12-01-pass162-controller-verifier-time-contract.md); checkpoint: [Pass162](../checkpoints/2026-12-01-pass162-controller-verifier-time-contract.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 163 — owner label event identity and replay-correlation proof (2026-12-01)
+
+- PR #218 branch integration/pass155-161-verifier-controller-2026-12-01; code/test head 6fff81cf33dddb0d235aca9f7a47f45cee907dee; base PR #188 head 78d9c64ef515e5e36520578028014414daa54fb4.
+- Zizmor HIGH dangerous-triggers remains open at .github/workflows/next-event-controller.yml:4:3; active issue_comment trigger intentionally unchanged. Advisory audit uses --no-exit-codes.
+- GitHub REST timeline: Issue #96 (ID 6408791433, node I_kwDOVirI-s8AAAABff5liQ) has 30 timeline records and zero labeled events. Issue #172 yielded real but unrelated labeled event records with REST IDs/node IDs, timestamps, actor, label and issue identity; used only to validate API shape.
+- Added pure owner label event resolver and 9 adversarial tests. Requires exact repo/owner/Issue96/fixed label, workflow/run provenance, complete timeline coverage and exactly one match in a five-minute window. Stable REST event ID is a proposed future idempotency key; duplicate same ID deduplicates, conflicting/ambiguous/incomplete/stale events reject. Dispatch=false; executionAuthorized=false.
+- No live workflow trigger migration, Issue #96 labeling, event paginator, v2 API envelope, Worker verifier or D1 receipt integration. End-to-end label request path NOT VERIFIED.
+- D1 run 46694400110, job 142810265893: SUCCESS, 9/9 files and 145/145 tests; merge-result 0bce4cc56d29e627eb03ff66359c2c7806607b0a.
+- Pool Contract run 46694400155, job 142810267255: SUCCESS; resolver 9/9, YAML 7/7, contract validator/import graph/Docker smoke PASS; Zizmor findings remain 7 (5 suppressed, 1 LOW, 1 HIGH).
+- PR #218 remains OPEN/DRAFT, formal reviews 0. Independent security review NOT RUN. PR #188 remains OPEN/DRAFT with stale base metadata; current default HEAD 34e8c055d20874966382a9de1b0c4ed341a667d2, Issue #140 open.
+- No secrets/key provisioning/provider calls/dispatch/executor/hosted D1/deploy/merge/production mutation/paid resources. Actual time NOT MEASURED.
+- Contour A BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: [Pass163](../reports/2026-12-01-pass163-owner-label-event-correlation-probe.md); checkpoint: [Pass163](../checkpoints/2026-12-01-pass163-owner-label-event-correlation-probe.md).
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
