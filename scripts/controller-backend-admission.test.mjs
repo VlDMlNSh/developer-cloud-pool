@@ -11,18 +11,29 @@ const request = Object.freeze({
   backendId: "backend-microvm-01"
 });
 
-test("controller composition is read-only and denies when the production trust root is empty", async () => {
+test("controller composition samples trusted time after reading the attestation and remains deny-only", async () => {
   let fetchedId;
-  let timeReads = 0;
+  let sampledTime = NOW;
+  const callOrder = [];
   const record = { deliberately: "not a valid signed attestation" };
   const result = await evaluateControllerBackendAdmission({
     request,
-    readTrustedTime: async () => { timeReads += 1; return NOW; },
-    fetchBackendAttestation: async (backendId) => { fetchedId = backendId; return record; }
+    readTrustedTime: async () => {
+      callOrder.push("trusted-time");
+      return sampledTime;
+    },
+    fetchBackendAttestation: async (backendId) => {
+      callOrder.push("attestation");
+      fetchedId = backendId;
+      // Model source latency: the current clock advances while the record is fetched.
+      sampledTime = NOW + 60_000;
+      return record;
+    }
   });
 
   assert.equal(fetchedId, request.backendId);
-  assert.equal(timeReads, 1);
+  assert.deepEqual(callOrder, ["attestation", "trusted-time"]);
+  assert.equal(result.evaluatedAt, NOW + 60_000);
   assert.equal(result.decision, "DENY");
   assert.equal(result.reason, "BACKEND_ATTESTATION_UNTRUSTED");
   assert.equal(result.dispatch, false);
@@ -48,9 +59,12 @@ test("missing controller-owned source adapters deny before fetching", async () =
   assert.equal(fetchCalls, 1);
 });
 
-test("trusted time failures and invalid clock values fail closed without attestation lookup", async () => {
+test("trusted time failures and invalid clock values fail closed after the attestation read", async () => {
   let fetchCalls = 0;
-  const fetchBackendAttestation = async () => { fetchCalls += 1; return null; };
+  const fetchBackendAttestation = async () => {
+    fetchCalls += 1;
+    return { deliberately: "untrusted fixture" };
+  };
 
   const rejected = await evaluateControllerBackendAdmission({
     request,
@@ -65,16 +79,18 @@ test("trusted time failures and invalid clock values fail closed without attesta
     fetchBackendAttestation
   });
   assert.equal(invalid.reason, "CONTROLLER_TRUSTED_TIME_UNAVAILABLE");
-  assert.equal(fetchCalls, 0);
+  assert.equal(fetchCalls, 2);
 });
 
-test("attestation source errors fail closed", async () => {
+test("attestation source errors fail closed without reading trusted time", async () => {
+  let timeReads = 0;
   const result = await evaluateControllerBackendAdmission({
     request,
-    readTrustedTime: async () => NOW,
+    readTrustedTime: async () => { timeReads += 1; return NOW; },
     fetchBackendAttestation: async () => { throw new Error("source unavailable"); }
   });
   assert.equal(result.reason, "CONTROLLER_ATTESTATION_SOURCE_UNAVAILABLE");
+  assert.equal(timeReads, 0);
   assert.equal(result.dispatch, false);
   assert.equal(result.executionAuthorized, false);
 });
