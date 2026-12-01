@@ -11,3 +11,12 @@
 - Gemini/Claude Code: NOT RUN. Controller/admission/lease gates incomplete. No secrets read, merge, deploy or production writes.
 - Next: qualify KVM microVM route without credentials; implement owner-only controller + durable lease/fencing/recovery before any AI agent dispatch.
 - Full report: docs/reports/2026-12-01-pass172-github-hosted-runner-probe.md
+
+
+## Pass 173 — KVM qualification update
+- PR #224 head `6d905df79408f65df0e9bcaf28da8ac20a37c99f`; base `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Runner probe #46722543937 SUCCESS; contract validation #46722543970 SUCCESS.
+- `/dev/kvm` exists but KVM read/write are both NO for runner user. SVM exposed; sudo available; cgroup v2 controllers present; seccomp inactive/unknown; jailer missing. bubblewrap and namespaces unavailable.
+- Firecracker NOT QUALIFIED on standard hosted runner. No permission changes or VM launch attempted.
+- Agent dispatch NOT RUN; no secrets/provider calls. Contour A NOT ACCEPTED.
+- Next: qualify an explicitly authorized KVM-capable host or choose a supported alternative isolation boundary; retain fail-closed dispatch.
