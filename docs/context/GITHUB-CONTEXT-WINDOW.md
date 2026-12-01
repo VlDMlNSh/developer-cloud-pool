@@ -2432,3 +2432,13 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contract workflow verified dispatch disabled, YAML parse PASS and pool validator PASS. No agent binaries, model SDKs, provider credentials or model calls.
 - AI agents remain NOT RUN; controller/admission/lease/fencing/recovery and free provider route remain unqualified.
 - Updated report/checkpoint links below.
+
+
+### Pass 173 — KVM access qualification
+
+- PR #224 head `6d905df79408f65df0e9bcaf28da8ac20a37c99f`; base default SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Runner Resource Probe #46722543937 SUCCESS; Pool Contract Validation #46722543970 SUCCESS.
+- Standard GitHub-hosted Ubuntu runner: `/dev/kvm` exists but `KVM_READ=NO`, `KVM_WRITE=NO`; AMD SVM flag visible; passwordless sudo YES; cgroup v2 controllers available; current process seccomp inactive/unknown; Firecracker jailer absent. Prior probe found bubblewrap and user/mount namespaces unavailable.
+- Firecracker NOT QUALIFIED on this runner. No permission changes, package installation, VM launch, agent execution or provider calls. Gemini/Claude Code NOT RUN.
+- Next: qualify a separately authorized host with actual KVM access and complete isolation controls, or assess a different supported isolation architecture. Dispatch remains fail-closed.
+- Pass 173 details appended to [Pass 172 runner report](../reports/2026-12-01-pass172-github-hosted-runner-probe.md) and [checkpoint](../checkpoints/2026-12-01-pass172-github-hosted-runner-probe.md).
