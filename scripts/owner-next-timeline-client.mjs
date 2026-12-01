@@ -113,10 +113,10 @@ export function getNextOwnerNextTimelinePage(linkHeader, currentPage) {
   const expectedNextPage = currentPage + 1;
   if (nextHref === null) {
     if (lastHref !== null) {
-      const last = validateTimelineUrl(lastHref, parsePageNumber(new URL(lastHref)));
-      if (parsePageNumber(last) > currentPage) {
-        reject("TIMELINE_PAGINATION_INCOMPLETE");
-      }
+      const lastPage = parsePageNumber(new URL(lastHref));
+      const last = validateTimelineUrl(lastHref, lastPage);
+      if (lastPage > currentPage) reject("TIMELINE_PAGINATION_INCOMPLETE");
+      if (lastPage < currentPage) reject("TIMELINE_LAST_PAGE_BEHIND_CURRENT");
     }
     return null;
   }
@@ -235,7 +235,7 @@ export async function fetchCompleteOwnerNextIssueTimeline({
         method: "GET",
         headers: {
           Accept: "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28"
+          "X-GitHub-Api-Version": "2026-03-10"
         },
         redirect: "error"
       });
