@@ -6,7 +6,7 @@ Last refreshed: 2026-12-01 — Pass 164 four-agent wave contract merge-result CI
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
-Current integration continuation branch: `integration/pass155-161-verifier-controller-2026-12-01`, HEAD `f9b00c1effffda0d2587e20ae1c211b04d0dd7da`, based on PR #188 head `78d9c64ef515e5e36520578028014414daa54fb4`; PR #218 remains OPEN/DRAFT/UNMERGED, Draft, mergeable=true, formal reviews 0.
+Current integration continuation branch: `integration/pass155-161-verifier-controller-2026-12-01`; last verified code/test head `c510a954207f52f0728a064ccf44f9e7d50f8c2c`; subsequent branch commits are documentation-only. PR #218 base is PR #188 head `78d9c64ef515e5e36520578028014414daa54fb4`; always re-read PR metadata for its current HEAD before new code changes.
 Pass 136 target at start: PR head `9521094a65cf6bb4fafa5b9b6348110338cf6cba`; exact merge-result `73d4269384cd1cd4c1945dd7f4bd296753a308fe`; D1 140/140 and Pool Contract 42/42 passed on that same merge-result.
 Pass 136 documentation artifacts: `docs/architecture/PLATFORM-INTELLIGENCE-AND-ENGINEERING-OPTIMIZATION-2026-11-28.md`, `docs/reports/2026-11-28-pass136-engineering-optimization-loop.md`, `docs/checkpoints/2026-11-28-pass136-engineering-optimization-loop.md`.
 Maturity: Stage 2 — VERIFIED local integration proof; Stage 3 governance gate BLOCKED. Current estimate to Contour A ACCEPTED: 52–95 additional focused engineering hours (last estimate; refresh after next integrated qualification). Historical actual hours NOT MEASURED / NOT RECOVERABLE; do not infer from message count or CI duration.
@@ -3605,3 +3605,9 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 ### Pass 164 final branch ref correction — 2026-12-01
 - Context Window current branch HEAD: `f9b00c1effffda0d2587e20ae1c211b04d0dd7da`; this is documentation-only after tested code/test parent `c510a954207f52f0728a064ccf44f9e7d50f8c2c` and merge-result CI recorded above.
 - PR #218 remains OPEN / DRAFT / UNMERGED, base PR #188 at `78d9c64ef515e5e36520578028014414daa54fb4`, mergeable=true at last metadata read; formal reviews 0.
+
+
+### Pass 164 stable code/test anchor — 2026-12-01
+- Last verified code/test SHA for the four-agent wave planner is `c510a954207f52f0728a064ccf44f9e7d50f8c2c`.
+- D1 run 46696893172 and Pool Contract run 46696893206 validated the planner on the PR merge result `23ab334...`; test logs show 145/145 D1 and wave planner 10/10.
+- Latest PR/branch HEAD is deliberately not stored as a self-referential value here; resolve PR #218 metadata before next code change. Later commits after tested code/test content in this pass are docs-only.
