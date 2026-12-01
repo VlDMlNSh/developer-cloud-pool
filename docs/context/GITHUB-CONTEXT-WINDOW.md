@@ -2,13 +2,31 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — mandatory per-/next AI research, OSS reuse and platform optimization protocol
+Last refreshed: 2026-12-01 — Pass 165 backend-admission trusted-time ordering correction; per-/next AI/OSS research protocol remains mandatory
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (branch API read-back, 2026-12-01)
 Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; open/draft/unmerged)
 Latest daily report commit: `7c8170e4aeb5975ae33c9a415485babe065f9889` (this branch remains unmerged; PR #219)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+
+## Pass 165 — backend attestation trusted-time ordering — 2026-12-01
+
+- Cloud Pool default `Основной` remains `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #218 working integration branch `integration/pass155-161-verifier-controller-2026-12-01` now points to `bbceb59543f40ab82f0412a3fa503fd7759828d9`; the immutable target before this pass was `ed00994ed81bcfa9ac2c28d6bbe7d8d4dfaace01`.
+- Pass 165 fixed `scripts/controller-backend-admission.mjs`: it now fetches a controller-owned backend attestation before sampling the trusted clock, then uses one fresh invocation-time sample for freshness and verifier key lifecycle checks. Failure/missing source, bad time and malformed request stay fail-closed. `dispatch=false` and `executionAuthorized=false` remain invariant.
+- Changed blobs: controller source `87a001c6f6b4528af0e516b677ae8f1101870f4a`; controller tests `96062fb024b73ea08ad8737e899c919b55f3ca20`. Update commits `e497606edc4895789338428b38582d63397e03f4` and `bbceb59543f40ab82f0412a3fa503fd7759828d9`.
+- Reuse First: existing Node built-in Ed25519/`node:crypto`, policy evaluator and `node:test` reused; dependencies added 0. Regression verifies attestation-read → trusted-time call order and clock movement during source latency; controller admission 6/6.
+- Exact-head PR checks on `bbceb595...`: Pool Contract Validation run `46701568703`, job `142836226860` SUCCESS; D1 Ledger Proof run `46701568957`, job `142836225735` SUCCESS. D1: 9/9 files, 145/145 tests, lease fencing 25/25. Pool: controller 6/6, label resolver 9/9, four-agent plan 10/10, backend policy 10/10, Ed25519 verifier 8/8, owner/controller group 42/42, synthetic executor 7/7, container 5/5, auxiliary groups 3/3 and 5/5, YAML 7/7, import graph/pool validator/Docker smoke PASS.
+- Zizmor v1.33.1 remains advisory and reports 7 findings: 5 suppressed, 1 LOW, 1 HIGH `dangerous-triggers` in the active `issue_comment` controller. It runs with `--no-exit-codes`; green CI is not a clean security verdict. The HIGH finding remains an activation blocker.
+- PR #218 remains OPEN/DRAFT/UNMERGED with 0 formal reviews and base PR #188 at `78d9c64ef515e5e36520578028014414daa54fb4`. PR #188's head is 437 commits ahead / 2 behind the current default and diverged from default (merge base `565404f84b6b86afb4dc2d8fa939341f42df6eca`). Do not wholesale merge/rebase the stack; current-default reconciliation is tracked in Issue #140.
+- Active ruleset #26550182 applies to `refs/heads/Основной`, requires PR and review-thread resolution, but 0 approvals and no explicit required status contexts. Branch-protection API returned 403; additional protection details remain NOT VERIFIED.
+- PR #219 docs branch remains unmerged. Issue #70 free-route allowlisting and Issue #140 current-base D1 admission/lease integration remain open. MediaHub #760 remains OPEN/DRAFT; Agent 4 is candidate-only. Gemini live dispatch remains NOT RUN: no secret values read, account/quota-domain identity or live keys verified, and independent security/governance admission gates remain open.
+- No local tests separately run; GitHub CI only. No secret/key read or provisioning, provider call, Gemini dispatch, executor launch, hosted D1 write, deployment, merge, production mutation or paid resource. Actual time NOT MEASURED.
+- Pass 165 status: source/test SUCCEEDED, read-back VERIFIED, exact-head CI VERIFIED; production qualification NOT VERIFIED. Contour A remains BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report/checkpoint: `docs/reports/2026-12-01-pass165-controller-trusted-time-after-read.md` and `docs/checkpoints/2026-12-01-pass165-controller-trusted-time-after-read.md` on PR #218 branch. Current report link: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass155-161-verifier-controller-2026-12-01/docs/reports/2026-12-01-pass165-controller-trusted-time-after-read.md
+- Next: reconcile the PR #188/#218 stack onto current default under Issue #140 without wholesale stack import, and remediate or independently disposition the HIGH Zizmor trigger finding before activation.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 ## /next operating model and Gemini batch admission — 2026-12-01
 
