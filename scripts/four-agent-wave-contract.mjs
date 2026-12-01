@@ -105,6 +105,17 @@ export function createFourAgentWavePlan({
     reject("CAMPAIGN_TTL_OUT_OF_RANGE");
   }
 
+  // The runner timeout is an enforcement boundary, not just descriptive
+  // metadata. Never allow a child job's timeout to outlive its campaign TTL.
+  const remainingCampaignSeconds = Math.floor((expiresMs - startedMs) / 1000);
+  if (remainingCampaignSeconds < MIN_CHILD_TIMEOUT_SECONDS) {
+    reject("CAMPAIGN_REMAINING_TTL_BELOW_MINIMUM_CHILD_TIMEOUT");
+  }
+  const effectiveChildTimeoutSeconds = Math.min(
+    childTimeoutSeconds,
+    remainingCampaignSeconds
+  );
+
   const normalizedTasks = tasks.map((task, index) => {
     if (typeof task !== "string" || task.trim().length === 0 ||
         Buffer.byteLength(task, "utf8") > MAX_TASK_BYTES) {
@@ -122,7 +133,7 @@ export function createFourAgentWavePlan({
     const task = normalizedTasks[index];
     const taskDigest = createHash("sha256").update(task, "utf8").digest("hex");
     const childDeadlineMs = Math.min(
-      startedMs + childTimeoutSeconds * 1000,
+      startedMs + effectiveChildTimeoutSeconds * 1000,
       expiresMs
     );
 
@@ -144,7 +155,7 @@ export function createFourAgentWavePlan({
         sha256: taskDigest
       },
       budget: {
-        timeoutSeconds: childTimeoutSeconds,
+        timeoutSeconds: effectiveChildTimeoutSeconds,
         deadlineAt: new Date(childDeadlineMs).toISOString(),
         maxOutputBytes
       },
