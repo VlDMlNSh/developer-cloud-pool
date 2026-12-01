@@ -1,7 +1,7 @@
 # Pass 172 — GitHub-hosted runner probe enablement
 
 Date: 2026-12-01
-Status: PR CREATED; hosted runner execution NOT VERIFIED; agent dispatch NOT RUN.
+Status: hosted runner probe VERIFIED; AI-agent dispatch NOT RUN.
 
 ## Target and scope
 - Canonical base branch: `Основной`
@@ -9,6 +9,8 @@ Status: PR CREATED; hosted runner execution NOT VERIFIED; agent dispatch NOT RUN
 - Implementation branch: `feat/pass172-runner-resource-probe-pr-validation-2026-12-01`
 - Current head SHA: `51f7f764446b3b4a11037a9c4807d261ca2d65f9`
 - PR #224: https://github.com/VlDMlNSh/developer-cloud-pool/pull/224
+- Runner Resource Probe run #46721792130: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46721792130
+- Pool Contract Validation run #46721792055: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46721792055
 
 ## Change
 1. Added a narrow `pull_request` path trigger to the existing manual `runner-resource-probe.yml` workflow. It still has `workflow_dispatch` and `permissions: contents: read`.
@@ -20,12 +22,16 @@ Status: PR CREATED; hosted runner execution NOT VERIFIED; agent dispatch NOT RUN
 3. No agent binaries, model SDKs, provider keys, secrets, write permissions or model execution are involved.
 
 ## CI / execution result
-- PR #224 is OPEN / DRAFT / UNMERGED; mergeable true at last read.
-- Commit status for head `51f7f764446b3b4a11037a9c4807d261ca2d65f9` returned `pending` with 0 statuses.
-- `fetch_commit_workflow_runs` and Actions runs filtered by exact head returned no workflow runs.
-- Therefore the runner probe has **NOT RUN / NOT VERIFIED**. No runner capacity or isolation claims are made.
-- The separate workflow_dispatch-only workflow cannot be manually dispatched with the available GitHub connector surface; no dispatch API action is available. The PR-trigger approach is awaiting an actual Actions run.
-- No direct workflow-dispatch workaround, merge, or branch protection bypass was attempted.
+- PR #224 is OPEN / DRAFT / UNMERGED; head `3d6f5e0555247b626d2336f9bd1514dac3524c3c`, base `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Runner Resource Probe run #46721792130: SUCCESS; job #142908883017.
+- Pool Contract Validation run #46721792055: SUCCESS; job #142908883784.
+- Both runs executed against the PR head and used ephemeral GitHub-hosted Ubuntu 24.04 runners.
+- Measured resource envelope on two separate jobs: 4 vCPU, 15 GiB RAM (about 14 GiB available at sample), 145 GiB root filesystem with 85–88 GiB available. OS Ubuntu 24.04.5; kernel 7.0.0; Node 22.23.5; Python 3.12.3.
+- Isolation capability probe: `/dev/kvm present`; bubblewrap unavailable; unprivileged user namespaces unavailable; mount namespaces unavailable. KVM device presence alone does not qualify Firecracker/microVM execution; no microVM was started.
+- Contract workflow: dispatch gate `false`; workflow YAML parse PASS; pool security validator PASS; `POOL_CONTRACT_VALIDATION=PASS`.
+- Initial run logs wrote capability output only to job summary; workflow was amended to tee results to logs, then rerun. The final run produced inspectable measurements.
+- The standalone workflow_dispatch-only workflow cannot be manually dispatched with the available GitHub connector surface; PR CI now gives real runner measurements without bypassing controller authority.
+- No agent binaries, model SDKs, provider credentials or model calls were used.
 
 ## Agent execution gate
 - Issue #96 explicitly rejects workflow_dispatch as authority for agent dispatch; only a new top-level exact owner `/next` comment is a valid source, and dispatch is disabled until all gates pass.
@@ -45,14 +51,14 @@ Reused existing GitHub-hosted `ubuntu-24.04` runner workflow and existing contra
 
 ## Metrics
 - Code/workflow changes: 1 existing workflow + 1 read-only probe workflow trigger.
-- Tests: no workflow run observed; NOT RUN.
+- Tests: runner probe + contract validation both SUCCESS; no model/agent tests were run.
 - Agent roles: NOT RUN.
 - Actual time: NOT MEASURED.
 - Defects: none observed; no runtime test evidence yet.
 - Critical path: get actual Actions run evidence -> qualify runner isolation -> owner-only controller and durable lease -> independent security/governance -> bounded agent wave.
 
 ## Next step
-Resolve why PR #224 has no Actions run (verify Actions enabled, workflow event/path eligibility, and exact-head checks); then obtain real runner capability output. Do not dispatch models until Issue #94/#96 gates pass.
+Investigate a KVM-backed microVM option on GitHub-hosted runners (Firecracker or equivalent) without secrets, then qualify a minimal executor. In parallel, implement trusted owner-only controller and durable lease/fencing/recovery. Provider-backed agent execution remains blocked until an approved free route and credential isolation are verified.
 
 ## Links
 - PR #224: https://github.com/VlDMlNSh/developer-cloud-pool/pull/224
