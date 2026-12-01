@@ -2,10 +2,10 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — Pass 167 clean-default Issue #96 timeline pagination proof; Pass 166 four-agent contract audit retained; per-/next AI/OSS research protocol remains mandatory
+Last refreshed: 2026-12-01 — Pass 168 clean-default campaign TTL timeout correction; PR merge-result CI; executor deadline enforcement remains open
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (branch API read-back, 2026-12-01)
+Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-01)
 Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; open/draft/unmerged)
 Latest engineering report: Pass 167 report/checkpoint on PR #221 branch `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` (current PR HEAD `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`; report commit `07d0aa40567a4db963b9d80149f0779f734b875d`); unmerged
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
@@ -2326,3 +2326,27 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - No local tests, workflow launch/rerun, dispatch, agents, DSH, Resource Probe, provider/model calls, hosted D1 writes, deployment, merge or production mutation. No secrets/tokens/API keys or values read; no provider identities combined; no variable/ruleset/permission changes. Actual engineering time NOT MEASURED.
 - Next: correct F-166-01 in an isolated source/test slice while retaining PLANNED-only outputs; remediate or independently disposition the Zizmor HIGH; reconcile #188/#218 to current default under Issue #140 using a minimal port. Keep dispatch disabled, Contour A BLOCKED / NOT ACCEPTED, Contour B DEFERRED.
 
+
+## Pass 168 — four-agent child timeout bounded by campaign TTL — 2026-12-01
+
+- Default `Основной` remains frozen at `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- F-166-01 reproduced in PR #218's pure planner: `deadlineAt` was clipped to campaign expiry while `budget.timeoutSeconds` retained the configured 1,800 seconds even when only 600 seconds remained.
+- Minimal clean-default implementation is in PR #222, branch `fix/pass168-wave-time-budget-ttl-2026-12-01`, head `7e2426700c5971db3c2c5773c5df087eaaa2b3c5`, based directly on the frozen default SHA.
+- Planner now floors remaining TTL to whole seconds, sets the effective child timeout to the lesser of configured timeout and remaining TTL, derives the deadline from the same bounded value, and rejects a remaining TTL below the pre-existing 60-second minimum. `PLANNED`, `dispatch:false`, `executionAuthorized:false`, and all child authority flags remain unchanged/false.
+- Reuse First: existing Node.js built-ins (`node:crypto`, `Buffer`, `Date`) and `node:test`; 0 new packages.
+- PR [#222](https://github.com/VlDMlNSh/developer-cloud-pool/pull/222) remains OPEN / DRAFT / UNMERGED; formal reviews 0.
+- Pool Contract run [46710684406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46710684406), job `142868984651`, SUCCESS. Job log shows it checked out PR merge ref `refs/remotes/pull/222/merge`, merge-result SHA `b85dc748e99fe4473a04511a0a47dab950626b0f`, combining tested PR head and frozen default base. 14/14 planner tests passed; existing security validator passed; workflow YAML 5/5. This is merge-result CI, not head-only CI. Local tests NOT RUN.
+- PR #221 remains OPEN / DRAFT / UNMERGED; head `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`; Pool Contract run [46705817589](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46705817589) SUCCESS; formal reviews 0.
+- PR #219 remains OPEN / DRAFT / UNMERGED; this working Context Window, Pass 168 report and checkpoint are being maintained on its docs branch. It is not default/canonical.
+- PR #218 remains stacked on PR #188; do not merge the stack wholesale. The dangerous `issue_comment` trigger HIGH remains not remediated / not independently dispositioned.
+- Fresh ruleset #26550182 is active for `refs/heads/Основной`, requiring PR and resolved review threads; it requires 0 approvals and no required status checks. Classic branch protection API reports `protected=false` / disabled; combined statuses for default SHA are empty.
+- Issues #140, #94 and #96 remain open. No live event controller qualification, durable D1 lease/fencing/recovery, executor deadline enforcement, UI/state persistence, account/quota identity qualification or independent review is established.
+- AI/OSS scan: LangGraph 1.2.24 (2026-11-20), OpenAI Agents SDK 0.26.0 (2026-11-24), MCP stable spec 2026-07-28; evaluation only, no dependency additions. Zizmor 1.31.0 added a dangerous-trigger finding for `issue_comment`; 1.31.1 includes an ignore-config bug fix. Sources are linked in the Pass 168 report.
+- No local tests, live Gemini child runs, secrets/provider calls, hosted D1 writes, deployment, merge or production mutation. Actual engineering time NOT MEASURED.
+- Runtime limitation: the current pass changes planning-time timeout values only. Executor must enforce absolute `deadlineAt` at actual start and during execution; delayed-start/expiry-race behavior remains not implemented and unverified.
+- **Contour A BLOCKED / NOT ACCEPTED. Contour B DEFERRED.**
+- Next: independent review of PR #222; then a current-default slice to enforce absolute deadlines at executor admission/start and during execution, with delayed-start and expiry-race tests.
+
+Pass 168 report: [docs/reports/2026-12-01-pass168-four-agent-wave-time-budget.md](../reports/2026-12-01-pass168-four-agent-wave-time-budget.md)  
+Pass 168 checkpoint: [docs/checkpoints/2026-12-01-pass168-four-agent-wave-time-budget.md](../checkpoints/2026-12-01-pass168-four-agent-wave-time-budget.md)  
+Canonical MediaHub map (separate project/control plane): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
