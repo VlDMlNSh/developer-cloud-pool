@@ -2389,3 +2389,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Pass 170 report: [docs/reports/2026-12-01-pass170-synthetic-absolute-deadline-runner.md](../reports/2026-12-01-pass170-synthetic-absolute-deadline-runner.md)  
 Pass 170 checkpoint: [docs/checkpoints/2026-12-01-pass170-synthetic-absolute-deadline-runner.md](../checkpoints/2026-12-01-pass170-synthetic-absolute-deadline-runner.md)  
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 171 — cloud-agent dispatch gate (2026-12-01)
+
+- Canonical default `Основной` HEAD rechecked: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Default-branch workflow inventory: no `.github/workflows/gemini-batch-dispatch-controller.yml` and no `.github/workflows/next-event-controller.yml`. Only DSH runtime evaluation, pool contract validation, supervisor, retired worker, and read-only runner resource probe workflows were present.
+- Issue #94 remains OPEN. Owner correction (2026-11-17): Gemini is optional; first executor priority is one Claude Code + ECC + FCC profile over a verified free route. Issue #96 remains the only intended owner-only exact `/next` admission surface.
+- Dispatch decision: Gemini NOT RUN; Claude Code NOT RUN. No bypass of the missing approved controller. No secret values read and no provider calls.
+- SentinelX Free inventory: 0 connected hosts; 1 offline Mac mini (last connected 2026-11-17); 2 user-disabled; 1 active-host slot available but no operational host.
+- Ruleset #26550182 active on default branch, but branch API says `protected=false`; ruleset requires PR and review-thread resolution only, with 0 required approvals and no required status checks. Independent governance/review gates remain incomplete.
+- PR #223 remains OPEN/DRAFT/UNMERGED at `0813cba0704c7b2af89291985039fe902e7008df`. CI run #46716383419 SUCCESS is merge-result evidence (`b8ed701a647d1430de16a093dc46c33dd24dac0e`), not standalone head-only CI or production executor qualification.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Pass report: [2026-12-01-pass171-cloud-agent-dispatch-gate](../reports/2026-12-01-pass171-cloud-agent-dispatch-gate.md). Checkpoint: [Pass 171 checkpoint](../checkpoints/2026-12-01-pass171-cloud-agent-dispatch-gate.md).
+- Next bounded step: implement owner-only trusted controller + durable admission/lease/fencing/recovery on a clean default-based PR; keep dispatch disabled until exact-head no-secret tests and independent review pass. Host-bound qualification waits for an eligible host to reconnect.
