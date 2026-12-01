@@ -23,7 +23,7 @@ This is the newest owner direction and supersedes the older November 17 preferen
 - PR #107: https://github.com/VlDMlNSh/developer-cloud-pool/pull/107
 - Branch: `feat/four-account-gemini-controller-2026-11-16`
 - Candidate head: `027492668e7721a5371b38997bc76a6cd6a50cd4`
-- Status: OPEN / DRAFT / UNMERGED; mergeable=false.
+- Status: OPEN / DRAFT / UNMERGED; mergeable=true at Pass 164 recheck. This is metadata only, not approval to merge.
 - It contains `scripts/gemini-four-agent-controller.mjs` and eight fake-client tests.
 - No real Gemini request was made. The tests prove mocked four-client isolation only.
 - It has no production Supervisor/Worker caller, approved dispatch workflow, durable wave queue/lease/fencing/recovery or live account/quota qualification.

@@ -6,7 +6,7 @@ Last refreshed: 2026-12-01 — Pass 164 four-agent wave contract merge-result CI
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
-Current integration continuation branch: `integration/pass155-161-verifier-controller-2026-12-01`, based on PR #188 head `78d9c64ef515e5e36520578028014414daa54fb4`; PR #188 remains OPEN/DRAFT/UNMERGED.
+Current integration continuation branch: `integration/pass155-161-verifier-controller-2026-12-01`, HEAD `4dc7be88a2022b705edb60c9e3f066535805c6bd`, based on PR #188 head `78d9c64ef515e5e36520578028014414daa54fb4`; PR #218 remains OPEN/DRAFT/UNMERGED.
 Pass 136 target at start: PR head `9521094a65cf6bb4fafa5b9b6348110338cf6cba`; exact merge-result `73d4269384cd1cd4c1945dd7f4bd296753a308fe`; D1 140/140 and Pool Contract 42/42 passed on that same merge-result.
 Pass 136 documentation artifacts: `docs/architecture/PLATFORM-INTELLIGENCE-AND-ENGINEERING-OPTIMIZATION-2026-11-28.md`, `docs/reports/2026-11-28-pass136-engineering-optimization-loop.md`, `docs/checkpoints/2026-11-28-pass136-engineering-optimization-loop.md`.
 Maturity: Stage 2 — VERIFIED local integration proof; Stage 3 governance gate BLOCKED. Current estimate to Contour A ACCEPTED: 52–95 additional focused engineering hours (last estimate; refresh after next integrated qualification). Historical actual hours NOT MEASURED / NOT RECOVERABLE; do not infer from message count or CI duration.
@@ -3583,3 +3583,13 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Free-tier Gemini quotas are per project, not key; free-tier inputs/outputs may be used to improve Google products. Do not send sensitive/private content by default.
 - No secrets read, provider calls, dispatch, executor launches, hosted D1 writes, deployment, merge, production mutation or paid resources. Actual time NOT MEASURED.
 - Report: `docs/reports/2026-12-01-pass164-four-agent-wave-contract.md`; architecture: `docs/architecture/2026-12-01-four-agent-cloud-pool-operating-model.md`; checkpoint: `docs/checkpoints/2026-12-01-pass164-four-agent-wave-contract.md`.
+
+
+### Pass 164 final governance/context reconciliation — 2026-12-01
+- PR #218 current HEAD at this refresh: `4dc7be88a2022b705edb60c9e3f066535805c6bd`; base PR #188 head `78d9c64ef515e5e36520578028014414daa54fb4`; OPEN/DRAFT/UNMERGED; mergeable=true; formal reviews 0. No merge.
+- PR #107 candidate remains OPEN/DRAFT/UNMERGED; head `027492668e7721a5371b38997bc76a6cd6a50cd4`; mergeable=true at this API snapshot. Fake-client tests only; no live Gemini API request.
+- Pass164 code/test head `c510a954207f52f0728a064ccf44f9e7d50f8c2c`; synthetic merge result `cd5f4baf193a098628ced4792a82d115b18b8658`. D1 run 46696254548: 145/145. Pool Contract run 46696254655: wave contract 10/10; resolver 9/9; admission 6/6; verifier 8/8; policy 10/10; YAML 7/7; import graph and Docker smoke PASS. Zizmor still has 1 HIGH + 1 LOW.
+- PR #218 latest head CI [D1 46696893172](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46696893172) and [Pool Contract 46696893206](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46696893206) also SUCCESS against merge-result `23ab334...` (head `4dc7be88...` + PR #188 base). D1 145/145; Pool Contract includes wave planner 10/10. Zizmor HIGH remains.
+- Issue #94 was updated 2026-12-01T16:56:37Z. New owner direction explicitly supersedes the 2026-11-17 optional-Gemini scope correction; it does not waive dispatch gates.
+- Four-agent wave-plan contract is a pure PLANNED envelope generator. It does not call Google, dispatch workflows, access GitHub, read secrets or grant tools. Approved Gemini workflow remains NOT FOUND; provider calls and live dispatch NOT RUN.
+- Contour A BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED. No secret values, provider calls, dispatch, executor launches, hosted D1 writes, deployment, merge, production mutation or paid resources.

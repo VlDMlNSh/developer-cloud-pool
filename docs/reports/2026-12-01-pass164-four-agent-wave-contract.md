@@ -13,7 +13,7 @@ Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 The latest request sets a desired operating mode in which each eligible ChatGPT `/next` is supplemented by four independent Gemini roles, while overnight/24-hour work is delivered as bounded resumable campaigns. Later providers may be added through separate adapters. This supersedes the earlier November 17 preference that Gemini was optional, without relaxing any safety, privacy, quota or governance gate.
 
 ## Reconciled current state
-- PR #107 is only an isolated four-agent candidate with fake-client tests; it is OPEN/DRAFT/UNMERGED and mergeable=false. No Gemini API request or four-account qualification occurred.
+- PR #107 is only an isolated four-agent candidate with fake-client tests; it is OPEN/DRAFT/UNMERGED and mergeable=true at Pass 164 recheck. It is not approved to merge. No Gemini API request or four-account qualification occurred.
 - Approved `.github/workflows/gemini-batch-dispatch-controller.yml` is NOT FOUND on default or current integration branch.
 - Secret presence/scope and four Google project/account identities: NOT VERIFIED; no values read.
 - Current Issue #94/#96 dispatch gates remain outstanding. Zizmor HIGH `dangerous-triggers` remains on the existing `issue_comment` workflow.
@@ -53,6 +53,9 @@ The pure contract:
 - Gemini quotas are per project, not per API key. Four keys within one project share quota.
 - Gemini Free-tier requests may be used to improve Google products; until privacy review, free-tier inputs must be public and non-sensitive.
 - No automatic fallback, quota bypass, project/key rotation or paid requests.
+
+## Owner scope record
+- Issue #94 was updated on 2026-12-01 at 16:56:37Z with the new four-agent per-/next and 24-hour resumable-campaign direction. The 2026-11-17 optional-Gemini note is superseded; all security, privacy, quota, no-secret, no-paid-fallback and independent-review gates remain mandatory.
 
 ## Safety / governance
 - Provider calls: 0; live dispatch: 0.
