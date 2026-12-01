@@ -7,7 +7,7 @@ Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (branch API read-back, 2026-12-01)
 Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; open/draft/unmerged)
-Latest daily report commit: `eff38dc6ce5402fc68f9a72b2a743b25381e3c08` (this branch remains unmerged; PR #219)
+Latest daily report commit: `13f225a9d39de105694ed8897297b05cd6ba17c1` (this branch remains unmerged; PR #219)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ## /next operating model and Gemini batch admission — 2026-12-01
