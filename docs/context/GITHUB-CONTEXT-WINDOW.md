@@ -2,13 +2,32 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-02 — Pass 175 hosted runner capability qualification
+Last refreshed: 2026-12-02 — Pass 176 child timeout / campaign TTL contract correction
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-02)
 Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219 head refreshed through Pass 174) (PR #219; open/draft/unmerged)
-Latest engineering report: Pass 175 hosted runner capability qualification (docs/reports/2026-12-02-pass175-hosted-runner-capability-qualification.md) and checkpoint (docs/checkpoints/2026-12-02-pass175-hosted-runner-capability-qualification.md) on PR #219 documentation branch. Previous Pass 167 report/checkpoint on PR #221 branch `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` (current PR HEAD `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`; report commit `07d0aa40567a4db963b9d80149f0779f734b875d`); unmerged
+Latest engineering report: Pass 176 child timeout / campaign TTL contract correction (docs/reports/2026-12-02-pass176-child-timeout-campaign-ttl.md) and checkpoint (docs/checkpoints/2026-12-02-pass176-child-timeout-campaign-ttl.md) on PR #218 branch. Pass 175 hosted runner qualification report/checkpoint remain on PR #219 documentation branch. `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` (current PR HEAD `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`; report commit `07d0aa40567a4db963b9d80149f0779f734b875d`); unmerged
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+
+## Pass 176 — child timeout / campaign TTL contract correction — 2026-12-02
+
+- Canonical Cloud Pool default branch Основной remains `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Working branch PR #218: `integration/pass155-161-verifier-controller-2026-12-01`; exact tested head `594934aa3dc89dad3bf8a4665bd0b60a5ff989ff`; base remains stacked PR #188 at `78d9c64ef515e5e36520578028014414daa54fb4`. PR #218 OPEN/DRAFT/UNMERGED, 0 formal reviews.
+- Corrected `scripts/four-agent-wave-contract.mjs`: effective child timeout now equals min(configured timeout, whole seconds remaining until campaign expiry); reject when remaining campaign TTL is below the 60-second minimum. Deadline and declared timeout now agree.
+- Added tests for 600-second clipping, rejection below 60 seconds, and preservation of configured 1,800-second timeout. Four-agent suite 12/12 PASS.
+- Exact-head Pool Contract Validation run `46755359166` / job `143029297393`: SUCCESS; POOL_CONTRACT_VALIDATION=PASS, import graph PASS, container boundary probe PASS, Docker sandbox smoke PASS.
+- Exact-head Isolated D1 Ledger Proof run `46755359265` / job `143029297441`: SUCCESS; 9/9 files, 145/145 tests, lease-fencing 25/25.
+- Important limitation: this changes the pure plan contract only. Actual runtime mapping from timeoutSeconds to GitHub Actions timeout-minutes and cancellation of running work at deadline remain NOT VERIFIED.
+- Zizmor v1.33.1 remains advisory: 7 findings (5 suppressed, 1 LOW, 1 HIGH `dangerous-triggers`) at `.github/workflows/next-event-controller.yml:4` (`issue_comment`). No remediation or independent security review. Keep dispatch disabled.
+- Reuse First: existing planner, TTL/timeout constants, Node built-in Date arithmetic and node:test reused; dependencies 0. No new OSS adopted.
+- No provider calls, secret reads, dispatch, hosted D1 writes, deployment, merge, production mutation or paid resources. Actual time NOT MEASURED; qualified executors added 0; performance change NOT MEASURED.
+- Report: `docs/reports/2026-12-02-pass176-child-timeout-campaign-ttl.md`; checkpoint: `docs/checkpoints/2026-12-02-pass176-child-timeout-campaign-ttl.md` on PR #218 branch.
+- Next: reconcile PR #188/#218 controller/D1 stack onto current default under Issue #140 using a file-overlap/migration-ownership map; preserve one admission/receipt/lease authority path; resolve HIGH trigger finding before activation.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
 
 ## Pass 175 — GitHub-hosted runner capability qualification — 2026-12-02
 
