@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — Pass 170 synthetic absolute-deadline runner contract; merge-result CI 7/7; production runtime remains blocked
+Last refreshed: 2026-12-02 — Pass 174 sandbox runtime reuse review; runner isolation constraints confirmed
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-01)
@@ -2442,3 +2442,17 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Firecracker NOT QUALIFIED on this runner. No permission changes, package installation, VM launch, agent execution or provider calls. Gemini/Claude Code NOT RUN.
 - Next: qualify a separately authorized host with actual KVM access and complete isolation controls, or assess a different supported isolation architecture. Dispatch remains fail-closed.
 - Pass 173 details appended to [Pass 172 runner report](../reports/2026-12-01-pass172-github-hosted-runner-probe.md) and [checkpoint](../checkpoints/2026-12-01-pass172-github-hosted-runner-probe.md).
+
+
+## Pass 174 — sandbox runtime reuse review — 2026-12-02
+
+- Report: [Pass 174 sandbox runtime reuse review](../reports/2026-12-02-pass174-sandbox-runtime-reuse-review.md); checkpoint: [Pass 174 checkpoint](../checkpoints/2026-12-02-pass174-sandbox-runtime-reuse-review.md).
+- Frozen Cloud Pool default SHA: `34e8c055d20874966382a9de1b0c4ed341a667d2`; MediaHub OS main SHA: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- PR #224 head `6d905df79408f65df0e9bcaf28da8ac20a37c99f`: Runner Resource Probe #46722543937 and Pool Contract Validation #46722543970 both SUCCESS. Exact-head checks 2/2.
+- Standard GitHub-hosted runner: 4 vCPU, 15 GiB RAM, 145 GiB root disk; `/dev/kvm` exists but KVM read/write are unavailable to runner user; AMD SVM visible; jailer absent; bubblewrap/user/mount namespaces unavailable; seccomp inactive/unknown. No VM launch or privilege change.
+- Firecracker NOT QUALIFIED on standard runner; gVisor/bubblewrap DEFER; Wasmtime 51.0.0 WATCH/ADAPT for WASI-only extensions, not general coding agent runtime. Technology watchlist and decision log added under `docs/operations/`.
+- PR #224 remains OPEN/DRAFT/UNMERGED with 0 formal reviews. PR #219 remains OPEN/DRAFT/UNMERGED; docs-only exact-head CI NOT RUN and reviews 0.
+- Ruleset #26550182 is active for `refs/heads/Основной`, PR required, 0 required approvals, review-thread resolution required, no bypass actors. Direct branch-protection endpoint 403 / NOT VERIFIED.
+- Gemini/Claude agents NOT RUN; no controller trigger from this chat, no secrets read, provider calls, install, deployment or merge. `POOL_DISPATCH_ENABLED=false` verified in PR #224 CI log.
+- Performance delta NOT MEASURED; executor qualification remains NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: Pass 175 current-default integration audit of Issue #140 / PR #218 D1 admission, trusted event context, lease, fencing and recovery. No hosted D1 writes or dispatch.
