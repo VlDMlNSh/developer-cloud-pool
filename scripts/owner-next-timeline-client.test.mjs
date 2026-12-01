@@ -142,6 +142,28 @@ test("rejects last-page metadata that proves an unreported next page exists", ()
   );
 });
 
+
+test("rejects a last-page link that is behind the current page", () => {
+  const header = `<${pageUrl(1)}>; rel="last"`;
+  assert.throws(
+    () => getNextOwnerNextTimelinePage(header, 2),
+    /TIMELINE_LAST_PAGE_BEHIND_CURRENT/
+  );
+});
+
+test("rejects a same-host pagination link that changes the issue path", async () => {
+  const otherIssue = API.replace("/issues/96/", "/issues/97/") + "?per_page=100&page=2";
+  await assert.rejects(
+    fetchCompleteOwnerNextIssueTimeline({
+      fetchImpl: makeFetch([response({
+        rows: [crossReferenceEvent()],
+        link: `<${otherIssue}>; rel="next"`
+      })]).fetchImpl
+    }),
+    /TIMELINE_LINK_TARGET_NOT_ALLOWED/
+  );
+});
+
 test("does not return partial events when a later page fails", async () => {
   const link1 = `<${pageUrl(2)}>; rel="next", <${pageUrl(2)}>; rel="last"`;
   const { fetchImpl, calls } = makeFetch([
