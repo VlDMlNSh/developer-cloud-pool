@@ -178,6 +178,20 @@ test("does not return partial events when a later page fails", async () => {
   assert.equal(calls.length, 2);
 });
 
+
+test("fails closed when a full page has no pagination metadata", async () => {
+  await assert.rejects(
+    fetchCompleteOwnerNextIssueTimeline({
+      fetchImpl: makeFetch([response({
+        rows: Array.from({ length: 100 }, (_, index) => crossReferenceEvent({
+          created_at: new Date(Date.parse("2026-12-01T09:00:00Z") + index * 1000).toISOString()
+        }))
+      })]).fetchImpl
+    }),
+    /TIMELINE_PAGINATION_METADATA_MISSING/
+  );
+});
+
 test("rejects malformed or oversized page bodies", async () => {
   await assert.rejects(
     fetchCompleteOwnerNextIssueTimeline({
