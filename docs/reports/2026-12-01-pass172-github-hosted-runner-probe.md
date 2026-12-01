@@ -67,3 +67,14 @@ Investigate a KVM-backed microVM option on GitHub-hosted runners (Firecracker or
 - Issue #94: https://github.com/VlDMlNSh/developer-cloud-pool/issues/94
 - Issue #96: https://github.com/VlDMlNSh/developer-cloud-pool/issues/96
 - MediaHub map (separate project): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 173 — KVM access qualification (2026-12-01)
+
+- PR #224 head: `6d905df79408f65df0e9bcaf28da8ac20a37c99f`; base remains `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Runner Resource Probe #46722543937 SUCCESS; job #142911586219.
+- Pool Contract Validation #46722543970 SUCCESS; exact same PR head.
+- Actual runner findings: `/dev/kvm` device exists (root:kvm, mode 0660) but runner user has neither read nor write access (`KVM_READ=NO`, `KVM_WRITE=NO`). AMD `svm` flag is exposed. Passwordless sudo is available; cgroup v2 controllers include cpuset, cpu, io, memory, hugetlb, pids, rdma, misc, dmem. Current process seccomp is inactive or unknown. Firecracker jailer is not installed. Earlier same runner image probe found bubblewrap, user namespaces and mount namespaces unavailable.
+- Decision: Firecracker is NOT QUALIFIED on the standard GitHub-hosted runner. KVM node presence is not KVM capability; do not change device permissions or bypass host policy. Do not attempt to start a VM. Need a separately authorized host exposing KVM access and the complete jailer/namespace/seccomp controls, or another approved isolation architecture.
+- No agent binaries, model SDKs, provider credentials or model calls. Gemini/Claude Code NOT RUN. No secrets read, no deployment, no merge.
+- Reuse First: Firecracker remains a mature Apache-2.0 candidate, but its documented KVM read/write prerequisite and production jailer requirements are unmet on this runner. No package installed.
