@@ -45,6 +45,35 @@ jobs:
           fi
           echo "Dispatch gate: disabled or unset." >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Read-only hosted runner capability probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "## Hosted runner capability probe"
+            echo "- OS/kernel: $(uname -sr)"
+            echo "- Architecture: $(uname -m)"
+            echo "- vCPU: $(nproc)"
+            echo "- Memory:"
+            free -h
+            echo "- Workspace filesystem:"
+            df -hT "$GITHUB_WORKSPACE"
+            echo "- KVM device: $([ -e /dev/kvm ] && echo present || echo absent)"
+            echo "- bubblewrap: $(command -v bwrap || echo unavailable)"
+            if command -v bwrap >/dev/null 2>&1; then bwrap --version; fi
+            if unshare --user --map-root-user true >/dev/null 2>&1; then
+              echo "- User namespaces: available"
+            else
+              echo "- User namespaces: unavailable"
+            fi
+            if unshare --mount --map-root-user true >/dev/null 2>&1; then
+              echo "- Mount namespaces: available"
+            else
+              echo "- Mount namespaces: unavailable"
+            fi
+            echo "- Probe is read-only; no agents, secrets, or provider credentials."
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Parse workflow YAML syntax
         shell: bash
         run: |
