@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — Pass 168 clean-default campaign TTL timeout correction; PR merge-result CI; executor deadline enforcement remains open
+Last refreshed: 2026-12-01 — Pass 169 executor deadline boundary and host inventory audit; runtime blocked by absent executor callsite/online host
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-01)
@@ -2351,3 +2351,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Pass 168 report: [docs/reports/2026-12-01-pass168-four-agent-wave-time-budget.md](../reports/2026-12-01-pass168-four-agent-wave-time-budget.md)  
 Pass 168 checkpoint: [docs/checkpoints/2026-12-01-pass168-four-agent-wave-time-budget.md](../checkpoints/2026-12-01-pass168-four-agent-wave-time-budget.md)  
 Canonical MediaHub map (separate project/control plane): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## Pass 169 — executor deadline boundary audit — 2026-12-01
+
+- Frozen default `Основной` remains `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Source audit found no production executor/start/cancellation callsite on default. `scripts/pool-supervisor.mjs` is heartbeat-only; `.github/workflows/pool-worker.yml` refuses legacy execution; `proofs/d1-ledger/src/worker.mjs` is inert; `acquire-attempt-lease.mjs` only records a lease and returns dispatch/execution authorization false.
+- PR #188/#218 contain only candidate components: synthetic process harness, Docker sandbox smoke, pure backend admission evaluator and D1 lease adapter. No live executor. Synthetic harness is test-only; evaluator delegates cryptographic verification to injected callback; lease adapter does not authorize execution.
+- Therefore no disconnected timestamp helper was added. A real deadline fix requires executor callsite: trusted clock immediately before spawn, reject expired tasks, calculate timeout from absolute deadline remaining, monitor deadline and lease/fencing during execution, kill complete process tree/container, re-read lease before artifacts/status, and verify teardown.
+- Fresh SentinelX host inventory: Free plan, 0 connected hosts, 1 offline, 2 user-disabled. No host commands, re-enable or provisioning. No currently approved online host.
+- Reuse First: Bubblewrap signed v0.13.1 surfaced (2026-10-14), conditional only (runner namespace support and license still need proof); OpenHands signed v1.46.0 surfaced (2026-11-25), architecture candidate only. No packages added.
+- No code changes, CI rerun or local tests. No provider/agent calls, secrets, dispatch, D1 writes, host commands, deployment, merge, production mutation or paid resources. Time NOT MEASURED.
+- PR #222 still draft/unmerged; PR #219 still draft/unmerged; PR #188/#218 stack still not integrated. Ruleset #26550182 active but requires 0 approvals and no status checks; classic branch protection disabled.
+- **Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.**
+- Next: qualify an approved online free executor host or ephemeral microVM runtime, then port a real executor lifecycle to current default and add delayed-start, deadline-expiry, lease-loss/fencing, artifact-publication and teardown race tests.
+
+Pass 169 report: [docs/reports/2026-12-01-pass169-executor-deadline-boundary-audit.md](../reports/2026-12-01-pass169-executor-deadline-boundary-audit.md)  
+Pass 169 checkpoint: [docs/checkpoints/2026-12-01-pass169-executor-deadline-boundary-audit.md](../checkpoints/2026-12-01-pass169-executor-deadline-boundary-audit.md)  
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
