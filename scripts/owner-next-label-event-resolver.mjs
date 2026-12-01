@@ -9,7 +9,6 @@ const WORKFLOW_PATH = ".github/workflows/next-event-controller.yml";
 const REQUEST_LABEL = "owner-next-requested";
 const MAX_EVENT_TO_RUN_DELAY_MS = 5 * 60 * 1000;
 const SHA40 = /^[0-9a-f]{40}$/;
-const DECIMAL = /^[1-9][0-9]*$/;
 
 function reject(code) {
   const error = new Error(code);
@@ -89,7 +88,8 @@ export function resolveOwnerNextLabelEvent({
       workflowRun.path !== WORKFLOW_PATH + "@" + DEFAULT_BRANCH ||
       workflowRun.head_branch !== DEFAULT_BRANCH ||
       !SHA40.test(workflowRun.head_sha ?? "") ||
-      workflowRun.workflow_id !== 98765 ||
+      !Number.isSafeInteger(workflowRun.workflow_id) ||
+      workflowRun.workflow_id <= 0 ||
       workflowRun.repository?.id !== REPOSITORY_ID ||
       workflowRun.actor?.id !== OWNER_ID) {
     reject("LABEL_EVENT_WORKFLOW_RUN_MISMATCH");
@@ -140,6 +140,7 @@ export function resolveOwnerNextLabelEvent({
     labelName: REQUEST_LABEL,
     actorId: String(OWNER_ID),
     workflowRunId: runId,
+    workflowId: String(workflowRun.workflow_id),
     workflowRunAttempt: 1,
     workflowRunCreatedAt: workflowRun.created_at,
     workflowSha: workflowRun.head_sha,

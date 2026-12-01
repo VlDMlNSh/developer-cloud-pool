@@ -69,6 +69,7 @@ test("resolves one authoritative event ID from the issue timeline", () => {
     timelineComplete: true
   });
   assert.equal(result.sourceEventId, "37163931658");
+  assert.equal(result.workflowId, "98765");
   assert.equal(result.sourceEventNodeId, timelineEvent().node_id);
   assert.equal(result.labelName, OWNER_NEXT_LABEL_EVENT_POLICY.labelName);
   assert.equal(result.dispatch, false);
@@ -140,7 +141,8 @@ test("rejects a workflow run from another actor, event, branch, repo or rerun", 
     workflowRun({ head_branch: "feature" }),
     workflowRun({ repository: { id: 1 } }),
     workflowRun({ run_attempt: 2 }),
-    workflowRun({ path: ".github/workflows/other.yml@Основной" })
+    workflowRun({ path: ".github/workflows/other.yml@Основной" }),
+    workflowRun({ workflow_id: 0 })
   ];
   for (const run of invalidRuns) {
     assert.throws(() => resolveOwnerNextLabelEvent({
