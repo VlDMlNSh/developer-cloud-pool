@@ -290,6 +290,10 @@ export async function fetchCompleteOwnerNextIssueTimeline({
     }
 
     const linkHeader = response.headers.get("link");
+    if ((linkHeader === null || linkHeader === undefined || linkHeader === "") &&
+        rows.length === PER_PAGE) {
+      reject("TIMELINE_PAGINATION_METADATA_MISSING");
+    }
     const nextUrl = getNextOwnerNextTimelinePage(linkHeader, page);
     if (nextUrl === null) {
       return Object.freeze({
