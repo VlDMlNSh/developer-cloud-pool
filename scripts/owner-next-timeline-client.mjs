@@ -243,7 +243,9 @@ export async function fetchCompleteOwnerNextIssueTimeline({
       reject("TIMELINE_FETCH_FAILED");
     }
 
-    if (!isPlainRecord(response) ||
+    if (!response ||
+        typeof response !== "object" ||
+        Array.isArray(response) ||
         response.status !== 200 ||
         !response.headers ||
         typeof response.headers.get !== "function" ||
