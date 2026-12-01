@@ -52,8 +52,7 @@ test("deducts elapsed spawn time and refuses a deadline crossed during startup",
       expires,
       { trustedNow: () => samples.shift() }
     ),
-    (error) => error?.code === "EXECUTION_DEADLINE_EXPIRED_DURING_START" ||
-      error?.code === "TRUSTED_CLOCK_INVALID"
+    assertCode("EXECUTION_DEADLINE_EXPIRED_DURING_START")
   );
 });
 
