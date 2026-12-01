@@ -115,7 +115,7 @@ export function evaluateExecutorBackendAdmission(request, record, trustedNow, ve
   }
   let signatureValid = false;
   try {
-    signatureValid = verifyAttestation(record) === true;
+    signatureValid = verifyAttestation(record, trustedNow) === true;
   } catch {
     return deny("BACKEND_SIGNATURE_VERIFICATION_FAILED");
   }
