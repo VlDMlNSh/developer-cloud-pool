@@ -2405,3 +2405,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Pass report: [2026-12-01-pass171-cloud-agent-dispatch-gate](../reports/2026-12-01-pass171-cloud-agent-dispatch-gate.md). Checkpoint: [Pass 171 checkpoint](../checkpoints/2026-12-01-pass171-cloud-agent-dispatch-gate.md).
 - Next bounded step: implement owner-only trusted controller + durable admission/lease/fencing/recovery on a clean default-based PR; keep dispatch disabled until exact-head no-secret tests and independent review pass. Host-bound qualification waits for an eligible host to reconnect.
+
+
+---
+
+## Pass 172 — GitHub-hosted runner probe (2026-12-01)
+
+- Base default SHA: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- PR #224 OPEN/DRAFT/UNMERGED; implementation head `51f7f764446b3b4a11037a9c4807d261ca2d65f9`.
+- Reused existing `pool-contract-validation.yml` PR workflow to add a read-only host capability probe (OS/kernel, vCPU, memory, disk, /dev/kvm, bwrap, user/mount namespaces). Permissions remain `contents: read`; no secrets, agent runtime, provider SDK, write token or model calls.
+- Added narrow pull_request path trigger to existing manual `runner-resource-probe.yml`.
+- Exact-head Actions query: no runs; commit status pending with 0 statuses. Runner probe NOT RUN / NOT VERIFIED. No claim about runner capacity/isolation.
+- Agent dispatch: Gemini NOT RUN; Claude Code NOT RUN. Approved default-branch controller absent; Issue #94/#96 gates incomplete. No secrets read or provider calls.
+- PR #224 must remain unmerged until actual CI and security/governance checks are verified. No bypass or merge attempted.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: [Pass 172 runner probe](../reports/2026-12-01-pass172-github-hosted-runner-probe.md). Checkpoint: [Pass 172 checkpoint](../checkpoints/2026-12-01-pass172-github-hosted-runner-probe.md).
+- Next: diagnose why PR #224 did not create an Actions run; obtain real runner probe output; only then proceed to controller/lease gates.
