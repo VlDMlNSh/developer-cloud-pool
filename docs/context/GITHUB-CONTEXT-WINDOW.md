@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — per-/next agent model and fourth Gemini role PR #760
+Last refreshed: 2026-12-01 — mandatory per-/next AI research, OSS reuse and platform optimization protocol
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (branch API read-back, 2026-12-01)
 Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; open/draft/unmerged)
-Latest daily report commit: `13f225a9d39de105694ed8897297b05cd6ba17c1` (this branch remains unmerged; PR #219)
+Latest daily report commit: `7c8170e4aeb5975ae33c9a415485babe065f9889` (this branch remains unmerged; PR #219)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ## /next operating model and Gemini batch admission — 2026-12-01
