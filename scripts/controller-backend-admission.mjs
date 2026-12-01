@@ -31,16 +31,6 @@ export async function evaluateControllerBackendAdmission({
     return deny("CONTROLLER_TRUSTED_SOURCE_UNAVAILABLE", taskId);
   }
 
-  let trustedNow;
-  try {
-    trustedNow = await readTrustedTime();
-  } catch {
-    return deny("CONTROLLER_TRUSTED_TIME_UNAVAILABLE", taskId);
-  }
-  if (!Number.isSafeInteger(trustedNow) || trustedNow <= 0) {
-    return deny("CONTROLLER_TRUSTED_TIME_UNAVAILABLE", taskId);
-  }
-
   let record;
   try {
     // Lookup key is derived from the controller request; no record is accepted
@@ -51,6 +41,19 @@ export async function evaluateControllerBackendAdmission({
   }
   if (record === null || record === undefined) {
     return deny("BACKEND_ATTESTATION_MISSING", taskId);
+  }
+
+  // Sample trusted time only after the external read completes. Otherwise a
+  // slow attestation source can make key lifecycle and freshness checks use a
+  // timestamp from before the record was actually evaluated.
+  let trustedNow;
+  try {
+    trustedNow = await readTrustedTime();
+  } catch {
+    return deny("CONTROLLER_TRUSTED_TIME_UNAVAILABLE", taskId);
+  }
+  if (!Number.isSafeInteger(trustedNow) || trustedNow <= 0) {
+    return deny("CONTROLLER_TRUSTED_TIME_UNAVAILABLE", taskId);
   }
 
   const verifyAttestation = createTrustedBackendAttestationVerifier();
