@@ -2,13 +2,30 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-02 — Pass 174 sandbox runtime reuse review; runner isolation constraints confirmed
+Last refreshed: 2026-12-02 — Pass 175 hosted runner capability qualification
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-02)
 Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219 head refreshed through Pass 174) (PR #219; open/draft/unmerged)
-Latest engineering report: Pass 167 report/checkpoint on PR #221 branch `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` (current PR HEAD `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`; report commit `07d0aa40567a4db963b9d80149f0779f734b875d`); unmerged
+Latest engineering report: Pass 175 hosted runner capability qualification (docs/reports/2026-12-02-pass175-hosted-runner-capability-qualification.md) and checkpoint (docs/checkpoints/2026-12-02-pass175-hosted-runner-capability-qualification.md) on PR #219 documentation branch. Previous Pass 167 report/checkpoint on PR #221 branch `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` (current PR HEAD `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`; report commit `07d0aa40567a4db963b9d80149f0779f734b875d`); unmerged
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+
+## Pass 175 — GitHub-hosted runner capability qualification — 2026-12-02
+
+- Canonical Cloud Pool default Основной remains 34e8c055d20874966382a9de1b0c4ed341a667d2.
+- PR #224 exact head 6d905df79408f65df0e9bcaf28da8ac20a37c99f, base SHA exact. Runner Resource Probe run 46722543937 / job 142911586219 SUCCESS; Pool Contract Validation run 46722543970 / job 142911586493 SUCCESS. PR #224 remains OPEN/DRAFT/UNMERGED with 0 formal reviews.
+- Hosted runner facts: Ubuntu 24.04.5 / image 20261122.23.1, x86_64, AMD EPYC 9V74, 4 vCPU, 15 GiB RAM, 3 GiB swap, 84.69 GiB free workspace. cgroup v2 present. /dev/kvm present but inaccessible for read/write; Firecracker jailer absent; bubblewrap unavailable; user namespaces unavailable; mount namespaces unavailable; process Seccomp state INACTIVE_OR_UNKNOWN.
+- Disposition: GitHub-hosted runner is suitable for bounded CI and read-only capability probes, but NOT QUALIFIED for the tested Firecracker/microVM or bubblewrap/user-namespace sandbox profiles. This does not prove all container profiles impossible; any alternative requires a demonstrated isolation boundary.
+- Reuse First: reused existing GitHub Actions runner probe and Pool Contract Validation; no new dependencies or infrastructure. REUSE ephemeral hosted runners for CI/read-only probes; DEFER microVM/bubblewrap execution on the observed host.
+- Cloud Pool canonical tree does not contain .github/workflows/gemini-batch-dispatch-controller.yml; Issue #96/#94 require a Cloud Pool-native controller. MediaHub's controller is separate and cannot substitute. MediaHub PR #760 (Agent 4) remains OPEN/DRAFT/UNMERGED, zero reviews; no Gemini dispatch.
+- Active ruleset #26550182: PR required, no bypass actors, review-thread resolution required, but zero required approvals and no required status contexts. PR #224 has no formal reviews. Do not merge or activate.
+- No secrets/provider calls, agent dispatch, merge, deployment, production mutation or paid resources. Actual time NOT MEASURED; dependencies added 0; qualified executors added 0.
+- Report: docs/reports/2026-12-02-pass175-hosted-runner-capability-qualification.md; checkpoint: docs/checkpoints/2026-12-02-pass175-hosted-runner-capability-qualification.md.
+- Next: reconcile PR #188/#218 owner-controller stack onto current default, close the HIGH Zizmor dangerous-triggers blocker, and keep all dispatch disabled until independent security/governance and exact-head CI gates pass.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
 
 ## Pass 167 — clean-default Issue #96 timeline pagination proof — 2026-12-01
 
