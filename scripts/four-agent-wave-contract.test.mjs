@@ -55,13 +55,33 @@ test("each child receives only its own task payload", () => {
   }
 });
 
-test("bounds a pilot child to 30 minutes and clips its deadline to campaign expiry", () => {
+test("clips the enforced child timeout to the remaining campaign TTL", () => {
   const plan = create({
     childTimeoutSeconds: 1800,
     campaignExpiresAt: "2026-12-01T17:10:00.000Z"
   });
+  for (const child of plan.children) {
+    assert.equal(child.budget.timeoutSeconds, 600);
+    assert.equal(child.budget.deadlineAt, "2026-12-01T17:10:00.000Z");
+    assert.equal(
+      Date.parse(child.budget.deadlineAt),
+      Date.parse(plan.startedAt) + child.budget.timeoutSeconds * 1000
+    );
+    assert.ok(Date.parse(child.budget.deadlineAt) <= Date.parse(plan.campaignExpiresAt));
+  }
+});
+
+test("rejects campaigns with less than the minimum enforceable child runtime", () => {
+  assert.throws(
+    () => create({ campaignExpiresAt: "2026-12-01T17:00:59.999Z" }),
+    /CAMPAIGN_REMAINING_TTL_BELOW_MINIMUM_CHILD_TIMEOUT/
+  );
+});
+
+test("keeps the configured timeout when the campaign has sufficient remaining TTL", () => {
+  const plan = create({ childTimeoutSeconds: 1800 });
   assert.equal(plan.children[0].budget.timeoutSeconds, 1800);
-  assert.equal(plan.children[0].budget.deadlineAt, "2026-12-01T17:10:00.000Z");
+  assert.equal(plan.children[0].budget.deadlineAt, "2026-12-01T17:30:00.000Z");
 });
 
 test("rejects missing, extra, empty, oversized and duplicate tasks", () => {
