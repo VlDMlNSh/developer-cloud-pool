@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-01 — per-/next agent model and fourth Gemini role PR #760
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
+Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (branch API read-back, 2026-12-01)
+Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; open/draft/unmerged)
+Latest daily report commit: `eff38dc6ce5402fc68f9a72b2a743b25381e3c08` (this branch remains unmerged; PR #219)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ## /next operating model and Gemini batch admission — 2026-12-01
@@ -15,7 +15,7 @@ This document is maintained on the documentation branch and is NOT merged into t
 - Owner request: make each ChatGPT /next a coordinated Cloud Pool engineering cycle, with parallel Gemini implementation, contract/test, and security/provenance work, while progressively operationalizing Contour A. This is an operating-model decision, not a declaration that agents are already running.
 - Cloud Pool default branch observed 2026-12-01: Основной @ 34e8c055d20874966382a9de1b0c4ed341a667d2 (2026-11-30 revert of an unintended direct-to-default test commit). Working documentation branch: docs/next-agent-pool-operating-model-2026-12-01, created from that SHA. Context source blob before this update: d8580c147ef3ed25e2fa3aa42c5706bfe3d83a01.
 - MediaHub controller source remains separate: main @ 1694cde38c7b7d69baf9676b4908c1bb6e197fbe; controller blob 7799f0fc713c5bd772ce6820df40a926a83445c8. Bootstrap blob on docs/mediahub-chat-tree-map-20261012: 2bf4e71fa5ad9b0c0f6abcc908659b6b1f0c5611. Issue #301 is OPEN; last observed update 2026-11-16, 285 comments.
-- Controller source defines THREE Gemini child tasks, not four: Agent 1 bounded implementation, Agent 2 contract/test verification, Agent 3 security/provenance audit. The ChatGPT session is coordinator/integrator, not a fourth Gemini executor. Do not claim four Gemini agents exist until controller source and configuration prove that.
+- At the start of the 2026-12-01 pass, the controller `main` source defined three Gemini child tasks (Agents 1–3). This finding was superseded by candidate changes in MediaHub PR #760, which adds Agent 4. PR #760 is OPEN/DRAFT/UNMERGED; therefore current MediaHub `main` still has three configured child roles until that PR is accepted and merged. ChatGPT remains coordinator/integrator, not a Gemini executor.
 - Controller supports one batch per owner-authored exact /next comment on non-PR Issue #301; duplicate source-comment suppression is implemented. A batch uses one immutable target SHA and signed child dispatch. Controller timeout is 40 minutes. GitHub-hosted jobs are ephemeral with a six-hour hard boundary. This is not a continuous daemon or 24-hour session. Longer work requires bounded, idempotent tasks, durable checkpoints/artifacts, and explicit continuation; general automatic checkpoint/resume remains NOT IMPLEMENTED unless separately evidenced.
 - Dispatch decision this pass: NOT RUN / BLOCKED. Bootstrap requires independent security review, exact-main CI, effective secret/variable metadata and least-privilege scope, effective branch/org governance, and acceptance of the trusted-main no-secret probe. Controller also gates on MEDIAHUB_GEMINI_BATCH_ENABLED == true, trusted main, and required controller secrets. Secret values were not read. No Issue #301 trigger comment was posted; no controller/child run IDs were created.
 - Cloud Pool branch API read-back for Основной: protected=false; built-in branch protection disabled. Effective repository rulesets were NOT VERIFIED in this pass. Earlier Context Window HEAD/CI snapshots are historical and must be refreshed before relying on them.
