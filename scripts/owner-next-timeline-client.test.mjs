@@ -80,6 +80,22 @@ test("collects one complete page and binds issue identity from the endpoint scop
   assert.equal(Object.isFrozen(result.events), true);
 });
 
+
+test("accepts the native Fetch Response type used by Node runtime", async () => {
+  const calls = [];
+  const fetchImpl = async (url, options) => {
+    calls.push({ url, options });
+    return new Response(JSON.stringify([labeledEvent()]), {
+      status: 200,
+      headers: { "content-type": "application/json" }
+    });
+  };
+  const result = await fetchCompleteOwnerNextIssueTimeline({ fetchImpl });
+  assert.equal(result.complete, true);
+  assert.equal(result.eventCount, 1);
+  assert.equal(calls[0].url, pageUrl(1));
+});
+
 test("follows only the exact next page and returns complete only after the last page", async () => {
   const link1 = `<${pageUrl(2)}>; rel="next", <${pageUrl(2)}>; rel="last"`;
   const link2 = `<${pageUrl(1)}>; rel="first", <${pageUrl(2)}>; rel="last"`;
