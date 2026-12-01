@@ -32,8 +32,8 @@ test("starts a benign child within an absolute deadline and returns bounded evid
 
 test("rejects work already expired before spawn", async () => {
   const expired = new Date(Date.now() - 1000).toISOString();
-  await assert.rejects(
-    runSyntheticChildUntilDeadline(
+  assert.throws(
+    () => runSyntheticChildUntilDeadline(
       ["/this-command-must-never-be-spawned"],
       expired,
       { trustedNow: clockNow }
