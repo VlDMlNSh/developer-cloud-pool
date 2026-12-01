@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — Pass 164 four-agent wave contract and owner-directed operating model.
+Last refreshed: 2026-12-01 — Pass 164 four-agent wave contract merge-result CI closure.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
@@ -3569,3 +3569,17 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-12-01-pass164-four-agent-wave-contract.md`; architecture: `docs/architecture/2026-12-01-four-agent-cloud-pool-operating-model.md`; checkpoint: `docs/checkpoints/2026-12-01-pass164-four-agent-wave-contract.md`.
 - Contour A BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 164 exact merge-result CI closure — 2026-12-01
+
+- Code/test head `c510a954207f52f0728a064ccf44f9e7d50f8c2c`; synthetic PR #218 merge-result `cd5f4baf193a098628ced4792a82d115b18b8658` (head merged into PR #188 base `78d9c64ef515e5e36520578028014414daa54fb4`).
+- D1 [run 46696254548](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46696254548), job `142816963494`: SUCCESS, 9/9 files and 145/145 tests; lease-fencing 25/25.
+- Pool Contract [run 46696254655](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46696254655), job `142816965612`: SUCCESS; wave contract 10/10; label resolver 9/9; controller admission 6/6; Ed25519 verifier 8/8; executor policy 10/10; YAML 7/7; pool contract/import graph/Docker smoke PASS.
+- Zizmor v1.33.1 still reports 7 findings (5 suppressed, 1 LOW, 1 HIGH `dangerous-triggers` on existing `issue_comment` owner controller). CI is advisory; HIGH remains an activation blocker.
+- PR #218 current HEAD after docs-only evidence update: `d1b8aa4566b9290588c7a61025e3cb34a7fd7a06`; test evidence applies to parent code/test head `c510a954207f52f0728a064ccf44f9e7d50f8c2c`, not the later docs-only commit.
+- Four-agent plan contract is IMPLEMENTED and CI VERIFIED as a pure plan generator; it creates four unique children but has no provider/dispatch path. Approved Gemini workflow remains NOT FOUND; secret/project/account metadata NOT VERIFIED; no provider call or dispatch.
+- Campaign design: 30-minute default child timeout, 60-minute maximum child slice in contract; campaign TTL <=24h; restart/resume through future durable queue/leases. GitHub-hosted per-job ceiling remains 6h.
+- Free-tier Gemini quotas are per project, not key; free-tier inputs/outputs may be used to improve Google products. Do not send sensitive/private content by default.
+- No secrets read, provider calls, dispatch, executor launches, hosted D1 writes, deployment, merge, production mutation or paid resources. Actual time NOT MEASURED.
+- Report: `docs/reports/2026-12-01-pass164-four-agent-wave-contract.md`; architecture: `docs/architecture/2026-12-01-four-agent-cloud-pool-operating-model.md`; checkpoint: `docs/checkpoints/2026-12-01-pass164-four-agent-wave-contract.md`.

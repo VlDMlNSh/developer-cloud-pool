@@ -40,8 +40,11 @@ The pure contract:
 - returns PLANNED only; it has no network or dispatch function.
 
 ## CI / validation
-- Local tests: NOT RUN separately.
-- Exact PR merge-result CI for the new code head: PENDING at documentation time.
+- Local tests: NOT RUN separately; GitHub-hosted CI executed the suites.
+- D1 Ledger Proof [run 46696254548](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46696254548), job `142816963494`: SUCCESS; 9/9 files, 145/145 tests; lease-fencing 25/25.
+- Pool Contract Validation [run 46696254655](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46696254655), job `142816965612`: SUCCESS; new wave contract 10/10; owner label resolver 9/9; controller admission 6/6; Ed25519 verifier 8/8; executor policy 10/10; YAML 7/7; pool validator/import graph/Docker smoke PASS.
+- Both jobs checked out synthetic merge result `cd5f4baf193a098628ced4792a82d115b18b8658`, combining code/test head `c510a954207f52f0728a064ccf44f9e7d50f8c2c` with base `78d9c64...`. This is merge-result evidence, not a standalone head-only checkout.
+- Zizmor v1.33.1 still reports 7 findings: 5 suppressed, 1 LOW and 1 HIGH `dangerous-triggers` in the active `issue_comment` workflow. The audit remains advisory/non-blocking; the HIGH finding is unresolved.
 - Previous Pass 163 merge-result CI on parent code head: D1 145/145 and Pool Contract resolver 9/9; not reused as evidence for this new contract.
 
 ## Long-duration feasibility and controls
@@ -60,13 +63,13 @@ The pure contract:
 - Actual engineering time: NOT MEASURED.
 
 ## Status / next
-- Four-agent wave-plan contract: IMPLEMENTED; CI PENDING.
+- Four-agent wave-plan contract: IMPLEMENTED; merge-result CI VERIFIED.
 - Approved Gemini workflow: NOT FOUND / NOT IMPLEMENTED.
 - Four API credentials/account/project quotas: NOT VERIFIED.
 - Live four-agent qualification: NOT RUN.
 - Resumable long-campaign scheduler: PLANNED / NOT IMPLEMENTED.
 - Contour A: BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B: DEFERRED.
 
-Next: exact merge-result CI and logs for the new wave-plan contract; then rework the PR #107 candidate with pinned SDK, per-child timeout/output caps and cancellation, while keeping provider calls disabled. Continue durable queue/lease/replay work and resolve the Zizmor HIGH before designing activation.
+Next: rework the PR #107 candidate with pinned SDK, per-child timeout/output caps and cancellation, while keeping provider calls disabled. Continue durable queue/lease/replay work and resolve the Zizmor HIGH before designing activation.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md

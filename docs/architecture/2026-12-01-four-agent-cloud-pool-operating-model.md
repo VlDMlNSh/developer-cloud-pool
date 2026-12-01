@@ -139,7 +139,7 @@ Until every gate passes: Gemini API calls NOT RUN; live dispatch NOT RUN; produc
 | Order | Work package | State |
 |---|---|---|
 | A | Four-agent owner intent and role model | DOCUMENTED |
-| B | Pure four-child wave envelope / budget contract | IMPLEMENTED IN PASS 164; CI PENDING |
+| B | Pure four-child wave envelope / budget contract | IMPLEMENTED IN PASS 164; CI VERIFIED |
 | C | Rework PR #107 client candidate (pinned SDK, timeout/output caps, cancellation) | PLANNED |
 | D | Approved Gemini workflow controller | NOT FOUND / NOT IMPLEMENTED |
 | E | Safe owner invocation v2, replay receipt and D1 integration | BLOCKED |
@@ -148,6 +148,16 @@ Until every gate passes: Gemini API calls NOT RUN; live dispatch NOT RUN; produc
 | H | Independent review and four-agent live pilot | NOT RUN |
 | I | Four agents on every eligible /next | NOT RUN |
 | J | Resumable overnight/24-hour campaign | PLANNED |
+
+## Pass 164 exact merge-result CI
+
+Code/test head: `c510a954207f52f0728a064ccf44f9e7d50f8c2c`.
+GitHub Actions checked out exact synthetic PR merge result `cd5f4baf193a098628ced4792a82d115b18b8658` (base PR #188 head `78d9c64ef515e5e36520578028014414daa54fb4`).
+
+- D1 Ledger Proof [run 46696254548](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46696254548), job `142816963494`: SUCCESS, 9/9 files and 145/145 tests; lease-fencing 25/25.
+- Pool Contract Validation [run 46696254655](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46696254655), job `142816965612`: SUCCESS; four-agent wave contract 10/10, owner label resolver 9/9, controller admission 6/6, Ed25519 verifier 8/8, executor policy 10/10; workflow YAML 7/7; `POOL_CONTRACT_VALIDATION=PASS`; import graph PASS; Docker smoke PASS.
+- Advisory Zizmor v1.33.1 still reports 7 findings (5 suppressed, 1 LOW, 1 HIGH `dangerous-triggers`). CI is non-blocking; HIGH remains an activation/security blocker.
+- The CI above validates code/test head `c510a954207f52f0728a064ccf44f9e7d50f8c2c` via merge result `cd5f4baf193a098628ced4792a82d115b18b8658`; following docs-only commits are not included in that test result.
 
 ## Decision
 
