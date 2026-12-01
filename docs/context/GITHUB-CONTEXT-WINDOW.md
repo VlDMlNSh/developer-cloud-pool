@@ -2,11 +2,11 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-30 — Pass 157 label event replay design and v1 compatibility reconciliation.
+Last refreshed: 2026-12-01 — Pass 162 Pass155/158–161 verifier-controller integration.
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (verified by Pass 154 exact merge-result CI)
-Current continuation branch: `feat/pass124-readonly-owner-next-controller-2026-11-28`; PR #188 OPEN/DRAFT/UNMERGED.
+Current integration continuation branch: `integration/pass155-161-verifier-controller-2026-12-01`, based on PR #188 head `78d9c64ef515e5e36520578028014414daa54fb4`; PR #188 remains OPEN/DRAFT/UNMERGED.
 Pass 136 target at start: PR head `9521094a65cf6bb4fafa5b9b6348110338cf6cba`; exact merge-result `73d4269384cd1cd4c1945dd7f4bd296753a308fe`; D1 140/140 and Pool Contract 42/42 passed on that same merge-result.
 Pass 136 documentation artifacts: `docs/architecture/PLATFORM-INTELLIGENCE-AND-ENGINEERING-OPTIMIZATION-2026-11-28.md`, `docs/reports/2026-11-28-pass136-engineering-optimization-loop.md`, `docs/checkpoints/2026-11-28-pass136-engineering-optimization-loop.md`.
 Maturity: Stage 2 — VERIFIED local integration proof; Stage 3 governance gate BLOCKED. Current estimate to Contour A ACCEPTED: 52–95 additional focused engineering hours (last estimate; refresh after next integrated qualification). Historical actual hours NOT MEASURED / NOT RECOVERABLE; do not infer from message count or CI duration.
@@ -3455,25 +3455,79 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 
 ---
 
-## Pass 156 — Zizmor dangerous-triggers root cause and event redesign (2026-11-30)
+## Pass 158 — D1 backend-attestation lease gate (2026-11-30)
 
-- PR #188 head at audit `d1ef4d88f2075a58035cb6dd908d04666745801e`; base metadata `565404f...`; canonical default from Context Window `34e8c055d20874966382a9de1b0c4ed341a667d2`. No rebase/merge.
-- Exact Pool Contract run `46501844861` / job `142141647229` SUCCESS. Log reproduces High `dangerous-triggers` at `.github/workflows/next-event-controller.yml:4:3` (`issue_comment`) and Low `adhoc-packages` at `.github/workflows/dsh-runtime-evaluation.yml:61:11`; 7 findings / 5 suppressed / 1 low / 1 high. Audit is `--no-exit-codes`; green job does not mean clean audit. Controller currently has exact owner/issue/comment checks, read-only permissions, immutable workflow SHA checkout and no dispatch, but Zizmor flags trigger class irrespective of actor gate.
-- Official Zizmor remediation recommends a privileged-user label workflow. Preferred design: replace `issue_comment` with `issues: [labeled]`, fixed label `owner-next-requested`, Issue #96/non-PR, sender numeric owner ID 157891068 and OWNER association; bind delivery/issue/label/sender/workflow/run identities for replay/idempotency. Preserve read-only scopes and false dispatch/execution outputs. `workflow_dispatch` is fallback UX; reject suppression and dangerous trigger relays.
-- Pass 156 is read-only research/documentation; no source/workflow code changed. High remains OPEN/BLOCKED; Low separate. PR #188 OPEN/DRAFT/UNMERGED. No secrets/provider calls/dispatch/executor/hosted D1 writes/deploy/merge/paid resources. Actual time NOT MEASURED.
-- Report `docs/reports/2026-11-30-pass156-zizmor-dangerous-trigger-remediation.md`; checkpoint `docs/checkpoints/2026-11-30-pass156-zizmor-dangerous-trigger-remediation.md`.
-- Next: implement owner-added-label migration and adversarial tests on PR branch, then run pinned Zizmor strict. No merge/activation. Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+- Report: [Pass 158](../reports/2026-11-30-pass158-d1-backend-attestation-lease-gate.md); checkpoint: [Pass 158](../checkpoints/2026-11-30-pass158-d1-backend-attestation-lease-gate.md).
+- Default HEAD observed: `34e8c055d20874966382a9de1b0c4ed341a667d2`. Parent feature branch head at implementation start: `d1ef4d88f2075a58035cb6dd908d04666745801e`.
+- PR #215 (Draft) adds mandatory backend attestation evaluation to `proofs/d1-ledger/src/acquire-attempt-lease.mjs`, before D1 lease write. Authenticated principal supplies trusted executor/backend/host/profile; target SHA/profile are read from D1; controller-owned fetch/verifier adapters are required; one trusted time sample drives attestation policy and lease TTL; primary readback/fencing preserved.
+- D1 tests now cover missing attestation, verifier denial, backend substitution, source/verifier unavailable and preserve existing lease/recovery/concurrency checks. Test fixtures are synthetic; verifier callback is a test seam. The real Ed25519 verifier is separately tested; production keyring remains intentionally empty.
+- D1 workflow pull_request target filter now includes `feat/pass124-readonly-owner-next-controller-2026-11-28` to permit stacked D1 PR validation. This workflow change is on the PR #188 feature branch and remains subject to its review/CI.
+- Run `46501923612` was observed IN_PROGRESS on earlier code head `7110336998bc919dd783119b3de8f0d460b39f50`; re-read current head and latest run before claiming success.
+- Pass 157 clarification: owner-event collector is not the lease boundary; actual backend admission belongs at D1 lease acquisition as identified by Pass 155.
+- Local tests NOT RUN; CI pending at checkpoint creation; independent review NOT RUN; production controller-owned adapter composition and durable attestation evidence linkage NOT VERIFIED.
+- No secrets, provider calls, dispatches, executor launches, hosted D1 writes, deployments or production mutations. Dispatch and execution authorization remain false.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: exact-head D1 CI, independent review, then trusted controller-owned adapter composition and durable audit linkage.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 158 verification addendum (2026-11-30)
+
+- Exact PR #215 D1 workflow run [46502128196](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46502128196), job `142142644940`: SUCCESS. Run's pull_request metadata identifies PR head `8e7e106188c7541ff57c0767db74786e1c4ffcee`; synthetic merge-result SHA `2d23f5a06acba2fbf3c9afa9393683c808bd1ad6`.
+- Job logs: Node 24.9.0, `npm ci` SUCCESS, `npm run check` SUCCESS, Vitest 9/9 files and 144/144 tests PASS; `test/lease-fencing.test.ts` 24/24.
+- Isolated D1 proof CI is VERIFIED. This does not verify production callback ownership, actual host attestation source, non-empty trust root, durable attestation digest persistence, executor runtime, or dispatch.
+- PR #215 remains Draft; formal review still outstanding. Contour A remains BLOCKED / NOT ACCEPTED.
 
 
 ---
 
-## Pass 157 — owner-label migration compatibility and replay-identity design (2026-11-30)
+## Pass 159 — trusted-time verifier binding (2026-11-30)
 
-- PR #188 head `873d41c4fc98576cc4bbd3ac4e5cc03d606dae3f`; observed default `Основной` HEAD `34e8c055d20874966382a9de1b0c4ed341a667d2`; exact merge-result CI `03aaddf...`.
-- Exact Pool Contract run `46502396651` / job `142143610102` SUCCESS, 42/42 tests; Zizmor 1.33.1 still reports High `dangerous-triggers` on `issue_comment` and Low `adhoc-packages`; run uses `--no-exit-codes`. Exact D1 run `46502396640` / job `142143582847` SUCCESS, 9 files / 140 tests. Empty combined status contexts are not pass evidence.
-- Reuse/compatibility inspection: workflow, API collector, v1 Node canonical attestation, Workers verifier, trusted Actions context, D1 integration and tests all hardcode `issue_comment` and comment IDs/body. A YAML-only change to `issues.labeled` would break or bypass trust cross-checks.
-- Replay gap: Actions context exposes the webhook payload but not HTTP delivery headers; GitHub documents `X-GitHub-Delivery` as an HTTP delivery header. No authoritative unique label-added event ID/replay identity has yet been proven. Run ID alone is not original webhook delivery identity; static issue+label+actor key blocks legitimate future requests unless a monotonic request generation is defined.
-- Decision: no partial label migration. Keep controller unchanged/read-only/non-dispatching and High finding open. Next prove unique label timeline event correlation through Issues Events REST/GraphQL or select explicitly owner-operated read-only `workflow_dispatch` with fixed inputs. If no replay-safe identity, keep NOT RUN. Any migration needs attestation schema v2, Node/Workers digest parity, D1 receipt/idempotency migration and adversarial replay tests.
-- PR #188 OPEN/DRAFT/UNMERGED; 0 formal reviews/threads; default workflow NOT FOUND; live controller NOT RUN. No secrets/providers/dispatch/executor/hosted D1/deploy/merge/paid resources. Actual time NOT MEASURED; independent security review NOT RUN. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Report `docs/reports/2026-11-30-pass157-label-event-replay-design.md`; checkpoint `docs/checkpoints/2026-11-30-pass157-label-event-replay-design.md`.
-- Next: inspect supported Issues Events REST/GraphQL schema and API permission scope; prove deterministic correlation/replay behavior before any event migration. Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+- Frozen parent PR #215 head `3f54122f59815e3c33718724e6e1efe3bd03e49d`; isolated Pass 159 branch `feat/pass159-trusted-time-verifier-binding-2026-11-30`.
+- Finding: D1 lease admission sampled trusted time for freshness/lease timestamps but did not pass the same sample into the injected signature verifier, whose key validity/revocation checks otherwise depend on a captured clock.
+- Fix: wrap verifier as `(record) => authority.verifyBackendAttestation(record, trustedNowMs)`; this is the exact sample passed to policy evaluation. Added a D1 test asserting the verifier receives `NOW * 1000` and that dispatch/execution authorization remain false.
+- Source commit `2b73fd32e9f2855e346f54f93e9f33cfe3bddf37`, blob `00e4ed6be4cd0845bb83810433b0d9cdcba87a43`; test commit `018d19f74a7491775bc328de73795f96a6c26213`, blob `6e7e010d244b8b7fa71ffa0cff1ab793c1074d1d`.
+- Reuse First: existing policy + Ed25519 verifier; dependencies 0. Source/test read-back VERIFIED.
+- Local tests NOT RUN. Exact-head CI PENDING / NOT VERIFIED. Parent #215 run `46502387121` job `142143549528` succeeded on earlier SHA `50d4a4b...`, not this pass.
+- Parent PR #215 advanced during the pass; isolated branch is based on the observed immutable SHA to avoid concurrent-write races.
+- Production keyring empty; controller-owned production callsite NOT VERIFIED; no secrets, provider calls, dispatch, executor, hosted D1 writes, deployment, merge, production mutation or paid resources.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Engineering time NOT MEASURED.
+- Report: `docs/reports/2026-11-30-pass159-trusted-time-verifier-binding.md`; checkpoint: `docs/checkpoints/2026-11-30-pass159-trusted-time-verifier-binding.md`.
+- Next: draft PR + exact-head D1 CI; independent security review; controller-owned source/keyring/clock composition.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 161 — invocation-time backend verifier clock (2026-12-01)
+
+- Target: PR #217 branch `feat/pass159-trusted-time-verifier-binding-2026-11-30`, immutable starting SHA `ef9960f82e2bac5a0889f0de32235909dd71d1c7`.
+- Static review found that Pass 159's lease adapter forwards `trustedNowMs` as the verifier's second argument, while `createTrustedBackendAttestationVerifier(trustedNow)` captured the time at construction and returned a one-argument callback. A caller using that factory could therefore ignore the adapter's invocation-time clock sample.
+- Corrected the interface: `createBackendAttestationVerifier(keyRegistry)` returns `(record, trustedNow) => verifyBackendAttestationSignature(...)`; `createTrustedBackendAttestationVerifier()` now binds only the controller-owned keyring and consumes the time sample per call.
+- Added synthetic Ed25519 tests for accept-at-`notBefore`, deny-before-`notBefore`, deny-at-`notAfter`, plus production callback arity and empty-keyring fail-closed behavior.
+- Reuse First: existing Node built-in Ed25519 implementation, signing bytes, digest and trust keyring reused; dependencies 0. Source blob `93bebebdb1c5e0feb70da3f264e440818a24073c`; test blob `a8ced9171060ea0e4b51d473a8431e08f2169086`.
+- Local tests NOT RUN; exact-head Pool Contract Validation pending / NOT VERIFIED; independent review NOT RUN.
+- No key provisioning, secrets, provider calls, dispatch, executor, hosted D1, deployment, merge, production mutation or paid resources. `dispatch=false`; `executionAuthorized=false`.
+- The production keyring remains intentionally empty; actual controller-owned authority composition and live backend provenance remain NOT VERIFIED.
+- Contour A remains BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: [Pass 161](../reports/2026-12-01-pass161-invocation-time-backend-verifier.md); checkpoint: [Pass 161](../checkpoints/2026-12-01-pass161-invocation-time-backend-verifier.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 162 — unified controller/verifier trusted-time contract (2026-12-01)
+
+- Integration branch: `integration/pass155-161-verifier-controller-2026-12-01`, parent `78d9c64ef515e5e36520578028014414daa54fb4` (current PR #188 feature head); this is a stacked working branch, not default or production code.
+- Reconciled PR #208 Pass 155 controller-backend admission composer with PR #217 Pass 158/159/161 lease/verifier chain.
+- Important contract correction: `evaluateExecutorBackendAdmission` now calls the verifier as `verifyAttestation(record, trustedNow)`. This delivers the policy's single validated trusted-time sample to both the Ed25519 key lifecycle verifier and the lease path. The D1 lease path still explicitly captures its own sample in the authority wrapper.
+- Controller admission now constructs `createTrustedBackendAttestationVerifier()` without capturing time; the returned callback receives the per-evaluation time through the policy evaluator.
+- Added/extended synthetic Ed25519 tests: the policy-to-verifier call accepts at `notBefore`, denies before `notBefore`, and denies at `notAfter`; dispatch and execution authorization remain false. Existing D1 lease tests from Pass158/159 are included.
+- Reused Node built-in Ed25519 verifier, existing policy, controller composer and D1 lease ledger; new dependencies 0.
+- Pool Contract workflow includes the controller composition test; D1 validation workflow on PR #188 base remains configured for the feature branch. Integration PR exact-head CI is pending; do not inherit success from PR #208 or PR #215.
+- PR #217 exact-head Check Suite `126279900931` was observed QUEUED at `c7557ebb68663d6fe2abde0d2e0c8f7b828713fe`; no completed run/status contexts were returned. This does not verify Pass161.
+- PR #188 base HEAD remains old relative to default branch: default `Основной` HEAD `34e8c055d20874966382a9de1b0c4ed341a667d2`; PR #188 metadata base remains `565404f84b6b86afb4dc2d8fa939341f42df6eca`. Current-base integration to default remains outstanding under Issue #140.
+- Production keyring remains empty; trusted source/clock adapters remain controller-injected contracts, not deployed production bindings. No key ceremony, secrets, provider calls, dispatch, executor launch, hosted D1 writes, deployment, merge or paid resources.
+- Local tests NOT RUN (GitHub-only execution); integration PR exact-head CI PENDING / NOT VERIFIED; independent review NOT RUN; production qualification NOT VERIFIED.
+- Contour A remains BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: [Pass162](../reports/2026-12-01-pass162-controller-verifier-time-contract.md); checkpoint: [Pass162](../checkpoints/2026-12-01-pass162-controller-verifier-time-contract.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
