@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — Pass 169 executor deadline boundary and host inventory audit; runtime blocked by absent executor callsite/online host
+Last refreshed: 2026-12-01 — Pass 170 synthetic absolute-deadline runner contract; merge-result CI 7/7; production runtime remains blocked
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-01)
@@ -2367,4 +2367,25 @@ Canonical MediaHub map (separate project/control plane): https://github.com/VlDM
 
 Pass 169 report: [docs/reports/2026-12-01-pass169-executor-deadline-boundary-audit.md](../reports/2026-12-01-pass169-executor-deadline-boundary-audit.md)  
 Pass 169 checkpoint: [docs/checkpoints/2026-12-01-pass169-executor-deadline-boundary-audit.md](../checkpoints/2026-12-01-pass169-executor-deadline-boundary-audit.md)  
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## Pass 170 — synthetic absolute-deadline child runner — 2026-12-01
+
+- Default `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Added test-only `scripts/synthetic-deadline-runner.mjs` and `scripts/synthetic-deadline-runner.test.mjs` in clean branch `feat/pass170-synthetic-absolute-deadline-runner-2026-12-01`, PR #223; final head `0813cba0704c7b2af89291985039fe902e7008df`, 5 commits ahead / 0 behind, 3 files changed.
+- Harness requires an injected clock; rejects expired work before spawn; samples again after spawn and deducts spawn latency; uses the remaining absolute deadline for the process timeout; terminates same-process-group children with SIGTERM then bounded SIGKILL; bounds argv and combined output; invokes `shell:false`.
+- Seven tests cover success, expired-before-start, expiry during startup, expiry while running, SIGTERM-resistant same-group descendant, invalid deadline/clock/arguments/output budget and output overflow.
+- Final Pool Contract run [46716383419](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46716383419), job `142889481236`: SUCCESS. Log confirms merge ref `refs/remotes/pull/223/merge` and merge-result `b8ed701a647d1430de16a093dc46c33dd24dac0e` = PR head + frozen default base. 7/7 tests, 0 failures; security validator PASS; `POOL_CONTRACT_VALIDATION=PASS`; workflow YAML 5/5. Merge-result CI, not head-only CI; local tests NOT RUN.
+- PR #223 remains OPEN / DRAFT / UNMERGED; formal reviews 0. No deployment, merge or production change.
+- Critical boundary: synthetic harness only. It does not authenticate tasks, acquire/renew lease, enforce fencing, isolate kernel/network/filesystem, prove termination of escaped process groups, re-read lease before publishing artifacts, or provide production trusted-clock provenance. It does not authorize dispatch.
+- Reuse First: Node built-ins only, no packages. Bubblewrap release page shows signed v0.13.1 (2026-10-14); conditional candidate only. OpenHands latest observed signed release v1.46.0 (2026-11-25); architecture candidate only. No package adopted. Sources: https://github.com/containers/bubblewrap/releases and https://github.com/OpenHands/OpenHands/releases.
+- Current SentinelX Free inventory unchanged: 0 connected, 1 offline, 2 user-disabled. No host contacted/re-enabled/provisioned.
+- PR #222 remains open draft for Pass 168 planning-budget correction; PR #219 remains open draft and hosts this Context Window; PR #188/#218 stack remains unmerged and not integrated.
+- Ruleset #26550182 active but 0 required approvals and no required CI checks; classic branch protection disabled. Default still lacks approved controller entrypoints.
+- No provider calls, agent runs, dispatch, secrets read, account/quota validation, hosted D1 writes, host commands, deployments, merge, production mutation or paid resources. Actual time NOT MEASURED.
+- **Contour A BLOCKED / NOT ACCEPTED. Contour B DEFERRED.**
+- Next: qualify an approved online free host or an independently qualified ephemeral microVM backend; only then integrate authenticated admission, durable lease/fencing and an executor that consumes the absolute deadline and tests deadline/lease/artifact/teardown races.
+
+Pass 170 report: [docs/reports/2026-12-01-pass170-synthetic-absolute-deadline-runner.md](../reports/2026-12-01-pass170-synthetic-absolute-deadline-runner.md)  
+Pass 170 checkpoint: [docs/checkpoints/2026-12-01-pass170-synthetic-absolute-deadline-runner.md](../checkpoints/2026-12-01-pass170-synthetic-absolute-deadline-runner.md)  
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
