@@ -4,6 +4,7 @@ import { createPublicKey, generateKeyPairSync, sign } from "node:crypto";
 import {
   buildBackendAttestationSigningBytes,
   computeBackendAttestationDigest,
+  createBackendAttestationVerifier,
   createTrustedBackendAttestationVerifier,
   verifyBackendAttestationSignature,
   verifyEd25519SignatureBytes,
@@ -143,11 +144,26 @@ test("rejects malformed key registry, unsupported algorithms and non-Ed25519 key
   assert.equal(verifyBackendAttestationSignature(record, keyRegistry(), null), false);
 });
 
+test("attestation verifier callback uses its invocation-time trusted sample for key lifecycle", () => {
+  const record = signedRecord();
+  const verifier = createBackendAttestationVerifier(keyRegistry({
+    notBefore: NOW,
+    notAfter: NOW + 30_000
+  }));
+
+  assert.equal(verifier(record, NOW), true);
+  assert.equal(verifier(record, NOW - 1), false);
+  assert.equal(verifier(record, NOW + 30_000), false);
+});
+
 test("requires exact own-field payloads and denies empty production trust roots", () => {
   const inherited = Object.create(signedRecord());
   assert.equal(verifyBackendAttestationSignature(inherited, keyRegistry(), NOW), false);
   const extraField = signedRecord(); extraField.untrustedExtra = true;
   assert.equal(verifyBackendAttestationSignature(extraField, keyRegistry(), NOW), false);
   assert.deepEqual(TRUSTED_BACKEND_ATTESTOR_KEYS, {});
-  assert.equal(createTrustedBackendAttestationVerifier(NOW)(signedRecord()), false);
+  const productionVerifier = createTrustedBackendAttestationVerifier();
+  assert.equal(productionVerifier.length, 2);
+  assert.equal(productionVerifier(signedRecord(), NOW), false);
+  assert.equal(productionVerifier(signedRecord()), false);
 });

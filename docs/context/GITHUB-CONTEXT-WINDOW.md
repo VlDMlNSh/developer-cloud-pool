@@ -3494,3 +3494,20 @@ Every /next must: (1) reconcile Context Window/HEAD/refs/PR/issues/CI/reviews/ru
 - Report: `docs/reports/2026-11-30-pass159-trusted-time-verifier-binding.md`; checkpoint: `docs/checkpoints/2026-11-30-pass159-trusted-time-verifier-binding.md`.
 - Next: draft PR + exact-head D1 CI; independent security review; controller-owned source/keyring/clock composition.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 161 — invocation-time backend verifier clock (2026-12-01)
+
+- Target: PR #217 branch `feat/pass159-trusted-time-verifier-binding-2026-11-30`, immutable starting SHA `ef9960f82e2bac5a0889f0de32235909dd71d1c7`.
+- Static review found that Pass 159's lease adapter forwards `trustedNowMs` as the verifier's second argument, while `createTrustedBackendAttestationVerifier(trustedNow)` captured the time at construction and returned a one-argument callback. A caller using that factory could therefore ignore the adapter's invocation-time clock sample.
+- Corrected the interface: `createBackendAttestationVerifier(keyRegistry)` returns `(record, trustedNow) => verifyBackendAttestationSignature(...)`; `createTrustedBackendAttestationVerifier()` now binds only the controller-owned keyring and consumes the time sample per call.
+- Added synthetic Ed25519 tests for accept-at-`notBefore`, deny-before-`notBefore`, deny-at-`notAfter`, plus production callback arity and empty-keyring fail-closed behavior.
+- Reuse First: existing Node built-in Ed25519 implementation, signing bytes, digest and trust keyring reused; dependencies 0. Source blob `93bebebdb1c5e0feb70da3f264e440818a24073c`; test blob `a8ced9171060ea0e4b51d473a8431e08f2169086`.
+- Local tests NOT RUN; exact-head Pool Contract Validation pending / NOT VERIFIED; independent review NOT RUN.
+- No key provisioning, secrets, provider calls, dispatch, executor, hosted D1, deployment, merge, production mutation or paid resources. `dispatch=false`; `executionAuthorized=false`.
+- The production keyring remains intentionally empty; actual controller-owned authority composition and live backend provenance remain NOT VERIFIED.
+- Contour A remains BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED.
+- Report: [Pass 161](../reports/2026-12-01-pass161-invocation-time-backend-verifier.md); checkpoint: [Pass 161](../checkpoints/2026-12-01-pass161-invocation-time-backend-verifier.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md

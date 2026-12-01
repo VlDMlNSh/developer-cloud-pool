@@ -189,10 +189,27 @@ export function verifyBackendAttestationSignature(record, keyRegistry, trustedNo
  * The default keyring is deliberately empty, so production admission fails
  * closed until an approved public key is installed in controller-owned code.
  */
-export function createTrustedBackendAttestationVerifier(trustedNow) {
-  return (record) => verifyBackendAttestationSignature(
-    record, TRUSTED_BACKEND_ATTESTOR_KEYS, trustedNow
+/**
+ * Build the invocation-time verifier callback expected by the D1 lease
+ * authority contract. The supplied registry must be controller-owned,
+ * reviewed trust material; never derive it from task, runner or artifact data.
+ *
+ * The trusted clock sample is deliberately a per-call argument. Capturing a
+ * timestamp when the callback is constructed can make key lifecycle checks
+ * (notBefore, notAfter and revokedAt) use a stale or unrelated instant.
+ */
+export function createBackendAttestationVerifier(keyRegistry) {
+  return (record, trustedNow) => verifyBackendAttestationSignature(
+    record, keyRegistry, trustedNow
   );
+}
+
+/**
+ * Return the production callback bound to the controller-owned trust root.
+ * The root remains empty until an approved out-of-band key ceremony.
+ */
+export function createTrustedBackendAttestationVerifier() {
+  return createBackendAttestationVerifier(TRUSTED_BACKEND_ATTESTOR_KEYS);
 }
 
 export { ATTESTATION_DOMAIN, ATTESTATION_ISSUER, TRUSTED_BACKEND_ATTESTOR_KEYS };
