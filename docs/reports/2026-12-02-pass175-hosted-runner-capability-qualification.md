@@ -68,3 +68,9 @@ From exact-head Pool Contract Validation job 142911586493:
 - Qualified agent executors added: 0.
 - Security findings closed: 0.
 - Dependencies added: 0.
+
+## Technology Watch / OSS disposition
+- GitHub's official hosted-runner documentation states that nested virtualization is not officially supported; any nested-VM use is experimental and carries no stability/performance/compatibility guarantee: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
+- gVisor documents Systrap as its default platform, based on seccomp traps and not requiring host virtualization; its KVM platform requires KVM access and is best suited to bare-metal. Official references: https://gvisor.dev/docs/architecture_guide/intro/ and https://github.com/google/gvisor/blob/master/g3doc/architecture_guide/platforms.md
+- Technology decision: REJECT Firecracker/KVM as a GitHub-hosted runner execution dependency; retain gVisor Systrap as WATCH / PoC candidate only. No binary installation, runtime deployment, dependency adoption, or untrusted workload execution occurred. The observed absence of user/mount namespaces and current-process Seccomp status INACTIVE_OR_UNKNOWN require a dedicated compatibility/security PoC before any qualification.
+- License/activity/release/provenance and exact runner integration for a gVisor build were not fully evaluated in this pass; therefore no REUSE/ADOPT decision is made.
