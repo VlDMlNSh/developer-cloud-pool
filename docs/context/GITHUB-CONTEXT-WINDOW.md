@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — Pass 165 backend-admission trusted-time ordering correction; per-/next AI/OSS research protocol remains mandatory
+Last refreshed: 2026-12-01 — Pass 166 live GitHub revalidation and four-agent plan contract review; per-/next AI/OSS research protocol remains mandatory
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (branch API read-back, 2026-12-01)
 Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; open/draft/unmerged)
-Latest daily report commit: `7c8170e4aeb5975ae33c9a415485babe065f9889` (this branch remains unmerged; PR #219)
+Latest daily report commit: `d1e593198cfeca638f795dfdea2eab6021fe6d23` (Pass 166; this branch remains unmerged; PR #219)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ## Pass 165 — backend attestation trusted-time ordering — 2026-12-01
@@ -2287,3 +2287,23 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 166 — live GitHub revalidation and four-agent plan contract review — 2026-12-01
+
+- Canonical default remains `Основной` @ `34e8c055d20874966382a9de1b0c4ed341a667d2`; independently re-read by recent commit search and exact commit fetch.
+- Current documentation branch is PR #219, `docs/next-agent-pool-operating-model-2026-12-01`. Before Pass166 docs it was `f0a8a5d499917f992ee0a35a23de6fd5a84326b4`, 14 ahead / 0 behind. PR #219 remains OPEN / DRAFT / UNMERGED and is not canonical.
+- Latest Pass165 report/checkpoint were read from PR #218's branch; this working Context Window and continuous research policy were read from PR #219's branch. The default-branch Context Window remains stale (last refreshed 2026-11-08).
+- Issues #1, #22, #26, #94, #96, #140, #172 and #173 remain open. #22 is not a qualified authenticated web console; #26 is not a qualified account-isolated provider/quota router; #140 still requires current-default admission/lease reconciliation.
+- PR #24/#25/#30/#31 remain OPEN/DRAFT/UNMERGED and 159 commits behind default. Exact-head CI: #24 two SUCCESS runs; #25 two SUCCESS runs; #31 one SUCCESS run; #30 current-head CI NOT VERIFIED by the PR-triggered run interface. All have zero formal reviews/threads.
+- PR #188 is 437 ahead / 2 behind; PR #218 is 453 ahead / 2 behind and stacked on #188. PR #215 and #217 have no current-head PR-triggered runs. PR #219 is 14 ahead / 0 behind before Pass166 documentation updates. No tracked PR has independent review submissions or inline threads.
+- PR #218 current HEAD `2d1d2fb30a7cc1eec87c8dcd4d90892cd8c13608` has Pool Contract Validation run `46702044272` / job `142837934920` SUCCESS and D1 Ledger Proof run `46702044403` / job `142837935506` SUCCESS. Test totals were not read from logs. Zizmor runs in advisory mode (`--no-exit-codes)); Pass165 recorded a HIGH `dangerous-triggers` finding. Current detailed finding output NOT VERIFIED; do not treat green CI as security clearance.
+- Default branch lacks `.github/workflows/next-event-controller.yml`, `.github/workflows/gemini-batch-dispatch-controller.yml` and `.github/workflows/cloud-pool-next-controller.yml`. The owner /next controller exists only on PR #188. Live issue_comment controller execution is NOT VERIFIED.
+- Ruleset #26550182 and `POOL_DISPATCH_ENABLED` were not freshly read. Last recorded ruleset evidence says active but requires zero approvals; treat as historical. Classic branch protection, runner availability and executor runtime are NOT VERIFIED.
+- F-166-01: current PR #218 pure four-agent planner clips absolute child deadline to campaign expiry but does not clip `timeoutSeconds`. Its test accepts a 30-minute timeout with only 10 minutes left in the campaign. This could let a future consumer exceed campaign TTL if it honors timeout rather than deadline. Planner remains pure/PLANNED with all authority flags false; no live runtime impact. Fix the contract and add negative/short-TTL tests before integration.
+- Current Issue #94 and PR #218 source agree on four numbered credential-slot references; PR #219 description retains an older unnumbered first-slot label. This is metadata drift, not evidence of secret presence or distinct account/quota identity. No secret values were read.
+- Read-back source blobs: four-agent planner `8b8f4ec5ae16f41d351a3ab40bb67930ac963922`; planner tests `3cce477ce9d74ca2ed86d916d694afa9139a17d9`; backend admission source `87a001c6f6b4528af0e516b677ae8f1101870f4a`; backend admission tests `96062fb024b73ea08ad8737e899c919b55f3ca20`; contract workflow `f196a3e98650828d05a12db1185111ec28b42753`.
+- Pass166 report commit: `d1e593198cfeca638f795dfdea2eab6021fe6d23`. Checkpoint commit: `8880c4fd6e8fcd04d3b10de78a1af4bbf5a4e0f7`. Both are documentation-only commits on PR #219; exact-head CI after these docs commits is NOT VERIFIED. No code, workflow, runtime or security-boundary change.
+- No local tests, workflow launch/rerun, dispatch, agents, DSH, Resource Probe, provider/model calls, hosted D1 writes, deployment, merge or production mutation. No secrets/tokens/API keys or values read; no provider identities combined; no variable/ruleset/permission changes. Actual engineering time NOT MEASURED.
+- Next: correct F-166-01 in an isolated source/test slice while retaining PLANNED-only outputs; remediate or independently disposition the Zizmor HIGH; reconcile #188/#218 to current default under Issue #140 using a minimal port. Keep dispatch disabled, Contour A BLOCKED / NOT ACCEPTED, Contour B DEFERRED.
+
