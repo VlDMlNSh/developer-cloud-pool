@@ -2,13 +2,32 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-01 — Pass 166 live GitHub revalidation and four-agent plan contract review; per-/next AI/OSS research protocol remains mandatory
+Last refreshed: 2026-12-01 — Pass 167 clean-default Issue #96 timeline pagination proof; Pass 166 four-agent contract audit retained; per-/next AI/OSS research protocol remains mandatory
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (branch API read-back, 2026-12-01)
 Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; open/draft/unmerged)
-Latest daily report commit: `d1e593198cfeca638f795dfdea2eab6021fe6d23` (Pass 166; this branch remains unmerged; PR #219)
+Latest engineering report: Pass 167 report/checkpoint on PR #221 branch `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` (current PR HEAD `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`; report commit `07d0aa40567a4db963b9d80149f0779f734b875d`); unmerged
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+
+## Pass 167 — clean-default Issue #96 timeline pagination proof — 2026-12-01
+
+- Cloud Pool default `Основной` remains `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Pass 167 PR #221 is a clean current-default feature branch: `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01`, based directly on that SHA. Current PR HEAD after two documentation-only commits is `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`; source/test code was validated on `51d9736c75582c85bc19d4a8fd60e19d01db21f2`. PR #221 is OPEN/DRAFT/UNMERGED, 5 commits / 5 files, 0 behind default.
+- Superseded duplicate PR #220 was created during initial Pass166 branch naming, then code was re-created cleanly on Pass167; close #220 as obsolete after confirming #221. No default branch change or merge.
+- Live REST observation: Issue #96 `GET /issues/96/timeline?per_page=100&page=1` returned 31 chronological rows from `2026-11-15T20:04:15Z` to `2026-12-01T16:47:08Z`; no row has a nested `issue` property and no `labeled` event currently exists on Issue #96. Issue #172 returned actual `labeled` events `37163931270` / `37163931658`, actor ID `157891068`, label names `security` / `architecture`, also without `issue` property.
+- Finding: the Pass163 resolver prototype in stacked PR #218 requires `candidate.issue.id` and `candidate.issue.node_id`, which do not exist on actual GitHub REST timeline rows. The endpoint must bind issue identity separately from each event row. This is a concrete compatibility defect; no trigger migration has been performed.
+- Implementation: new `scripts/owner-next-timeline-client.mjs` fixed to the public owner/repository/Issue #96 API endpoint; GET-only, no credentials; validates API origin/path/per_page/page sequence/Link pagination; 25-page / 2,500-event cap; rejects incomplete pagination, malformed payloads, ordering regressions, conflicting duplicates and non-200 responses; returns endpoint-bound issue context and frozen event rows; `dispatch=false` and `executionAuthorized=false`.
+- New tests `scripts/owner-next-timeline-client.test.mjs`: 16/16 pass. Pool Contract Validation workflow now invokes this suite. Native Node Fetch Response compatibility included. No dependencies added.
+- Exact-head CI on source/test SHA `51d9736c75582c85bc19d4a8fd60e19d01db21f2`: Pool Contract Validation run `46705601117`, job `142850750307`: SUCCESS; 16/16 new tests; `POOL_CONTRACT_VALIDATION=PASS`; all five configured workflow YAML files parsed. Two later commits only added report/checkpoint documents; current PR HEAD is `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`, not separately rerun because docs paths do not trigger this workflow.
+- CI warning: pinned `actions/checkout@11bd719...` targets Node.js 20 and is being forced onto Node.js 24; non-failing, defer to a dedicated action-pin update.
+- Zizmor was NOT RUN by the default-branch Pool Contract workflow. The `dangerous-triggers` finding for issue_comment in PR #188 remains OPEN / BLOCKED; Pass167 does not change it, suppress it, or claim it resolved.
+- Reuse First: existing GitHub REST API Link pagination, Node built-in URL/Fetch and node:test; no framework/provider/dependency adopted. Current research: LangGraph 1.2.24 (2026-11-20, GitHub verified signature) and OpenAI Agents SDK 0.26.0 (2026-11-24, signed stable release) remain WATCH/EVALUATE only; MCP 2026-07-28 stable protocol unchanged; LiteLLM remains DEFER / SECURITY WATCH.
+- No local tests separately run; GitHub-hosted CI only. No secret/key read or provisioning, provider call, Gemini dispatch, executor launch, hosted D1 write, deployment, merge, production mutation or paid resources. Actual time NOT MEASURED.
+- Report/checkpoint: `docs/reports/2026-12-01-pass167-owner-next-timeline-pagination-proof.md` and `docs/checkpoints/2026-12-01-pass167-owner-next-timeline-pagination-proof.md` on PR #221 branch.
+- Next: address Pass166 F-166-01 by clipping every child `timeoutSeconds` to remaining campaign TTL and adding short-TTL/negative tests, retaining PLANNED-only output and all authority flags false. Then reconcile the event resolver to endpoint-scoped rows; do not activate any trigger or dispatch.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 ## Pass 165 — backend attestation trusted-time ordering — 2026-12-01
 
