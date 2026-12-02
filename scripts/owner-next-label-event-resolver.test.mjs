@@ -172,6 +172,12 @@ test("rejects an incomplete, altered-scope, or dispatch-enabled timeline", () =>
     /LABEL_TIMELINE_SCOPE_OR_COMPLETENESS_INVALID/
   );
   assert.throws(
+    () => resolveOwnerNextLabelEventCandidate(fixture({
+      timeline: { scope: { endpointPath: "/repos/other/repository/issues/96/timeline" } }
+    })),
+    /LABEL_TIMELINE_SCOPE_OR_COMPLETENESS_INVALID/
+  );
+  assert.throws(
     () => resolveOwnerNextLabelEventCandidate(fixture({ timeline: { dispatch: true } })),
     /LABEL_TIMELINE_SCOPE_OR_COMPLETENESS_INVALID/
   );
