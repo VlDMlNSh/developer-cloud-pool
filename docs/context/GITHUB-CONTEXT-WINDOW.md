@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-02 — Pass 176 child timeout / campaign TTL contract correction
+Last refreshed: 2026-12-03 — Pass 179 multi-lineage D1 / owner ingress overlap map
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-02)
@@ -2531,3 +2531,26 @@ Checkpoint: `docs/checkpoints/2026-12-02-pass177-current-state-reconciliation.md
 - Contour A: BLOCKED / NOT QUALIFIED / NOT ACCEPTED. Contour B: DEFERRED.
 - Report: `docs/reports/2026-12-02-pass178-current-base-migration-lineage-executor-gate-audit.md`
 - Checkpoint: `docs/checkpoints/2026-12-02-pass178-current-base-migration-lineage-executor-gate-audit.md`
+
+
+## PASS179 — multi-lineage D1 and owner /next ingress overlap map — 2026-12-03
+
+- Canonical default HEAD re-read: 34e8c055d20874966382a9de1b0c4ed341a667d2; no default-branch mutation.
+- Working docs branch PR #219 was at fd77d10a67e704223fe58d2ec75214e275077582 before this pass; all Pass179 docs are being written on that branch, not canonical.
+- Governing Issue #140 requires one current-base D1 admission/receipt/lease chain. Issue #96 remains the exact owner-only /next contract and says CODE executor first; Gemini optional.
+- PR #111 and #188 both own proofs/d1-ledger paths (13 overlaps), but migration 0001 differs: legacy dsh-headless-probe vs jarvis-code-sandbox-v1. #188 migration 0014 supplies database-enforced lease/fencing, superseding the need to merge #111's separate migration-0006 guard wholesale. #111 is not an integration baseline.
+- PR #114/#125 form a second proofs/d1-admission D1 package (5 overlaps, #125 stacked on #114) and use separate approval receipt/task outbox structures; do not integrate beside #188.
+- PR #112 and #188 each carry distinct issue_comment ingress workflows. #112 event-admission was skipped on exact-head PR runs. #188 is more complete but still Zizmor HIGH dangerous-triggers at issue_comment; no default controller is installed.
+- PR #188 CODE D1 candidate has migrations 0001–0018, local-only; migrations 0017 and 0018 reuse the same source-comment receipt table (0018 extends with API attestation). README still documents through 0017 and upgrade test title through 0015; exact behavioral coverage of 0018 NOT VERIFIED.
+- PR #218 stacks on #188, changes the existing lease adapter and backend attestation policy/test files (7 overlaps); no new D1 migrations. PR #221 is current-base, 5 commits ahead/0 behind; its paginated timeline client is read-only and not yet a unique label-webhook correlator. Its only overlap with #188/#218 is pool-contract-validation.yml.
+- Exact file intersections and per-PR divergence/check evidence are recorded in docs/reports/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md and checkpoint.
+- Ruleset #26550182 ACTIVE; no bypass actors; requires PR and review-thread resolution, but approval count is 0 and code-owner approval is false. Formal reviews on PRs #111/#112/#114/#125/#188/#218/#219/#221: 0 each.
+- Exact-head CI checks re-read for #111/#112/#114/#125/#188/#218/#221; #219 has no exact-head runs. These results are isolated, not integrated current-base merge-result qualification.
+- Reuse First: retain Cloudflare Workers Vitest/Miniflare, existing Node tests, #188 CODE ledger as single local candidate, #218 attestation extension, and #221 read-only timeline reader after correlation proof. Retire duplicated DSH and D1 admission lineages from integration. New dependencies: 0.
+- No code, workflow, migration, governance or production changes. No secrets read, provider calls, dispatch, hosted D1 writes, deployment or merge. Gemini Agents 1–4 NOT RUN; Claude Code NOT RUN; no executor qualified.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next bounded pass: prove read-only owner issues.labeled webhook ↔ exactly one Issue #96 timeline labeled event correlation with replay/staleness/ambiguity negative tests. Do not change trigger or D1 schema before this identity gate is proven and independently reviewed.
+
+Report: docs/reports/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md
+Checkpoint: docs/checkpoints/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md
+Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
