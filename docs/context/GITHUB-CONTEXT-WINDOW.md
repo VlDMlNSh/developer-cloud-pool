@@ -5,9 +5,9 @@
 Last refreshed: 2026-12-03 — Pass 181 ingress authority and webhook provenance decision
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-02)
+Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-03)
 Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; open/draft/unmerged; Pass181 report/checkpoint added before this Context Window refresh)
-Latest engineering report: Pass 176 child timeout / campaign TTL contract correction (docs/reports/2026-12-02-pass176-child-timeout-campaign-ttl.md) and checkpoint (docs/checkpoints/2026-12-02-pass176-child-timeout-campaign-ttl.md) on PR #218 branch. Pass 175 hosted runner qualification report/checkpoint remain on PR #219 documentation branch. `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` (current PR HEAD `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`; report commit `07d0aa40567a4db963b9d80149f0779f734b875d`); unmerged
+Latest report/checkpoint: Pass181 ingress authority and webhook provenance decision (docs/reports/2026-12-03-pass181-ingress-authority-and-webhook-provenance-decision.md; docs/checkpoints/2026-12-03-pass181-ingress-authority-and-webhook-provenance-decision.md) on PR #219 docs branch. PR #221 `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` current code/test HEAD `454d89a490f448be83f7ef5045bd9493522ff1e0`; unmerged. PR #218 remains stacked on PR #188; its latest recorded implementation evidence is Pass176.
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ## Pass 176 — child timeout / campaign TTL contract correction — 2026-12-02
