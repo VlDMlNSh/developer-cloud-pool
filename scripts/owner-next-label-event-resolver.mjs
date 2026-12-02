@@ -60,9 +60,11 @@ function validateTimeline(timeline) {
       scope.issueNumber !== ISSUE_NUMBER ||
       String(scope.issueId) !== String(ISSUE_ID) ||
       scope.issueNodeId !== ISSUE_NODE_ID ||
+      scope.endpointPath !== "/repos/VlDMlNSh/developer-cloud-pool/issues/96/timeline" ||
       !Number.isSafeInteger(timeline.pageCount) ||
-      timeline.pageCount < 1 ||
+      timeline.pageCount < 1 || timeline.pageCount > 25 ||
       !Array.isArray(timeline.events) ||
+      timeline.events.length > timeline.pageCount * 100 ||
       timeline.eventCount !== timeline.events.length) {
     reject("LABEL_TIMELINE_SCOPE_OR_COMPLETENESS_INVALID");
   }
