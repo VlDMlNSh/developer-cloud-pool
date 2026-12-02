@@ -2,11 +2,11 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-03 — Pass 180 owner label/timeline correlation candidate
+Last refreshed: 2026-12-03 — Pass 181 ingress authority and webhook provenance decision
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-02)
-Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219 head refreshed through Pass 174) (PR #219; open/draft/unmerged)
+Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; open/draft/unmerged; Pass181 report/checkpoint added before this Context Window refresh)
 Latest engineering report: Pass 176 child timeout / campaign TTL contract correction (docs/reports/2026-12-02-pass176-child-timeout-campaign-ttl.md) and checkpoint (docs/checkpoints/2026-12-02-pass176-child-timeout-campaign-ttl.md) on PR #218 branch. Pass 175 hosted runner qualification report/checkpoint remain on PR #219 documentation branch. `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` (current PR HEAD `2d85fc25bf4ea1e4dcaae6505dcb7e3addc904e3`; report commit `07d0aa40567a4db963b9d80149f0779f734b875d`); unmerged
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
@@ -2555,6 +2555,23 @@ Report: docs/reports/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md
 Checkpoint: docs/checkpoints/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md
 Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
+
+## PASS181 — ingress authority and webhook provenance decision — 2026-12-03
+
+- Canonical default HEAD re-read: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- PR #188 owner-controller candidate head: `78d9c64ef515e5e36520578028014414daa54fb4`, OPEN/DRAFT/UNMERGED, based on stale `565404f84b6b86afb4dc2d8fa939341f42df6eca`. Its `.github/workflows/next-event-controller.yml` is absent from canonical default and is not live.
+- PR #188's read-only workflow is `issue_comment: created` only; exact Issue #96/repo/owner/body gate; contents/issues/actions read-only; checkout uses pinned `github.workflow_sha`; source is checked against GitHub REST issue/comment/repository/workflow-run/default-ref/workflow-blob metadata. API binder enforces first attempt and separate `GITHUB_SHA` / `GITHUB_WORKFLOW_SHA`; all outputs retain dispatch=false and executionAuthorized=false.
+- Issue #96 remains the authoritative source command: new exact `/next` top-level comment; source `comment.id` is durable command idempotency key; `workflow_dispatch` is explicitly rejected as command authority. PR #221 label/timeline resolver is not an approved admission predicate.
+- GitHub HTTP webhook headers `X-Hub-Signature-256` and `X-GitHub-Delivery` are unavailable from the current Actions event JSON/API binder. HMAC mismatch qualification needs a trusted raw webhook receiver or equivalent boundary. Keep `comment.id` as command-level idempotency key; delivery GUID is supplemental transport-redelivery identity.
+- Any future relay from raw receiver to Actions/workers must be transport only, not an alternate authority source, and must fail closed on missing receipt. Formalize the receipt consumption protocol before coding/credential provisioning.
+- Zizmor release notes say `dangerous-triggers` treats `issue_comment` as fundamentally dangerous. The existing job-level owner gate does not resolve the HIGH audit. No suppression/waiver applied; keep dispatch disabled pending independent security disposition.
+- PR #221 remains current-base at `454d89a490f448be83f7ef5045bd9493522ff1e`; exact-head Pool Contract run `46981809531` SUCCESS; 31/31 combined timeline/resolver tests. This is not ingress acceptance.
+- PR #219 documentation branch received Pass181 report/checkpoint; Context Window is refreshed in the same branch. PR #219/#221 formal reviews 0 at inspection. Ruleset #26550182 active but approvals required 0 and no explicit required checks.
+- No code/runtime changes, raw receiver, D1 migration/write, secrets, provider calls, dispatch, deployment, merge or production mutation. New dependencies 0; local tests NOT RUN (docs-only pass); time/cost NOT MEASURED.
+- Decision: preserve Issue #96 `issue_comment.created` semantics; do not switch to `workflow_dispatch` or `issues.labeled`; design HMAC-verifying receiver + durable receipt relay; resolve Zizmor HIGH via independent review, not suppression.
+- Report: `docs/reports/2026-12-03-pass181-ingress-authority-and-webhook-provenance-decision.md`
+- Checkpoint: `docs/checkpoints/2026-12-03-pass181-ingress-authority-and-webhook-provenance-decision.md`
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
 
 ## PASS180 — owner label/timeline correlation candidate resolver — 2026-12-03
 
