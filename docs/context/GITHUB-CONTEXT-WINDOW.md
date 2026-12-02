@@ -2512,3 +2512,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 
 Report: `docs/reports/2026-12-02-pass177-current-state-reconciliation.md`
 Checkpoint: `docs/checkpoints/2026-12-02-pass177-current-state-reconciliation.md`
+
+
+## Pass 178 — 2026-12-02: current-base migration lineage and executor gate audit
+
+- Immutable default target: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Current docs working branch before this pass: `docs/next-agent-pool-operating-model-2026-12-01` @ `ec7dd37e5997f7058dbca45736002aee041bfce1`; this remains non-canonical and unmerged.
+- Read Pass 177 Context Window/report/checkpoint, then revalidated GitHub branch/PR metadata, Issues #1/#22/#26/#94/#96/#140, exact-head CI/jobs, reviews, Ruleset #26550182 and default workflow inventory.
+- Default has no web dashboard, D1 Worker, Issue #96 controller or Gemini dispatch controller. Supervisor is heartbeat-only; Worker explicitly fails closed.
+- Ruleset is active but requires 0 approvals and no status contexts; default branch metadata reports protected=false.
+- PR #111 and #188 overlap on the same D1 migration paths with divergent migration-0001 profile constraints (legacy DSH vs CODE sandbox). Select one canonical migration history; do not merge both.
+- PR #114/#125 are a separate local D1 admission package; #125 remains stacked on #114 and retains the legacy DSH profile. PR #112 and #188 define separate Issue #96 issue_comment workflows; choose one canonical ingress.
+- PR #218 remains stacked on #188 and synthetic/non-dispatching. Its current wave planner clamps child timeout to remaining campaign TTL and rejects too-short campaigns; Pass 166 timeout finding is fixed at source/test level only.
+- Read-adapter path-fix branch HEAD `dee17350864cb49e8c5dd41cf61859d77d3affca`: 38 ahead / 159 behind, two commits ahead of PR #31, dot-segment rejection added, exact-head CI NOT VERIFIED, no PR.
+- SentinelX: 0 connected, 1 offline, 2 disabled. GitHub-hosted runner probe: KVM device inaccessible to runner user; Firecracker not qualified.
+- Zizmor HIGH `dangerous-triggers` remains unresolved. Formal independent reviews: 0 on tracked PRs.
+- No source/runtime changes, local tests, workflow starts, dispatch, agent/DSH/Resource Probe/provider calls, secret reads, D1 writes, host commands, deployment, merge or governance mutation.
+- Contour A: BLOCKED / NOT QUALIFIED / NOT ACCEPTED. Contour B: DEFERRED.
+- Report: `docs/reports/2026-12-02-pass178-current-base-migration-lineage-executor-gate-audit.md`
+- Checkpoint: `docs/checkpoints/2026-12-02-pass178-current-base-migration-lineage-executor-gate-audit.md`
