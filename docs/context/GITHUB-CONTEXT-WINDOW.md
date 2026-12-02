@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-03 — Pass 179 multi-lineage D1 / owner ingress overlap map
+Last refreshed: 2026-12-03 — Pass 180 owner label/timeline correlation candidate
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-02)
@@ -2553,4 +2553,27 @@ Checkpoint: `docs/checkpoints/2026-12-02-pass177-current-state-reconciliation.md
 
 Report: docs/reports/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md
 Checkpoint: docs/checkpoints/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md
+Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS180 — owner label/timeline correlation candidate resolver — 2026-12-03
+
+- Canonical default SHA remained 34e8c055d20874966382a9de1b0c4ed341a667d2.
+- Code branch is PR #221 (feat/pass167-owner-next-timeline-pagination-proof-2026-12-01), still OPEN/DRAFT/UNMERGED and based directly on canonical HEAD. Final code/test head: 454d89a490f448be83f7ef5045bd9493522ff1e0.
+- Added scripts/owner-next-label-event-resolver.mjs and scripts/owner-next-label-event-resolver.test.mjs. Updated .github/workflows/pool-contract-validation.yml to run both the existing timeline-reader suite and the new resolver suite.
+- Resolver validates exact repository numeric identity, owner sender, Issue #96 numeric/node identity, exact label name, open non-PR issue, a complete fixed-scope timeline, page/event budgets, a single owner+label+time candidate, snapshot freshness/future skew and already-consumed event IDs supplied from a trusted primary receipt read.
+- Output is CORRELATED_CANDIDATE only, with dispatch:false, executionAuthorized:false, requiresDurableUniqueReceipt:true and requiresIndependentTimestampQualification:true. It is not a trusted admission decision.
+- Timing caveat: webhook issue.updated_at is used only as a correlation hint; GitHub documentation does not define it as unique event time or guarantee equality with timeline created_at. Five-second delta / 120-second age / five-second future skew are policy/test constants, not GitHub guarantees.
+- Label caveat: documented REST timeline labeled event fields include id/node_id/actor/created_at/label[name]/color; a numeric label ID is not guaranteed. Resolver checks it if present, otherwise binds by label name with actor/time constraints.
+- Delivery provenance caveat: GitHub documents X-GitHub-Delivery as an HTTP webhook POST header. No trusted raw webhook receiver or signature/delivery-header preservation path is implemented. No D1 v2 receipt migration/read adapter is connected.
+- Public Issue #96 snapshot at inspection: labels array empty; timeline 34 events and zero labeled events. No live positive event correlation possible; fixture-based tests only.
+- Exact-head Pool Contract Validation run 46981809531 / job 143824667387: SUCCESS on head 454d89a490f448be83f7ef5045bd9493522ff1e0. Resolver tests 15/15, timeline tests 16/16, combined 31/31; POOL_CONTRACT_VALIDATION=PASS; no failures. Dispatch gate disabled or unset.
+- Local test invocation NOT RUN because public clone attempt could not resolve github.com; exact-head GitHub Actions CI did run.
+- PR #221 formal reviews remain 0. No workflow trigger change, D1 write/migration, dispatch, secrets, provider calls, hosted resource, deployment, merge or production mutation. Qualified executors 0; live tasks 0 evidenced; perf/cost/time NOT MEASURED.
+- No new dependencies. Reused the existing bounded timeline client and Node built-in node:test.
+- Production label ingress remains NOT VERIFIED; Zizmor HIGH issue_comment trigger finding remains open. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: qualify raw webhook event identity via a trusted receiver (signature + X-GitHub-Delivery), empirically establish issue.updated_at/time binding or replace with authoritative event time, then design the durable unique D1 event receipt. Do not switch workflows or dispatch until independently reviewed.
+
+Report: docs/reports/2026-12-03-pass180-owner-label-event-correlation-candidate.md
+Checkpoint: docs/checkpoints/2026-12-03-pass180-owner-label-event-correlation-candidate.md
 Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
