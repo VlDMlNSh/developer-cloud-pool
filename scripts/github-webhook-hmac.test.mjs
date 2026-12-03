@@ -107,6 +107,17 @@ test("rejects malformed, missing, ambiguous, or non-canonical signature headers"
   }
 });
 
+test("fails closed for null, primitive, and throwing input values", async () => {
+  for (const input of [null, 123, "payload"]) {
+    assert.equal(await verifyGitHubWebhookSignature(input), false);
+  }
+
+  const throwingInput = Object.defineProperty({}, "secret", {
+    get() { throw new Error("injected getter failure"); }
+  });
+  assert.equal(await verifyGitHubWebhookSignature(throwingInput), false);
+});
+
 test("rejects strings, arrays, and missing raw-body values", async () => {
   for (const rawBody of [undefined, null, "Hello, World!", [72, 101, 108, 108, 111]]) {
     assert.equal(await verifyGitHubWebhookSignature({
@@ -196,38 +207,40 @@ test("fails closed when Web Crypto is unavailable", async () => {
 test("fails closed when Web Crypto import or verify raises", async (t) => {
   const originalCrypto = Object.getOwnPropertyDescriptor(globalThis, "crypto");
 
-  await t.test("key import failure", async () => {
-    Object.defineProperty(globalThis, "crypto", {
-      configurable: true,
-      value: { subtle: { importKey: async () => { throw new Error("injected"); } } }
+  try {
+    await t.test("key import failure", async () => {
+      Object.defineProperty(globalThis, "crypto", {
+        configurable: true,
+        value: { subtle: { importKey: async () => { throw new Error("injected"); } } }
+      });
+      assert.equal(await verifyGitHubWebhookSignature({
+        secret: officialSecret,
+        signatureHeader: officialHeader,
+        rawBody: officialPayload
+      }), false);
     });
-    assert.equal(await verifyGitHubWebhookSignature({
-      secret: officialSecret,
-      signatureHeader: officialHeader,
-      rawBody: officialPayload
-    }), false);
-  });
 
-  await t.test("signature verify failure", async () => {
-    Object.defineProperty(globalThis, "crypto", {
-      configurable: true,
-      value: {
-        subtle: {
-          importKey: async () => ({}),
-          verify: async () => { throw new Error("injected"); }
+    await t.test("signature verify failure", async () => {
+      Object.defineProperty(globalThis, "crypto", {
+        configurable: true,
+        value: {
+          subtle: {
+            importKey: async () => ({}),
+            verify: async () => { throw new Error("injected"); }
+          }
         }
-      }
+      });
+      assert.equal(await verifyGitHubWebhookSignature({
+        secret: officialSecret,
+        signatureHeader: officialHeader,
+        rawBody: officialPayload
+      }), false);
     });
-    assert.equal(await verifyGitHubWebhookSignature({
-      secret: officialSecret,
-      signatureHeader: officialHeader,
-      rawBody: officialPayload
-    }), false);
-  });
-
-  if (originalCrypto) {
-    Object.defineProperty(globalThis, "crypto", originalCrypto);
-  } else {
-    delete globalThis.crypto;
+  } finally {
+    if (originalCrypto) {
+      Object.defineProperty(globalThis, "crypto", originalCrypto);
+    } else {
+      delete globalThis.crypto;
+    }
   }
 });
