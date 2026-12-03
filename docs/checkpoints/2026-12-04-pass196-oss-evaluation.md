@@ -6,7 +6,7 @@ Status: VERIFIED (source/metadata/CI review); no component adopted.
 
 - Cloud Pool canonical `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
 - Code PR #230 head: `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc`, Draft/open/unmerged. Exact-head D1 run #47202422623 SUCCESS (147/147 tests). Formal reviews 0, threads 0; independent security review and Pool Contract Validation NOT VERIFIED.
-- Docs PR #231 branch: `docs/pass195-historical-receipt-upgrade-2026-12-03`; previous head `c83c0110767ec914185b41658e3a1da793b7dbe3`. Exact-head PR workflow not found; reviews 0, threads 0; required checks NOT VERIFIED.
+- Docs PR #231 branch: `docs/pass195-historical-receipt-upgrade-2026-12-03`; Pass 196 advanced the head from `c83c0110767ec914185b41658e3a1da793b7dbe3`; latest pre-final-refresh read-back `cc3310cd2ec99a25f956a1c6a127e60007be0051`. Exact-head PR workflow not found; reviews 0, threads 0; required checks NOT VERIFIED.
 - MediaHub main observed HEAD: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. Issue #301 open; PR #441 open, its current exact-head CI/reviews NOT VERIFIED. Gemini controller supports three dispatch roles; no dispatch.
 
 ## OSS decisions
