@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - integration/pass189-d1-validation-2026-12-03
+      - fix/pass192-envelope-json-whitespace-2026-12-03
     paths:
       - "proofs/d1-ledger/**"
       - "scripts/**"
