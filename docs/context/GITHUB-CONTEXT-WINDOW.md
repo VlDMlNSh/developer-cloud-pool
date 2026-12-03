@@ -2828,3 +2828,22 @@ Docs state: these PASS189 report/checkpoint/Context Window updates are published
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED. Next: implement INSERT-only attestation hardening with upgrade/adapter negative tests and obtain independent security review before merge or activation.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 194 — D1 source-receipt API-attestation hardening — 2026-12-03
+
+- PASS 194 branch `fix/pass194-require-api-attestation-inserts-2026-12-03`; PR #230 OPEN/DRAFT/UNMERGED, stacked on PR #229 (which is stacked on PR #228). Final code HEAD `2d7c5394422f7512b81f9350c56fa945bf040bb2`.
+- Migration 0018 now requires the full API-attestation tuple for every new source-comment receipt INSERT. The all-empty legacy sentinel is no longer accepted for new writes. Existing rows are not updated; added columns retain empty defaults; trigger is BEFORE INSERT.
+- Legacy non-attested `admitGitHubNextEvent` now fails closed with `API_ATTESTATION_REQUIRED` before touching storage. API-attested flow remains through `admitGitHubNextAttestedEvent`.
+- Updated integration tests to exercise attested admission and retained SQL guard probes with valid attestation tuples. Added upgrade SQL test for empty-sentinel rejection and valid-attested insertion/readback; added adapter no-storage-touch denial test.
+- Exact-head D1 push #47195030270 SUCCESS, job #144570629109, 9/9 files and 145/145 tests. Exact-head PR D1 #47195042437 SUCCESS, job #144570809737. Zizmor v1.33.1 found no issues in the scoped workflow; npm ci and Worker syntax check PASS.
+- Earlier test failures were corrected before final head: #47194410568 failed 13 tests while legacy call sites were not migrated; #47194851089 failed 2 tests due to expected guard ordering and missing attestation on a direct SQL probe. Final exact-head CI is green.
+- Pool Contract Validation for PR #230 exact head NOT VERIFIED. A dedicated pre-0018 historical receipt fixture/readback remains NOT RUN; preservation is structurally supported by additive defaults and INSERT-only guard but not yet directly tested.
+- PR #230 formal reviews 0; review threads 0; independent security review NOT RUN. Issue #140 OPEN. Ruleset #26550182 active but has 0 required approvals/no named required checks. Parent PR #228/#229 remain OPEN/DRAFT/UNMERGED.
+- No secrets, hosted D1, provider calls, dispatch, executor launch, deployment, merge, production mutation or paid resources. `dispatch=false`; `executionAuthorized=false`.
+- Actual time NOT MEASURED; PR #230 changed 6 files; dependencies added 0; executor qualifications added 0.
+- Report: `docs/reports/2026-12-03-pass194-d1-source-receipt-attestation-hardening.md`; checkpoint: `docs/checkpoints/2026-12-03-pass194-d1-source-receipt-attestation-hardening.md` on docs continuation branch.
+- Status: code change VERIFIED by exact-head D1 tests; independent review NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: add a dedicated pre-0018 historical source-receipt readback fixture, run exact-head D1 and Pool Contract CI, and obtain independent security review before merge/activation.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
