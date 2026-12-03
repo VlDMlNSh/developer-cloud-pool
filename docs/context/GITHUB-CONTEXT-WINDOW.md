@@ -5,10 +5,12 @@
 Last refreshed: 2026-12-04 — Pass 196 OSS evaluation and reuse decision
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: 34e8c055d20874966382a9de1b0c4ed341a667d2 (verified 2026-12-03; canonical branch `Основной`)
+Observed default HEAD: 34e8c055d20874966382a9de1b0c4ed341a667d2 (re-read 2026-12-04; canonical branch `Основной`)
 Documentation continuation branch: `docs/pass195-historical-receipt-upgrade-2026-12-03` (Pass 195/196 evidence; PR #231 remains draft/unmerged)
 Latest report: `docs/reports/2026-12-04-pass196-oss-evaluation.md` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+
+> **Freshness warning (2026-12-04):** Sections 3 onward below include historical snapshots from earlier November passes. Treat them as historical evidence unless a dated Pass 195/196 addendum or a fresh primary GitHub read-back confirms the current state. Pass 196 is the latest OSS decision record; the current exact refs and outstanding gates are listed in that addendum.
 
 ---
 
