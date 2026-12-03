@@ -35,11 +35,17 @@ Date: 2026-12-03
 - Corrected exact-head run #47177381079 on `2030e0ce7eccd06312e45232fff9df0b91dc97bb` completed SUCCESS. `npm ci`, `npm run check`, and `npm test` passed; 9 test files / 140 tests passed. Test duration 3.44s. This is local Workers/Miniflare D1 evidence only, not hosted D1.
 - PR #228 is Draft and unmerged. No formal review evidence yet.
 - PASS188 PR #227 remains separate and Draft. Do not infer PR #227 CI from other SHA runs.
-- Branch compare against canonical base: 44 commits ahead / 0 behind; 42 files changed (41 proof package files plus this workflow).
+- Final branch compare against canonical base: 47 commits ahead / 0 behind; 44 files changed (41 proof package files, two shared attestation modules and the workflow).
+
+## Final-head governance recheck
+
+- PR #228 current head: `2030e0ce7eccd06312e45232fff9df0b91dc97bb`; OPEN / DRAFT / UNMERGED; mergeable true.
+- Exact-head Pool Contract Validation run #47177387689: SUCCESS; exact-head D1 validation run #47177381079: SUCCESS.
+- PR reviews: 0; review comments: 0. Independent security review remains NOT RUN.
 
 ## Risks / blockers
 
-- Full local D1 test result pending.
+- Full local D1 test result: SUCCESS (run #47177381079, exact final SHA).
 - PR #228 workflow is branch-push validation only. After independent review, integration into the canonical base will be required before it can provide normal PR checks for future changes.
 - D1 local runtime tests do not prove hosted D1 behavior, issuer trust, live executor isolation, or production readiness.
 - Gemini controller security HIGH remains unresolved; agent dispatch is NOT RUN.
