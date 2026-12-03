@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { env } from "cloudflare:workers";
-import { admitGitHubNextAttestedEvent, admitGitHubNextEvent, bindGitHubNextEvent } from "../src/github-next-event.mjs";
+import { admitGitHubNextAttestedEvent, bindGitHubNextEvent } from "../src/github-next-event.mjs";
 import { digestOwnerNextEnvelope } from "../src/owner-next-envelope.mjs";
 import { collectOwnerNextEnvelope, mapGitHubActionsContext } from "../../../scripts/owner-next-api-envelope.mjs";
 import { admitQualifiedTask } from "../src/admit-qualified-task.mjs";
@@ -10,7 +10,7 @@ const NOW = 1_800_000_000;
 const trustedClock = () => NOW;
 const workflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/next-event-controller.yml@refs/heads/Основной";
 
-async function fixture(id, commentIdOverride, attested = false, collectorBacked = false) {
+async function fixture(id, commentIdOverride, attested = true, collectorBacked = false) {
   const targetSha = collectorBacked ? id.repeat(39) + "b" : id.repeat(40);
   const context = {
     githubActions: "true", serverUrl: "https://github.com",
@@ -237,8 +237,8 @@ async function receiptCount(sourceCommentId) {
 describe("GitHub /next admission and durable source-comment receipt — local D1", () => {
   it("writes a complete receipt and returns the same durable result on exact replay", async () => {
     const f = await fixture("a");
-    const first = await admitGitHubNextEvent(env.POOL_DB, f.input, f.context, trustedClock);
-    const replay = await admitGitHubNextEvent(env.POOL_DB, f.input, f.context, trustedClock);
+    const first = await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock);
+    const replay = await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock);
     expect(first, "collector-to-D1 first admission: " + JSON.stringify(first)).toMatchObject({
       decision: "ADMITTED_QUEUED", receiptDecision: "SOURCE_COMMENT_RECORDED",
       dispatch: false, executionAuthorized: false
@@ -250,8 +250,8 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
     expect(await receiptCount(f.event.sourceCommentId)).toMatchObject({ count: 1 });
     expect(await env.POOL_DB.prepare("SELECT COUNT(*) AS count FROM pool_attempts WHERE attempt_id = ?")
       .bind(f.input.attempt.attemptId).first()).toMatchObject({ count: 1 });
-    const conflictingAdmission = await admitGitHubNextEvent(
-      env.POOL_DB, { ...f.input, admissionId: "admission-next-conflict" }, f.context, trustedClock
+    const conflictingAdmission = await admitGitHubNextAttestedEvent(
+      env.POOL_DB, { ...f.input, admissionId: "admission-next-conflict" }, f.sourceJson, f.digest, f.trustedContext, trustedClock
     );
     expect(conflictingAdmission).toMatchObject({
       decision: "DENY", dispatch: false, executionAuthorized: false
@@ -261,9 +261,9 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
 
   it("denies a rerun whose run provenance conflicts with the immutable receipt", async () => {
     const f = await fixture("b");
-    await admitGitHubNextEvent(env.POOL_DB, f.input, f.context, trustedClock);
+    await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock);
     const rerun = { ...f.context, runId: f.context.runId + 10, runAttempt: 2 };
-    const result = await admitGitHubNextEvent(env.POOL_DB, f.input, rerun, trustedClock);
+    const result = await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, f.sourceJson, f.digest, rerun, trustedClock);
     expect(result).toMatchObject({
       decision: "DENY", reason: "SOURCE_COMMENT_IDENTITY_CONFLICT",
       dispatch: false, executionAuthorized: false
@@ -273,15 +273,15 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
 
   it("recovers the same admission after a pre-commit receipt write failure without creating another attempt", async () => {
     const f = await fixture("c");
-    const failed = await admitGitHubNextEvent(
-      faultDatabase({ insertMode: "before-commit" }), f.input, f.context, trustedClock
+    const failed = await admitGitHubNextAttestedEvent(
+      faultDatabase({ insertMode: "before-commit" }), f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock
     );
     expect(failed).toMatchObject({
       decision: "DENY", reason: "SOURCE_COMMENT_OUTCOME_UNCONFIRMED",
       dispatch: false, executionAuthorized: false
     });
     expect(await receiptCount(f.event.sourceCommentId)).toMatchObject({ count: 0 });
-    const recovered = await admitGitHubNextEvent(env.POOL_DB, f.input, f.context, trustedClock);
+    const recovered = await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock);
     expect(recovered).toMatchObject({
       decision: "ADMISSION_ALREADY_COMMITTED", receiptDecision: "SOURCE_COMMENT_RECORDED",
       dispatch: false, executionAuthorized: false
@@ -293,8 +293,8 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
 
   it("reconciles a receipt commit whose acknowledgement is lost", async () => {
     const f = await fixture("d");
-    const result = await admitGitHubNextEvent(
-      faultDatabase({ insertMode: "commit-then-throw" }), f.input, f.context, trustedClock
+    const result = await admitGitHubNextAttestedEvent(
+      faultDatabase({ insertMode: "commit-then-throw" }), f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock
     );
     expect(result).toMatchObject({
       decision: "ADMITTED_QUEUED", receiptDecision: "SOURCE_COMMENT_ALREADY_RECORDED",
@@ -305,14 +305,14 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
 
   it("fails closed on a partial receipt readback and recovers only after a complete read", async () => {
     const f = await fixture("e");
-    const partial = await admitGitHubNextEvent(
-      faultDatabase({ receiptReadMode: "partial-after-insert" }), f.input, f.context, trustedClock
+    const partial = await admitGitHubNextAttestedEvent(
+      faultDatabase({ receiptReadMode: "partial-after-insert" }), f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock
     );
     expect(partial).toMatchObject({
       decision: "DENY", reason: "SOURCE_COMMENT_READBACK_MISMATCH",
       dispatch: false, executionAuthorized: false
     });
-    const recovered = await admitGitHubNextEvent(env.POOL_DB, f.input, f.context, trustedClock);
+    const recovered = await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock);
     expect(recovered).toMatchObject({
       decision: "ADMISSION_ALREADY_COMMITTED", receiptDecision: "SOURCE_COMMENT_ALREADY_RECORDED",
       dispatch: false, executionAuthorized: false
@@ -321,15 +321,15 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
 
   it("returns UNCONFIRMED when primary readback is unavailable after a committed receipt", async () => {
     const f = await fixture("f");
-    const result = await admitGitHubNextEvent(
-      faultDatabase({ receiptReadMode: "unavailable-after-insert" }), f.input, f.context, trustedClock
+    const result = await admitGitHubNextAttestedEvent(
+      faultDatabase({ receiptReadMode: "unavailable-after-insert" }), f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock
     );
     expect(result).toMatchObject({
       decision: "DENY", reason: "SOURCE_COMMENT_OUTCOME_UNCONFIRMED",
       dispatch: false, executionAuthorized: false
     });
     expect(await receiptCount(f.event.sourceCommentId)).toMatchObject({ count: 1 });
-    const recovered = await admitGitHubNextEvent(env.POOL_DB, f.input, f.context, trustedClock);
+    const recovered = await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock);
     expect(recovered).toMatchObject({
       decision: "ADMISSION_ALREADY_COMMITTED", receiptDecision: "SOURCE_COMMENT_ALREADY_RECORDED",
       dispatch: false, executionAuthorized: false
@@ -342,7 +342,7 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
     expect(admitted.decision).toBe("ADMITTED_QUEUED");
     await env.POOL_DB.prepare("DELETE FROM pool_task_delivery_outbox WHERE task_key = ?")
       .bind(f.input.taskKey).run();
-    const result = await admitGitHubNextEvent(env.POOL_DB, f.input, f.context, trustedClock);
+    const result = await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock);
     expect(result).toMatchObject({
       decision: "DENY", reason: "ADMISSION_COMMIT_RECEIPT_MISMATCH",
       dispatch: false, executionAuthorized: false
@@ -352,7 +352,7 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
 
   it("rejects a duplicate repository source-comment key carrying a distinct admission envelope", async () => {
     const first = await fixture("0");
-    const firstResult = await admitGitHubNextEvent(env.POOL_DB, first.input, first.context, trustedClock);
+    const firstResult = await admitGitHubNextAttestedEvent(env.POOL_DB, first.input, first.sourceJson, first.digest, first.trustedContext, trustedClock);
     expect(firstResult.decision).toBe("ADMITTED_QUEUED");
 
     const second = await fixture("1", Number(first.event.sourceCommentId));
@@ -458,7 +458,7 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
 
   it("rejects updates to every source receipt field, including identity, provenance, linkage and state", async () => {
     const f = await fixture("5");
-    const admitted = await admitGitHubNextEvent(env.POOL_DB, f.input, f.context, trustedClock);
+    const admitted = await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock);
     expect(admitted.receiptDecision).toBe("SOURCE_COMMENT_RECORDED");
     for (const column of sourceReceiptColumns) {
       await expect(env.POOL_DB.prepare(
