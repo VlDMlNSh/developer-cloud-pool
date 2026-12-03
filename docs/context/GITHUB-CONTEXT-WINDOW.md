@@ -2762,3 +2762,20 @@ Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/med
 Governance recheck: active ruleset #26550182 (`Основной — verified`) targets `refs/heads/Основной`, prohibits deletion and non-fast-forward updates, and requires PR-based changes plus review-thread resolution. It currently requires 0 approving reviews and has no required reviewers; default-branch classic protection endpoint reports disabled. Therefore repository rules do not supply independent security approval for this PR. PR #228 has 0 formal reviews and 0 review comments; keep Draft and do not merge until the project's independent security review is completed.
 
 Docs state: these PASS189 report/checkpoint/Context Window updates are published on `docs/next-agent-pool-operating-model-2026-12-01`, not merged into canonical `Основной`.
+
+
+## PASS190 — workflow security scan and exact-head D1 revalidation — 2026-12-03
+
+- Canonical PR base remains `Основной` SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #228 final head `b93de66ce90b25248eb2f34bfb0a027a35450189`, OPEN / DRAFT / UNMERGED; 44 changed files; 49 ahead / 0 behind.
+- Added scoped zizmor workflow scan to `.github/workflows/d1-ledger-proof-validation.yml`: official action `zizmorcore/zizmor-action@3fad594c7b9a736b2a222eb753c7167a64c6b04b`, tool 1.33.1, auditor persona, informational threshold, offline audits, Advanced Security upload disabled, non-secret placeholder token. Zizmor reported no findings for this workflow.
+- First scanner invocation failed because empty GH_TOKEN is rejected even with online audits disabled; fixed with a non-secret placeholder. Corrected full run #47179247624 succeeded on exact head: all steps passed; 9/9 test files and 140/140 D1 tests; 5.68s suite duration. Pool Contract Validation #47179263852 also SUCCESS on exact same head.
+- Reuse First: zizmor is MIT-licensed, active OSS GitHub Actions static analysis. Its documented scope is workflow/action definitions only; it does not scan imported JS modules or SQL migrations. Action commit signature verified valid. Existing checkout/setup-node commit signatures also verified valid.
+- Lockfile review: lockfile v3, 159 packages; all resolved package URLs use registry.npmjs.org; all resolved entries have integrity hashes. Three packages advertise install scripts (esbuild, fsevents, workerd); npm invocation uses `--ignore-scripts`.
+- Bounded internal manual inspection covered workflow, package manifest/lockfile, Vitest migration manifest, Wrangler local D1 config and two imported owner-next attestation modules. No live API token supplied to zizmor; no secrets read; no hosted D1/provider/dispatch/deploy/production writes.
+- PR #228 description updated with evidence and limits. Formal reviews: 0; review threads: 0. Independent security review of full PR: NOT RUN. Keep Draft and do not merge.
+- Active ruleset #26550182 has 0 required approving reviews and no required reviewers. Issue #140 text excludes independent/external review requests, while project-level operating instructions require independent qualification; unresolved governance mismatch. Do not silently waive independent qualification.
+- Canonical default lacks `.github/workflows/gemini-batch-dispatch-controller.yml` and `.github/workflows/next-event-controller.yml` (both file lookups 404); Gemini dispatch and live owner /next ingress NOT RUN / BLOCKED.
+- Report: `docs/reports/2026-12-03-pass190-workflow-security-scan.md`; checkpoint: `docs/checkpoints/2026-12-03-pass190-workflow-security-scan.md`.
+- Docs updated on working docs branch `docs/next-agent-pool-operating-model-2026-12-01`; not merged into canonical default.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED. Next: independent security review across PR #228 (especially SQL and imported JS), resolve review-governance conflict, keep PR Draft/unmerged.
+- Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
