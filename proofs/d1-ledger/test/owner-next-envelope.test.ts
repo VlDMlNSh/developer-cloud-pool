@@ -55,6 +55,32 @@ describe("Workers-native owner /next API envelope", () => {
       .rejects.toThrow("DUPLICATE_JSON_KEY");
   });
 
+  it("accepts pretty-printed JSON with spaces and line breaks", async () => {
+    const value = envelope();
+    const digest = await digestOwnerNextEnvelope(value);
+    const result = await verifyOwnerNextEnvelopeForActions(JSON.stringify(value, null, 2), digest, context);
+    expect(result).toMatchObject({ decision: "VERIFIED", digest, dispatch: false, executionAuthorized: false });
+  });
+
+  it("accepts JSON whitespace including tabs and carriage returns", async () => {
+    const value = envelope();
+    const digest = await digestOwnerNextEnvelope(value);
+    const serialized = JSON.stringify(value).replaceAll(",", ",\\t").replaceAll("{", "{\\r\\n").replaceAll("}", "\\n}");
+    const result = await verifyOwnerNextEnvelopeForActions(serialized, digest, context);
+    expect(result.decision).toBe("VERIFIED");
+  });
+
+  it("rejects duplicate keys after JSON escape decoding", async () => {
+    await expect(verifyOwnerNextEnvelopeForActions('{"schema":"x","sch\\u0065ma":"y"}', "0".repeat(64), context))
+      .rejects.toThrow("DUPLICATE_JSON_KEY");
+  });
+
+  it("scans valid decimal and exponent JSON numbers before schema rejection", async () => {
+    const value = envelope(); value.extra = 1.25e2;
+    await expect(verifyOwnerNextEnvelopeForActions(JSON.stringify(value), "0".repeat(64), context))
+      .rejects.toThrow("ENVELOPE_SCHEMA_KEYS_INVALID");
+  });
+
   it("rejects unknown top-level fields", async () => {
     const value = envelope(); value.extra = true;
     await expect(verifyOwnerNextEnvelopeForActions(JSON.stringify(value), "0".repeat(64), context))
