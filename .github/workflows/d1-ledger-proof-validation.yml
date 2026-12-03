@@ -1,6 +1,13 @@
 name: Isolated D1 Ledger Proof
 
 on:
+  pull_request:
+    branches:
+      - Основной
+    paths:
+      - "proofs/d1-ledger/**"
+      - "scripts/**"
+      - ".github/workflows/d1-ledger-proof-validation.yml"
   push:
     branches:
       - integration/pass189-d1-validation-2026-12-03
