@@ -278,7 +278,7 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
     const rerun = { ...f.context, runId: f.context.runId + 10, runAttempt: 2 };
     const result = await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, f.sourceJson, f.digest, rerun, trustedClock);
     expect(result).toMatchObject({
-      decision: "DENY", reason: "SOURCE_COMMENT_IDENTITY_CONFLICT",
+      decision: "DENY", reason: "ACTIONS_RUN_CROSSCHECK_FAILED",
       dispatch: false, executionAuthorized: false
     });
     expect(await receiptCount(f.event.sourceCommentId)).toMatchObject({ count: 1 });
@@ -437,13 +437,23 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
       env.POOL_DB.prepare("DELETE FROM pool_route_qualifications WHERE qualification_id = ?")
         .bind(f.input.route.qualificationId),
       env.POOL_DB.prepare(`INSERT INTO pool_source_comment_receipts (
-        ${sourceReceiptColumns.join(", ")}) VALUES (${sourceReceiptColumns.map(() => "?").join(", ")})`)
+        ${sourceReceiptColumns.join(", ")},
+        attestation_schema, attestation_version, issue_node_id, comment_node_id,
+        observed_default_head_sha, run_head_sha, workflow_id, workflow_state,
+        workflow_commit_sha, workflow_file_blob_sha, workflow_file_ref_sha
+      ) VALUES (${[...sourceReceiptColumns, "attestation_schema", "attestation_version", "issue_node_id", "comment_node_id",
+        "observed_default_head_sha", "run_head_sha", "workflow_id", "workflow_state",
+        "workflow_commit_sha", "workflow_file_blob_sha", "workflow_file_ref_sha"].map(() => "?").join(", ")})`)
         .bind(...[
           f.event.sourceCommentId, f.event.repositoryId, f.event.ownerNumericId, f.event.issueNumber,
           f.event.eventName, f.event.eventAction, f.event.actorNumericId, f.event.actorLogin,
           f.event.authorAssociation, f.event.bodyDigest, f.event.ref, f.event.targetSha,
           f.event.workflowRef, f.event.workflowSha, f.event.runId, f.event.runAttempt,
-          f.event.profile, f.event.eventDigest, f.input.admissionId, NOW, 0
+          f.event.profile, f.event.eventDigest, f.input.admissionId, NOW, 0,
+          f.envelope.schema, f.envelope.version, f.envelope.event.issueNodeId, f.envelope.event.commentNodeId,
+          f.envelope.ref.observedDefaultHeadSha, f.envelope.run.headSha, f.envelope.run.workflowId,
+          f.envelope.run.workflowState, f.envelope.run.workflowCommitSha,
+          f.envelope.run.workflowFileBlobSha, f.envelope.run.workflowFileRefSha
         ]),
       env.POOL_DB.prepare(`INSERT INTO pool_route_qualifications (
         schema_version, qualification_id, route_id, provider_id, model_id, issuer_id,
