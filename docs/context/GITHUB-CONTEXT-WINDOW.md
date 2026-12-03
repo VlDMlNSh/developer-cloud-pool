@@ -6,8 +6,8 @@ Last refreshed: 2026-12-03 — Pass 195 migration 0018 historical source-receipt
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: 34e8c055d20874966382a9de1b0c4ed341a667d2 (verified 2026-12-03; canonical branch `Основной`)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
+Documentation continuation branch: `docs/pass195-historical-receipt-upgrade-2026-12-03` (Pass 195/196 evidence; PR #231 remains draft/unmerged)
+Latest report: `docs/reports/2026-12-04-pass196-oss-evaluation.md` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ---
@@ -2253,3 +2253,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Boundaries: local synthetic D1 only; no hosted D1, secrets, provider calls, dispatch, executor launch, deployment, merge or production writes.
 - Formal PR review, independent security review and Pool Contract Validation for PR #230 remain NOT VERIFIED. PR #230 remains Draft/unmerged. Contour A remains NOT ACCEPTED; Contour B remains deferred.
 - Next: verify exact PR-head required checks and continue canonical current-base admission/controller/lease integration without enabling dispatch.
+
+
+## Pass 196 — OSS reuse evaluation (2026-12-04)
+
+- Cloud Pool canonical/default branch `Основной` remains at observed HEAD `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Code PR #230 remains OPEN/DRAFT/UNMERGED at head `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc`. Exact-head D1 workflow #47202422623 SUCCESS (10/10 files, 147/147 tests). Formal reviews 0, inline threads 0; independent security review and Pool Contract Validation remain NOT VERIFIED.
+- Documentation PR #231 remains OPEN/DRAFT/UNMERGED on `docs/pass195-historical-receipt-upgrade-2026-12-03`. Prior observed head before Pass 196 documentation commits: `c83c0110767ec914185b41658e3a1da793b7dbe3`. No PR workflow run found for that exact head; reviews 0, threads 0. Required checks NOT VERIFIED.
+- MediaHub OS `main` observed HEAD `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; Issue #301 open; PR #441 open, exact-head checks/reviews NOT VERIFIED. Its main-branch Gemini controller exposes three agent roles, not four; no dispatch attempted.
+- Evaluated `iib0011/omni-tools` at `9244e02923d99cde143ddd5b8d761d9ed0997da4`: MIT; browser-side utilities; upstream CI #40093029118 SUCCESS. Decision: ADAPT selected isolated utilities only if later needed; no integration now.
+- Evaluated `CapSoftware/Cap` at `2d1ea51b096e903298a41b3ba085635b5dd557bd`: AGPL-3.0 except documented MIT capture crate families; self-hosting includes web, media server, MySQL and MinIO. CI #47105518965, #47105518826, #47105518831 SUCCESS; v0.6.3 release dated 2026-11-11. Decision: defer as a separate optional recording/evidence product; no integration/deployment.
+- Evaluated `ghostty-org/ghostty` at `5207048aea7d069085138ae3c756ea221d2f99cf`: MIT; Test #47024429238 and Nix #47024427117 SUCCESS. Conditional future REUSE candidate: documented `libghostty-vt` / WASM; its API signatures remain in flux. Do not use internal `include/ghostty.h` API for external embedding. No integration.
+- All three projects are explicitly non-critical to current Contour A blockers (durable scheduler/leases/recovery, qualified executors, model/quota routing, authenticated console, persistence, audit and independent security/governance).
+- No third-party dependencies installed, no vendoring, builds, PoCs, SCA/SBOM, benchmarks, secrets, provider calls, Gemini/Claude dispatch, hosted D1 writes, deployment, merge or paid resource changes.
+- Detailed report: [Pass 196 OSS evaluation](../reports/2026-12-04-pass196-oss-evaluation.md).
+- Checkpoint: [Pass 196](../checkpoints/2026-12-04-pass196-oss-evaluation.md).
+- Contour A remains NOT ACCEPTED. Contour B remains BLOCKED until Contour A acceptance.
+- Next: resume Cloud Pool D1/controller trust-chain integration, then durable claims/leases/recovery and authenticated web console; keep PR #230 and #231 Draft pending exact required checks, independent review, provenance and governance.
