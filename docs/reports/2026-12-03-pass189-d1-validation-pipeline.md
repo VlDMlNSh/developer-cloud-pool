@@ -63,3 +63,6 @@ Date: 2026-12-03
 ## Next
 
 Perform independent security review of PR #228 workflow and shared attestation modules; verify current PR head and exact-head checks again. Keep PR #228 Draft until review is complete. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+
+Governance recheck: active ruleset #26550182 (`Основной — verified`) targets `refs/heads/Основной`, prohibits deletion and non-fast-forward updates, and requires PR-based changes plus review-thread resolution. It currently requires 0 approving reviews and has no required reviewers; default-branch classic protection endpoint reports disabled. Therefore repository rules do not supply independent security approval for this PR. PR #228 has 0 formal reviews and 0 review comments; keep Draft and do not merge until the project's independent security review is completed.
