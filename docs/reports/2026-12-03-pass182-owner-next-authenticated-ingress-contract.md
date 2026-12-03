@@ -114,6 +114,7 @@ Next pass: implement a pure HMAC verifier and adversarial tests using the offici
 - GitHub HMAC verification: https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries
 - GitHub 10-second response and delivery guidance: https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks
 - GitHub workflow dispatch API permission: https://docs.github.com/en/rest/actions/workflows
+- Cloudflare D1 pricing/limits: https://developers.cloudflare.com/d1/platform/pricing/ and https://developers.cloudflare.com/d1/platform/limits/
 - GitHub Actions OIDC claims: https://docs.github.com/en/actions/reference/security/oidc
 - Cloudflare Workers Web Crypto: https://developers.cloudflare.com/workers/runtime-apis/web-crypto/
 - Cloudflare D1 batch: https://developers.cloudflare.com/d1/worker-api/d1-database/
