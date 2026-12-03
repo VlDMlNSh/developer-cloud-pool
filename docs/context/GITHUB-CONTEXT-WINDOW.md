@@ -10,6 +10,25 @@ Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12
 Latest report/checkpoint: Pass183 pure GitHub webhook HMAC verifier (docs/reports/2026-12-03-pass183-github-webhook-hmac-verifier.md; docs/checkpoints/2026-12-03-pass183-github-webhook-hmac-verifier.md) on PR #219 docs branch. Latest proposed ingress contract remains docs/contracts/2026-12-03-owner-next-authenticated-webhook-ingress-v1.md. Current pure-verifier code PR #225 `feat/pass183-github-webhook-hmac-verifier-2026-12-03` is OPEN/DRAFT/UNMERGED at exact tested HEAD `02293fb58b8cce76dd6289d1a5590ec84bf535ec`, base canonical `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #221 remains `454d89a490f448be83f7ef5045bd9493522ff1e0`; unmerged. PR #218 remains stacked on PR #188; its latest recorded implementation evidence is Pass176.
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
+## Pass 184 — HMAC verifier malformed-input hardening — 2026-12-03
+
+- Re-read Context Window, PR #225, PR #219, Issues #96/#140, exact-head CI, reviews and active ruleset. PR #225 remained based on default SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Target before this pass: `02293fb58b8cce76dd6289d1a5590ec84bf535ec`; final verified code/test HEAD: `ca6696838e9644821e95d13eabb52ebfa137b955`.
+- Security review found that null input threw before the verifier's fail-closed logic. The helper now rejects null/non-object input and wraps property extraction, Web Crypto access and verification in a fail-closed `try/catch`. Tests now cover null, primitive and throwing-getter input; global crypto overrides are restored in `finally`.
+- Final source blob `c3b2110bba27c3870bb115b9271fa467fd034f81`; test blob `01e9cf3d8ea15042a91d7147bb49fc8ccbb13f2d`; validation workflow blob remains `2069784209c43bce71743ec41b4c39d15999d5b3`.
+- Exact-head Pool Contract Validation [47089268706](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47089268706), job `144193550476`: SUCCESS; HMAC 27/27, pool validator PASS, workflow YAML 5/5, `POOL_DISPATCH_ENABLED=false`.
+- Reuse First: native Web Crypto and Node built-in test/crypto modules; dependencies added 0. Zizmor latest official release observed as v1.33.1 (2026-11-22); no local executable and no Zizmor job among the five workflows at this PR head, so Zizmor audit NOT RUN.
+- PR #225 remains OPEN/DRAFT/UNMERGED; formal reviews 0; independent security review NOT RUN. Active ruleset #26550182 has no bypass actors but requires 0 approving reviews. Do not treat ruleset pass or CI as independent security qualification.
+- Issue #96 owner-only exact top-level `/next` control remains unchanged; `workflow_dispatch` is not command authority. Issue #140 D1 lineage reconciliation remains open. Separate legacy `issue_comment` / Zizmor dangerous-trigger finding remains unresolved.
+- No secrets, provider calls, agent dispatch, D1 writes, deployment, merge, production mutation or paid resources. Actual time NOT MEASURED; independent executor qualification gained 0.
+- Report: [Pass184 report](../reports/2026-12-03-pass184-hmac-verifier-security-review.md). Checkpoint: [Pass184 checkpoint](../checkpoints/2026-12-03-pass184-hmac-verifier-security-review.md).
+- Status: verifier + exact-head tests VERIFIED; independent security review / security qualification NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: obtain independent security review of PR #225; continue Issue #140 current-base D1 lineage/file-ownership reconciliation before any receiver or migration 0019 work.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 ## Pass 176 — child timeout / campaign TTL contract correction — 2026-12-02
 
 - Canonical Cloud Pool default branch Основной remains `34e8c055d20874966382a9de1b0c4ed341a667d2`.
