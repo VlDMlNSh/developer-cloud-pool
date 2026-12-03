@@ -2739,3 +2739,11 @@ Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/med
 - Formal review: 0. Independent security review NOT RUN. Gemini dispatch NOT RUN (controller/security gate unresolved). PR #227 and #228 remain Draft.
 - Report: `docs/reports/2026-12-03-pass189-d1-validation-pipeline.md`; checkpoint: `docs/checkpoints/2026-12-03-pass189-d1-validation-pipeline.md`.
 - Next: recheck exact run #47177128723 and update this entry with terminal result; then independent security review of the workflow and proof. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+
+### PASS189 correction — final exact-head validation
+
+- Initial D1 run #47177128723 failed on head `f2f5df95333b723878b957733f665e45d148276b`: two test suites could not resolve shared root-level attestation modules. Added the missing modules from PASS124 lineage and included `scripts/**` in the workflow path filter.
+- Corrected run #47177381079 completed SUCCESS on exact final PR head `2030e0ce7eccd06312e45232fff9df0b91dc97bb`. All steps succeeded; 9 test files and 140 tests passed; test duration 3.44s.
+- The evidence is limited to local Workers/Miniflare D1. Hosted D1, independent security review, and Contour A acceptance remain NOT VERIFIED.
+- PR #228 remains OPEN / DRAFT / UNMERGED. Next: independent security review and exact-head governance recheck.
