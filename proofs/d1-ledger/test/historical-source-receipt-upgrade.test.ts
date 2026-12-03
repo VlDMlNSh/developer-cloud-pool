@@ -149,7 +149,7 @@ describe("migration 0018 preserves schema-0017 historical source receipts", () =
       author_association: "OWNER",
       body_digest: "65e2c8aed83c729f4663f27dceb83ec1b5abe5c0717eb156934fcce9658df2e3",
       ref: "refs/heads/Основной",
-      target_sha,
+      target_sha: targetSha,
       workflow_ref: workflowRef,
       workflow_sha: "b".repeat(40),
       run_id: 87654321,
