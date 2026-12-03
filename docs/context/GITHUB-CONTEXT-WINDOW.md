@@ -2726,3 +2726,16 @@ Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/med
 - Report: `docs/reports/2026-12-03-pass188-clean-base-d1-ledger-port.md`; checkpoint: `docs/checkpoints/2026-12-03-pass188-clean-base-d1-ledger-port.md`.
 - Next: add a least-privilege exact-PR-head D1 validation route only after reviewing action pins/workflow policy; Node 24 immutable pins, no package cache, scripts disabled, check + D1 suite. Keep #227 draft until exact-head CI and independent review. Controller security HIGH remains unresolved.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+
+## PASS189 — least-privilege D1 validation pipeline — 2026-12-03
+
+- Canonical `Основной` remains `34e8c055d20874966382a9de1b0c4ed341a667d2`; PASS188 source PR #227 remains OPEN / DRAFT / UNMERGED at `d8e56ef202ec37495c47868d9edff548d169b72e`.
+- Created `integration/pass189-d1-validation-2026-12-03` from PASS188 head and added `.github/workflows/d1-ledger-proof-validation.yml`; workflow commit/head `f2f5df95333b723878b957733f665e45d148276b`.
+- Draft PR #228: https://github.com/VlDMlNSh/developer-cloud-pool/pull/228. It contains the PASS188 41-file isolated D1 proof plus one least-privilege workflow (42 changed files; 44 commits ahead / 0 behind canonical base).
+- Workflow uses branch-scoped push trigger, immutable action pins, exact `github.sha` checkout, `persist-credentials: false`, `contents: read`, Node 24.9.0, disabled package cache, `npm ci --ignore-scripts --no-audit --no-fund`, `npm run check`, and `npm test`. No secrets, hosted D1, dispatch, provider, deployment, or production writes.
+- Exact-head Actions run #47177128723: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47177128723; head `f2f5df95333b723878b957733f665e45d148276b`. Setup, checkout, Node setup, dependency installation and syntax check passed; D1 suite was RUNNING at initial inspection. Final conclusion must be rechecked; until then suite status NOT VERIFIED.
+- Reuse First: reused the existing repository D1 workflow design and official Cloudflare Workers Vitest/Miniflare D1 local test path; new dependencies 0. Official references: https://developers.cloudflare.com/workers/testing/vitest-integration/ and https://developers.cloudflare.com/workers/testing/vitest-integration/recipes/.
+- Formal review: 0. Independent security review NOT RUN. Gemini dispatch NOT RUN (controller/security gate unresolved). PR #227 and #228 remain Draft.
+- Report: `docs/reports/2026-12-03-pass189-d1-validation-pipeline.md`; checkpoint: `docs/checkpoints/2026-12-03-pass189-d1-validation-pipeline.md`.
+- Next: recheck exact run #47177128723 and update this entry with terminal result; then independent security review of the workflow and proof. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
