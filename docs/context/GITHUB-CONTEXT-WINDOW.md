@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-03 — Pass 185 duplicate HMAC candidate reconciliation
+Last refreshed: 2026-12-03 — Pass 187 D1 schema ownership and integration conflict matrix
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (latest recorded HEAD and current PR #219/#225 base; direct default-branch endpoint returned 404 during Pass184, current tip NOT VERIFIED)
-Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; OPEN/DRAFT/UNMERGED; Pass184 report/checkpoint and Context Window refresh read back on this branch)
-Latest report/checkpoint: Pass184 HMAC verifier malformed-input hardening (docs/reports/2026-12-03-pass184-hmac-verifier-security-review.md; docs/checkpoints/2026-12-03-pass184-hmac-verifier-security-review.md) on PR #219 docs branch. Latest proposed ingress contract remains docs/contracts/2026-12-03-owner-next-authenticated-webhook-ingress-v1.md. Pure-verifier code PR #225 `feat/pass183-github-webhook-hmac-verifier-2026-12-03` is OPEN/DRAFT/UNMERGED at exact tested HEAD `ca6696838e9644821e95d13eabb52ebfa137b955`, base SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #221 remains `454d89a490f448be83f7ef5045bd9493522ff1e0`; unmerged. PR #218 remains stacked on PR #188; its latest recorded implementation evidence is Pass176.
+Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (direct Git ref read-back during Pass 187)
+Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; OPEN/DRAFT/UNMERGED; Pass 187 docs read-back on this branch)
+Latest report/checkpoint: Pass187 D1 schema ownership and integration conflict matrix (docs/reports/2026-12-03-pass187-d1-schema-ownership-conflict-matrix.md; docs/checkpoints/2026-12-03-pass187-d1-schema-ownership-conflict-matrix.md) on PR #219 docs branch. Preferred future proof lineage is PR #188 plus dependent PR #218; neither is current-base integrated or qualified. Pure-verifier code PR #225 `feat/pass183-github-webhook-hmac-verifier-2026-12-03` is OPEN/DRAFT/UNMERGED at exact tested HEAD `ca6696838e9644821e95d13eabb52ebfa137b955`, base SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #221 remains `454d89a490f448be83f7ef5045bd9493522ff1e0`; unmerged. PR #218 remains stacked on PR #188; its latest recorded implementation evidence is Pass176.
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ## Pass 184 — HMAC verifier malformed-input hardening — 2026-12-03
@@ -2693,4 +2693,21 @@ Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/med
 - Local tests NOT RUN. No code/migration/workflow/secrets/provider/dispatch/D1/hosted-resource/deployment/merge/production changes. Time, cost, throughput and performance NOT MEASURED.
 - Report: `docs/reports/2026-12-03-pass186-current-base-d1-lineage-reconciliation.md`; checkpoint: `docs/checkpoints/2026-12-03-pass186-current-base-d1-lineage-reconciliation.md`.
 - Next: produce current-default-only file/schema ownership and semantic overlap matrix for #111/#112/#114/#125/#188/#218; do not add migration 0019 or enable dispatch.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+
+## PASS187 — D1 schema ownership and integration conflict matrix — 2026-12-03
+
+- Canonical default `Основной` re-read by Git ref API: `34e8c055d20874966382a9de1b0c4ed341a667d2`; current MediaHub `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- PR/file matrix read back for #111/#112/#114/#125/#188/#218. Canonical default tree has 70 entries and no `proofs/d1-ledger/`, `proofs/d1-admission/`, `next-event-controller.yml` or approved Gemini batch controller.
+- PR #111/#188 share 13 changed paths; D1 migrations 0002–0005 blobs are identical, but migration 0001 differs (`dsh-headless-probe` versus CODE profile) and package/README/worker differ. PR #114/#125 share 5 paths and #125 is stacked on #114. PR #188/#218 share 7 paths and #218 is stacked on #188.
+- Hard incompatibility: #114/#125's `pool_task_outbox(task_key, pool.task.ready)` is not #188's `pool_task_outbox(approval_id, pool.task.claimed)`, which migration 0016 seals. #188's canonical task-ready outbox is `pool_task_delivery_outbox`. #125's replay query is incompatible with #188 schema.
+- #114/#125 add duplicate approval/task/receipt schemas and use retired `dsh-headless-probe`; #188 uses `jarvis-code-sandbox-v1`, executor-bound tasks, route qualification, attempts, fenced leases, reconciliation and source-comment/API-attested receipt chain. #112 is read-only and has no durable state.
+- Selected for future current-base proof: #188 schema/migration lineage 0001–0018 with #218 only as a dependent code/test overlay. #111 is historical; #114/#125 are not port candidates; #112 is only a read-only predicate reference. No PR merge or current-base port occurred.
+- Migration/doc drift: #188 contains 0018; README and migration-upgrade suite labels still cite 0015/0017 or “four” migrations. `readD1Migrations` loads the directory and `slice(10)` selects the tail, but final migration execution was NOT RUN in this pass. The clean-base port must assert the exact numbered manifest and upgrade through 0018.
+- The proof packages use separate local synthetic Wrangler configs; no hosted/shared D1 is evidenced. REUSE existing Workers Vitest/Miniflare and D1-native migration APIs; versions already pinned; new dependencies 0.
+- Historical exact-head CI successes for all six candidates are listed in Pass187 report; they do not prove current-base integration. Formal reviews: 0 each. Active ruleset #26550182 remains as recorded in Pass186. Zizmor HIGH on the controller remains a gate.
+- Tests this pass NOT RUN (read-only source/doc pass); no code/migration/workflow/secret/provider/D1 write/dispatch/deployment/merge/production changes. Engineering time, throughput, cost NOT MEASURED.
+- Report: `docs/reports/2026-12-03-pass187-d1-schema-ownership-conflict-matrix.md`; checkpoint: `docs/checkpoints/2026-12-03-pass187-d1-schema-ownership-conflict-matrix.md`.
+- Next: port only selected #188/#218 D1 schema/source/test slice onto a clean branch from `34e8c055d20874966382a9de1b0c4ed341a667d2`, with exact migration manifest + 0011–0018 upgrade test. Keep `dispatch=false`, `executionAuthorized=false`; do not activate controller.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
