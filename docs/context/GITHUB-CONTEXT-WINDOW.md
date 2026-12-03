@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-03 — Pass 187 D1 schema ownership and integration conflict matrix
+Last refreshed: 2026-12-03 — Pass 188 clean-base D1 ledger port
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (direct Git ref read-back during Pass 187)
@@ -2710,4 +2710,19 @@ Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/med
 - Tests this pass NOT RUN (read-only source/doc pass); no code/migration/workflow/secret/provider/D1 write/dispatch/deployment/merge/production changes. Engineering time, throughput, cost NOT MEASURED.
 - Report: `docs/reports/2026-12-03-pass187-d1-schema-ownership-conflict-matrix.md`; checkpoint: `docs/checkpoints/2026-12-03-pass187-d1-schema-ownership-conflict-matrix.md`.
 - Next: port only selected #188/#218 D1 schema/source/test slice onto a clean branch from `34e8c055d20874966382a9de1b0c4ed341a667d2`, with exact migration manifest + 0011–0018 upgrade test. Keep `dispatch=false`, `executionAuthorized=false`; do not activate controller.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+
+## PASS188 — clean-base D1 ledger port — 2026-12-03
+
+- Canonical `Основной` target SHA remained `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Created clean working branch `integration/pass188-clean-base-d1-ledger-2026-12-03` from that exact SHA; compare reports 43 ahead / 0 behind.
+- Draft PR #227: https://github.com/VlDMlNSh/developer-cloud-pool/pull/227; OPEN / DRAFT / UNMERGED; head `d8e56ef202ec37495c47868d9edff548d169b72e`; 41 changed files.
+- Ported only selected PR #188 isolated D1 ledger package: one migration directory 0001–0018, canonical `pool_task_delivery_outbox`, CODE executor profile, adapter/source/tests and inert Worker. Did not port #114/#125 duplicate admission/outbox contract. Did not blindly port #218 overlay.
+- Updated README/upgrade suite labels to 0018 and added build-time exact ordered 18-file SQL migration manifest assertion to Vitest config. Dependency pins unchanged; new dependencies 0.
+- Source/tree readback confirms 41 files and the exact manifest guard in config. SQL migrations not executed.
+- No matching CI runs for PR #227. Canonical base has no D1 validation workflow and existing Pool Contract workflow paths do not include `proofs/d1-ledger/**`; therefore CI and local npm/check/test are NOT RUN. Formal reviews and review threads: 0.
+- No secrets, hosted D1, provider calls, workflow dispatch, executor launch, deployment, merge or production mutation. Runtime and D1 behavior NOT VERIFIED; no acceptance claim.
+- Report: `docs/reports/2026-12-03-pass188-clean-base-d1-ledger-port.md`; checkpoint: `docs/checkpoints/2026-12-03-pass188-clean-base-d1-ledger-port.md`.
+- Next: add a least-privilege exact-PR-head D1 validation route only after reviewing action pins/workflow policy; Node 24 immutable pins, no package cache, scripts disabled, check + D1 suite. Keep #227 draft until exact-head CI and independent review. Controller security HIGH remains unresolved.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
