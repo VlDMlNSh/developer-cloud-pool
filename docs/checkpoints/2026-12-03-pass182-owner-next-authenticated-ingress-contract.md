@@ -16,7 +16,7 @@ PR #221: `454d89a490f448be83f7ef5045bd9493522ff1e0` — current-base, OPEN/DRAFT
 - `workflow_dispatch` is proposed as notification only, not authority. Manual runs without a matching unconsumed authenticated receipt/run identity fail closed.
 - App permission candidate: Issues read, Contents read, Actions write; one repository only. App private key and webhook secret are distinct Worker secrets. Neither was read or created.
 - No migration 0019 until Issue #140 current-base D1 reconciliation.
-- Free Queues: 10,000 operations/day and 24h retention; D1 quota exhaustion returns errors. No paid fallback.
+- Free Queues: 10,000 operations/day and 24h retention. D1 Free: 5M rows read/day, 100K written/day, 5GB account storage, 500MB/database; quota exhaustion returns errors until 00:00 UTC. No paid fallback.
 
 ## Verification
 
