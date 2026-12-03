@@ -18,6 +18,11 @@ Date: 2026-12-03
 - First exact-head run #47177128723 failed due to two missing shared attestation modules. Added both modules from PASS124 lineage and included `scripts/**` in workflow path filters.
 - Corrected exact-head run #47177381079 succeeded on `2030e0ce7eccd06312e45232fff9df0b91dc97bb`: `npm ci`, `npm run check`, and `npm test`; 9/9 files and 140/140 tests passed; suite duration 3.44s.
 
+## Final exact-head checks
+- Pool Contract Validation run #47177387689: SUCCESS on exact head `2030e0ce7eccd06312e45232fff9df0b91dc97bb`.
+- D1 Validation run #47177381079: SUCCESS on exact head; 9/9 files, 140/140 tests.
+- PR #228 reviews/comments: 0; independent security review NOT RUN.
+
 ## Not established
 - Full D1 test suite conclusion: NOT VERIFIED pending run completion.
 - Independent security review: NOT RUN.
