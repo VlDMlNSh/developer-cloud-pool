@@ -15,6 +15,8 @@ The clean-base candidate starts from the owner-approved CODE capability root and
 - 0014: database-enforced lease acquisition, renewal, fencing, terminal release and indeterminate quarantine.
 - 0015: append-only issuer-verified reconciliation decision evidence bound to the current quarantined attempt and lease generation.
 - 0016: disables INSERT/UPDATE/DELETE on retired per-approval claim and outbox tables; canonical task delivery remains in `pool_task_delivery_outbox`.
+- 0017: persists repository-scoped GitHub `/next` source-comment receipts bound to the admitted task, attempt, route and commit receipt.
+- 0018: adds API-attested source-comment receipts with independent trusted-context binding and replay protection.
 
 Migration 0011 deliberately does not backfill historical rows because their executor identity cannot be inferred. Existing rows without an executor ID cannot be consumed through the canonical task-keyed trigger. Pass 27 adds a forward-only atomic qualified-admission migration (0012) and adapts the local admission adapter to canonical task identity v2. The adapter binds executor identity across approval, logical task, admission, outbox linkage and commit receipt. Pass 34 adds SQL lease/fencing guards; Pass 35 adds a local authenticated-principal lease adapter seam with primary-first readback. Migration 0016 seals both retired per-approval tables against direct SQL writes while preserving historical rows.
 
