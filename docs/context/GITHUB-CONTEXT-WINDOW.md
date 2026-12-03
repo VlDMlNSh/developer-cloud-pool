@@ -6,7 +6,7 @@ Last refreshed: 2026-12-03 — Pass 184 HMAC verifier security review
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (latest recorded HEAD and current PR #219/#225 base; direct default-branch endpoint returned 404 during Pass184, current tip NOT VERIFIED)
-Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; OPEN/DRAFT/UNMERGED; Pass184 report/checkpoint and Context Window refresh on this branch; current docs HEAD `5fab3c56ea73d2208e644c8c801b4d67a5a660e8`)
+Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; OPEN/DRAFT/UNMERGED; Pass184 report/checkpoint and Context Window refresh read back on this branch)
 Latest report/checkpoint: Pass184 HMAC verifier malformed-input hardening (docs/reports/2026-12-03-pass184-hmac-verifier-security-review.md; docs/checkpoints/2026-12-03-pass184-hmac-verifier-security-review.md) on PR #219 docs branch. Latest proposed ingress contract remains docs/contracts/2026-12-03-owner-next-authenticated-webhook-ingress-v1.md. Pure-verifier code PR #225 `feat/pass183-github-webhook-hmac-verifier-2026-12-03` is OPEN/DRAFT/UNMERGED at exact tested HEAD `ca6696838e9644821e95d13eabb52ebfa137b955`, base SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #221 remains `454d89a490f448be83f7ef5045bd9493522ff1e0`; unmerged. PR #218 remains stacked on PR #188; its latest recorded implementation evidence is Pass176.
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
