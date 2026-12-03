@@ -4,6 +4,8 @@ on:
   pull_request:
     branches:
       - Основной
+      - fix/pass192-envelope-json-whitespace-2026-12-03
+      - fix/pass194-require-api-attestation-inserts-2026-12-03
     paths:
       - "proofs/d1-ledger/**"
       - "scripts/**"
