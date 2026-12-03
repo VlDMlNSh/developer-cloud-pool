@@ -2268,7 +2268,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Evaluated `ghostty-org/ghostty` at `5207048aea7d069085138ae3c756ea221d2f99cf`: MIT; Test #47024429238 and Nix #47024427117 SUCCESS. Conditional future REUSE candidate: documented `libghostty-vt` / WASM; its API signatures remain in flux. Do not use internal `include/ghostty.h` API for external embedding. No integration.
 - All three projects are explicitly non-critical to current Contour A blockers (durable scheduler/leases/recovery, qualified executors, model/quota routing, authenticated console, persistence, audit and independent security/governance).
 - No third-party dependencies installed, no vendoring, builds, PoCs, SCA/SBOM, benchmarks, secrets, provider calls, Gemini/Claude dispatch, hosted D1 writes, deployment, merge or paid resource changes.
-- Detailed report: [Pass 196 OSS evaluation](../reports/2026-12-04-pass196-oss-evaluation.md).
-- Checkpoint: [Pass 196](../checkpoints/2026-12-04-pass196-oss-evaluation.md).
+- Detailed report: [Pass 196 OSS evaluation](../reports/2026-12-04-pass196-oss-evaluation.md); latest report commit `10699b6155331da42f9245a94c0ebd2f2fbf76e9`.
+- Checkpoint: [Pass 196](../checkpoints/2026-12-04-pass196-oss-evaluation.md); latest checkpoint commit `770753ea4a5008a9a7bab055810e6c85e730ba64`.
 - Contour A remains NOT ACCEPTED. Contour B remains BLOCKED until Contour A acceptance.
 - Next: resume Cloud Pool D1/controller trust-chain integration, then durable claims/leases/recovery and authenticated web console; keep PR #230 and #231 Draft pending exact required checks, independent review, provenance and governance.
