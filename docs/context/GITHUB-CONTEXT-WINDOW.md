@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-03 — Pass 184 HMAC verifier security review
+Last refreshed: 2026-12-03 — Pass 185 duplicate HMAC candidate reconciliation
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (latest recorded HEAD and current PR #219/#225 base; direct default-branch endpoint returned 404 during Pass184, current tip NOT VERIFIED)
@@ -2656,4 +2656,24 @@ Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/med
 
 Report: docs/reports/2026-12-03-pass180-owner-label-event-correlation-candidate.md
 Checkpoint: docs/checkpoints/2026-12-03-pass180-owner-label-event-correlation-candidate.md
+Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS185 — reconcile duplicate HMAC verifier candidate — 2026-12-03
+
+- Canonical Cloud Pool default `Основной` remains `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Re-read the latest working Context Window and PASS183/PASS184 evidence before changing repository state. Existing canonical pure HMAC candidate is PR #225, branch `feat/pass183-github-webhook-hmac-verifier-2026-12-03`, OPEN/DRAFT/UNMERGED, head `ca6696838e9644821e95d13eabb52ebfa137b955`, based directly on canonical default.
+- PR #225 contains the Workers-compatible pure HMAC verifier with exact raw-byte Web Crypto `subtle.verify`, non-extractable verify-only key, strict malformed-input handling (null/non-object/throwing getter), and adversarial tests. Exact-head Pool Contract run `47089268706`, job `144193550476`: SUCCESS; 27/27 HMAC tests, pool validator PASS, workflow YAML 5/5, dispatch false. Formal reviews remain 0; independent security review NOT RUN.
+- A duplicate candidate PR #226 was created during initial reconnaissance before the latest Context Window's PASS183/PASS184 details were examined. It implemented a second raw-byte HMAC module and received its own Pool Contract run `47168159218` SUCCESS on source/test head `5f45375ad6640b1c39134018cfaef46311afee28`, but it duplicated the existing implementation and had weaker malformed-input coverage.
+- PR #226 was explicitly commented and closed without merge on 2026-12-03. It remains available as an audit trail; do not reopen or merge it. Its final head was `cbfa4e76b1b3afa4fcb7f297fcf141f5ae6ad399`; base was canonical default. No production branch was changed.
+- Decision: retain PR #225 as the sole HMAC-verifier candidate. Do not copy, port, or maintain the duplicate PR #226 code. PR #225 remains a pure helper, not an ingress receiver; it does not parse/authorize Issue #96 payloads, persist delivery IDs, prevent replay, or dispatch.
+- Reuse First: reuse native Web Crypto and Node test tooling already adopted in PR #225. No third-party package or dependency is needed. The duplicate candidate introduced no justified architectural capability; it is closed rather than merged.
+- Governance: PR #225 has 0 formal reviews; independent security review and security qualification remain NOT VERIFIED. Zizmor HIGH `dangerous-triggers` on the separate legacy `issue_comment` controller remains unresolved. Do not activate the legacy controller.
+- Issue #140 D1 lineage/file-ownership reconciliation remains an explicit prerequisite before ingress inbox schema, migration 0019, HTTP receiver deployment or OIDC receipt redemption.
+- No receiver, webhook registration, secret access/provisioning, D1 writes, Queue, relay, trigger change, provider call, Gemini/Claude dispatch, deployment, merge or production mutation occurred in this pass.
+- Metrics: code implementation added in this pass 0; duplicate PRs retired 1; new dependencies 0; qualified executors added 0; actual time/performance/queue/cost NOT MEASURED.
+
+Report: `docs/reports/2026-12-03-pass185-duplicate-hmac-candidate-reconciliation.md`
+Checkpoint: `docs/checkpoints/2026-12-03-pass185-duplicate-hmac-candidate-reconciliation.md`
+
 Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
