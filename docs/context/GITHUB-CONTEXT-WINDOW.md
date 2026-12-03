@@ -2,10 +2,10 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-03 — Pass 195 migration 0018 historical source-receipt upgrade regression
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
+Observed default HEAD: 34e8c055d20874966382a9de1b0c4ed341a667d2 (verified 2026-12-03; canonical branch `Основной`)
 Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
 Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
@@ -2236,3 +2236,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 195 — migration 0018 historical source-receipt upgrade regression (2026-12-03)
+
+- Default/canonical branch: `Основной` @ `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- D1 code PR: [#230](https://github.com/VlDMlNSh/developer-cloud-pool/pull/230), working branch `fix/pass194-require-api-attestation-inserts-2026-12-03`.
+- Exact code/test SHA: `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc`.
+- Added a dedicated synthetic `HISTORICAL_DB` binding and `test/historical-source-receipt-upgrade.test.ts`.
+- The new fixture applies migrations 0001–0017, creates a valid CODE admission and historical source-comment receipt before migration 0018, then applies 0018.
+- Verified preservation of all historical receipt fields and canonical admission/task/attempt/qualification linkage; new attestation columns receive empty/zero defaults; dispatch remains disabled; receipt remains append-only.
+- Exact-head D1 workflow [#47202422623](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47202422623): SUCCESS. Job #144597388553: SUCCESS. zizmor 1.33.1: no findings. Worker syntax check: SUCCESS. Vitest: 10/10 files, 147/147 tests passed; historical upgrade suite 2/2.
+- First test iteration at `39361a6a09d79e61cd40aaefa8d439650e7dc162` failed one test-only assertion due to a variable-name typo; corrected at the final tested SHA above.
+- Report: [Pass 195](../reports/2026-12-03-pass195-historical-source-receipt-upgrade.md).
+- Checkpoint: [Pass 195](../checkpoints/2026-12-03-pass195-historical-source-receipt-upgrade.md).
+- Boundaries: local synthetic D1 only; no hosted D1, secrets, provider calls, dispatch, executor launch, deployment, merge or production writes.
+- Formal PR review, independent security review and Pool Contract Validation for PR #230 remain NOT VERIFIED. PR #230 remains Draft/unmerged. Contour A remains NOT ACCEPTED; Contour B remains deferred.
+- Next: verify exact PR-head required checks and continue canonical current-base admission/controller/lease integration without enabling dispatch.
