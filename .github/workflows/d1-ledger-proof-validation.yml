@@ -6,6 +6,7 @@ on:
       - integration/pass189-d1-validation-2026-12-03
     paths:
       - "proofs/d1-ledger/**"
+      - "scripts/**"
       - ".github/workflows/d1-ledger-proof-validation.yml"
 
 permissions:
