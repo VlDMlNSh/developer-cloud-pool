@@ -166,9 +166,9 @@ async function admitBoundGitHubNextEvent(db, input, event, trustedClock) {
 }
 
 export async function admitGitHubNextEvent(db, input, context, trustedClock) {
-  const bound = await bindGitHubNextEvent(context);
-  if (bound.decision !== "BOUND") return bound;
-  return admitBoundGitHubNextEvent(db, input, bound.context, trustedClock);
+  // The pre-attestation composition is retained only as a fail-closed compatibility
+  // surface. New source receipts must enter through admitGitHubNextAttestedEvent.
+  return deny("API_ATTESTATION_REQUIRED");
 }
 
 export async function admitGitHubNextAttestedEvent(db, input, sourceJson, suppliedDigest, trustedContext, trustedClock) {

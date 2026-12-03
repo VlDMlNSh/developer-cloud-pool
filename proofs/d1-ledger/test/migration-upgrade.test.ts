@@ -234,12 +234,12 @@ describe("frozen schema-0010 upgrade through migrations 0011-0018", () => {
 
   it("denies exact replay when the durable receipt is absent after upgrade", async () => {
     // A separate admission identity keeps this fault-injection case independent.
-    const missingReceiptTaskKey = await canonicalTaskKey({ repositoryId: "20002", issueNumber: 44, targetSha: "9".repeat(40), profile: "jarvis-code-sandbox-v1", executorId: "executor-upgrade-alpha" });
+    const missingReceiptTaskKey = await canonicalTaskKey({ repositoryId: "1445644538", issueNumber: 96, targetSha: "9".repeat(40), profile: "jarvis-code-sandbox-v1", executorId: "executor-upgrade-alpha" });
     const input = {
       ...admissionInput,
       admissionId: "upgrade-admission-missing-receipt",
       taskKey: missingReceiptTaskKey,
-      approval: { ...admissionInput.approval, approvalId: "upgrade-approval-missing-receipt", issueNumber: 44, targetSha: "9".repeat(40) },
+      approval: { ...admissionInput.approval, approvalId: "upgrade-approval-missing-receipt", ownerNumericId: "157891068", repositoryId: "1445644538", issueNumber: 96, targetSha: "9".repeat(40) },
       route: { ...admissionInput.route, qualificationId: "upgrade-route-missing-receipt" },
       attempt: { ...admissionInput.attempt, attemptId: "upgrade-attempt-missing-receipt",
         executionIdempotencyKey: "upgrade-idem-missing-receipt" }
@@ -267,6 +267,44 @@ describe("frozen schema-0010 upgrade through migrations 0011-0018", () => {
       input.route.revocationVersion, input.route.registryVersion).run();
     const first = await admitQualifiedTask(db, input);
     expect(first.decision).toBe("ADMITTED_QUEUED");
+
+    const receiptBase = [
+      "7654321", input.approval.repositoryId, input.approval.ownerNumericId,
+      input.approval.issueNumber, "issue_comment", "created", input.approval.ownerNumericId,
+      "VlDMlNSh", "OWNER", "65e2c8aed83c729f4663f27dceb83ec1b5abe5c0717eb156934fcce9658df2e3",
+      "refs/heads/Основной", input.approval.targetSha,
+      "VlDMlNSh/developer-cloud-pool/.github/workflows/next-event-controller.yml@refs/heads/Основной",
+      "b".repeat(40), 7654321, 1, input.approval.profile, input.approval.envelopeDigest,
+      input.admissionId, now
+    ];
+    const insertReceipt = (sourceCommentId: string, attestation: boolean) => db.prepare(`
+      INSERT INTO pool_source_comment_receipts (
+        source_comment_id, repository_id, owner_numeric_id, issue_number,
+        event_name, event_action, actor_numeric_id, actor_login, author_association,
+        body_digest, ref, target_sha, workflow_ref, workflow_sha, run_id, run_attempt,
+        profile, event_digest, admission_id, recorded_at, dispatch_enabled,
+        attestation_schema, attestation_version, issue_node_id, comment_node_id,
+        observed_default_head_sha, run_head_sha, workflow_id, workflow_state,
+        workflow_commit_sha, workflow_file_blob_sha, workflow_file_ref_sha
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0,
+        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).bind(sourceCommentId, ...receiptBase.slice(1),
+      ...(attestation ? [
+        "cloud-pool.owner-next.api-attestation", 1, "I_node_upgrade_001", "C_node_upgrade_001",
+        input.approval.targetSha, input.approval.targetSha, "123456", "active",
+        "b".repeat(40), "a".repeat(40), "b".repeat(40)
+      ] : ["", 0, "", "", "", "", "", "", "", "", ""]));
+
+    await expect(insertReceipt("7654321", false).run()).rejects.toThrow();
+    await insertReceipt("7654321", true).run();
+    const attestedReceipt = await db.prepare(
+      "SELECT attestation_schema, attestation_version, issue_node_id FROM pool_source_comment_receipts WHERE source_comment_id = '7654321'"
+    ).first();
+    expect(attestedReceipt).toMatchObject({
+      attestation_schema: "cloud-pool.owner-next.api-attestation",
+      attestation_version: 1, issue_node_id: "I_node_upgrade_001"
+    });
+
     await db.prepare("DROP TRIGGER pool_admission_receipts_no_delete").run();
     await db.prepare("DELETE FROM pool_admission_commit_receipts WHERE admission_id = ?")
       .bind(input.admissionId).run();
