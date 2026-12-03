@@ -86,7 +86,7 @@ Only after the D1 code lineage is reconciled onto one current-default integratio
 - Subscribe only to `issue_comment`.
 - Install on this single repository only.
 
-The Actions permission is a meaningful privilege increase. The API requires repository `Actions: write` for a GitHub App installation token to create a workflow-dispatch event. This must be independently reviewed. Never use a broad personal access token.
+The Actions permission is a meaningful privilege increase. The API requires repository `Actions: write` for a GitHub App installation token to create a workflow-dispatch event. This is a repository-level permission, not a per-workflow capability: hardcoding one workflow endpoint in the Worker does not technically constrain the token to that one workflow. Treat this as an explicit security risk; require independent review of the App installation scope, key custody, and Worker code path. Never use a broad personal access token.
 
 ### Secret boundaries
 
@@ -145,7 +145,7 @@ Terminal/exception states: `REJECTED`, `DELIVERY_CONFLICT`, `DISPATCH_OUTCOME_UN
 - Persist dispatch intent before calling the GitHub API. If the API outcome is ambiguous, reconcile run evidence before any retry. If the specific run cannot be identified, remain `DISPATCH_OUTCOME_UNKNOWN`; never blindly post a second dispatch.
 - Worker must bind OIDC `run_id`/attempt and exact workflow claims to the receipt before disclosing or processing it. A manually invoked workflow with no matching receipt is denied.
 - If D1 or Queue reports quota exhaustion, stay blocked. Do not auto-upgrade, invoke paid infrastructure, rotate accounts or use another identity.
-- Free Queue messages have 24-hour retention. D1 remains the durable record; recovery beyond Queue retention needs a separate, reviewed recovery operation and cannot silently dispatch by schedule.
+- Workers Free includes 10,000 Queue operations/day and 24-hour message retention. D1 Free includes 5 million rows read/day, 100,000 rows written/day, 5 GB account-wide storage (with a 500 MB per-database limit); daily read/write limit exhaustion makes D1 queries fail until reset at 00:00 UTC. D1 remains the durable record; recovery beyond Queue retention needs a separate, reviewed recovery operation and cannot silently dispatch by schedule.
 - Any stale default ref, changed workflow blob, failed API verification, OIDC mismatch, duplicate conflict, unavailable primary readback or partial commit is fail-closed.
 
 GitHub recommends a 2xx response within 10 seconds and supports asynchronous queue processing. Cloudflare D1 `batch()` executes statements sequentially in a transaction and rolls back the batch if a statement fails; it can atomically persist the inbox row and an internal outbox intent, but it cannot atomically commit a separate Queue send. Queue delivery therefore remains at-least-once and requires the D1 dedupe/claim path.
@@ -223,7 +223,8 @@ Next bounded implementation pass: add a pure HMAC verifier and adversarial Worke
 - GitHub signature verification: https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries
 - GitHub webhook best practices / redelivery / 10-second response: https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks
 - GitHub webhook payload delivery headers: https://docs.github.com/en/webhooks/webhook-events-and-payloads
-- GitHub workflow dispatch API and required Actions permission: https://docs.github.com/en/rest/actions/workflows
+- GitHub workflow dispatch API and required repository Actions permission: https://docs.github.com/en/rest/actions/workflows
+- Cloudflare D1 Free pricing and limits: https://developers.cloudflare.com/d1/platform/pricing/ and https://developers.cloudflare.com/d1/platform/limits/
 - GitHub Actions OIDC claims and `id-token: write`: https://docs.github.com/en/actions/reference/security/oidc
 - Cloudflare Workers Web Crypto: https://developers.cloudflare.com/workers/runtime-apis/web-crypto/
 - Cloudflare D1 `batch()`: https://developers.cloudflare.com/d1/worker-api/d1-database/
