@@ -1,0 +1,61 @@
+name: Isolated D1 Ledger Proof
+
+on:
+  push:
+    branches:
+      - integration/pass189-d1-validation-2026-12-03
+    paths:
+      - "proofs/d1-ledger/**"
+      - "scripts/**"
+      - ".github/workflows/d1-ledger-proof-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-ledger-proof-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  d1-ledger-proof:
+    name: Clean-base Workers-runtime D1 migration tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: proofs/d1-ledger
+    steps:
+      - name: Checkout exact pushed revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Audit this workflow with pinned zizmor
+        uses: zizmorcore/zizmor-action@3fad594c7b9a736b2a222eb753c7167a64c6b04b
+        with:
+          inputs: .github/workflows/d1-ledger-proof-validation.yml
+          version: 1.33.1
+          persona: auditor
+          min-severity: informational
+          online-audits: false
+          advanced-security: false
+          token: "offline-no-api-token"
+
+      - name: Set up pinned Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.9.0
+          check-latest: false
+          package-manager-cache: false
+
+      - name: Install exact lockfile dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Check inert Worker entrypoint
+        run: npm run check
+
+      - name: Run fresh local D1 migration and authority tests
+        run: npm test
