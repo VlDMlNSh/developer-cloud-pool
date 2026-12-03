@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { env } from "cloudflare:workers";
-import { bindGitHubNextEvent } from "../src/github-next-event.mjs";
+import { admitGitHubNextEvent, bindGitHubNextEvent } from "../src/github-next-event.mjs";
 
 const sha = "a".repeat(40);
 const workflowSha = "b".repeat(40);
@@ -17,6 +17,19 @@ const valid = {
   commentBody: "/next", commentUserId: "157891068",
   commentUserLogin: "VlDMlNSh", commentAuthorAssociation: "OWNER"
 };
+
+describe("legacy non-attested event composition", () => {
+  it("fails closed before touching storage and requires the API-attested envelope", async () => {
+    let touched = false;
+    const db = { prepare() { touched = true; throw new Error("storage must not be touched"); } };
+    const result = await admitGitHubNextEvent(db, {}, valid, () => 1_800_000_000);
+    expect(result).toMatchObject({
+      decision: "DENY", reason: "API_ATTESTATION_REQUIRED",
+      dispatch: false, executionAuthorized: false
+    });
+    expect(touched).toBe(false);
+  });
+});
 
 describe("GitHub owner /next event context", () => {
   it("binds the exact owner-created issue_comment event to trusted workflow code", async () => {
