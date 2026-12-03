@@ -97,9 +97,10 @@ test("bounds the raw request body before cryptographic processing", async () => 
 
 test("snapshots the caller's byte view and accepts ArrayBuffer input", async () => {
   const source = Uint8Array.from(BODY);
-  const result = await verifyGitHubWebhookDelivery(request({
+  const pending = verifyGitHubWebhookDelivery(request({
     rawBody: source.buffer
   }));
   source.fill(0);
+  const result = await pending;
   assert.equal(result.decision, "TRANSPORT_VERIFIED");
 });
