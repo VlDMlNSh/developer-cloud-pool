@@ -2779,3 +2779,18 @@ Docs state: these PASS189 report/checkpoint/Context Window updates are published
 - Docs updated on working docs branch `docs/next-agent-pool-operating-model-2026-12-01`; not merged into canonical default.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED. Next: independent security review across PR #228 (especially SQL and imported JS), resolve review-governance conflict, keep PR Draft/unmerged.
 - Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS191 — D1 SQL and provenance audit — 2026-12-03
+
+- Canonical `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #228 remains OPEN / DRAFT / UNMERGED at `b93de66ce90b25248eb2f34bfb0a027a35450189`.
+- Exact-head D1 run #47179247624: SUCCESS; job #144513554064; 9/9 files, 140/140 tests, 5.68s; zizmor 1.33.1 no findings for the single workflow file. Pool Contract #47179263852: SUCCESS.
+- Static review covered migrations 0001–0018, API attestation collector/verifier, admission/lease/reconciliation modules and lease tests. No code/SQL changes or local tests in this pass; new dependencies 0.
+- Findings recorded in report: migration 0018 permits new empty-sentinel (non-API-attested) source receipts; lease acquisition does not explicitly revalidate route qualification freshness/revocation; worker-side envelope parser has a double-escaped whitespace regex and rejects valid pretty-printed JSON; API collector module lacks direct tests. Details and remediation in `docs/reports/2026-12-03-pass191-d1-sql-provenance-audit.md`.
+- PR reviews/threads: 0. Ruleset #26550182 requires 0 approvals. Issue #140 excludes independent/external review requests, conflicting with project-level independent review requirement. Governance conflict unresolved.
+- No secrets read; no hosted D1, provider calls, dispatch, executor launch, deployment, merge or production mutation. Gemini/Claude dispatch NOT RUN. Canonical default still lacks Gemini batch controller and owner /next ingress controller.
+- Docs/report/checkpoint updated on `docs/next-agent-pool-operating-model-2026-12-01`, not canonical default.
+- Metrics: code changes 0; new dependencies 0; CI 2 successful workflows / 140 tests; formal reviews 0; actual time, performance, throughput, cost and quota NOT MEASURED.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: fix attestation INSERT policy and parser; add collector boundary tests; run exact-head CI; resolve review governance and obtain independent review before any merge or controller activation.
+- Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
