@@ -234,12 +234,12 @@ describe("frozen schema-0010 upgrade through migrations 0011-0018", () => {
 
   it("denies exact replay when the durable receipt is absent after upgrade", async () => {
     // A separate admission identity keeps this fault-injection case independent.
-    const missingReceiptTaskKey = await canonicalTaskKey({ repositoryId: "20002", issueNumber: 96, targetSha: "9".repeat(40), profile: "jarvis-code-sandbox-v1", executorId: "executor-upgrade-alpha" });
+    const missingReceiptTaskKey = await canonicalTaskKey({ repositoryId: "1445644538", issueNumber: 96, targetSha: "9".repeat(40), profile: "jarvis-code-sandbox-v1", executorId: "executor-upgrade-alpha" });
     const input = {
       ...admissionInput,
       admissionId: "upgrade-admission-missing-receipt",
       taskKey: missingReceiptTaskKey,
-      approval: { ...admissionInput.approval, approvalId: "upgrade-approval-missing-receipt", issueNumber: 96, targetSha: "9".repeat(40) },
+      approval: { ...admissionInput.approval, approvalId: "upgrade-approval-missing-receipt", ownerNumericId: "157891068", repositoryId: "1445644538", issueNumber: 96, targetSha: "9".repeat(40) },
       route: { ...admissionInput.route, qualificationId: "upgrade-route-missing-receipt" },
       attempt: { ...admissionInput.attempt, attemptId: "upgrade-attempt-missing-receipt",
         executionIdempotencyKey: "upgrade-idem-missing-receipt" }
