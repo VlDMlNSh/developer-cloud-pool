@@ -2677,3 +2677,20 @@ Report: `docs/reports/2026-12-03-pass185-duplicate-hmac-candidate-reconciliation
 Checkpoint: `docs/checkpoints/2026-12-03-pass185-duplicate-hmac-candidate-reconciliation.md`
 
 Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS186 — current-base D1 lineage reconciliation — 2026-12-03
+
+- Canonical default `Основной` re-read from Git ref: `34e8c055d20874966382a9de1b0c4ed341a667d2`; unchanged during this pass.
+- Working documentation branch `docs/next-agent-pool-operating-model-2026-12-01` was updated only; canonical default and code branches were not modified.
+- Reconciled Issues #96/#140 and PRs #111/#112/#114/#125 plus #188/#218. PR #111/#112/#114 are open draft candidates based on stale SHA `35208f0ef28f0ac031a7acdf35fc90ccc9b16845`; PR #125 is stacked on #114. PR #188/#218 are also open draft candidates, with #218 stacked on #188.
+- Exact-head Actions runs recorded as successful: #111 `43881396272` / `43881396386`; #112 `43882090833` / `43882090867`; #114 `43935827714` / `43935827741`; #125 `44265881516`; #188 `46502758854` / `46502758901`; #218 `46755599779` / `46755599790`. These isolated results do not establish current-default integration.
+- Formal review submissions on #111/#112/#114/#125/#188/#218: 0 each.
+- Active ruleset #26550182 applies to `refs/heads/Основной`, requires PR and review-thread resolution, but zero approvals and no required status contexts; bypass actors empty and current user cannot bypass.
+- `.github/workflows/gemini-batch-dispatch-controller.yml` is absent from canonical default (404); Gemini dispatch NOT RUN / BLOCKED. No alternate dispatch path used.
+- Decision: no merge/port/migration until a current-default-only schema/file ownership and semantic conflict matrix selects one canonical admission/receipt/outbox/lease lineage. Issue #140 remains open. Issue #96 remains fail-closed.
+- Reuse First: existing Workers-runtime D1/Miniflare harnesses and Pool Contract validator; no new dependencies; no new component built.
+- Local tests NOT RUN. No code/migration/workflow/secrets/provider/dispatch/D1/hosted-resource/deployment/merge/production changes. Time, cost, throughput and performance NOT MEASURED.
+- Report: `docs/reports/2026-12-03-pass186-current-base-d1-lineage-reconciliation.md`; checkpoint: `docs/checkpoints/2026-12-03-pass186-current-base-d1-lineage-reconciliation.md`.
+- Next: produce current-default-only file/schema ownership and semantic overlap matrix for #111/#112/#114/#125/#188/#218; do not add migration 0019 or enable dispatch.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
