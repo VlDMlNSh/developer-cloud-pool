@@ -41,7 +41,8 @@ Sources:
 ## Verification
 - Commit sequence: verifier `fc0e989c12c541ca7bb8e73beb234b34cda5ebfe`; initial test `2bf0d107a01107abff2e6590734573185e5dc832`; workflow `8fab1a80e87d43502500a905752bb8f88dd7f1d8`; immutable-buffer test correction / final PR head `5f45375ad6640b1c39134018cfaef46311afee28`.
 - GitHub read-back blob SHAs: verifier `bf5fc06526ba6cd032de86b321035fe0762d9deb`; test `aaa12343ad0cc5dd21ab6b3f39633712f1bc4611`; workflow `31342c0c3047e92aef0f4a2e5d0a35c87a66c987`.
-- Pool Contract Validation run `47168159218` was QUEUED at last observation for exact head `5f45375...`; result NOT VERIFIED until job completion/log inspection.
+- Pool Contract Validation run `47168159218`: SUCCESS; job `144473874092` SUCCESS. Run checked out exact source/test head `5f45375ad6640b1c39134018cfaef46311afee28`; dispatch assertion, workflow YAML parse and pool-security validation step completed successfully. That step invokes both `validate-pool-contract.mjs` and `node --test scripts/github-webhook-signature.test.mjs`.
+- Final PR head `66a02558380dcd75fe84432bfa671196697382a9` adds only documentation after the tested code head; no new workflow run was returned for that docs-only head.
 - Local test invocation NOT RUN. No D1/Worker integration tests, no real HTTP delivery and no hosted secret/provider operation.
 - Formal PR reviews: 0. PR remains Draft/unmerged. CI passing alone will not qualify ingress.
 
