@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-03 — Pass 182 authenticated owner /next webhook ingress contract
+Last refreshed: 2026-12-03 — Pass 183 GitHub webhook HMAC verifier
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-03)
 Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; OPEN/DRAFT/UNMERGED; Pass182 contract/report/checkpoint added on this branch)
-Latest report/checkpoint: Pass182 authenticated owner /next webhook ingress contract (docs/reports/2026-12-03-pass182-owner-next-authenticated-ingress-contract.md; docs/checkpoints/2026-12-03-pass182-owner-next-authenticated-ingress-contract.md) plus proposed contract (docs/contracts/2026-12-03-owner-next-authenticated-webhook-ingress-v1.md) on PR #219 docs branch. PR #221 `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` current code/test HEAD `454d89a490f448be83f7ef5045bd9493522ff1e0`; unmerged. PR #218 remains stacked on PR #188; its latest recorded implementation evidence is Pass176.
+Latest report/checkpoint: Pass183 pure GitHub webhook HMAC verifier (docs/reports/2026-12-03-pass183-github-webhook-hmac-verifier.md; docs/checkpoints/2026-12-03-pass183-github-webhook-hmac-verifier.md) on PR #219 docs branch. Latest proposed ingress contract remains docs/contracts/2026-12-03-owner-next-authenticated-webhook-ingress-v1.md. Current pure-verifier code PR #225 `feat/pass183-github-webhook-hmac-verifier-2026-12-03` is OPEN/DRAFT/UNMERGED at exact tested HEAD `02293fb58b8cce76dd6289d1a5590ec84bf535ec`, base canonical `34e8c055d20874966382a9de1b0c4ed341a667d2`. PR #221 remains `454d89a490f448be83f7ef5045bd9493522ff1e0`; unmerged. PR #218 remains stacked on PR #188; its latest recorded implementation evidence is Pass176.
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ## Pass 176 — child timeout / campaign TTL contract correction — 2026-12-02
@@ -2555,6 +2555,27 @@ Report: docs/reports/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md
 Checkpoint: docs/checkpoints/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md
 Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
+
+## PASS183 — pure GitHub webhook HMAC verifier — 2026-12-03
+
+- Canonical default branch `Основной` re-read before and after changes: `34e8c055d20874966382a9de1b0c4ed341a667d2`; unchanged.
+- Created clean code branch `feat/pass183-github-webhook-hmac-verifier-2026-12-03` from that exact SHA.
+- PR #225 is OPEN/DRAFT/UNMERGED, base `Основной @ 34e8c055d20874966382a9de1b0c4ed341a667d2`, current/exact tested HEAD `02293fb58b8cce76dd6289d1a5590ec84bf535ec`, 3 commits / 3 files / 0 formal reviews.
+- Added `scripts/github-webhook-hmac.mjs`: pure Cloudflare Workers-compatible Web Crypto HMAC-SHA256 verifier over original `ArrayBuffer` / `ArrayBufferView` bytes. Strict `sha256=` prefix and 64-hex digest, non-extractable key with verify-only usage, native `crypto.subtle.verify`, fail-closed on malformed input/WebCrypto errors. Does not parse, log, persist, authorize events, prevent replay, handle HTTP, or dispatch.
+- Added `scripts/github-webhook-hmac.test.mjs` and wired into Pool Contract Validation. Official GitHub vector plus adversarial malformed header, wrong secret, byte mutation, buffer offset, ArrayBuffer/DataView, exact UTF-8 no-normalization and Web Crypto error cases.
+- Local temporary-copy `node --test` under Node v22.16.0: 26 passed / 0 failed.
+- Exact-head Pool Contract Validation run `47081730929`, job `144167137412`: SUCCESS on `02293fb58b8cce76dd6289d1a5590ec84bf535ec`. Logs confirm five workflow YAML files parsed, `POOL_CONTRACT_VALIDATION=PASS`, 26/26 tests pass, zero failures/skips.
+- Existing non-failing warning: workflow uses existing `actions/checkout@11bd719...` Node 20 action pin which GitHub forced to Node 24. Unrelated pin cleanup deferred.
+- Reuse First: native Workers Web Crypto and Node built-in `node:test`; no Octokit/third-party crypto package and no new dependencies.
+- Runtime files added 2, workflow files updated 1. No HTTP handler/body-size guard (caller obligation), no webhook secret, App, Queue, D1, migration 0019, hosted resource, dispatch, provider/agent, deployment, merge or default branch mutation.
+- PR #225 formal reviews 0. Ruleset #26550182 ACTIVE, approvals required 0. Separate current-version Zizmor run and independent security review NOT RUN. HMAC tests do not qualify live ingress or replay protection.
+- Issues #96 and #140 remain OPEN. PR #188 remains stale-base; PR #218 remains stacked on #188. Do not add D1 migration 0019 until one current-base lineage is selected under Issue #140.
+- Time/cost/throughput NOT MEASURED.
+- Report: `docs/reports/2026-12-03-pass183-github-webhook-hmac-verifier.md`
+- Checkpoint: `docs/checkpoints/2026-12-03-pass183-github-webhook-hmac-verifier.md`
+- Code PR: https://github.com/VlDMlNSh/developer-cloud-pool/pull/225
+- Exact-head CI: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47081730929
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
 
 ## PASS182 — authenticated owner /next webhook ingress contract — 2026-12-03
 
