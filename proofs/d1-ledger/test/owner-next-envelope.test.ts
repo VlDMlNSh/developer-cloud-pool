@@ -65,7 +65,7 @@ describe("Workers-native owner /next API envelope", () => {
   it("accepts JSON whitespace including tabs and carriage returns", async () => {
     const value = envelope();
     const digest = await digestOwnerNextEnvelope(value);
-    const serialized = JSON.stringify(value).replaceAll(",", ",\\t").replaceAll("{", "{\\r\\n").replaceAll("}", "\\n}");
+    const serialized = JSON.stringify(value).replaceAll(",", ",\t").replaceAll("{", "{\r\n").replaceAll("}", "\n}");
     const result = await verifyOwnerNextEnvelopeForActions(serialized, digest, context);
     expect(result.decision).toBe("VERIFIED");
   });
