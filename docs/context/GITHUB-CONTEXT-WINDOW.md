@@ -2757,3 +2757,8 @@ Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/med
 - Formal PR reviews/comments remain 0. Independent security review NOT RUN. PR remains Draft; do not merge.
 - Docs/report/checkpoint updated on docs branch `docs/next-agent-pool-operating-model-2026-12-01`; these docs have not been merged to canonical default.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED. Next: independent security review and governance recheck of PR #228, then determine whether to merge the validation workflow into canonical base only after gates.
+
+
+Governance recheck: active ruleset #26550182 (`Основной — verified`) targets `refs/heads/Основной`, prohibits deletion and non-fast-forward updates, and requires PR-based changes plus review-thread resolution. It currently requires 0 approving reviews and has no required reviewers; default-branch classic protection endpoint reports disabled. Therefore repository rules do not supply independent security approval for this PR. PR #228 has 0 formal reviews and 0 review comments; keep Draft and do not merge until the project's independent security review is completed.
+
+Docs state: these PASS189 report/checkpoint/Context Window updates are published on `docs/next-agent-pool-operating-model-2026-12-01`, not merged into canonical `Основной`.
