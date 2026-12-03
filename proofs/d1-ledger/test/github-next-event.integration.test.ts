@@ -213,7 +213,7 @@ const sourceReceiptColumns = [
   "admission_id", "recorded_at", "dispatch_enabled"
 ];
 
-function sourceReceiptInsert(db, event, admissionId, overrides = {}) {
+function sourceReceiptInsert(db, event, admissionId, overrides = {}, envelope) {
   const values = [
     event.sourceCommentId, event.repositoryId, event.ownerNumericId, event.issueNumber,
     event.eventName, event.eventAction, event.actorNumericId, event.actorLogin,
@@ -224,8 +224,21 @@ function sourceReceiptInsert(db, event, admissionId, overrides = {}) {
   const bound = values.map((value, index) =>
     Object.hasOwn(overrides, sourceReceiptColumns[index]) ? overrides[sourceReceiptColumns[index]] : value
   );
-  return db.prepare(`INSERT INTO pool_source_comment_receipts (${sourceReceiptColumns.join(", ")})
-    VALUES (${sourceReceiptColumns.map(() => "?").join(", ")})`).bind(...bound).run();
+  const attestation = envelope ? [
+    envelope.schema, envelope.version, envelope.event.issueNodeId, envelope.event.commentNodeId,
+    envelope.ref.observedDefaultHeadSha, envelope.run.headSha, envelope.run.workflowId,
+    envelope.run.workflowState, envelope.run.workflowCommitSha,
+    envelope.run.workflowFileBlobSha, envelope.run.workflowFileRefSha
+  ] : ["", 0, "", "", "", "", "", "", "", "", ""];
+  const attestationColumns = [
+    "attestation_schema", "attestation_version", "issue_node_id", "comment_node_id",
+    "observed_default_head_sha", "run_head_sha", "workflow_id", "workflow_state",
+    "workflow_commit_sha", "workflow_file_blob_sha", "workflow_file_ref_sha"
+  ];
+  return db.prepare(`INSERT INTO pool_source_comment_receipts (
+    ${sourceReceiptColumns.join(", ")}, ${attestationColumns.join(", ")}
+  ) VALUES (${[...sourceReceiptColumns, ...attestationColumns].map(() => "?").join(", ")})`)
+    .bind(...bound, ...attestation).run();
 }
 
 async function receiptCount(sourceCommentId) {
@@ -362,7 +375,7 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
     expect(secondAdmission.decision).toBe("ADMITTED_QUEUED");
 
     await expect(sourceReceiptInsert(
-      env.POOL_DB, secondBound.context, second.input.admissionId
+      env.POOL_DB, secondBound.context, second.input.admissionId, {}, second.envelope
     )).rejects.toThrow();
     expect(await receiptCount(first.event.sourceCommentId)).toMatchObject({ count: 1 });
     expect(await receiptCount(secondBound.context.sourceCommentId)).toMatchObject({ count: 1 });
@@ -373,7 +386,7 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
     const admitted = await admitQualifiedTask(env.POOL_DB, f.input, trustedClock);
     expect(admitted.decision).toBe("ADMITTED_QUEUED");
     await expect(sourceReceiptInsert(
-      env.POOL_DB, f.event, f.input.admissionId, { event_digest: "0".repeat(64) }
+      env.POOL_DB, f.event, f.input.admissionId, { event_digest: "0".repeat(64) }, f.envelope
     )).rejects.toThrow("SOURCE_COMMENT_ADMISSION_BINDING_INVALID");
     expect(await receiptCount(f.event.sourceCommentId)).toMatchObject({ count: 0 });
   });
@@ -393,7 +406,7 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
     ).bind(f.input.admissionId).run();
     try {
       await expect(sourceReceiptInsert(
-        env.POOL_DB, f.event, f.input.admissionId
+        env.POOL_DB, f.event, f.input.admissionId, {}, f.envelope
       )).rejects.toThrow("SOURCE_COMMENT_ADMISSION_BINDING_INVALID");
       expect(await receiptCount(f.event.sourceCommentId)).toMatchObject({ count: 0 });
     } finally {
