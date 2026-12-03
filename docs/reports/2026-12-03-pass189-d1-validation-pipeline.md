@@ -30,9 +30,9 @@ Date: 2026-12-03
 
 ## Evidence and status
 
-- GitHub created run #47177128723 for exact SHA `f2f5df95333b723878b957733f665e45d148276b`; event `push`; job checked out exact pushed revision.
-- Initial job steps completed successfully: runner setup, checkout, pinned Node setup, `npm ci`, and inert Worker syntax check.
-- At report authoring time, the full D1 Vitest test step was still RUNNING; final run result not yet established. Do not treat this report as a successful test claim.
+- Initial run #47177128723 on `f2f5df95333b723878b957733f665e45d148276b` failed because two test files imported root-level shared attestation modules absent from the clean-base port. This exposed a genuine packaging defect, not a workflow failure.
+- Added the two shared modules from the existing PASS124 lineage (source blob SHAs `ffe88af1f6edfc08255c49a641b5811afc66d882` and `6c8d88629dc19ccf15f65f380db79d9dc2a60b4a`) and expanded workflow path filters to include `scripts/**`.
+- Corrected exact-head run #47177381079 on `2030e0ce7eccd06312e45232fff9df0b91dc97bb` completed SUCCESS. `npm ci`, `npm run check`, and `npm test` passed; 9 test files / 140 tests passed. Test duration 3.44s. This is local Workers/Miniflare D1 evidence only, not hosted D1.
 - PR #228 is Draft and unmerged. No formal review evidence yet.
 - PASS188 PR #227 remains separate and Draft. Do not infer PR #227 CI from other SHA runs.
 - Branch compare against canonical base: 44 commits ahead / 0 behind; 42 files changed (41 proof package files plus this workflow).
@@ -52,8 +52,8 @@ Date: 2026-12-03
 - Secrets read: 0.
 - Hosted D1 / external provider / dispatch / deploy / production writes: 0.
 - Engineering time and runtime cost: not measured.
-- CI status: RUNNING at report authoring time; see run URL https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47177128723.
+- CI status: SUCCESS on exact final head `2030e0ce7eccd06312e45232fff9df0b91dc97bb`; run #47177381079: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47177381079. The earlier failure #47177128723 is retained as defect-discovery evidence.
 
 ## Next
 
-Wait for run #47177128723 to finish, inspect its exact-head job logs and conclusion, then update this report/checkpoint/Context Window. Keep PR #228 Draft until independent security review. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+Perform independent security review of PR #228 workflow and shared attestation modules; verify current PR head and exact-head checks again. Keep PR #228 Draft until review is complete. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
