@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-03 — Pass 181 ingress authority and webhook provenance decision
+Last refreshed: 2026-12-03 — Pass 182 authenticated owner /next webhook ingress contract
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2` (fresh branch API read-back, 2026-12-03)
-Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; open/draft/unmerged; Pass181 report/checkpoint added before this Context Window refresh)
-Latest report/checkpoint: Pass181 ingress authority and webhook provenance decision (docs/reports/2026-12-03-pass181-ingress-authority-and-webhook-provenance-decision.md; docs/checkpoints/2026-12-03-pass181-ingress-authority-and-webhook-provenance-decision.md) on PR #219 docs branch. PR #221 `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` current code/test HEAD `454d89a490f448be83f7ef5045bd9493522ff1e0`; unmerged. PR #218 remains stacked on PR #188; its latest recorded implementation evidence is Pass176.
+Documentation continuation branch: `docs/next-agent-pool-operating-model-2026-12-01` (PR #219; OPEN/DRAFT/UNMERGED; Pass182 contract/report/checkpoint added on this branch)
+Latest report/checkpoint: Pass182 authenticated owner /next webhook ingress contract (docs/reports/2026-12-03-pass182-owner-next-authenticated-ingress-contract.md; docs/checkpoints/2026-12-03-pass182-owner-next-authenticated-ingress-contract.md) plus proposed contract (docs/contracts/2026-12-03-owner-next-authenticated-webhook-ingress-v1.md) on PR #219 docs branch. PR #221 `feat/pass167-owner-next-timeline-pagination-proof-2026-12-01` current code/test HEAD `454d89a490f448be83f7ef5045bd9493522ff1e0`; unmerged. PR #218 remains stacked on PR #188; its latest recorded implementation evidence is Pass176.
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ## Pass 176 — child timeout / campaign TTL contract correction — 2026-12-02
@@ -2555,6 +2555,29 @@ Report: docs/reports/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md
 Checkpoint: docs/checkpoints/2026-12-03-pass179-multilineage-d1-ingress-overlap-map.md
 Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
+
+## PASS182 — authenticated owner /next webhook ingress contract — 2026-12-03
+
+- Canonical default SHA re-read via Git ref API: `34e8c055d20874966382a9de1b0c4ed341a667d2`; default branch unchanged.
+- PR #219 docs branch receives Pass182 proposed contract/report/checkpoint; PR #219 remains OPEN/DRAFT/UNMERGED, based on canonical default. This Context Window update is the final docs commit for the pass.
+- Current code candidate topology at inspection:
+  - PR #188 owner controller/D1 candidate `78d9c64ef515e5e36520578028014414daa54fb4`, OPEN/DRAFT/UNMERGED, stale base `565404f84b6b86afb4dc2d8fa939341f42df6eca`.
+  - PR #218 D1/lease candidate `cebf5091e377fddf5243e300c892f4dcafe85810`, OPEN/DRAFT/UNMERGED, stacked on #188.
+  - PR #221 current-base timeline/resolver candidate `454d89a490f448be83f7ef5045bd9493522ff1e0`, OPEN/DRAFT/UNMERGED, based on canonical HEAD.
+- Issues #96 and #140 remain OPEN. Ruleset #26550182 active, but 0 required approvals and code-owner approval disabled; formal reviews on #188/#219/#221 = 0.
+- Reuse First: use Cloudflare Workers native Web Crypto HMAC verify on exact raw request bytes; no new package. Octokit `@octokit/webhooks-methods` MIT retained as reference only. Reuse the local D1/Miniflare proof; preserve existing `pool_source_comment_receipts` as the single canonical command/admission receipt.
+- Proposed ingress: GitHub App `issue_comment` webhook → Worker raw-body HMAC verification → minimal D1 ingress inbox → Queue with opaque delivery ID → independent GitHub REST reconciliation → fixed workflow-dispatch transport → GitHub Actions OIDC receipt redemption → existing canonical D1 admission.
+- Authority remains exact owner-authored `/next` top-level comment on Issue #96. `comment.id` remains command idempotency key; `X-GitHub-Delivery` identifies transport delivery/redelivery. `workflow_dispatch` is proposed as a notification only, never authority; manual/unmatched runs must fail closed. This interpretation requires explicit Issue #96 clarification and independent review; no trigger changed.
+- Candidate App permissions: Issues read, Contents read, Actions write, metadata read; installation on this repository only. App webhook secret and private key are separate Worker secrets; no secrets were read/created and no App was configured.
+- D1 pre-admission inbox is a transport envelope only, not a parallel task ledger. New migration 0019 is DEFERRED until PR #188/#218 lineage is reconciled onto current default under Issue #140.
+- Cloudflare Workers Free Queues currently includes 10,000 operations/day and 24h retention; D1 Free quota exhaustion returns errors. No paid fallback; quota failures stay BLOCKED.
+- Zizmor `dangerous-triggers` currently identifies `pull_request_target`, `workflow_run`, and `issue_comment`; replacing the issue_comment workflow trigger may remove this class, but only an exact-head audit can prove the result. No suppression.
+- Historical exact-head CI candidate evidence: #188 Pool `46502758854` and D1 `46502758901` SUCCESS; #218 D1 `46755599779` and Pool `46755599790` SUCCESS; #221 Pool `46981809531` SUCCESS (31/31 prior timeline/resolver tests). These are isolated branch results, not current-base integration or live ingress qualification.
+- No runtime changes, tests executed in this pass, migration, hosted Worker/D1/Queue, App/webhook configuration, secrets, workflow/agent/provider dispatch, deployment, merge or default-branch mutation. Dependencies added 0; engineering time/cost NOT MEASURED.
+- Status: architecture proposal WRITTEN / read-back VERIFIED; implementation NOT RUN; trusted ingress NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Contract: `docs/contracts/2026-12-03-owner-next-authenticated-webhook-ingress-v1.md`
+- Report: `docs/reports/2026-12-03-pass182-owner-next-authenticated-ingress-contract.md`
+- Checkpoint: `docs/checkpoints/2026-12-03-pass182-owner-next-authenticated-ingress-contract.md`
 
 ## PASS181 — ingress authority and webhook provenance decision — 2026-12-03
 
