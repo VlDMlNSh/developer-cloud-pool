@@ -2794,3 +2794,21 @@ Docs state: these PASS189 report/checkpoint/Context Window updates are published
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
 - Next: fix attestation INSERT policy and parser; add collector boundary tests; run exact-head CI; resolve review governance and obtain independent review before any merge or controller activation.
 - Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS192 — Workers envelope JSON parser repair — 2026-12-03
+
+- PR #228 upstream remains OPEN / DRAFT / UNMERGED at `b93de66ce90b25248eb2f34bfb0a027a35450189`.
+- PR #229 stacked on PR #228 branch: OPEN / DRAFT / UNMERGED; head `eeff6dea8691bc0ec7630b66ac0f6f8600c8c9d3`; 5 commits ahead / 0 behind; 3 changed files.
+- Fixed Workers duplicate-key scanner JSON whitespace handling (space/tab/LF/CR) and decimal/exponent number scanning. Added 4 tests for pretty JSON, tab/CR/LF, escaped duplicate keys and decimal/exponent numbers. No SQL migration changes; no new dependencies.
+- Exact-head D1 PR run #47190774358 SUCCESS: 9/9 files, 144/144 tests, 3.59s; scoped zizmor 1.33.1 no findings. Pool Contract PR run #47190774327 SUCCESS. D1 push run #47190724024 SUCCESS, all on exact head `eeff6dea8691bc0ec7630b66ac0f6f8600c8c9d3`.
+- Initial run #47190520763 failed 1/144 due to a test fixture escaping bug; fixture corrected and final exact-head CI green.
+- PR #229 formal reviews/threads 0. Independent security review NOT RUN. Ruleset #26550182 still requires 0 approvals; Issue #140 excludes independent/external review requests. Governance conflict unresolved.
+- PASS191 findings remain open: migration 0018 accepts empty sentinel for new INSERT; lease acquisition does not explicitly revalidate route qualification freshness/revocation; API collector has no direct tests.
+- No secrets, hosted D1, provider calls, dispatch, executor launch, deployment, merge or production mutation. `dispatch:false` and `executionAuthorized:false` remain enforced.
+- Docs/report/checkpoint updated on `docs/next-agent-pool-operating-model-2026-12-01`, not canonical default.
+- Metrics: 3 changed files; 2 source-line corrections; 26 test lines added; 4 tests added; 3 successful final exact-head CI runs; 144/144 tests; 0 new dependencies; formal reviews 0; actual engineering time/cost/quota NOT MEASURED.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: harden migration 0018 to preserve historical sentinel reads but reject new non-attested INSERTs; add direct SQL and adapter adversarial tests; re-run exact-head CI; resolve independent-review governance.
+- PASS192 report: `docs/reports/2026-12-03-pass192-envelope-json-whitespace.md`; checkpoint: `docs/checkpoints/2026-12-03-pass192-envelope-json-whitespace.md`.
+- Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
