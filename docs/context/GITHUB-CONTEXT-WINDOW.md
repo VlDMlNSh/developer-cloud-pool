@@ -2812,3 +2812,19 @@ Docs state: these PASS189 report/checkpoint/Context Window updates are published
 - Next: harden migration 0018 to preserve historical sentinel reads but reject new non-attested INSERTs; add direct SQL and adapter adversarial tests; re-run exact-head CI; resolve independent-review governance.
 - PASS192 report: `docs/reports/2026-12-03-pass192-envelope-json-whitespace.md`; checkpoint: `docs/checkpoints/2026-12-03-pass192-envelope-json-whitespace.md`.
 - Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 193 — migration 0018 legacy-sentinel INSERT policy audit — 2026-12-03
+
+- Audited PR #228 head `b93de66ce90b25248eb2f34bfb0a027a35450189` and dependent PR #229 head `eeff6dea8691bc0ec7630b66ac0f6f8600c8c9d3`.
+- HIGH finding VERIFIED: migration `0018_api_attested_source_comment_receipts.sql` allows a newly inserted receipt when every attestation column has the legacy empty sentinel value. The BEFORE INSERT trigger cannot distinguish historical rows from new rows; its empty-sentinel branch applies to new INSERTs too.
+- Adapter `src/github-next-event.mjs` defaults absent attestation fields to empty strings/version 0, so the non-attested path remains reachable.
+- Required remediation: preserve SELECT/readability of historical rows, require full attestation on every new INSERT, reject legacy adapter writes, and add upgrade tests for historical-read/new-sentinel-reject/valid-attested-insert/legacy-adapter-deny.
+- No source changes in Pass 193; this was a focused source/adapter audit. Existing PR #229 exact-head D1 run #47190774358 SUCCESS (9/9 files, 144/144 tests) and Pool Contract run #47190774327 SUCCESS do not cover this finding.
+- PR #228 and #229 remain OPEN/DRAFT/UNMERGED; PR #229 has 0 formal reviews and 0 review threads. Independent security review NOT RUN. Issue #140 OPEN. Ruleset #26550182 requires 0 approvals.
+- Default HEAD remains recorded as `34e8c055d20874966382a9de1b0c4ed341a667d2`; direct branch-ref refresh NOT VERIFIED this pass.
+- No secrets, hosted D1, provider calls, dispatch, executor launch, deployment, merge, production mutation or paid resources. Actual time NOT MEASURED; tests newly run 0; source files changed 0.
+- Report: `docs/reports/2026-12-03-pass193-migration-0018-sentinel-insert-audit.md`; checkpoint: `docs/checkpoints/2026-12-03-pass193-migration-0018-sentinel-insert-audit.md` on docs continuation branch.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED. Next: implement INSERT-only attestation hardening with upgrade/adapter negative tests and obtain independent security review before merge or activation.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
