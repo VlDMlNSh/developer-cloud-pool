@@ -10,37 +10,36 @@ const SHA256_HEX_PATTERN = /^[0-9a-fA-F]{64}$/;
  * This function intentionally performs no parsing, logging, storage, replay
  * handling, event authorization, or dispatch.
  *
- * @param {{ secret?: unknown, signatureHeader?: unknown, rawBody?: unknown }} input
+ * @param {{ secret?: unknown, signatureHeader?: unknown, rawBody?: unknown } | null} input
  * @returns {Promise<boolean>} false for malformed input or any verification error
  */
-export async function verifyGitHubWebhookSignature({
-  secret,
-  signatureHeader,
-  rawBody
-} = {}) {
-  if (typeof secret !== "string" || secret.length === 0) return false;
-  if (typeof signatureHeader !== "string" ||
-      !signatureHeader.startsWith(SIGNATURE_PREFIX)) return false;
-
-  const digestHex = signatureHeader.slice(SIGNATURE_PREFIX.length);
-  if (!SHA256_HEX_PATTERN.test(digestHex)) return false;
-
-  const isArrayBuffer = rawBody instanceof ArrayBuffer;
-  const isArrayBufferView = ArrayBuffer.isView(rawBody) &&
-    rawBody.buffer instanceof ArrayBuffer;
-  if (!isArrayBuffer && !isArrayBufferView) return false;
-
-  const subtle = globalThis.crypto?.subtle;
-  if (!subtle || typeof subtle.importKey !== "function" ||
-      typeof subtle.verify !== "function") return false;
-
-  const signature = new Uint8Array(32);
-  for (let index = 0; index < signature.length; index += 1) {
-    const offset = index * 2;
-    signature[index] = Number.parseInt(digestHex.slice(offset, offset + 2), 16);
-  }
-
+export async function verifyGitHubWebhookSignature(input = {}) {
   try {
+    if (input === null || typeof input !== "object") return false;
+
+    const { secret, signatureHeader, rawBody } = input;
+    if (typeof secret !== "string" || secret.length === 0) return false;
+    if (typeof signatureHeader !== "string" ||
+        !signatureHeader.startsWith(SIGNATURE_PREFIX)) return false;
+
+    const digestHex = signatureHeader.slice(SIGNATURE_PREFIX.length);
+    if (!SHA256_HEX_PATTERN.test(digestHex)) return false;
+
+    const isArrayBuffer = rawBody instanceof ArrayBuffer;
+    const isArrayBufferView = ArrayBuffer.isView(rawBody) &&
+      rawBody.buffer instanceof ArrayBuffer;
+    if (!isArrayBuffer && !isArrayBufferView) return false;
+
+    const subtle = globalThis.crypto?.subtle;
+    if (!subtle || typeof subtle.importKey !== "function" ||
+        typeof subtle.verify !== "function") return false;
+
+    const signature = new Uint8Array(32);
+    for (let index = 0; index < signature.length; index += 1) {
+      const offset = index * 2;
+      signature[index] = Number.parseInt(digestHex.slice(offset, offset + 2), 16);
+    }
+
     const key = await subtle.importKey(
       "raw",
       new TextEncoder().encode(secret),
