@@ -2296,3 +2296,29 @@ Checkpoint: [Pass 197](../checkpoints/2026-12-04-pass197-api-attestation-trust-a
 Next: evaluate GitHub Actions OIDC/JWT provenance and maintained verifier reuse against Issue #96; define the independent `/next` trust root, issuer/audience/workflow/ref/run/actor claims, replay/idempotency and negative fixtures before implementing a controller or enabling dispatch.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 198 — GitHub Actions OIDC trust-root reuse audit (2026-12-04)
+
+Fresh primary-source read-back and bounded documentation update:
+
+- Canonical/default `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Documentation continuation branch: `docs/pass195-historical-receipt-upgrade-2026-12-03`; pre-pass target `c25b85f31d1ab088918aec012da3a486926bcd58`.
+- PR #228 head `b93de66...`: exact PR checks SUCCESS; 44 files / 49 commits; reviews 0.
+- PR #229 head `eeff6dea...`: exact PR checks SUCCESS; reviews 0.
+- PR #230 head `fdf6a94...`: exact-head D1 run #47202422623 SUCCESS, 10/10 files and 147/147 tests; exact-head Pool Contract NOT VERIFIED; reviews 0.
+- PR #231 head `c25b85f31d1ab088918aec012da3a486926bcd58`: no exact-head PR runs returned; reviews 0; CI NOT VERIFIED.
+- PR #24/#25/#30/#31: review endpoints returned no submissions; current exact-head CI and merge metadata NOT VERIFIED.
+- Issues #1/#22/#26/#94/#96/#140 remain OPEN in current read-back. Issue #94's 2026-12-01 four-child target supersedes the older #96 optional-Gemini operating-mode wording for desired behavior; all security/admission gates remain mandatory and dispatch is not authorized.
+- GitHub OIDC reference documents signed JWT issuer/audience/subject, temporal claims and repository/workflow/run identity claims. OIDC is a REUSE CANDIDATE for workflow-origin authentication, not an implemented controller and not proof of issue-comment body/ID or owner authorization. A separately trusted GitHub API read and durable D1 binding are still required.
+- Source: https://docs.github.com/en/actions/reference/security/oidc
+- Current effective ruleset detail NOT VERIFIED in this pass; Pass 197 recorded active ruleset #26550182 with zero required approvals. No settings changed.
+- No code/runtime/workflow/migration/dependency changes; no secrets, provider calls, dispatch, DSH, Resource Probe, hosted D1 writes, deployment or merge.
+- Report: [Pass 198](../reports/2026-12-04-pass198-oidc-trust-root-reuse-audit.md).
+- Checkpoint: [Pass 198](../checkpoints/2026-12-04-pass198-oidc-trust-root-reuse-audit.md).
+- Pass 198 report commit: `5c216a81084e6b154907222ae037e92119e6995c`; checkpoint commit: `e2407f13454ea1e85a13c0174a9711f49286c4ae`.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: DEFERRED.
+
+Next: create an OIDC-claims-to-GitHub-API-evidence matrix, identify signed versus independently fetched versus durably bound fields, and add negative-case requirements before any verifier/controller implementation. Keep dispatch and execution authorization false.
