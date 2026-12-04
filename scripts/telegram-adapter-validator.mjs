@@ -2,6 +2,18 @@ const MAX_PAYLOAD_BYTES = 10 * 1024 * 1024;
 const ALLOWED_PAYLOAD_TYPES = new Set(["text", "photo", "document", "video", "audio"]);
 
 const reject = (reason) => ({ type: "rejected", decision: "REJECT", reason, dispatch: false, executionAuthorized: false, credentialsIssued: false });
+const hasOnlyKeys = (value, allowed) => Object.keys(value).every((key) => allowed.has(key));
+const BOT_KEYS = new Set(["update_id","chat_type","sender_id","chat_id","paired_owner","bot_identity_valid",
+  "payload_type","payload_bytes","receipt_exists","pairing_revoked","requests_in_window","limit"]);
+const INPUT_KEYS = {
+  bot_update: BOT_KEYS,
+  mini_app: new Set(["signature_valid","auth_date_age_seconds","user_id","paired_owner"]),
+  telegram_login_oidc: new Set(["signature_valid","issuer_valid","audience_valid","state_valid","nonce_valid","pkce_valid"]),
+  business_update: new Set(["business_rights_valid","explicit_third_party_consent","provider_forward_requested"]),
+  bot_to_bot: new Set(["sender_bot_allowed","recipient_bot_allowed","interaction_depth","max_depth","correlation_seen"]),
+  cloud_pool_api: new Set(["request_submitted","acknowledgement","durable_receipt_lookup"]),
+  account_pairing: new Set(["pairing_exists","pairing_revoked","owner_session_valid"])
+};
 
 /**
  * Pure Telegram ingress validator. No network, persistence, secrets, or dispatch.
