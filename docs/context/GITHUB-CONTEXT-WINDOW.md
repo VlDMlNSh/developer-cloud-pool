@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-05 — Pass 199 OIDC claims-to-evidence matrix and replay contract
+Last refreshed: 2026-12-05 — Pass 202 Telegram integration topology and compute boundaries
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: 34e8c055d20874966382a9de1b0c4ed341a667d2 (re-read 2026-12-05; canonical branch `Основной`)
 Documentation continuation branch: `docs/pass195-historical-receipt-upgrade-2026-12-03` (Pass 195/196 evidence; PR #231 remains draft/unmerged)
-Latest report: `docs/reports/2026-12-05-pass199-oidc-claims-evidence-matrix.md` (this branch remains unmerged)
+Latest report: `docs/reports/2026-12-05-pass202-telegram-integration-topology-and-compute-boundaries.md` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 > **Freshness warning (2026-12-05):** Sections 3 onward below include historical snapshots from earlier November passes. Treat them as historical evidence unless a dated Pass 195–199 addendum or a fresh primary GitHub read-back confirms the current state. Pass 196 remains the latest OSS component evaluation; Pass 199 is the latest OIDC trust-boundary design record.
@@ -2382,5 +2382,25 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Architecture decision: ADAPT Serverless as possible thin ingress/Mini App; BUILD owner-paired, private-chat-only Cloud Pool adapter with update idempotency, durable receipt and typed admission; STUDY Dictator's isolation/permission patterns only. Never let Telegram ingress bypass canonical controller/admission, quotas, route/executor, lease/fencing or audit.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: after controller/admission gates are established, implement a test-only Telegram adapter contract and synthetic update fixtures on a Draft branch. Live bot setup requires explicit authorization of bot identity, owner chat allowlist and Serverless/webhook deployment.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 202 — Telegram integration topology and compute boundaries (2026-12-05)
+
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/reports/2026-12-05-pass202-telegram-integration-topology-and-compute-boundaries.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/checkpoints/2026-12-05-pass202-telegram-integration-topology-and-compute-boundaries.md
+- Canonical default latest commit observed: 34e8c055d20874966382a9de1b0c4ed341a667d2.
+- PR #231 pre-pass head 6596f7c826d5783af1749944df825fdc4d065e32; OPEN/DRAFT/UNMERGED. Pre-pass exact-head runs 0, statuses 0, reviews 0, threads 0.
+- Issues #22, #94 and #96 remain OPEN. Canonical next-event-controller.yml and gemini-batch-dispatch-controller.yml are NOT FOUND on Основной.
+- PR #25 Hono console remains OPEN/DRAFT/UNMERGED at 8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85; no OAuth/session, no deployment, Cloudflare Free entitlement NOT VERIFIED. PR #30 is synthetic-only OAuth compatibility at ad9f9ac598a2414b5209b6923094b16be64630ae.
+- Architecture: standalone responsive web console primary; Telegram bot chat secondary; shared Mini App frontend/API. Telegram identity only links an already-authenticated owner. No Telegram input gets dispatch authority.
+- Serverless is a thin ingress/Mini App candidate. Current docs show endpoint calls to external services with secrets; secret lifecycle/scopes remain NOT VERIFIED. Numeric quotas, SLA/pricing and unlimited-free guarantee NOT VERIFIED; legal/platform compatibility with Bot Developer Terms §2 NOT VERIFIED.
+- Reuse First: Hono MIT existing prototype; grammY MIT v1.46.0 conditional adapter; native Serverless SDK; TDLib/MTProto not selected; Dictator study-only.
+- Bot-to-Bot, Guest, Business and Managed Bots add external capabilities, not general CPU/GPU. Business processing requires explicit user authorization before third-party API disclosure. No personal-account history scraping.
+- Telegram accounts do not add compute. Real compute remains qualified Cloud Pool runners and separately qualified model endpoints with independent quota domains and paid-fallback denial.
+- No bot/token/personal session/message/provider call/dispatch/hosted D1 write/code/workflow/migration/dependency change/deployment/merge/production mutation/paid resource.
+- Local tests NOT RUN. Exact-head PR #231 CI/review recheck required; keep Draft. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: test-only Telegram adapter contract and synthetic update fixtures; no live bot or dispatch.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
