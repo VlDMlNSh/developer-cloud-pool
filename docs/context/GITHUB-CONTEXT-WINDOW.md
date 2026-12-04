@@ -2350,3 +2350,21 @@ Fresh primary-source read-back and bounded design/reuse pass:
 Next: after independent review of the E0/E1 trust assumptions, select the approved admission origin/audience and controller artifact policy. Then implement a no-dispatch verifier using pinned `jose`, local D1 replay fixtures and negative tests on a dedicated feature branch. Keep canonical controller absent/fail-closed.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## Pass 200 — OIDC verifier integration seam audit (2026-12-05)
+
+- Report: `docs/reports/2026-12-05-pass200-oidc-verifier-integration-seam-audit.md`
+- Checkpoint: `docs/checkpoints/2026-12-05-pass200-oidc-verifier-integration-seam-audit.md`
+- Canonical `Основной` HEAD re-read: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Code candidate PR #230 remains OPEN/DRAFT/UNMERGED at `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc`. D1 migration-test runs #47202422623 and #47202412857 SUCCESS; exact-head Pool Contract Validation NOT VERIFIED; formal reviews 0 / inline threads 0.
+- PR #230 source audit confirms an API-attested envelope: bounded GitHub REST read-back, workflow-file blob check, event/runner cross-check, closed-schema validation and unkeyed SHA-256 digest. This is not OIDC/JWT cryptographic attestation.
+- Integration seam is `admitGitHubNextAttestedEvent` immediately before D1 admission. The reviewed path does not request/verify JWT, issuer, audience, subject, JWKS/signature, algorithm, key ID, temporal claims or `jti`; migration 0018 stores API-attestation fields only and has no OIDC durable claims/replay key.
+- Pass 199 E0/E1 design remains NOT IMPLEMENTED. A future implementation must verify signed OIDC claims against deterministic E0, preserve independent API/event evidence, and persist only minimal E1 claims plus E0 digest via a forward-only migration after 0018.
+- The candidate verifies workflow bytes/active state but has no independently approved workflow artifact/SHA allowlist. Ruleset #26550182 still has `required_approving_review_count=0`; direct branch-protection read 403 / NOT VERIFIED.
+- Issue #94 latest owner direction (comment #7318487038, 2026-12-01) specifies four supplementary roles: Researcher / Reuse First, Implementation Engineer, Tester, Security Auditor. No canonical Gemini controller exists, so dispatch is NOT RUN. Issue #96 comment #6974279341 defers independent/external review until the pool is operational; it does not waive security/governance gates.
+- PR #231 documentation branch pre-pass head `696e89e009fd5a9f2ed47c5e3b670d0286e93e57`; Pass 200 report/checkpoint commit `da73a5e2879e71a91db9e4fe16b985bb4682df6b`. PR #231 remains OPEN/DRAFT/UNMERGED; exact-head CI/check-runs 0, statuses 0, reviews 0, threads 0 at pre-pass re-read.
+- No code/workflow/migration/dependency changes; local tests NOT RUN. OIDC tokens minted 0; secrets read 0; provider calls 0; agent dispatch NOT RUN; hosted D1 writes 0; deploy/merge/production changes 0; paid resource changes 0. Source audit and documentation read-back VERIFIED only.
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Next: implement a test-only, no-dispatch, parameterized JOSE verifier and forward-only OIDC receipt migration with synthetic JWT/JWKS fixtures on a dedicated Draft branch. Keep service origin/audience base and trusted workflow artifact/SHA policy as separate approval gates.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
