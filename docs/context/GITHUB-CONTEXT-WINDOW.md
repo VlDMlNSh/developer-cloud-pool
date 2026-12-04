@@ -2272,3 +2272,27 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Checkpoint: [Pass 196](../checkpoints/2026-12-04-pass196-oss-evaluation.md); latest checkpoint commit `770753ea4a5008a9a7bab055810e6c85e730ba64`.
 - Contour A remains NOT ACCEPTED. Contour B remains BLOCKED until Contour A acceptance.
 - Next: resume Cloud Pool D1/controller trust-chain integration, then durable claims/leases/recovery and authenticated web console; keep PR #230 and #231 Draft pending exact required checks, independent review, provenance and governance.
+
+---
+
+## Pass 197 — /next API-attestation trust-boundary audit (2026-12-04)
+
+Fresh primary-source read-back after Pass 196:
+
+- Canonical/default branch `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Code stack remains OPEN/DRAFT/UNMERGED: PR #228 head `b93de66ce90b25248eb2f34bfb0a027a35450189` (44 files / 49 commits); PR #229 head `eeff6dea8691bc0ec7630b66ac0f6f8600c8c9d3` (3 files); PR #230 head `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc` (8 files). Each has zero formal review submissions and zero inline threads.
+- Exact-head CI: PR #228 and #229 attached checks SUCCESS. PR #230 exact-head PR run #47202422623 SUCCESS, job #144597388553; logs confirm 10/10 files, 147/147 tests, Node 24.9.0 and scoped zizmor 1.33.1 success. Pool Contract Validation for exact PR #230 head is NOT VERIFIED.
+- PR #231 docs branch is `docs/pass195-historical-receipt-upgrade-2026-12-03`; its head is being advanced by this Pass 197 report/checkpoint/context update. Its exact old head `f203b220005c622e3d120cd632234c763392fcdf` had zero check-runs; required CI NOT VERIFIED.
+- Issue #96 remains OPEN / PLANNED. Canonical `.github/workflows` contains five workflows and no `.github/workflows/next-event-controller.yml`; the Cloud Pool `/next` controller is not live.
+- Pass 194 collector performs bounded fixed-origin GitHub REST reads and cross-checks Actions context, but envelope digest is unkeyed SHA-256. D1 receives the envelope/digest/context from the workflow process. Migration 0018 enforces field shape/equalities, not signature/HMAC verification. No HMAC/JWS/signature verifier appears in the reviewed files.
+- Active ruleset #26550182 requires PRs and review-thread resolution but `required_approving_review_count=0`; PR #228–#230 have zero reviews. Direct branch-protection read returned 403 and additional protection is NOT VERIFIED.
+- F197-01 missing canonical controller: BLOCKING. F197-02 cryptographic provenance trust gap: BLOCKING. F197-03 independent approval governance gap: BLOCKING. F197-04 PR #228 scope narrative vs 44-file diff requires full cumulative review.
+- Exact-head PR #230 D1 CI was inspected; 10/10 files and 147/147 tests passed. Local tests in this chat NOT RUN. No code or dependency changes, secret access, provider calls, Gemini/Claude dispatch, hosted D1 writes, deployments, merge, production changes or paid resource changes.
+- Contour A remains NOT ACCEPTED. Contour B remains BLOCKED.
+
+Report: [Pass 197](../reports/2026-12-04-pass197-api-attestation-trust-audit.md).  
+Checkpoint: [Pass 197](../checkpoints/2026-12-04-pass197-api-attestation-trust-audit.md).
+
+Next: evaluate GitHub Actions OIDC/JWT provenance and maintained verifier reuse against Issue #96; define the independent `/next` trust root, issuer/audience/workflow/ref/run/actor claims, replay/idempotency and negative fixtures before implementing a controller or enabling dispatch.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
