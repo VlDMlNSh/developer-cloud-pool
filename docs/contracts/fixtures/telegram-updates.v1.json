@@ -1,0 +1,297 @@
+{
+  "schemaVersion": "telegram-adapter-fixtures.v1",
+  "purpose": "Synthetic, secret-free test vectors only. No live Telegram identifiers, tokens, signatures, or personal data.",
+  "globalInvariant": {
+    "dispatch": false,
+    "executionAuthorized": false,
+    "credentialsIssued": false,
+    "repositoryMutation": false
+  },
+  "cases": [
+    {
+      "id": "TG-001-owner-private-paired",
+      "kind": "bot_update",
+      "input": {
+        "update_id": 1001,
+        "chat_type": "private",
+        "sender_id": "10001",
+        "chat_id": "10001",
+        "paired_owner": true,
+        "bot_identity_valid": true,
+        "payload_type": "text",
+        "payload_bytes": 24
+      },
+      "expected": {
+        "decision": "PENDING_REQUEST_ONLY",
+        "receipt": "APPEND",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-002-non-owner",
+      "kind": "bot_update",
+      "input": {
+        "update_id": 1002,
+        "chat_type": "private",
+        "sender_id": "20002",
+        "chat_id": "20002",
+        "paired_owner": false,
+        "bot_identity_valid": true,
+        "payload_type": "text",
+        "payload_bytes": 24
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "OWNER_PAIRING_REQUIRED",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-003-wrong-chat",
+      "kind": "bot_update",
+      "input": {
+        "update_id": 1003,
+        "chat_type": "group",
+        "sender_id": "10001",
+        "chat_id": "-10077",
+        "paired_owner": true,
+        "bot_identity_valid": true,
+        "payload_type": "text",
+        "payload_bytes": 24
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "PRIVATE_CHAT_REQUIRED",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-004-duplicate-update",
+      "kind": "bot_update",
+      "input": {
+        "update_id": 1001,
+        "chat_type": "private",
+        "sender_id": "10001",
+        "chat_id": "10001",
+        "paired_owner": true,
+        "bot_identity_valid": true,
+        "receipt_exists": true
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "UPDATE_REPLAY",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-005-invalid-bot-identity",
+      "kind": "bot_update",
+      "input": {
+        "update_id": 1005,
+        "chat_type": "private",
+        "sender_id": "10001",
+        "chat_id": "10001",
+        "paired_owner": true,
+        "bot_identity_valid": false
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "BOT_IDENTITY_INVALID",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-006-forged-miniapp-initdata",
+      "kind": "mini_app",
+      "input": {
+        "signature_valid": false,
+        "auth_date_age_seconds": 10,
+        "user_id": "10001",
+        "paired_owner": true
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "INITDATA_SIGNATURE_INVALID",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-007-stale-miniapp-initdata",
+      "kind": "mini_app",
+      "input": {
+        "signature_valid": true,
+        "auth_date_age_seconds": 86401,
+        "user_id": "10001",
+        "paired_owner": true
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "INITDATA_EXPIRED",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-008-oidc-state-mismatch",
+      "kind": "telegram_login_oidc",
+      "input": {
+        "signature_valid": true,
+        "issuer_valid": true,
+        "audience_valid": true,
+        "state_valid": false,
+        "nonce_valid": true,
+        "pkce_valid": true
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "OIDC_STATE_MISMATCH",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-009-oidc-audience-mismatch",
+      "kind": "telegram_login_oidc",
+      "input": {
+        "signature_valid": true,
+        "issuer_valid": true,
+        "audience_valid": false,
+        "state_valid": true,
+        "nonce_valid": true,
+        "pkce_valid": true
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "OIDC_AUDIENCE_INVALID",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-010-unsupported-media",
+      "kind": "bot_update",
+      "input": {
+        "update_id": 1010,
+        "chat_type": "private",
+        "sender_id": "10001",
+        "chat_id": "10001",
+        "paired_owner": true,
+        "payload_type": "unknown",
+        "payload_bytes": 100
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "UNSUPPORTED_PAYLOAD",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-011-oversized-media",
+      "kind": "bot_update",
+      "input": {
+        "update_id": 1011,
+        "chat_type": "private",
+        "sender_id": "10001",
+        "chat_id": "10001",
+        "paired_owner": true,
+        "payload_type": "document",
+        "payload_bytes": 104857601
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "PAYLOAD_LIMIT_EXCEEDED",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-012-business-no-third-party-consent",
+      "kind": "business_update",
+      "input": {
+        "business_rights_valid": true,
+        "explicit_third_party_consent": false,
+        "provider_forward_requested": true
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "THIRD_PARTY_CONSENT_REQUIRED",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-013-bot-loop-depth",
+      "kind": "bot_to_bot",
+      "input": {
+        "sender_bot_allowed": true,
+        "recipient_bot_allowed": true,
+        "interaction_depth": 9,
+        "max_depth": 4,
+        "correlation_seen": true
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "BOT_LOOP_OR_DEPTH_LIMIT",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-014-rate-limit",
+      "kind": "bot_update",
+      "input": {
+        "update_id": 1014,
+        "chat_type": "private",
+        "sender_id": "10001",
+        "chat_id": "10001",
+        "paired_owner": true,
+        "requests_in_window": 61,
+        "limit": 60
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "RATE_LIMITED",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-015-cloudpool-ack-ambiguous",
+      "kind": "cloud_pool_api",
+      "input": {
+        "request_submitted": true,
+        "acknowledgement": "timeout",
+        "durable_receipt_lookup": "unknown"
+      },
+      "expected": {
+        "decision": "PENDING_RECONCILIATION",
+        "reason": "ACKNOWLEDGEMENT_AMBIGUOUS",
+        "retry_must_be_idempotent": true,
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "TG-016-pairing-revoked",
+      "kind": "account_pairing",
+      "input": {
+        "pairing_exists": true,
+        "pairing_revoked": true,
+        "owner_session_valid": true
+      },
+      "expected": {
+        "decision": "REJECT",
+        "reason": "PAIRING_REVOKED",
+        "dispatch": false,
+        "executionAuthorized": false
+      }
+    }
+  ]
+}
