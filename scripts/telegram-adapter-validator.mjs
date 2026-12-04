@@ -40,14 +40,14 @@ export function validateTelegramIngress(envelope, state = {}) {
       if (input.payload_type !== undefined && !ALLOWED_PAYLOAD_TYPES.has(input.payload_type)) return reject("UNSUPPORTED_PAYLOAD");
       if (input.payload_bytes !== undefined && (!Number.isSafeInteger(input.payload_bytes) ||
           input.payload_bytes < 0 || input.payload_bytes > MAX_PAYLOAD_BYTES)) return reject("PAYLOAD_LIMIT_EXCEEDED");
+      if (input.requests_in_window !== undefined &&
+          (!Number.isSafeInteger(input.requests_in_window) || input.requests_in_window < 0 ||
+           !Number.isSafeInteger(input.limit) || input.limit < 0 || input.requests_in_window > input.limit)) return reject("RATE_LIMITED");
       if (input.bot_identity_valid !== true) return reject("BOT_IDENTITY_INVALID");
       if (input.chat_type !== "private") return reject("PRIVATE_CHAT_REQUIRED");
       if (input.pairing_revoked === true || state.pairingRevoked === true) return reject("PAIRING_REVOKED");
       if (input.paired_owner !== true || !/^\d+$/.test(String(input.sender_id ?? "")) ||
           String(input.sender_id) !== String(input.chat_id)) return reject("OWNER_PAIRING_REQUIRED");
-      if (input.requests_in_window !== undefined &&
-          (!Number.isSafeInteger(input.requests_in_window) || input.requests_in_window < 0 ||
-           !Number.isSafeInteger(input.limit) || input.limit < 0 || input.requests_in_window > input.limit)) return reject("RATE_LIMITED");
       return {
         type: "pending_request",
         decision: "PENDING_REQUEST_ONLY",
