@@ -22,6 +22,10 @@ const INPUT_KEYS = {
  */
 export function validateTelegramIngress(envelope, state = {}) {
   if (!envelope || typeof envelope !== "object" || Array.isArray(envelope)) return reject("INVALID_ENVELOPE");
+  if (!state || typeof state !== "object" || Array.isArray(state) ||
+      !hasOnlyKeys(state, new Set(["lastUpdateId", "seenUpdateIds", "pairingRevoked"]))) return reject("INVALID_STATE");
+  if (state.lastUpdateId !== undefined && (!Number.isSafeInteger(state.lastUpdateId) || state.lastUpdateId < 0)) return reject("INVALID_STATE");
+  if (state.seenUpdateIds !== undefined && (!Array.isArray(state.seenUpdateIds) || !state.seenUpdateIds.every(Number.isSafeInteger))) return reject("INVALID_STATE");
   if (envelope.dispatch === true || envelope.executionAuthorized === true || envelope.credentialsIssued === true) {
     return reject("PRIVILEGED_FIELDS_FORBIDDEN");
   }
