@@ -2,15 +2,15 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-04 — Pass 196 OSS evaluation and reuse decision
+Last refreshed: 2026-12-05 — Pass 199 OIDC claims-to-evidence matrix and replay contract
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: 34e8c055d20874966382a9de1b0c4ed341a667d2 (re-read 2026-12-04; canonical branch `Основной`)
+Observed default HEAD: 34e8c055d20874966382a9de1b0c4ed341a667d2 (re-read 2026-12-05; canonical branch `Основной`)
 Documentation continuation branch: `docs/pass195-historical-receipt-upgrade-2026-12-03` (Pass 195/196 evidence; PR #231 remains draft/unmerged)
-Latest report: `docs/reports/2026-12-04-pass196-oss-evaluation.md` (this branch remains unmerged)
+Latest report: `docs/reports/2026-12-05-pass199-oidc-claims-evidence-matrix.md` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
-> **Freshness warning (2026-12-04):** Sections 3 onward below include historical snapshots from earlier November passes. Treat them as historical evidence unless a dated Pass 195/196 addendum or a fresh primary GitHub read-back confirms the current state. Pass 196 is the latest OSS decision record; the current exact refs and outstanding gates are listed in that addendum.
+> **Freshness warning (2026-12-05):** Sections 3 onward below include historical snapshots from earlier November passes. Treat them as historical evidence unless a dated Pass 195–199 addendum or a fresh primary GitHub read-back confirms the current state. Pass 196 remains the latest OSS component evaluation; Pass 199 is the latest OIDC trust-boundary design record.
 
 ---
 
@@ -2322,3 +2322,31 @@ Fresh primary-source read-back and bounded documentation update:
 - Contour A: BLOCKED / NOT ACCEPTED. Contour B: DEFERRED.
 
 Next: create an OIDC-claims-to-GitHub-API-evidence matrix, identify signed versus independently fetched versus durably bound fields, and add negative-case requirements before any verifier/controller implementation. Keep dispatch and execution authorization false.
+
+
+---
+
+## Pass 199 — OIDC claims-to-evidence matrix and replay contract (2026-12-05)
+
+Fresh primary-source read-back and bounded design/reuse pass:
+
+- Canonical/default branch `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Pre-pass docs branch head: `95ac1c164cef4ad8fb773bc740c75f21b73bf0f6`; PR #231 remains OPEN / DRAFT / UNMERGED against canonical base.
+- Canonical `.github/workflows` still has no `.github/workflows/next-event-controller.yml`; Issue #96 remains OPEN / PLANNED.
+- OIDC is the preferred REUSE CANDIDATE over a new shared HMAC: GitHub-signed workflow/run claims plus a digest embedded in a custom signed `aud`. It authenticates workflow/job identity, not the exact issue comment or owner association.
+- Two-phase envelope is mandatory to avoid circularity: pre-token closed E0 → deterministic H0 → custom OIDC audience; post-token E1 carries verified `jti`, `iat`, `exp`, `check_run_id` and other token claims. Do not hash token-derived fields into E0. Never persist raw JWT.
+- Reuse First: gh-aw at `584445bdadb857e2b3836cae86946164bfb7371d` (MIT) — adapt hash-bound audience pattern only; gateway is experimental and receiver/admission server are external. panva/jose v6.2.19 (MIT, zero runtime dependencies, Cloudflare Workers support) — conditional verifier reuse; no install.
+- Matrix separates signed claims, original-event/API evidence, and fields requiring durable D1 binding. It covers issuer/audience/subject/repository IDs/actor/event/ref/SHA/workflow/run/job/time/replay, and separately issue/comment identity, owner association, PR-comment exclusion, route qualification, executor, lease and result provenance.
+- Negative-test contract covers JWT/JWKS, audience/hash tampering, time/replay, repo/subject, event/owner, workflow/run/job, D1 ambiguity/recovery and downstream fail-closed behavior.
+- Actual OIDC token/subject-customization state NOT VERIFIED; no token requested. Approved Worker/admission origin and audience base NOT SELECTED.
+- Active ruleset #26550182 still records `required_approving_review_count=0`; independent review remains BLOCKING. Direct branch protection NOT VERIFIED.
+- PR #228–#230 remain OPEN/DRAFT/UNMERGED; reviews 0 / threads 0. PR #230 exact-head D1 run #47202422623 SUCCESS (10/10 files, 147/147 tests); exact-head Pool Contract Validation NOT VERIFIED.
+- PR #231 current post-Pass-199 head is being advanced by report/checkpoint/context updates; its exact-head required CI, reviews and threads must be freshly read after publication.
+- Report: [Pass 199](../reports/2026-12-05-pass199-oidc-claims-evidence-matrix.md).  
+- Checkpoint: [Pass 199](../checkpoints/2026-12-05-pass199-oidc-claims-evidence-matrix.md).
+- Code/workflow/migration/dependency changes: 0. Local tests: NOT RUN. Secrets read: 0. OIDC tokens minted: 0. Provider calls: 0. Agent dispatches: 0. Hosted D1 writes: 0. Deployments/merges: 0. Paid resource changes: 0.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+
+Next: after independent review of the E0/E1 trust assumptions, select the approved admission origin/audience and controller artifact policy. Then implement a no-dispatch verifier using pinned `jose`, local D1 replay fixtures and negative tests on a dedicated feature branch. Keep canonical controller absent/fail-closed.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
