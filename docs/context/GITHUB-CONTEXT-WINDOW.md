@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-05 — Pass 202 Telegram integration topology and compute boundaries
+Last refreshed: 2026-12-05 — Pass 203 Telegram adapter contract and synthetic fixtures
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: 34e8c055d20874966382a9de1b0c4ed341a667d2 (re-read 2026-12-05; canonical branch `Основной`)
@@ -2402,5 +2402,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - No bot/token/personal session/message/provider call/dispatch/hosted D1 write/code/workflow/migration/dependency change/deployment/merge/production mutation/paid resource.
 - Local tests NOT RUN. Exact-head PR #231 CI/review recheck required; keep Draft. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: test-only Telegram adapter contract and synthetic update fixtures; no live bot or dispatch.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 203 — Telegram adapter contract and synthetic fixtures (2026-12-05)
+
+- Contract: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/contracts/telegram-adapter-contract-v1.md
+- Fixtures: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/contracts/fixtures/telegram-updates.v1.json
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/reports/2026-12-05-pass203-telegram-adapter-contract-and-fixtures.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/checkpoints/2026-12-05-pass203-telegram-adapter-contract-and-fixtures.md
+- Added 16 synthetic vectors. All explicitly require dispatch=false and executionAuthorized=false. Positive owner ingress is pending-only.
+- Canonical default commit latest observed by commit search: 34e8c055d20874966382a9de1b0c4ed341a667d2. PR #231 remains OPEN/DRAFT/UNMERGED at pre-pass 5b3dbe192889479d79f0c96e2dbd89d48639e1f0; exact-head checks/reviews 0. Issue #94/#96 open; no dispatch controller.
+- Fixtures are specification data, not executable tests. Local tests NOT RUN. No code/workflow/migration/dependency change, bot/token/message, provider call, dispatch, hosted DB write, deploy, merge or production mutation.
+- Next: locate exact canonical code/test tree and implement a pure Telegram adapter validator with executable synthetic tests; no live bot.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
