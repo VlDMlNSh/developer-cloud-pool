@@ -2,13 +2,15 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-05 — Pass 203 Telegram adapter contract and synthetic fixtures
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
+Observed default HEAD: 34e8c055d20874966382a9de1b0c4ed341a667d2 (re-read 2026-12-05; canonical branch `Основной`)
+Documentation continuation branch: `docs/pass195-historical-receipt-upgrade-2026-12-03` (Pass 195/196 evidence; PR #231 remains draft/unmerged)
+Latest report: `docs/reports/2026-12-05-pass202-telegram-integration-topology-and-compute-boundaries.md` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+
+> **Freshness warning (2026-12-05):** Sections 3 onward below include historical snapshots from earlier November passes. Treat them as historical evidence unless a dated Pass 195–199 addendum or a fresh primary GitHub read-back confirms the current state. Pass 196 remains the latest OSS component evaluation; Pass 199 is the latest OIDC trust-boundary design record.
 
 ---
 
@@ -2234,5 +2236,186 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Formal independent/external review: NOT RUN. PR #168 remains OPEN / DRAFT / UNMERGED. No dispatch, hosted D1, deployment, provider calls, merge, or execution authorization.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 195 — migration 0018 historical source-receipt upgrade regression (2026-12-03)
+
+- Default/canonical branch: `Основной` @ `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- D1 code PR: [#230](https://github.com/VlDMlNSh/developer-cloud-pool/pull/230), working branch `fix/pass194-require-api-attestation-inserts-2026-12-03`.
+- Exact code/test SHA: `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc`.
+- Added a dedicated synthetic `HISTORICAL_DB` binding and `test/historical-source-receipt-upgrade.test.ts`.
+- The new fixture applies migrations 0001–0017, creates a valid CODE admission and historical source-comment receipt before migration 0018, then applies 0018.
+- Verified preservation of all historical receipt fields and canonical admission/task/attempt/qualification linkage; new attestation columns receive empty/zero defaults; dispatch remains disabled; receipt remains append-only.
+- Exact-head D1 workflow [#47202422623](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47202422623): SUCCESS. Job #144597388553: SUCCESS. zizmor 1.33.1: no findings. Worker syntax check: SUCCESS. Vitest: 10/10 files, 147/147 tests passed; historical upgrade suite 2/2.
+- First test iteration at `39361a6a09d79e61cd40aaefa8d439650e7dc162` failed one test-only assertion due to a variable-name typo; corrected at the final tested SHA above.
+- Report: [Pass 195](../reports/2026-12-03-pass195-historical-source-receipt-upgrade.md).
+- Checkpoint: [Pass 195](../checkpoints/2026-12-03-pass195-historical-source-receipt-upgrade.md).
+- Boundaries: local synthetic D1 only; no hosted D1, secrets, provider calls, dispatch, executor launch, deployment, merge or production writes.
+- Formal PR review, independent security review and Pool Contract Validation for PR #230 remain NOT VERIFIED. PR #230 remains Draft/unmerged. Contour A remains NOT ACCEPTED; Contour B remains deferred.
+- Next: verify exact PR-head required checks and continue canonical current-base admission/controller/lease integration without enabling dispatch.
+
+
+## Pass 196 — OSS reuse evaluation (2026-12-04)
+
+- Cloud Pool canonical/default branch `Основной` remains at observed HEAD `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Code PR #230 remains OPEN/DRAFT/UNMERGED at head `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc`. Exact-head D1 workflow #47202422623 SUCCESS (10/10 files, 147/147 tests). Formal reviews 0, inline threads 0; independent security review and Pool Contract Validation remain NOT VERIFIED.
+- Documentation PR #231 remains OPEN/DRAFT/UNMERGED on `docs/pass195-historical-receipt-upgrade-2026-12-03`. Prior observed head before Pass 196 documentation commits: `c83c0110767ec914185b41658e3a1da793b7dbe3`. No PR workflow run found for that exact head; reviews 0, threads 0. Required checks NOT VERIFIED.
+- MediaHub OS `main` observed HEAD `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; Issue #301 open; PR #441 open, exact-head checks/reviews NOT VERIFIED. Its main-branch Gemini controller exposes three agent roles, not four; no dispatch attempted.
+- Evaluated `iib0011/omni-tools` at `9244e02923d99cde143ddd5b8d761d9ed0997da4`: MIT; browser-side utilities; upstream CI #40093029118 SUCCESS. Decision: ADAPT selected isolated utilities only if later needed; no integration now.
+- Evaluated `CapSoftware/Cap` at `2d1ea51b096e903298a41b3ba085635b5dd557bd`: AGPL-3.0 except documented MIT capture crate families; self-hosting includes web, media server, MySQL and MinIO. CI #47105518965, #47105518826, #47105518831 SUCCESS; v0.6.3 release dated 2026-11-11. Decision: defer as a separate optional recording/evidence product; no integration/deployment.
+- Evaluated `ghostty-org/ghostty` at `5207048aea7d069085138ae3c756ea221d2f99cf`: MIT; Test #47024429238 and Nix #47024427117 SUCCESS. Conditional future REUSE candidate: documented `libghostty-vt` / WASM; its API signatures remain in flux. Do not use internal `include/ghostty.h` API for external embedding. No integration.
+- All three projects are explicitly non-critical to current Contour A blockers (durable scheduler/leases/recovery, qualified executors, model/quota routing, authenticated console, persistence, audit and independent security/governance).
+- No third-party dependencies installed, no vendoring, builds, PoCs, SCA/SBOM, benchmarks, secrets, provider calls, Gemini/Claude dispatch, hosted D1 writes, deployment, merge or paid resource changes.
+- Detailed report: [Pass 196 OSS evaluation](../reports/2026-12-04-pass196-oss-evaluation.md); latest report commit `10699b6155331da42f9245a94c0ebd2f2fbf76e9`.
+- Checkpoint: [Pass 196](../checkpoints/2026-12-04-pass196-oss-evaluation.md); latest checkpoint commit `770753ea4a5008a9a7bab055810e6c85e730ba64`.
+- Contour A remains NOT ACCEPTED. Contour B remains BLOCKED until Contour A acceptance.
+- Next: resume Cloud Pool D1/controller trust-chain integration, then durable claims/leases/recovery and authenticated web console; keep PR #230 and #231 Draft pending exact required checks, independent review, provenance and governance.
+
+---
+
+## Pass 197 — /next API-attestation trust-boundary audit (2026-12-04)
+
+Fresh primary-source read-back after Pass 196:
+
+- Canonical/default branch `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Code stack remains OPEN/DRAFT/UNMERGED: PR #228 head `b93de66ce90b25248eb2f34bfb0a027a35450189` (44 files / 49 commits); PR #229 head `eeff6dea8691bc0ec7630b66ac0f6f8600c8c9d3` (3 files); PR #230 head `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc` (8 files). Each has zero formal review submissions and zero inline threads.
+- Exact-head CI: PR #228 and #229 attached checks SUCCESS. PR #230 exact-head PR run #47202422623 SUCCESS, job #144597388553; logs confirm 10/10 files, 147/147 tests, Node 24.9.0 and scoped zizmor 1.33.1 success. Pool Contract Validation for exact PR #230 head is NOT VERIFIED.
+- PR #231 docs branch is `docs/pass195-historical-receipt-upgrade-2026-12-03`; its head is being advanced by this Pass 197 report/checkpoint/context update. Its exact old head `f203b220005c622e3d120cd632234c763392fcdf` had zero check-runs; required CI NOT VERIFIED.
+- Issue #96 remains OPEN / PLANNED. Canonical `.github/workflows` contains five workflows and no `.github/workflows/next-event-controller.yml`; the Cloud Pool `/next` controller is not live.
+- Pass 194 collector performs bounded fixed-origin GitHub REST reads and cross-checks Actions context, but envelope digest is unkeyed SHA-256. D1 receives the envelope/digest/context from the workflow process. Migration 0018 enforces field shape/equalities, not signature/HMAC verification. No HMAC/JWS/signature verifier appears in the reviewed files.
+- Active ruleset #26550182 requires PRs and review-thread resolution but `required_approving_review_count=0`; PR #228–#230 have zero reviews. Direct branch-protection read returned 403 and additional protection is NOT VERIFIED.
+- F197-01 missing canonical controller: BLOCKING. F197-02 cryptographic provenance trust gap: BLOCKING. F197-03 independent approval governance gap: BLOCKING. F197-04 PR #228 scope narrative vs 44-file diff requires full cumulative review.
+- Exact-head PR #230 D1 CI was inspected; 10/10 files and 147/147 tests passed. Local tests in this chat NOT RUN. No code or dependency changes, secret access, provider calls, Gemini/Claude dispatch, hosted D1 writes, deployments, merge, production changes or paid resource changes.
+- Contour A remains NOT ACCEPTED. Contour B remains BLOCKED.
+
+Report: [Pass 197](../reports/2026-12-04-pass197-api-attestation-trust-audit.md).  
+Checkpoint: [Pass 197](../checkpoints/2026-12-04-pass197-api-attestation-trust-audit.md).
+
+Next: evaluate GitHub Actions OIDC/JWT provenance and maintained verifier reuse against Issue #96; define the independent `/next` trust root, issuer/audience/workflow/ref/run/actor claims, replay/idempotency and negative fixtures before implementing a controller or enabling dispatch.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 198 — GitHub Actions OIDC trust-root reuse audit (2026-12-04)
+
+Fresh primary-source read-back and bounded documentation update:
+
+- Canonical/default `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Documentation continuation branch: `docs/pass195-historical-receipt-upgrade-2026-12-03`; pre-pass target `c25b85f31d1ab088918aec012da3a486926bcd58`.
+- PR #228 head `b93de66...`: exact PR checks SUCCESS; 44 files / 49 commits; reviews 0.
+- PR #229 head `eeff6dea...`: exact PR checks SUCCESS; reviews 0.
+- PR #230 head `fdf6a94...`: exact-head D1 run #47202422623 SUCCESS, 10/10 files and 147/147 tests; exact-head Pool Contract NOT VERIFIED; reviews 0.
+- PR #231 head `c25b85f31d1ab088918aec012da3a486926bcd58`: no exact-head PR runs returned; reviews 0; CI NOT VERIFIED.
+- PR #24/#25/#30/#31: review endpoints returned no submissions; current exact-head CI and merge metadata NOT VERIFIED.
+- Issues #1/#22/#26/#94/#96/#140 remain OPEN in current read-back. Issue #94's 2026-12-01 four-child target supersedes the older #96 optional-Gemini operating-mode wording for desired behavior; all security/admission gates remain mandatory and dispatch is not authorized.
+- GitHub OIDC reference documents signed JWT issuer/audience/subject, temporal claims and repository/workflow/run identity claims. OIDC is a REUSE CANDIDATE for workflow-origin authentication, not an implemented controller and not proof of issue-comment body/ID or owner authorization. A separately trusted GitHub API read and durable D1 binding are still required.
+- Source: https://docs.github.com/en/actions/reference/security/oidc
+- Current effective ruleset detail NOT VERIFIED in this pass; Pass 197 recorded active ruleset #26550182 with zero required approvals. No settings changed.
+- No code/runtime/workflow/migration/dependency changes; no secrets, provider calls, dispatch, DSH, Resource Probe, hosted D1 writes, deployment or merge.
+- Report: [Pass 198](../reports/2026-12-04-pass198-oidc-trust-root-reuse-audit.md).
+- Checkpoint: [Pass 198](../checkpoints/2026-12-04-pass198-oidc-trust-root-reuse-audit.md).
+- Pass 198 report commit: `5c216a81084e6b154907222ae037e92119e6995c`; checkpoint commit: `e2407f13454ea1e85a13c0174a9711f49286c4ae`.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: DEFERRED.
+
+Next: create an OIDC-claims-to-GitHub-API-evidence matrix, identify signed versus independently fetched versus durably bound fields, and add negative-case requirements before any verifier/controller implementation. Keep dispatch and execution authorization false.
+
+
+---
+
+## Pass 199 — OIDC claims-to-evidence matrix and replay contract (2026-12-05)
+
+Fresh primary-source read-back and bounded design/reuse pass:
+
+- Canonical/default branch `Основной`: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Pre-pass docs branch head: `95ac1c164cef4ad8fb773bc740c75f21b73bf0f6`; PR #231 remains OPEN / DRAFT / UNMERGED against canonical base.
+- Canonical `.github/workflows` still has no `.github/workflows/next-event-controller.yml`; Issue #96 remains OPEN / PLANNED.
+- OIDC is the preferred REUSE CANDIDATE over a new shared HMAC: GitHub-signed workflow/run claims plus a digest embedded in a custom signed `aud`. It authenticates workflow/job identity, not the exact issue comment or owner association.
+- Two-phase envelope is mandatory to avoid circularity: pre-token closed E0 → deterministic H0 → custom OIDC audience; post-token E1 carries verified `jti`, `iat`, `exp`, `check_run_id` and other token claims. Do not hash token-derived fields into E0. Never persist raw JWT.
+- Reuse First: gh-aw at `584445bdadb857e2b3836cae86946164bfb7371d` (MIT) — adapt hash-bound audience pattern only; gateway is experimental and receiver/admission server are external. panva/jose v6.2.19 (MIT, zero runtime dependencies, Cloudflare Workers support) — conditional verifier reuse; no install.
+- Matrix separates signed claims, original-event/API evidence, and fields requiring durable D1 binding. It covers issuer/audience/subject/repository IDs/actor/event/ref/SHA/workflow/run/job/time/replay, and separately issue/comment identity, owner association, PR-comment exclusion, route qualification, executor, lease and result provenance.
+- Negative-test contract covers JWT/JWKS, audience/hash tampering, time/replay, repo/subject, event/owner, workflow/run/job, D1 ambiguity/recovery and downstream fail-closed behavior.
+- Actual OIDC token/subject-customization state NOT VERIFIED; no token requested. Approved Worker/admission origin and audience base NOT SELECTED.
+- Active ruleset #26550182 still records `required_approving_review_count=0`; independent review remains BLOCKING. Direct branch protection NOT VERIFIED.
+- PR #228–#230 remain OPEN/DRAFT/UNMERGED; reviews 0 / threads 0. PR #230 exact-head D1 run #47202422623 SUCCESS (10/10 files, 147/147 tests); exact-head Pool Contract Validation NOT VERIFIED.
+- PR #231 final post-Pass-199 head: `21046d8562e9a7ef9f66dc3e485d2a3a52d0470d`; exact-head PR workflow runs 0, check-runs 0, reviews 0, threads 0. Required CI/review remain NOT VERIFIED; keep Draft.
+- Report: [Pass 199](../reports/2026-12-05-pass199-oidc-claims-evidence-matrix.md).  
+- Checkpoint: [Pass 199](../checkpoints/2026-12-05-pass199-oidc-claims-evidence-matrix.md).
+- Code/workflow/migration/dependency changes: 0. Local tests: NOT RUN. Secrets read: 0. OIDC tokens minted: 0. Provider calls: 0. Agent dispatches: 0. Hosted D1 writes: 0. Deployments/merges: 0. Paid resource changes: 0.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+
+Next: after independent review of the E0/E1 trust assumptions, select the approved admission origin/audience and controller artifact policy. Then implement a no-dispatch verifier using pinned `jose`, local D1 replay fixtures and negative tests on a dedicated feature branch. Keep canonical controller absent/fail-closed.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## Pass 200 — OIDC verifier integration seam audit (2026-12-05)
+
+- Report: `docs/reports/2026-12-05-pass200-oidc-verifier-integration-seam-audit.md`
+- Checkpoint: `docs/checkpoints/2026-12-05-pass200-oidc-verifier-integration-seam-audit.md`
+- Canonical `Основной` HEAD re-read: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Code candidate PR #230 remains OPEN/DRAFT/UNMERGED at `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc`. D1 migration-test runs #47202422623 and #47202412857 SUCCESS; exact-head Pool Contract Validation NOT VERIFIED; formal reviews 0 / inline threads 0.
+- PR #230 source audit confirms an API-attested envelope: bounded GitHub REST read-back, workflow-file blob check, event/runner cross-check, closed-schema validation and unkeyed SHA-256 digest. This is not OIDC/JWT cryptographic attestation.
+- Integration seam is `admitGitHubNextAttestedEvent` immediately before D1 admission. The reviewed path does not request/verify JWT, issuer, audience, subject, JWKS/signature, algorithm, key ID, temporal claims or `jti`; migration 0018 stores API-attestation fields only and has no OIDC durable claims/replay key.
+- Pass 199 E0/E1 design remains NOT IMPLEMENTED. A future implementation must verify signed OIDC claims against deterministic E0, preserve independent API/event evidence, and persist only minimal E1 claims plus E0 digest via a forward-only migration after 0018.
+- The candidate verifies workflow bytes/active state but has no independently approved workflow artifact/SHA allowlist. Ruleset #26550182 still has `required_approving_review_count=0`; direct branch-protection read 403 / NOT VERIFIED.
+- Issue #94 latest owner direction (comment #7318487038, 2026-12-01) specifies four supplementary roles: Researcher / Reuse First, Implementation Engineer, Tester, Security Auditor. No canonical Gemini controller exists, so dispatch is NOT RUN. Issue #96 comment #6974279341 defers independent/external review until the pool is operational; it does not waive security/governance gates.
+- PR #231 documentation branch pre-pass head `696e89e009fd5a9f2ed47c5e3b670d0286e93e57`; Pass 200 report/checkpoint commit `da73a5e2879e71a91db9e4fe16b985bb4682df6b`. PR #231 remains OPEN/DRAFT/UNMERGED; exact-head CI/check-runs 0, statuses 0, reviews 0, threads 0 at pre-pass re-read.
+- No code/workflow/migration/dependency changes; local tests NOT RUN. OIDC tokens minted 0; secrets read 0; provider calls 0; agent dispatch NOT RUN; hosted D1 writes 0; deploy/merge/production changes 0; paid resource changes 0. Source audit and documentation read-back VERIFIED only.
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Next: implement a test-only, no-dispatch, parameterized JOSE verifier and forward-only OIDC receipt migration with synthetic JWT/JWKS fixtures on a dedicated Draft branch. Keep service origin/audience base and trusted workflow artifact/SHA policy as separate approval gates.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## Pass 201 — Telegram AI ecosystem and Jarvis integration assessment (2026-12-05)
+
+- Report: `docs/reports/2026-12-05-pass201-telegram-ai-ecosystem-jarvis-assessment.md`
+- Checkpoint: `docs/checkpoints/2026-12-05-pass201-telegram-ai-ecosystem-jarvis-assessment.md`
+- Canonical Cloud Pool base observed on PR #231: `34e8c055d20874966382a9de1b0c4ed341a667d2`; docs branch before pass `717be571656f5c7dd5a9aacbb706cca4d41a466b`.
+- Telegram Serverless: isolated JavaScript V8 handlers, Bot API, outbound HTTP, per-bot SQLite persistence, Mini App hosting/endpoints. Good candidate for a thin Telegram ingress/control UI, not long-running Cloud Pool executor or model inference. Official docs do not establish an unlimited-free guarantee or numeric free quota; model/API costs remain separate.
+- Dictator: macOS AI harness running Hermes in an isolated Linux VM on Apple Silicon. Its optional remote bot polls Telegram from the Mac, pairs one owner and accepts private-chat messages only; credentials stay in Mac Keychain and VM has no NIC in documented topology. It is not cloud-first compatible as Jarvis runtime. Root LICENSE lookup NOT_FOUND; reuse rights NOT VERIFIED, so architecture study only.
+- Telegram's official May 7 2026 update documents Guest AI Bots, Bot-to-Bot Communication, streaming bot replies and profile Chat Automation. These are transport/platform capabilities, not model hosting or safety guarantees.
+- ChatGPT plugin discovery did not surface an installed Telegram connector. SentinelX integration registry returned 0 items. Its Telegram send tool is outbound notifications only and does not receive replies; no Telegram connection exists in the available operational registry for this session.
+- No bot/token/message/provider calls, code, workflow, migration, dependency, dispatch, hosted DB write, deployment or production changes. Local tests NOT RUN.
+- Architecture decision: ADAPT Serverless as possible thin ingress/Mini App; BUILD owner-paired, private-chat-only Cloud Pool adapter with update idempotency, durable receipt and typed admission; STUDY Dictator's isolation/permission patterns only. Never let Telegram ingress bypass canonical controller/admission, quotas, route/executor, lease/fencing or audit.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: after controller/admission gates are established, implement a test-only Telegram adapter contract and synthetic update fixtures on a Draft branch. Live bot setup requires explicit authorization of bot identity, owner chat allowlist and Serverless/webhook deployment.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 202 — Telegram integration topology and compute boundaries (2026-12-05)
+
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/reports/2026-12-05-pass202-telegram-integration-topology-and-compute-boundaries.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/checkpoints/2026-12-05-pass202-telegram-integration-topology-and-compute-boundaries.md
+- Canonical default latest commit observed: 34e8c055d20874966382a9de1b0c4ed341a667d2.
+- PR #231 pre-pass head 6596f7c826d5783af1749944df825fdc4d065e32; OPEN/DRAFT/UNMERGED. Pre-pass exact-head runs 0, statuses 0, reviews 0, threads 0.
+- Issues #22, #94 and #96 remain OPEN. Canonical next-event-controller.yml and gemini-batch-dispatch-controller.yml are NOT FOUND on Основной.
+- PR #25 Hono console remains OPEN/DRAFT/UNMERGED at 8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85; no OAuth/session, no deployment, Cloudflare Free entitlement NOT VERIFIED. PR #30 is synthetic-only OAuth compatibility at ad9f9ac598a2414b5209b6923094b16be64630ae.
+- Architecture: standalone responsive web console primary; Telegram bot chat secondary; shared Mini App frontend/API. Telegram identity only links an already-authenticated owner. No Telegram input gets dispatch authority.
+- Serverless is a thin ingress/Mini App candidate. Current docs show endpoint calls to external services with secrets; secret lifecycle/scopes remain NOT VERIFIED. Numeric quotas, SLA/pricing and unlimited-free guarantee NOT VERIFIED; legal/platform compatibility with Bot Developer Terms §2 NOT VERIFIED.
+- Reuse First: Hono MIT existing prototype; grammY MIT v1.46.0 conditional adapter; native Serverless SDK; TDLib/MTProto not selected; Dictator study-only.
+- Bot-to-Bot, Guest, Business and Managed Bots add external capabilities, not general CPU/GPU. Business processing requires explicit user authorization before third-party API disclosure. No personal-account history scraping.
+- Telegram accounts do not add compute. Real compute remains qualified Cloud Pool runners and separately qualified model endpoints with independent quota domains and paid-fallback denial.
+- No bot/token/personal session/message/provider call/dispatch/hosted D1 write/code/workflow/migration/dependency change/deployment/merge/production mutation/paid resource.
+- Local tests NOT RUN. Exact-head PR #231 CI/review recheck required; keep Draft. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: test-only Telegram adapter contract and synthetic update fixtures; no live bot or dispatch.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 203 — Telegram adapter contract and synthetic fixtures (2026-12-05)
+
+- Contract: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/contracts/telegram-adapter-contract-v1.md
+- Fixtures: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/contracts/fixtures/telegram-updates.v1.json
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/reports/2026-12-05-pass203-telegram-adapter-contract-and-fixtures.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass195-historical-receipt-upgrade-2026-12-03/docs/checkpoints/2026-12-05-pass203-telegram-adapter-contract-and-fixtures.md
+- Added 16 synthetic vectors. All explicitly require dispatch=false and executionAuthorized=false. Positive owner ingress is pending-only.
+- Canonical default commit latest observed by commit search: 34e8c055d20874966382a9de1b0c4ed341a667d2. PR #231 remains OPEN/DRAFT/UNMERGED at pre-pass 5b3dbe192889479d79f0c96e2dbd89d48639e1f0; exact-head checks/reviews 0. Issue #94/#96 open; no dispatch controller.
+- Fixtures are specification data, not executable tests. Local tests NOT RUN. No code/workflow/migration/dependency change, bot/token/message, provider call, dispatch, hosted DB write, deploy, merge or production mutation.
+- Next: locate exact canonical code/test tree and implement a pure Telegram adapter validator with executable synthetic tests; no live bot.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
