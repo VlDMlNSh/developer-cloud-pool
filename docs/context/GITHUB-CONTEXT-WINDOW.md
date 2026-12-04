@@ -2368,3 +2368,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: implement a test-only, no-dispatch, parameterized JOSE verifier and forward-only OIDC receipt migration with synthetic JWT/JWKS fixtures on a dedicated Draft branch. Keep service origin/audience base and trusted workflow artifact/SHA policy as separate approval gates.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## Pass 201 — Telegram AI ecosystem and Jarvis integration assessment (2026-12-05)
+
+- Report: `docs/reports/2026-12-05-pass201-telegram-ai-ecosystem-jarvis-assessment.md`
+- Checkpoint: `docs/checkpoints/2026-12-05-pass201-telegram-ai-ecosystem-jarvis-assessment.md`
+- Canonical Cloud Pool base observed on PR #231: `34e8c055d20874966382a9de1b0c4ed341a667d2`; docs branch before pass `717be571656f5c7dd5a9aacbb706cca4d41a466b`.
+- Telegram Serverless: isolated JavaScript V8 handlers, Bot API, outbound HTTP, per-bot SQLite persistence, Mini App hosting/endpoints. Good candidate for a thin Telegram ingress/control UI, not long-running Cloud Pool executor or model inference. Official docs do not establish an unlimited-free guarantee or numeric free quota; model/API costs remain separate.
+- Dictator: macOS AI harness running Hermes in an isolated Linux VM on Apple Silicon. Its optional remote bot polls Telegram from the Mac, pairs one owner and accepts private-chat messages only; credentials stay in Mac Keychain and VM has no NIC in documented topology. It is not cloud-first compatible as Jarvis runtime. Root LICENSE lookup NOT_FOUND; reuse rights NOT VERIFIED, so architecture study only.
+- Telegram's official May 7 2026 update documents Guest AI Bots, Bot-to-Bot Communication, streaming bot replies and profile Chat Automation. These are transport/platform capabilities, not model hosting or safety guarantees.
+- ChatGPT plugin discovery did not surface an installed Telegram connector. SentinelX integration registry returned 0 items. Its Telegram send tool is outbound notifications only and does not receive replies; no Telegram connection exists in the available operational registry for this session.
+- No bot/token/message/provider calls, code, workflow, migration, dependency, dispatch, hosted DB write, deployment or production changes. Local tests NOT RUN.
+- Architecture decision: ADAPT Serverless as possible thin ingress/Mini App; BUILD owner-paired, private-chat-only Cloud Pool adapter with update idempotency, durable receipt and typed admission; STUDY Dictator's isolation/permission patterns only. Never let Telegram ingress bypass canonical controller/admission, quotas, route/executor, lease/fencing or audit.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: after controller/admission gates are established, implement a test-only Telegram adapter contract and synthetic update fixtures on a Draft branch. Live bot setup requires explicit authorization of bot identity, owner chat allowlist and Serverless/webhook deployment.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
