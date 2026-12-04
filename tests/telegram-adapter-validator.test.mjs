@@ -37,6 +37,14 @@ test("rejects out-of-order updates and forged privileged flags", () => {
   assert.equal(validateTelegramIngress({ kind: "bot_update", input, executionAuthorized: true }).reason, "PRIVILEGED_FIELDS_FORBIDDEN");
 });
 
+test("rejects unknown fields and malformed rate-limit counters", () => {
+  const base = { update_id: 11, chat_type: "private", sender_id: "10001", chat_id: "10001",
+    paired_owner: true, bot_identity_valid: true, payload_type: "text" };
+  assert.equal(validateTelegramIngress({ kind: "bot_update", input: { ...base, executionAuthorized: true } }).reason, "UNKNOWN_INPUT_FIELD");
+  assert.equal(validateTelegramIngress({ kind: "bot_update", input: base, dispatch: false }).reason, "PRIVILEGED_OR_UNKNOWN_ENVELOPE_FIELD");
+  assert.equal(validateTelegramIngress({ kind: "bot_update", input: { ...base, requests_in_window: -1, limit: 60 } }).reason, "RATE_LIMITED");
+});
+
 test("fails closed for malformed envelopes and unsupported OIDC claims", () => {
   assert.equal(validateTelegramIngress(null).decision, "REJECT");
   assert.equal(validateTelegramIngress({ kind: "telegram_login_oidc", input: {} }).decision, "REJECT");
