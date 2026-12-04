@@ -2341,7 +2341,7 @@ Fresh primary-source read-back and bounded design/reuse pass:
 - Actual OIDC token/subject-customization state NOT VERIFIED; no token requested. Approved Worker/admission origin and audience base NOT SELECTED.
 - Active ruleset #26550182 still records `required_approving_review_count=0`; independent review remains BLOCKING. Direct branch protection NOT VERIFIED.
 - PR #228–#230 remain OPEN/DRAFT/UNMERGED; reviews 0 / threads 0. PR #230 exact-head D1 run #47202422623 SUCCESS (10/10 files, 147/147 tests); exact-head Pool Contract Validation NOT VERIFIED.
-- PR #231 current post-Pass-199 head is being advanced by report/checkpoint/context updates; its exact-head required CI, reviews and threads must be freshly read after publication.
+- PR #231 final post-Pass-199 head: `21046d8562e9a7ef9f66dc3e485d2a3a52d0470d`; exact-head PR workflow runs 0, check-runs 0, reviews 0, threads 0. Required CI/review remain NOT VERIFIED; keep Draft.
 - Report: [Pass 199](../reports/2026-12-05-pass199-oidc-claims-evidence-matrix.md).  
 - Checkpoint: [Pass 199](../checkpoints/2026-12-05-pass199-oidc-claims-evidence-matrix.md).
 - Code/workflow/migration/dependency changes: 0. Local tests: NOT RUN. Secrets read: 0. OIDC tokens minted: 0. Provider calls: 0. Agent dispatches: 0. Hosted D1 writes: 0. Deployments/merges: 0. Paid resource changes: 0.
