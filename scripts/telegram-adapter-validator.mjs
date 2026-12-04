@@ -26,27 +26,28 @@ export function validateTelegramIngress(envelope, state = {}) {
       !hasOnlyKeys(state, new Set(["lastUpdateId", "seenUpdateIds", "pairingRevoked"]))) return reject("INVALID_STATE");
   if (state.lastUpdateId !== undefined && (!Number.isSafeInteger(state.lastUpdateId) || state.lastUpdateId < 0)) return reject("INVALID_STATE");
   if (state.seenUpdateIds !== undefined && (!Array.isArray(state.seenUpdateIds) || !state.seenUpdateIds.every(Number.isSafeInteger))) return reject("INVALID_STATE");
-  if (envelope.dispatch === true || envelope.executionAuthorized === true || envelope.credentialsIssued === true) {
-    return reject("PRIVILEGED_FIELDS_FORBIDDEN");
-  }
+  if (!hasOnlyKeys(envelope, new Set(["kind", "input"]))) return reject("PRIVILEGED_OR_UNKNOWN_ENVELOPE_FIELD");
   const input = envelope.input;
   if (!input || typeof input !== "object" || Array.isArray(input)) return reject("INVALID_INPUT");
+  if (typeof envelope.kind !== "string" || !Object.hasOwn(INPUT_KEYS, envelope.kind)) return reject("UNSUPPORTED_UPDATE_KIND");
+  if (!hasOnlyKeys(input, INPUT_KEYS[envelope.kind])) return reject("UNKNOWN_INPUT_FIELD");
 
   switch (envelope.kind) {
     case "bot_update": {
       if (!Number.isSafeInteger(input.update_id) || input.update_id < 0) return reject("INVALID_UPDATE_ID");
       if (state.lastUpdateId !== undefined && input.update_id <= state.lastUpdateId) return reject("OUT_OF_ORDER_UPDATE");
       if (input.receipt_exists === true || state.seenUpdateIds?.includes(input.update_id)) return reject("UPDATE_REPLAY");
+      if (input.payload_type !== undefined && !ALLOWED_PAYLOAD_TYPES.has(input.payload_type)) return reject("UNSUPPORTED_PAYLOAD");
+      if (input.payload_bytes !== undefined && (!Number.isSafeInteger(input.payload_bytes) ||
+          input.payload_bytes < 0 || input.payload_bytes > MAX_PAYLOAD_BYTES)) return reject("PAYLOAD_LIMIT_EXCEEDED");
       if (input.bot_identity_valid !== true) return reject("BOT_IDENTITY_INVALID");
       if (input.chat_type !== "private") return reject("PRIVATE_CHAT_REQUIRED");
       if (input.pairing_revoked === true || state.pairingRevoked === true) return reject("PAIRING_REVOKED");
       if (input.paired_owner !== true || !/^\d+$/.test(String(input.sender_id ?? "")) ||
           String(input.sender_id) !== String(input.chat_id)) return reject("OWNER_PAIRING_REQUIRED");
-      if (input.payload_type !== undefined && !ALLOWED_PAYLOAD_TYPES.has(input.payload_type)) return reject("UNSUPPORTED_PAYLOAD");
-      if (input.payload_bytes !== undefined && (!Number.isSafeInteger(input.payload_bytes) ||
-          input.payload_bytes < 0 || input.payload_bytes > MAX_PAYLOAD_BYTES)) return reject("PAYLOAD_LIMIT_EXCEEDED");
       if (input.requests_in_window !== undefined &&
-          (!Number.isSafeInteger(input.limit) || input.requests_in_window > input.limit)) return reject("RATE_LIMITED");
+          (!Number.isSafeInteger(input.requests_in_window) || input.requests_in_window < 0 ||
+           !Number.isSafeInteger(input.limit) || input.limit < 0 || input.requests_in_window > input.limit)) return reject("RATE_LIMITED");
       return {
         type: "pending_request",
         decision: "PENDING_REQUEST_ONLY",
