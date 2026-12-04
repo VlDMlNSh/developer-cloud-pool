@@ -7,6 +7,8 @@ on:
     paths:
       - ".github/workflows/**"
       - "scripts/**"
+      - "tests/**"
+      - "docs/contracts/fixtures/telegram-updates.v1.json"
       - "docs/reports/2026-11-18-contour-a-broad-plan-and-legacy-dispatch-retirement.md"
   push:
     branches:
@@ -14,6 +16,8 @@ on:
     paths:
       - ".github/workflows/**"
       - "scripts/**"
+      - "tests/**"
+      - "docs/contracts/fixtures/telegram-updates.v1.json"
 
 permissions:
   contents: read
@@ -56,3 +60,4 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/validate-pool-contract.mjs
+          node --test tests/telegram-adapter-validator.test.mjs
