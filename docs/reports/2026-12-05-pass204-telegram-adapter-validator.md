@@ -68,7 +68,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 
 ## Pass 204 verification addendum — final candidate head
 
-- Final PR #232 head: `7a0ab05fbb4525fd1c997bc6ca87d110350aed09`; base SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Implementation/test head validated by CI: `7a0ab05fbb4525fd1c997bc6ca87d110350aed09`; subsequent commits only updated report/checkpoint/Context Window. Current PR head must be refreshed from GitHub; base SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`.
 - Exact-head Pool Contract Validation run `47451092653`: COMPLETED / SUCCESS. Job `145452768195`; workflow YAML parse succeeded; existing pool contract validator passed; Node test runner passed 5/5 subtests, including all 16 Pass 203 fixtures and additional ordering, forged-field, strict-schema and rate-limit checks.
 - Earlier candidate runs exposed test failures (unsupported media ordering, rate-limit decision ordering, and outdated privileged-field expected reason). They were corrected; final exact-head run is green. Historical failed runs remain visible and are not hidden.
 - Final PR #232 remains OPEN / DRAFT / UNMERGED; formal reviews 0; inline review comments 0. No merge was attempted.
