@@ -20,11 +20,13 @@ const authenticateOwnerSession = async session => {
 };
 const validTelegramVerifier = (subject, authDate = NOW - 60) => {
   let calls = 0;
+  const raw = `synthetic-valid-initdata:${subject}:${authDate}`;
   return {
+    raw,
     get calls() { return calls; },
     verify: async (rawInitData, nowSeconds) => {
       calls += 1;
-      if (rawInitData !== "synthetic-valid-initdata") return { ok: false, decision: "REJECT" };
+      if (rawInitData !== raw) return { ok: false, decision: "REJECT" };
       return {
         ok: true,
         decision: "IDENTITY_VERIFIED_PENDING_OWNER_LINK",
@@ -141,7 +143,7 @@ describe("migration 0019 — durable Telegram owner pairing ledger", () => {
     const verifier = validTelegramVerifier("700001234");
     const input = {
       db, pairingId: challenge.pairingId, pairingToken: challenge.pairingToken,
-      rawInitData: "synthetic-valid-initdata",
+      rawInitData: verifier.raw,
       verifyTelegramInitData: verifier.verify, nowSeconds: NOW
     };
     const linked = await completeTelegramPairing(input);
@@ -183,7 +185,7 @@ describe("migration 0019 — durable Telegram owner pairing ledger", () => {
     const challenge = await create("owner-pass206-forged");
     const wrongToken = await completeTelegramPairing({
       db, pairingId: challenge.pairingId, pairingToken: "f".repeat(64),
-      rawInitData: "synthetic-valid-initdata",
+      rawInitData: "synthetic-for-wrong-token",
       verifyTelegramInitData: validTelegramVerifier("700001235").verify,
       nowSeconds: NOW
     });
@@ -191,7 +193,7 @@ describe("migration 0019 — durable Telegram owner pairing ledger", () => {
 
     const forged = await completeTelegramPairing({
       db, pairingId: challenge.pairingId, pairingToken: challenge.pairingToken,
-      rawInitData: "synthetic-valid-initdata",
+      rawInitData: verifier.raw,
       verifyTelegramInitData: async () => ({
         ok: true, decision: "IDENTITY_VERIFIED_PENDING_OWNER_LINK",
         identity: { provider: "telegram", subject: "700001235", authDate: NOW - 10 },
@@ -209,7 +211,7 @@ describe("migration 0019 — durable Telegram owner pairing ledger", () => {
     const verifier = validTelegramVerifier("700001236", NOW + 100);
     const expired = await completeTelegramPairing({
       db, pairingId: challenge.pairingId, pairingToken: challenge.pairingToken,
-      rawInitData: "synthetic-valid-initdata",
+      rawInitData: verifier.raw,
       verifyTelegramInitData: verifier.verify,
       nowSeconds: NOW + 401
     });
@@ -224,7 +226,7 @@ describe("migration 0019 — durable Telegram owner pairing ledger", () => {
     const ownerA = await create("owner-pass206-a");
     const linkedA = await completeTelegramPairing({
       db, pairingId: ownerA.pairingId, pairingToken: ownerA.pairingToken,
-      rawInitData: "synthetic-valid-initdata",
+      rawInitData: verifier.raw,
       verifyTelegramInitData: validTelegramVerifier("700001237").verify,
       nowSeconds: NOW
     });
@@ -238,7 +240,7 @@ describe("migration 0019 — durable Telegram owner pairing ledger", () => {
     const ownerB = await create("owner-pass206-b", NOW + 10);
     const duplicateTelegram = await completeTelegramPairing({
       db, pairingId: ownerB.pairingId, pairingToken: ownerB.pairingToken,
-      rawInitData: "synthetic-valid-initdata",
+      rawInitData: (() => { const v = validTelegramVerifier("700001237", NOW - 50); return v.raw; })(),
       verifyTelegramInitData: validTelegramVerifier("700001237", NOW - 50).verify,
       nowSeconds: NOW + 10
     });
@@ -287,7 +289,7 @@ describe("migration 0019 — durable Telegram owner pairing ledger", () => {
     };
     const result = await completeTelegramPairing({
       db: wrappedDb, pairingId: challenge.pairingId, pairingToken: challenge.pairingToken,
-      rawInitData: "synthetic-valid-initdata",
+      rawInitData: verifier.raw,
       verifyTelegramInitData: verifier.verify,
       nowSeconds: NOW
     });
