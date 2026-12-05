@@ -2446,3 +2446,10 @@ Canonical MediaHub map (separate project): https://github.com/VlDMlNSh/mediahub-
 - Ruleset #26550182 fully read: active for `refs/heads/Основной`; deletion and non-fast-forward prohibited; PR required; required approving reviews 0; review-thread resolution required; no bypass actors; current user cannot bypass. Branch protection direct endpoint still HTTP 403.
 - PR #232 formal reviews 0 and inline review comments 0. Do not merge without independent review and remaining governance/security checks.
 - Implementation remains a pure validator only. Cryptographic initData/OIDC verification, owner authentication, durable D1 idempotency/admission and live Telegram integration remain NOT IMPLEMENTED / NOT RUN.
+
+## Pass 204 final expanded verification
+
+- Latest tested implementation commit: `4c13b487dda3011eb043f5c8254a1d16c744db0e`.
+- Exact-head Pool Contract Validation run `47451405584`: COMPLETED/SUCCESS; Node test runner passed 6/6 subtests, including all 16 Pass 203 fixtures plus explicit OIDC nonce mismatch and Cloud Pool API unavailable reconciliation.
+- Earlier CI failures were test-discovered defects and were fixed; the final implementation/test head is green.
+- The pure validator still does not implement Telegram cryptographic signature/JWKS verification, authenticated owner session binding, durable D1 replay/idempotency, persistent rate limiting, or live Telegram integration.
