@@ -49,3 +49,16 @@ test("fails closed for malformed envelopes and unsupported OIDC claims", () => {
   assert.equal(validateTelegramIngress(null).decision, "REJECT");
   assert.equal(validateTelegramIngress({ kind: "telegram_login_oidc", input: {} }).decision, "REJECT");
 });
+
+test("rejects OIDC nonce mismatch and preserves reconciliation when Cloud Pool API is unavailable", () => {
+  const oidc = { signature_valid: true, issuer_valid: true, audience_valid: true,
+    state_valid: true, nonce_valid: false, pkce_valid: true };
+  assert.equal(validateTelegramIngress({ kind: "telegram_login_oidc", input: oidc }).reason, "OIDC_NONCE_MISMATCH");
+  const unavailable = validateTelegramIngress({ kind: "cloud_pool_api", input: { api_available: false } });
+  assert.equal(unavailable.decision, "PENDING_RECONCILIATION");
+  assert.equal(unavailable.reason, "CLOUD_POOL_API_UNAVAILABLE");
+  assert.equal(unavailable.retryMustBeIdempotent, true);
+  assert.equal(unavailable.dispatch, false);
+  assert.equal(unavailable.executionAuthorized, false);
+  assert.equal(unavailable.credentialsIssued, false);
+});
