@@ -17,6 +17,7 @@ The clean-base candidate starts from the owner-approved CODE capability root and
 - 0016: disables INSERT/UPDATE/DELETE on retired per-approval claim and outbox tables; canonical task delivery remains in `pool_task_delivery_outbox`.
 - 0017: persists repository-scoped GitHub `/next` source-comment receipts bound to the admitted task, attempt, route and commit receipt.
 - 0018: adds API-attested source-comment receipts with independent trusted-context binding and replay protection.
+- 0019: adds a separate Telegram owner-pairing ledger with hashed one-time challenges, owner-session verifier injection, Telegram verifier injection, uniqueness, revocation and append-only history.
 
 Migration 0011 deliberately does not backfill historical rows because their executor identity cannot be inferred. Existing rows without an executor ID cannot be consumed through the canonical task-keyed trigger. Pass 27 adds a forward-only atomic qualified-admission migration (0012) and adapts the local admission adapter to canonical task identity v2. The adapter binds executor identity across approval, logical task, admission, outbox linkage and commit receipt. Pass 34 adds SQL lease/fencing guards; Pass 35 adds a local authenticated-principal lease adapter seam with primary-first readback. Migration 0016 seals both retired per-approval tables against direct SQL writes while preserving historical rows.
 
@@ -39,7 +40,7 @@ npm run check
 npm test
 ```
 
-The ordinary D1 suite applies migrations 0001–0018 to a fresh local D1 database. The separate `UPGRADE_DB` test binding exercises a staged upgrade: it applies only 0001–0010, seeds historical synthetic approval/task/attempt/outbox rows at that boundary, and then applies only 0011–0018. It checks preservation of historical IDs and relationships, the intentionally-null legacy executor identity, fail-closed handling of unidentifiable legacy approvals, executor-bound atomic admission, receipt/outbox linkage, exact replay, cross-executor task-key conflict, migration reapplication and missing-receipt denial.
+The ordinary D1 suite applies migrations 0001–0019 to a fresh local D1 database. The separate `UPGRADE_DB` test binding exercises a staged upgrade: it applies only 0001–0010, seeds historical synthetic approval/task/attempt/outbox rows at that boundary, and then applies only 0011–0019. It checks preservation of historical IDs and relationships, the intentionally-null legacy executor identity, fail-closed handling of unidentifiable legacy approvals, executor-bound atomic admission, receipt/outbox linkage, exact replay, cross-executor task-key conflict, migration reapplication and missing-receipt denial.
 
 This is an isolated synthetic upgrade fixture, not a dump of any hosted or production database. The upgrade path does not run all migrations on an empty database and call that an upgrade.
 
@@ -163,3 +164,14 @@ This is a source-level adapter requirement only. No real controller currently ma
 - Unit tests verify field mapping, distinct event/workflow SHAs, missing-context fail-closed behavior and comment-vs-issue body separation.
 - This adapter is a pure normalization function. It does not authenticate GitHub's runtime, prove a workflow callsite, write D1, or authorize execution. No workflow invokes it yet; live context-to-binder wiring remains NOT VERIFIED.
 - Every binder result remains `dispatch: false` and `executionAuthorized: false`.
+
+
+## Pass 206 — Telegram owner pairing boundary
+
+- Migration 0019 creates `pool_telegram_owner_pairings`; it is additive and does not alter the GitHub source-comment receipt schema.
+- A challenge can be created only after an injected trusted owner-session verifier returns an active owner principal. The database stores only SHA-256 of a 256-bit random one-time challenge token.
+- Pairing completion accepts raw Mini App `initData` and calls an injected trusted Telegram verifier. Pass 205's verifier can be wired through this dependency in the eventual product Worker; no client-supplied `user`, `signature_valid`, `ownerAuthorized`, or pre-parsed identity is trusted.
+- The challenge is single-use, expires after 300 seconds, and the Telegram identity subject can have only one active owner link. One owner can have only one active Telegram link. Revocation is owner-session-scoped, preserves history and releases the active uniqueness slots.
+- Exact retry of the same committed pairing is reconciled by primary-first D1 readback using the token and initData digests. A different identity/proof cannot reuse a consumed challenge.
+- Every result preserves `dispatch=false`, `executionAuthorized=false`, `credentialsIssued=false`. This adapter does not establish or mint a Web Console session, does not dispatch, and is not mounted in the product Worker.
+- Tests are synthetic and use injected authenticators/verifiers; the D1 binding is local Miniflare/workerd only. No hosted D1, production session, real bot token, live Telegram or provider call is used.
