@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101317"><meta name="description" content="Read-only observer for Developer Cloud Pool.">
+<title>Developer Cloud Pool · Observer</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head><body>
+<header class="topbar"><a class="brand" href="/"><span class="mark">P</span><span><strong>DEVELOPER CLOUD POOL</strong><small>Cloud control plane · observer</small></span></a><span class="environment"><i></i> PREVIEW</span></header>
+<main>
+<section class="intro"><p class="eyebrow">CONTOUR A · STAGED BOOTSTRAP</p><h1>Облачный пул</h1><p class="lead">Первый удалённый контрольный экран. Сейчас он показывает фактическое состояние observer-сервиса; исполнение задач ещё не включено.</p><div class="notice"><strong>READ-ONLY PREVIEW</strong><span>Никаких управляющих действий, запуска агентов или доступа к секретам.</span></div></section>
+<section class="grid" aria-label="Состояние облачного пула">
+<article class="card"><span class="label">Observer API</span><strong id="service-status" class="value">Проверка…</strong><small id="service-detail">Ожидание ответа Worker</small></article>
+<article class="card"><span class="label">Активные Runner</span><strong id="runner-count" class="value">—</strong><small>Подтверждённые активные исполнители</small></article>
+<article class="card"><span class="label">Durable storage</span><strong id="database-status" class="value">—</strong><small>Hosted D1 binding</small></article>
+<article class="card"><span class="label">Task dispatch</span><strong id="dispatch-status" class="value">—</strong><small>Остаётся закрытым до qualification gates</small></article></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">BOOTSTRAP ROADMAP</p><h2>Порядок запуска</h2></div><span class="tag">Фактические gates</span></div>
+<ol class="steps">
+<li class="done"><span>01</span><div><strong>Cloudflare Worker observer</strong><small>Read-only preview, health endpoint, security headers</small></div><b>THIS STAGE</b></li>
+<li><span>02</span><div><strong>Owner authentication + durable state</strong><small>Web Console session, hosted D1, migrations and audit</small></div><b>NOT RUN</b></li>
+<li><span>03</span><div><strong>Task admission and one executor</strong><small>Single-use admission, bounded runner, quotas and artifacts</small></div><b>BLOCKED</b></li>
+<li><span>04</span><div><strong>Independent qualification</strong><small>Mobile/desktop, recovery, isolation, audit and security review</small></div><b>BLOCKED</b></li></ol></section>
+<section class="panel split"><div><p class="eyebrow">AUTHORITY</p><h2>Безопасный режим</h2><p>Пока не настроены owner authentication и durable admission, API не принимает задачи и не выдаёт полномочия исполнителям.</p></div>
+<div class="guard-list"><span><i class="good"></i> Read-only observer: <b>ON</b></span><span><i class="off"></i> Provider execution: <b>OFF</b></span><span><i class="off"></i> Secret access: <b>OFF</b></span><span><i class="off"></i> Dispatch: <b>OFF</b></span></div></section>
+<footer><span>DEVELOPER CLOUD POOL</span><span id="updated">Состояние ещё не получено</span></footer>
+</main></body></html>
