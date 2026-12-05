@@ -4,11 +4,12 @@ on:
   pull_request:
     branches:
       - "Основной"
+      - "feat/pass204-telegram-adapter-validator"
     paths:
       - ".github/workflows/**"
       - "scripts/**"
       - "tests/**"
-      - "docs/contracts/fixtures/telegram-updates.v1.json"
+      - "docs/contracts/**"
       - "docs/reports/2026-11-18-contour-a-broad-plan-and-legacy-dispatch-retirement.md"
   push:
     branches:
@@ -60,4 +61,4 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/validate-pool-contract.mjs
-          node --test tests/telegram-adapter-validator.test.mjs
+          node --test tests/telegram-adapter-validator.test.mjs tests/telegram-initdata-verifier.test.mjs
