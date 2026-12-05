@@ -11,7 +11,7 @@ const INPUT_KEYS = {
   telegram_login_oidc: new Set(["signature_valid","issuer_valid","audience_valid","state_valid","nonce_valid","pkce_valid"]),
   business_update: new Set(["business_rights_valid","explicit_third_party_consent","provider_forward_requested"]),
   bot_to_bot: new Set(["sender_bot_allowed","recipient_bot_allowed","interaction_depth","max_depth","correlation_seen"]),
-  cloud_pool_api: new Set(["request_submitted","acknowledgement","durable_receipt_lookup"]),
+  cloud_pool_api: new Set(["request_submitted","acknowledgement","durable_receipt_lookup","api_available"]),
   account_pairing: new Set(["pairing_exists","pairing_revoked","owner_session_valid"])
 };
 
@@ -80,6 +80,11 @@ export function validateTelegramIngress(envelope, state = {}) {
           input.interaction_depth > input.max_depth || input.correlation_seen === true) return reject("BOT_LOOP_OR_DEPTH_LIMIT");
       return reject("BOT_TO_BOT_NOT_ADMITTED");
     case "cloud_pool_api":
+      if (input.api_available === false) {
+        return { type: "pending_reconciliation", decision: "PENDING_RECONCILIATION",
+          reason: "CLOUD_POOL_API_UNAVAILABLE", retryMustBeIdempotent: true,
+          dispatch: false, executionAuthorized: false, credentialsIssued: false };
+      }
       if (input.acknowledgement === "timeout" || input.durable_receipt_lookup === "unknown") {
         return { type: "pending_reconciliation", decision: "PENDING_RECONCILIATION",
           reason: "ACKNOWLEDGEMENT_AMBIGUOUS", retryMustBeIdempotent: true,
