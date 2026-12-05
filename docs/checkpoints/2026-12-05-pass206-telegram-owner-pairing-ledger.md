@@ -19,3 +19,12 @@ Status: VERIFIED — isolated local Workers/D1 proof; no live integration or dep
 - Next: integrate Pass 205 crypto verifier into Pass 206's injected verifier closure in a clean integration candidate, keeping production session auth unconnected until independently qualified.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## Final read-back addendum
+
+- D1 proof/runtime/test/README paths: 7; report/checkpoint/Context Window paths: 3; PR #234 total changed files: 10.
+- Exact code/test SHA validated by D1 CI: `2ae6b00f192c07bd053de416bfcaabb21dcafb87`.
+- After that tested SHA, only documentation files were added/updated. D1 runtime source, migration 0019, migration manifest and tests remain byte-for-byte at the tested content.
+- Exact-head run #47531741523 COMPLETED/SUCCESS, 157/157 tests passed.
+- PR #234 remains OPEN/DRAFT/UNMERGED with 0 formal reviews and 0 inline comments; no merge performed. This D1 branch remains stacked on PR #230 and cannot be independently merged.
+- Context Window and report were read back from GitHub after update.
