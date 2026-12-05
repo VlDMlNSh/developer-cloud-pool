@@ -2453,3 +2453,23 @@ Canonical MediaHub map (separate project): https://github.com/VlDMlNSh/mediahub-
 - Exact-head Pool Contract Validation run `47451405584`: COMPLETED/SUCCESS; Node test runner passed 6/6 subtests, including all 16 Pass 203 fixtures plus explicit OIDC nonce mismatch and Cloud Pool API unavailable reconciliation.
 - Earlier CI failures were test-discovered defects and were fixed; the final implementation/test head is green.
 - The pure validator still does not implement Telegram cryptographic signature/JWKS verification, authenticated owner session binding, durable D1 replay/idempotency, persistent rate limiting, or live Telegram integration.
+
+
+## Pass 205 — Telegram Mini App initData cryptographic verification (2026-12-05)
+
+- Report: `docs/reports/2026-12-05-pass205-telegram-initdata-cryptographic-verifier.md`
+- Checkpoint: `docs/checkpoints/2026-12-05-pass205-telegram-initdata-cryptographic-verifier.md`
+- Canonical default branch `Основной` still at `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Parent Pass 204 PR #232 remains OPEN/DRAFT/UNMERGED, head `a528497eb1a5bdd43ad6789d04afe1980b2f4391`; parent exact-head CI run #47451502996 SUCCESS.
+- Pass 205 branch `feat/pass205-telegram-initdata-crypto`; child PR #233 OPEN/DRAFT/UNMERGED, base Pass 204 branch @ `a528497eb1a5bdd43ad6789d04afe1980b2f4391`; final checked child head before docs refresh `7533e6e100e9188486abae5a0fcae49e3cfdd5fd`.
+- Added pure Web Crypto verifier `scripts/telegram-initdata-verifier.mjs`, tests `tests/telegram-initdata-verifier.test.mjs`, and contract `docs/contracts/telegram-initdata-crypto-verification-v1.md`.
+- Verifier enforces strict query parsing, unique keys, HMAC-SHA-256, auth_date freshness (default 600 seconds; future skew 30 seconds), max raw initData 16 KiB, valid Telegram user object and safe integer numeric subject. Success emits `IDENTITY_VERIFIED_PENDING_OWNER_LINK` only.
+- All outcomes preserve `ownerAuthorized=false`, `dispatch=false`, `executionAuthorized=false`, `credentialsIssued=false`. No owner link, session, durable replay, task admission or dispatch is implemented.
+- Exact-head Pool Contract Validation run #47530698137 COMPLETED/SUCCESS at code/test SHA `7533e6e100e9188486abae5a0fcae49e3cfdd5fd`; existing Pool contracts passed; workflow YAML parsed; Node test runner passed 14/14 tests (6 Pass 204 adapter tests + 8 new crypto tests). Local tests NOT RUN.
+- Reuse First: Web Crypto API REUSE. `@tma.js/init-data` adoption DEFER pending stable current-major (surfaced release v4.0.0-rc.1; old `init-data-node` replaced). `oauth4webapi` 3.8.9 MIT/zero deps is a future OIDC Authorization Code + PKCE REUSE candidate; not integrated. No third-party dependencies were added.
+- PR #233 formal reviews 0; inline comments 0; no merge. PR #232 parent remains unmerged. Ruleset #26550182 remains active for canonical `refs/heads/Основной`, PR required, 0 required approvals, review-thread resolution required, no bypass actors; direct branch-protection endpoint 403.
+- Issues #94 and #96 remain OPEN; executor/controller dispatch remains fail-closed. No Telegram connection, bot credentials, external API, provider call, secrets read, D1 write, agent dispatch, deployment, merge or production change.
+- Actual elapsed time NOT MEASURED; performance change NOT MEASURED; agents launched 0. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: authenticated owner-link proof bound to an already-authenticated Web Console owner session, durable pairing/revocation and replay/idempotency storage, then pending-only admission bridge. Treat Telegram Login OIDC separately.
+
+Canonical MediaHub map (separate repository/control plane): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
