@@ -2257,3 +2257,8 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: verify Cloudflare Free entitlement/quota and preview deploy permissions without reading secret values; after review/gates, deploy only the read-only preview to existing workers.dev and smoke-test.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Progress metric correction (2026-12-05)
+
+The Pass 207 headline `19.5% ≈ 20%` is an end-to-end acceptance-readiness estimate only; it is not cumulative engineering progress. It is superseded as a project headline and must not be compared with the previously communicated 50% engineering-progress estimate. No evidence of a 30-point regression exists. Preserve 50% as provisional historical engineering-progress baseline, NOT independently re-audited. Live end-to-end deployed acceptance path is 0% proven at audit time (Cloudflare inventory: 0 Workers, 0 D1; GitHub Pages candidate returned 404; Cloudflare public URL lookup invalid_url, endpoint status NOT VERIFIED). PR #235 head at audit `8da2c114a97c8e815aa0ed2630c200be077a842a`, two workflows SUCCESS, PR OPEN/DRAFT/UNMERGED, 14 ahead / 0 behind canonical, no reviews/comments. Future reports must show separate cumulative engineering progress, deployed capability, and acceptance readiness, each with explicit numerator/denominator and evidence. No unlike-metric comparisons.
