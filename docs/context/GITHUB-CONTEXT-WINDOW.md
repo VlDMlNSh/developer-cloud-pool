@@ -2438,3 +2438,11 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: inspect PR #232 exact-head checks after workflow scheduling; resolve any test failures; request independent review; do not merge without verified governance gates. Separately implement crypto verification and durable admission only behind their own trust-boundary contracts.
 
 Canonical MediaHub map (separate project): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## Pass 204 final verification refresh
+
+- Final PR #232 code/test head `7a0ab05fbb4525fd1c997bc6ca87d110350aed09`; PR remains OPEN/DRAFT/UNMERGED.
+- Exact-head Pool Contract Validation run `47451092653` COMPLETED/SUCCESS; 5/5 Node subtests passed; all 16 Pass 203 fixtures exercised. Earlier failed attempts and fixes are recorded in Pass 204 report.
+- Ruleset #26550182 fully read: active for `refs/heads/Основной`; deletion and non-fast-forward prohibited; PR required; required approving reviews 0; review-thread resolution required; no bypass actors; current user cannot bypass. Branch protection direct endpoint still HTTP 403.
+- PR #232 formal reviews 0 and inline review comments 0. Do not merge without independent review and remaining governance/security checks.
+- Implementation remains a pure validator only. Cryptographic initData/OIDC verification, owner authentication, durable D1 idempotency/admission and live Telegram integration remain NOT IMPLEMENTED / NOT RUN.
