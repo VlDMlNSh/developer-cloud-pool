@@ -193,7 +193,7 @@ describe("migration 0019 — durable Telegram owner pairing ledger", () => {
 
     const forged = await completeTelegramPairing({
       db, pairingId: challenge.pairingId, pairingToken: challenge.pairingToken,
-      rawInitData: verifier.raw,
+      rawInitData: "synthetic-forged-verifier",
       verifyTelegramInitData: async () => ({
         ok: true, decision: "IDENTITY_VERIFIED_PENDING_OWNER_LINK",
         identity: { provider: "telegram", subject: "700001235", authDate: NOW - 10 },
@@ -224,10 +224,11 @@ describe("migration 0019 — durable Telegram owner pairing ledger", () => {
 
   it("enforces one active link per owner and Telegram subject, then allows owner revocation", async () => {
     const ownerA = await create("owner-pass206-a");
+    const verifierA = validTelegramVerifier("700001237");
     const linkedA = await completeTelegramPairing({
       db, pairingId: ownerA.pairingId, pairingToken: ownerA.pairingToken,
-      rawInitData: verifier.raw,
-      verifyTelegramInitData: validTelegramVerifier("700001237").verify,
+      rawInitData: verifierA.raw,
+      verifyTelegramInitData: verifierA.verify,
       nowSeconds: NOW
     });
     expect(linkedA.decision).toBe("PAIRING_LINKED");
