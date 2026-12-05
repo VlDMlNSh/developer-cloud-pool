@@ -17,3 +17,13 @@ Date: 2026-12-05
 - Actual time NOT MEASURED. Provider/agent runs NOT RUN.
 - Next: verify Free plan and deploy permission/quota metadata, then deploy only read-only preview after PR review/governance gates. Smoke-test public UI and health endpoint.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Progress metric correction — 2026-12-05
+
+- The previous `19.5% ≈ 20%` was a weighted end-to-end acceptance-readiness estimate, not cumulative project progress. It is superseded as a headline and must not be compared with the prior 50% engineering-progress estimate.
+- No 30-point project regression has been evidenced.
+- Preserve 50% as the provisional historical engineering-progress baseline, NOT independently re-audited in this pass.
+- Live end-to-end deployed acceptance path: 0% proven live at audit time; Workers inventory 0 scripts, D1 inventory 0 databases. GitHub Pages candidate returned 404; Cloudflare public URL fetch returned invalid_url, therefore endpoint status NOT VERIFIED.
+- PR #235 current HEAD at audit: `8da2c114a97c8e815aa0ed2630c200be077a842a`; both CI workflows SUCCESS; OPEN/DRAFT/UNMERGED; 14 ahead / 0 behind canonical; no reviews/comments.
+- Future reports must separate cumulative engineering progress, deployed capability, and acceptance readiness; each must have explicit numerator/denominator and evidence. Never subtract or compare unlike metrics.
