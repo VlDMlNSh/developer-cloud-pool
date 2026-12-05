@@ -82,7 +82,7 @@ export async function verifyTelegramMiniAppInitData(rawInitData, botToken, optio
   if (typeof botToken !== "string" || botToken.length === 0 || botToken.length > 512) {
     return rejected("BOT_CREDENTIAL_UNAVAILABLE");
   }
-  if (encoder.encode(rawInitData).byteLength > config.maxBytes) return rejected("INITDATA_TOO_LARGE");
+  if (rawInitData.length > config.maxBytes || encoder.encode(rawInitData).byteLength > config.maxBytes) return rejected("INITDATA_TOO_LARGE");
   if (!globalThis.crypto?.subtle) return rejected("WEBCRYPTO_UNAVAILABLE");
 
   const entries = parseRawQuery(rawInitData);
