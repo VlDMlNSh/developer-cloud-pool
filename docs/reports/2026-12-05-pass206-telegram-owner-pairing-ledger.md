@@ -81,7 +81,7 @@ Status: VERIFIED — isolated synthetic Workers/D1 proof and exact-head CI. NOT 
 
 ## Governance
 
-- PR #234: OPEN / DRAFT / UNMERGED; head `2ae6b00f192c07bd053de416bfcaabb21dcafb87`; base PR #230 at `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc`.
+- PR #234: OPEN / DRAFT / UNMERGED; current documentation-updated head at final report refresh is recorded in the checkpoint/Context Window; tested code/test head was `2ae6b00f192c07bd053de416bfcaabb21dcafb87`; base PR #230 at `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc`.
 - PR #230 and its parent PRs #227–#229 remain Draft/unmerged; this PR must not be merged independently of that chain.
 - No independent review was present at PR creation; recheck reviews before merge. No merge was attempted.
 - Canonical ruleset #26550182 remains active only on `refs/heads/Основной`; pull request required, required approving review count currently 0, review-thread resolution required, no bypass actors. Direct branch-protection endpoint remains HTTP 403 / NOT VERIFIED.
@@ -89,7 +89,7 @@ Status: VERIFIED — isolated synthetic Workers/D1 proof and exact-head CI. NOT 
 
 ## Metrics
 
-- Files added/changed: 7 in PR #234.
+- PR #234 files changed: 10 total (7 D1 proof/runtime/test/README files plus 3 report/checkpoint/Context Window files).
 - Migration count in local proof: 19.
 - Tests passed on exact head: 157/157 across 11 files.
 - New external dependencies: 0.
@@ -108,3 +108,10 @@ Status: VERIFIED — isolated synthetic Workers/D1 proof and exact-head CI. NOT 
 Reconcile the separate Pass 205 cryptographic verifier branch with the Pass 206 D1 ledger chain in one clean integration candidate, then run a real-code local D1 integration test where the fixed verifier closure calls the Pass 205 Web Crypto verifier. Keep owner-session authentication injected until the actual Web Console auth implementation is qualified. Do not add an HTTP route, live bot, hosted D1 or dispatch in that next pass.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Final GitHub read-back
+
+- The final read-back confirmed all three Pass 206 documents and all three key implementation/test files are present on the working branch.
+- After the tested code/test head `2ae6b00f192c07bd053de416bfcaabb21dcafb87`, only report/checkpoint/Context Window documentation was added. The D1 runtime, migration, migration manifest and tests are unchanged from the passing exact-head run.
+- PR #234 remains OPEN/DRAFT/UNMERGED; formal reviews 0; inline review comments 0. Do not merge the child branch independently of the unmerged D1 parent chain.
