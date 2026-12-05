@@ -64,3 +64,13 @@ PR #231 remains OPEN / DRAFT / UNMERGED with no exact-head CI runs or reviews ob
 Recheck exact-head PR #232 Actions and statuses, fix failures, obtain independent review and verify effective ruleset details before any merge. Then implement cryptographic Telegram verification and durable idempotent admission as separate, reviewed trust boundaries.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 204 verification addendum — final candidate head
+
+- Final PR #232 head: `7a0ab05fbb4525fd1c997bc6ca87d110350aed09`; base SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Exact-head Pool Contract Validation run `47451092653`: COMPLETED / SUCCESS. Job `145452768195`; workflow YAML parse succeeded; existing pool contract validator passed; Node test runner passed 5/5 subtests, including all 16 Pass 203 fixtures and additional ordering, forged-field, strict-schema and rate-limit checks.
+- Earlier candidate runs exposed test failures (unsupported media ordering, rate-limit decision ordering, and outdated privileged-field expected reason). They were corrected; final exact-head run is green. Historical failed runs remain visible and are not hidden.
+- Final PR #232 remains OPEN / DRAFT / UNMERGED; formal reviews 0; inline review comments 0. No merge was attempted.
+- Ruleset #26550182 detail read: active for exactly `refs/heads/Основной`; deletion and non-fast-forward prohibited; PR required; approving review count 0; review-thread resolution required; no bypass actors; current user bypass never. Direct branch-protection endpoint still HTTP 403, but ruleset body was readable.
+- No runtime integration, Telegram cryptographic signature/JWKS verification, durable D1 admission/replay storage, owner-session auth, provider calls, secrets read, dispatch or deployment was performed. Those remain separate required work.
