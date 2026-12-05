@@ -126,3 +126,18 @@ No Contour B work before Contour A is ACCEPTED.
 Pass 208: close review and preview deployment gates for PR #235; verify Cloudflare Free plan entitlement/quotas and required deploy permission metadata without reading secret values. If all gates pass, deploy only the public read-only preview to the existing workers.dev subdomain, then smoke-test the UI and `/api/v1/health`. Do not attach D1, owner credentials, task admission or dispatch in this deployment.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Correction — progress metric governance (2026-12-05)
+
+The earlier headline `19.5% ≈ 20%` measured a weighted estimate of end-to-end Contour A acceptance readiness. It did **not** measure cumulative engineering progress and must not be presented as the project's overall completion percentage. Comparing it with the previously communicated `50%` was invalid because the denominators differed. No evidence of a 30-point project regression was found.
+
+Metric policy from this checkpoint onward:
+
+1. **Cumulative engineering progress:** retain the previously communicated 50% as a provisional historical baseline, explicitly NOT independently re-audited in this pass. Do not silently overwrite it with an operational-readiness score.
+2. **Deployed end-to-end capability:** 0% of the full acceptance path is currently proven live: Cloudflare inventory found zero deployed Workers and zero D1 databases; the public GitHub Pages candidate returned 404; no verified running Cloudflare endpoint was obtained. The Workers hostname lookup returned invalid_url in the public fetch check, so endpoint status is NOT VERIFIED, not confirmed down.
+3. **CI evidence:** Pass 207 current branch HEAD `8da2c114a97c8e815aa0ed2630c200be077a842a` has both Cloud Pool Observer Validation and Pool Contract Validation SUCCESS.
+4. **PR state:** #235 remains OPEN/DRAFT/UNMERGED, 14 commits ahead of canonical and 0 behind; no reviews and no inline comments at audit time.
+5. **No percentage subtraction:** engineering progress and operational readiness are separate dimensions. Future progress reports must show both, with numerator/denominator and evidence, and must never compare unlike measures.
+
+The prior 20% headline is superseded and should not be used as overall project progress. The 50% figure is preserved only as a provisional historical engineering-progress baseline until a complete work-package inventory can independently validate or revise it. This is not a claim that the service is 50% operational.
