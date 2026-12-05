@@ -18,3 +18,9 @@ Status: IMPLEMENTATION CREATED; TESTS NOT RUN; CI NOT VERIFIED; NOT MERGED.
 - Next: recheck PR #232 exact-head CI, resolve failures, obtain independent review and verify governance.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+- Final exact-head CI: run 47451092653 COMPLETED/SUCCESS at code/test head 7a0ab05fbb4525fd1c997bc6ca87d110350aed09; 5/5 Node subtests passed (including all 16 fixtures).
+- Earlier failed attempts were fixed; retain them as historical failures.
+- Ruleset #26550182 was read in detail: active on Основной; PR required; 0 required approvals; review-thread resolution required; no bypass actors.
+- PR #232 remains OPEN/DRAFT/UNMERGED, with 0 formal reviews and 0 inline comments.
+- Crypto verification, durable replay/admission, owner auth and live Telegram integration remain NOT IMPLEMENTED / NOT RUN.
