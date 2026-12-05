@@ -34,7 +34,7 @@ test("rejects out-of-order updates and forged privileged flags", () => {
     paired_owner: true, bot_identity_valid: true, payload_type: "text" };
   assert.equal(validateTelegramIngress({ kind: "bot_update", input }, { lastUpdateId: 10 }).reason, "OUT_OF_ORDER_UPDATE");
   assert.equal(validateTelegramIngress({ kind: "bot_update", input, dispatch: true }).reason, "PRIVILEGED_OR_UNKNOWN_ENVELOPE_FIELD");
-  assert.equal(validateTelegramIngress({ kind: "bot_update", input, executionAuthorized: true }).reason, "PRIVILEGED_FIELDS_FORBIDDEN");
+  assert.equal(validateTelegramIngress({ kind: "bot_update", input, executionAuthorized: true }).reason, "PRIVILEGED_OR_UNKNOWN_ENVELOPE_FIELD");
 });
 
 test("rejects unknown fields and malformed rate-limit counters", () => {
