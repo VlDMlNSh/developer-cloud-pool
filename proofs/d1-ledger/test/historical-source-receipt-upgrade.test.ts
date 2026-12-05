@@ -116,10 +116,10 @@ beforeAll(async () => {
     "b".repeat(40), approval.profile, eventDigest, admissionId, now
   ).run();
 
-  await applyD1Migrations(db, migrations.slice(17, 18));
+  await applyD1Migrations(db, migrations.slice(17, 19));
 });
 
-describe("migration 0018 preserves schema-0017 historical source receipts", () => {
+describe("migrations 0018-0019 preserve historical receipts and add Telegram pairing independently", () => {
   it("retains the complete historical receipt and canonical admission linkage", async () => {
     const row = await db.prepare(`
       SELECT r.source_comment_id, r.repository_id, r.owner_numeric_id, r.issue_number,
@@ -191,5 +191,25 @@ describe("migration 0018 preserves schema-0017 historical source receipts", () =
       "SELECT COUNT(*) AS count FROM pool_source_comment_receipts WHERE source_comment_id = ?"
     ).bind(sourceCommentId).first();
     expect(count).toMatchObject({ count: 1 });
+  });
+});
+
+
+// Migration 0019 must not rewrite or weaken historical API-attested source receipts.
+describe("migration 0019 is additive to the historical source-comment receipt ledger", () => {
+  it("preserves the historical source receipt while creating the new pairing ledger", async () => {
+    const receipt = await db.prepare(
+      "SELECT source_comment_id, attestation_schema, admission_id, dispatch_enabled FROM pool_source_comment_receipts WHERE source_comment_id = ?"
+    ).bind(sourceCommentId).first();
+    expect(receipt).toMatchObject({
+      source_comment_id: sourceCommentId,
+      attestation_schema: "",
+      admission_id: admissionId,
+      dispatch_enabled: 0
+    });
+    const table = await db.prepare(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'pool_telegram_owner_pairings'"
+    ).first();
+    expect(table).toMatchObject({ name: "pool_telegram_owner_pairings" });
   });
 });
