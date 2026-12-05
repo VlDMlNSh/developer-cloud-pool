@@ -103,3 +103,13 @@ test("includes all signed fields except hash in the check string", async () => {
   const result = await verifyTelegramMiniAppInitData(raw, TEST_ONLY_BOT_TOKEN, options);
   assert.equal(result.ok, true);
 });
+
+test("fails closed when the trusted bot credential is unavailable", async () => {
+  const raw = makeInitData(baseFields());
+  const result = await verifyTelegramMiniAppInitData(raw, "", options);
+  assert.equal(result.reason, "BOT_CREDENTIAL_UNAVAILABLE");
+  assert.equal(result.ownerAuthorized, false);
+  assert.equal(result.dispatch, false);
+  assert.equal(result.executionAuthorized, false);
+  assert.equal(result.credentialsIssued, false);
+});
