@@ -104,9 +104,16 @@ export async function createTelegramPairingChallenge({
     return deny("PAIRING_STORAGE_UNAVAILABLE");
   }
 
-  const pairingId = globalThis.crypto.randomUUID();
-  const pairingToken = randomHex(TOKEN_BYTES);
-  const tokenDigest = await sha256Hex(pairingToken);
+  let pairingId;
+  let pairingToken;
+  let tokenDigest;
+  try {
+    pairingId = globalThis.crypto.randomUUID();
+    pairingToken = randomHex(TOKEN_BYTES);
+    tokenDigest = await sha256Hex(pairingToken);
+  } catch {
+    return deny("PAIRING_CRYPTO_UNAVAILABLE");
+  }
   const expiresAt = nowSeconds + PAIRING_TTL_SECONDS;
 
   try {
@@ -121,8 +128,8 @@ export async function createTelegramPairingChallenge({
 
     const pending = await db.prepare(`
       SELECT pairing_id FROM pool_telegram_owner_pairings
-       WHERE owner_subject = ? AND status = 'pending' LIMIT 1
-    `).bind(principal.subject).first();
+       WHERE owner_subject = ? AND status = 'pending' AND expires_at > ? LIMIT 1
+    `).bind(principal.subject, nowSeconds).first();
     if (pending) return deny("PAIRING_ALREADY_PENDING");
 
     await db.prepare(`
@@ -142,8 +149,10 @@ export async function createTelegramPairingChallenge({
       pairingId, pairingToken, expiresAt, ownerSessionVerified: true
     });
   } catch {
-    const pending = await readOwnerPendingPairing(db, principal.subject);
-    if (pending) return deny("PAIRING_ALREADY_PENDING");
+    try {
+      const pending = await readOwnerPendingPairing(db, principal.subject, nowSeconds);
+      if (pending) return deny("PAIRING_ALREADY_PENDING");
+    } catch { /* Storage uncertainty must not be represented as success. */ }
     return deny("PAIRING_CREATE_OUTCOME_UNCONFIRMED");
   }
 }
@@ -157,13 +166,13 @@ async function readActiveOwnerPairing(db, ownerSubject) {
   `).bind(ownerSubject).first();
 }
 
-async function readOwnerPendingPairing(db, ownerSubject) {
+async function readOwnerPendingPairing(db, ownerSubject, nowSeconds) {
   const session = primarySession(db);
   if (!session) return null;
   return session.prepare(`
     SELECT pairing_id FROM pool_telegram_owner_pairings
-     WHERE owner_subject = ? AND status = 'pending' LIMIT 1
-  `).bind(ownerSubject).first();
+     WHERE owner_subject = ? AND status = 'pending' AND expires_at > ? LIMIT 1
+  `).bind(ownerSubject, nowSeconds).first();
 }
 
 /**
@@ -288,6 +297,9 @@ export async function revokeTelegramPairing({
   if (typeof pairingId !== "string" || !UUID.test(pairingId)) return deny("PAIRING_ID_INVALID");
   const principal = await authenticateOwner(sessionCredential, authenticateOwnerSession);
   if (!principal) return deny("OWNER_SESSION_NOT_AUTHENTICATED");
+  if (!db || typeof db.prepare !== "function" || typeof db.withSession !== "function") {
+    return deny("PAIRING_STORAGE_UNAVAILABLE");
+  }
   const current = await readPairing(db, pairingId);
   if (!current || current.owner_subject !== principal.subject) return deny("PAIRING_NOT_FOUND");
   if (current.status === "revoked") return result("PAIRING_ALREADY_REVOKED", { pairingId });
