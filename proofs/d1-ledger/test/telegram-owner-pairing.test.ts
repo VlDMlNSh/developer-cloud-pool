@@ -306,7 +306,10 @@ describe("migration 0019 — durable Telegram owner pairing ledger", () => {
     await expect(db.prepare(`
       UPDATE pool_telegram_owner_pairings SET owner_subject = 'attacker'
        WHERE pairing_id = ?
-    `).bind(challenge.pairingId).run()).rejects.toThrow("TELEGRAM_PAIRING_IDENTITY_IMMUTABLE");
+    `).bind(challenge.pairingId).run()).rejects.toThrow();
+    expect(await row(challenge.pairingId)).toMatchObject({
+      owner_subject: "owner-pass206-immutable", status: "pending"
+    });
 
     await expect(db.prepare(
       "DELETE FROM pool_telegram_owner_pairings WHERE pairing_id = ?"
