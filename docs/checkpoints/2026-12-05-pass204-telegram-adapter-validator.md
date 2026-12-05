@@ -24,3 +24,11 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Ruleset #26550182 was read in detail: active on Основной; PR required; 0 required approvals; review-thread resolution required; no bypass actors.
 - PR #232 remains OPEN/DRAFT/UNMERGED, with 0 formal reviews and 0 inline comments.
 - Crypto verification, durable replay/admission, owner auth and live Telegram integration remain NOT IMPLEMENTED / NOT RUN.
+
+
+## Final expanded adversarial coverage
+
+- Added explicit OIDC nonce-mismatch coverage and Cloud Pool API-unavailable reconciliation coverage.
+- Latest implementation/test commit: `4c13b487dda3011eb043f5c8254a1d16c744db0e`.
+- Exact-head Pool Contract Validation run `47451405584`: COMPLETED / SUCCESS. Existing pool security contract validator passed; all workflow YAML parsed; Node test runner passed 6/6 subtests, including the full 16-vector Pass 203 fixture set, stable idempotency, out-of-order handling, forged privileged fields, strict unknown-field rejection, malformed rate-limit rejection, OIDC nonce mismatch and unavailable-API reconciliation.
+- Earlier failed CI attempts remain in history and were corrected before the passing run.
