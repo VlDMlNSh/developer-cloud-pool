@@ -2236,3 +2236,24 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 207 — Cloud Pool launch readiness and observer preview (2026-12-05)
+
+- Report: `docs/reports/2026-12-05-pass207-cloud-pool-launch-readiness.md`
+- Checkpoint: `docs/checkpoints/2026-12-05-pass207-cloud-pool-launch-readiness.md`
+- Canonical `Основной` HEAD: `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Cloudflare read-only inventory: Workers scripts 0; D1 databases 0; workers.dev subdomain `jarvis-developer-cloud-pool` reserved; Workers default usage model `standard`; Cloudflare Free plan entitlement and quotas NOT VERIFIED.
+- Old Hono PR #25 is diverged from current canonical (29 ahead / 159 behind, merge base `64d2636d4500127e635c214ccfb722c6b3fcda80`); do not merge as-is.
+- Pass 207 branch `feat/pass207-cloud-observer-preview`; PR #235 OPEN/DRAFT/UNMERGED; initial implementation HEAD `9527e0727f7a5301bd68bb562738235636b428c2`.
+- Added mobile/desktop read-only observer UI, live polling of Worker health endpoint, Hono Worker with security headers, strict 405 for mutation methods, 404 unknown API paths, Wrangler Static Assets and preview environment, 3 tests and UI validator.
+- Health response explicitly reports preview, pool not running, 0 runners, no hosted D1, no owner auth, no provider execution, dispatch disabled.
+- PR merge-result CI: #47532759550 / job #145713391300 SUCCESS (npm ci, syntax check, 3/3 tests, UI validator); #47532759445 / job #145713391185 SUCCESS (dispatch gate, workflow YAML, pool contract validator).
+- Cloudflare preview deployment NOT RUN. No Worker or D1 created; no secret read, provider call, dispatch, or production mutation.
+- Weighted Contour A readiness estimate: 19.5%, rounded 20%; UI 60% of 10-weight, cloud runtime 10% of 15, owner auth 10% of 15, durable state 30% of 15, admission 20% of 15, executor 0% of 15, routing/quota/isolation 10% of 10, audit/observability/recovery 40% of 5.
+- The 20% score is operational acceptance readiness, not code completion. Main blocker is the absence of a deployed service and executor.
+- PR #235 documentation is being added on the same feature branch. No merge.
+- Contour A NOT ACCEPTED; Contour B BLOCKED. Agent/provider runs NOT RUN. Actual time NOT MEASURED.
+- Next: verify Cloudflare Free entitlement/quota and preview deploy permissions without reading secret values; after review/gates, deploy only the read-only preview to existing workers.dev and smoke-test.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
