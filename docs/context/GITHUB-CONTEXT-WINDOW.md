@@ -2495,3 +2495,14 @@ Canonical MediaHub map (separate repository/control plane): https://github.com/V
 - Next: create a clean integration candidate that composes Pass 205's actual Web Crypto verifier with the Pass 206 D1 pairing adapter through a fixed trusted closure; keep owner-session auth injected and test-only until the product Web Console authentication is independently qualified. No HTTP route/live bot/hosted D1/dispatch.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 206 final documentation / provenance refresh
+
+- Pass 206 tested implementation/test SHA: `2ae6b00f192c07bd053de416bfcaabb21dcafb87`.
+- Exact D1 CI run #47531741523 / job #145710248287: COMPLETED/SUCCESS; 157/157 tests passed across 11 files.
+- After tested code/test SHA, only documentation files (Pass 206 report, checkpoint, Context Window) were updated. No D1 runtime, migration, manifest or test code changed after the tested SHA.
+- PR #234 now contains 10 changed files total: 7 D1 proof/runtime/test/README files and 3 documentation files. PR remains OPEN/DRAFT/UNMERGED; no formal reviews or inline comments were present at final recheck.
+- Current PR #234 HEAD after the latest Context Window commit is the commit returned by this update; base remains PR #230 at `fdf6a94e750834158fa0ddf1e4fe07c67fe9cbbc`.
+- Report and checkpoint readback were verified. Current Context Window is read from the Pass 206 working branch, based on the Pass 205 Context Window so prior passes 204/205 are preserved.
+- No live Telegram, real credentials, owner session, hosted D1, secrets read, provider calls, dispatch, merge, deployment or production mutation. Contour A NOT ACCEPTED; Contour B BLOCKED.
