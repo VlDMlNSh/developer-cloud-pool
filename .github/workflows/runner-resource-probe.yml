@@ -2,6 +2,9 @@ name: Runner Resource Probe
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/runner-resource-probe.yml"
 
 permissions:
   contents: read
@@ -51,6 +54,34 @@ jobs:
             uname -a
             echo '~~~'
             echo
+            echo "### KVM and microVM prerequisites (read-only)"
+            echo '~~~text'
+            if [ -e /dev/kvm ]; then
+              ls -l /dev/kvm
+              [ -r /dev/kvm ] && echo "KVM_READ=YES" || echo "KVM_READ=NO"
+              [ -w /dev/kvm ] && echo "KVM_WRITE=YES" || echo "KVM_WRITE=NO"
+            else
+              echo "KVM_DEVICE=ABSENT"
+            fi
+            grep -m1 -Eo '(^| )(vmx|svm)( |$)' /proc/cpuinfo || echo "CPU_VIRT_FLAG=NOT_EXPOSED"
+            if sudo -n true 2>/dev/null; then echo "PASSWORDLESS_SUDO=YES"; else echo "PASSWORDLESS_SUDO=NO"; fi
+            if [ -r /sys/fs/cgroup/cgroup.controllers ]; then
+              echo "CGROUP_V2_CONTROLLERS=$(tr '\n' ' ' < /sys/fs/cgroup/cgroup.controllers)"
+            else
+              echo "CGROUP_V2_CONTROLLERS=UNAVAILABLE"
+            fi
+            if grep -q '^Seccomp:[[:space:]]*[12]' /proc/self/status; then
+              echo "CURRENT_PROCESS_SECCOMP=ACTIVE"
+            else
+              echo "CURRENT_PROCESS_SECCOMP=INACTIVE_OR_UNKNOWN"
+            fi
+            if command -v jailer >/dev/null 2>&1; then
+              echo "FIRECRACKER_JAILER=$(command -v jailer)"
+            else
+              echo "FIRECRACKER_JAILER=NOT_INSTALLED"
+            fi
+            echo '~~~'
+            echo
             echo "### Tool versions"
             echo '~~~text'
             bash --version | head -n 1
@@ -68,4 +99,4 @@ jobs:
             fi
             echo
             echo "> Read-only baseline. No agents are installed, no secrets are accessed, and no profile is qualified."
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
