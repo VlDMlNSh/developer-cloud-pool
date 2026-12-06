@@ -41,7 +41,8 @@ The canonical README still instructed operators to set `POOL_DISPATCH_ENABLED=tr
 ## Validation
 
 - GitHub branch/ref and PR metadata re-read before changes.
-- GitHub Actions PR merge-result validation run `47706674839` / job `146262685113`: SUCCESS. Logs confirm `POOL_DISPATCH_ENABLED: false`, all five workflow YAML files parse, the pool security contracts pass, and the new documentation guard reports both dispatch prohibition and cloud-first boundary PASS. The runner checked merge-result SHA `49567ece25ced0dd2e3dba8b03b60a6e7ef964fb` for PR head `673f585e4fa6b12ffcdb9c3b47bd0c13da10faf9`. Exact head-only CI remains NOT VERIFIED; local execution was not available.
+- Self-review found that the first guard insertion placed the final error aggregation before the new checks. Corrected the validator so all checks run before the final failure/exit block; the subsequent CI run above passed.
+- GitHub Actions PR merge-result validation latest run `47707066573` / job `146263929565`: SUCCESS. The runner checked merge-result SHA `2ff2ed26f8ca372de44830482d9ac7b200330db7` for PR code head `8bce8fc5f5c2aed778c0bc1f4880659b25ee8c9c`. Logs confirm `POOL_DISPATCH_ENABLED: false`, all five workflow YAML files parse, pool contracts pass, and README dispatch/cloud-first guards pass. Exact head-only CI remains NOT VERIFIED; local execution was not available.
 - No app build, browser E2E, Cloudflare account entitlement check, live model request, task execution or deployment was performed.
 - Independent review: NOT RUN.
 - Gemini roles: NOT RUN (approved controller/security gates not available in canonical workflow inventory).
@@ -49,7 +50,7 @@ The canonical README still instructed operators to set `POOL_DISPATCH_ENABLED=tr
 
 ## Status and next step
 
-- Documentation and static regression guard: **VERIFIED** by PR merge-result Pool Contract Validation run `47706791781`, job `146263059350`, merge-result SHA `91ace0014cfd50ac750042a72b759f67314932cf` for PR head `88cdda847516124040e051eac71ac97e5c20793b`. Logs show dispatch=false, 5/5 workflow YAML parse, pool contract PASS, README dispatch prohibition PASS and cloud-first/Contour boundary PASS. Exact head-only CI remains NOT VERIFIED.
+- Documentation and static regression guard: **VERIFIED** by latest PR merge-result Pool Contract Validation run `47707066573`, job `146263929565`, merge-result SHA `2ff2ed26f8ca372de44830482d9ac7b200330db7` for code head `8bce8fc5f5c2aed778c0bc1f4880659b25ee8c9c`. Logs show dispatch=false, 5/5 workflow YAML parse, pool contract PASS, README dispatch prohibition PASS and cloud-first/Contour boundary PASS. Exact head-only CI remains NOT VERIFIED.
 - Cloudflare Agents SDK implementation: PLANNED, not yet integrated.
 - Cloud Pool executor: NOT QUALIFIED; dispatch remains disabled.
 - Contour A: NOT ACCEPTED. Contour B: BLOCKED.
