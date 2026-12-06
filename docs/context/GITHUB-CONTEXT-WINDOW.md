@@ -2288,3 +2288,23 @@ The Pass 207 headline `19.5% ≈ 20%` is an end-to-end acceptance-readiness esti
 - Gemini: BLOCKED; approved workflow absent from canonical; PR #107 is stale Draft candidate and lacks the workflow.
 - No infrastructure mutations succeeded. No paid fallback used.
 - Next concrete owner action: repair/re-authorize Cloudflare Pages GitHub integration in Cloudflare dashboard, then retry Pages project creation. Separately grant read-only Billing Read scope if Cloudflare Workers Free entitlement must be verified; do not grant Billing Write. For Gemini, first bring the controller workflow onto current canonical through reviewed PR and verify secret *names/presence* without reading values, then dispatch only through that workflow.
+
+
+## Pass 208 — first live Cloud Pool preview (2026-12-06)
+
+- Report: docs/reports/2026-12-06-pass208-cloud-pool-first-live-preview.md
+- Checkpoint: docs/checkpoints/2026-12-06-pass208-cloud-pool-first-live-preview.md
+- Cloudflare Pages project developer-cloud-pool, project ID 236595d3-f486-4aff-b485-f1c06dad2ea2; production branch Основной.
+- Direct preview deployment ID 32fba60c-8e2f-4e7d-aea7-b551e85556d7, URL https://32fba60c.developer-cloud-pool.pages.dev, alias https://preview-pass208.developer-cloud-pool.pages.dev, environment preview, deployment stage SUCCESS.
+- Source commit attached to deployment 56228e7108ae6e0d37dda9742091495c4bfe5a63; HTML/CSS/JS source files unchanged on subsequent PR head.
+- Deployment path: Git-integrated Pages create failed earlier with 8000011; Direct Upload project create succeeded. GitHub Actions CLOUDFLARE_API_TOKEN secret is absent; deploy workflow checked presence without reading value and stopped. The secret-dependent workflow was removed. Cloudflare Pages:Write connection directly created deployment with no secret values exposed.
+- Public retrieval verified 4/4: UI, CSS, JS, health JSON. Pages API says deployment stage deploy/success and alias exists.
+- PR #235 head when public smoke validated 668daac951c165b71d3bed3f86ba3d16c3131f26; Pages Preview Smoke #47695762016/job #146228246861 SUCCESS; Observer Validation #47695762035/job #146228247004 SUCCESS (3/3 tests); Pool Contract Validation #47695762011/job #146228247185 SUCCESS.
+- Health remains fail-closed: pool not running, 0 runners, no D1, no owner session, no task admission, no provider execution, dispatch disabled.
+- Current Pages advanced-mode _worker.js serves all HTML/CSS/JS/API paths; every path invokes Pages Function. Cloudflare Pages pricing says static assets are free/unlimited only when not invoking Functions; Pages Functions count toward Workers requests; Workers Free quota is 100k combined requests/day. Separate static requests from Functions in next pass. References: https://developers.cloudflare.com/pages/functions/pricing/ ; https://developers.cloudflare.com/workers/platform/limits/ ; https://developers.cloudflare.com/pages/platform/limits/ .
+- Actual account Free/paid entitlement remains NOT VERIFIED because Billing:Read scope is unavailable. No paid upgrade, paid fallback, secret reads, D1 creation, production deployment or provider dispatch occurred.
+- Canonical Основной SHA remains 34e8c055d20874966382a9de1b0c4ed341a667d2. PR #235 remains OPEN/DRAFT/UNMERGED. Feature branch feat/pass207-cloud-observer-preview.
+- Next: separate static assets from Functions, then hosted D1 and owner-auth boundary; bring four-agent controller candidate to current canonical base and qualify no-secret admission. No provider dispatch until gates pass.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
