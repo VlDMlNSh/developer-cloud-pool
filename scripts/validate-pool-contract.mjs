@@ -88,12 +88,6 @@ for (const [name, source] of [["DSH evaluation", dsh], ["Resource Probe", resour
 if (!dsh.includes("@deepseek-ai/dsh@0.2.1-rc.5")) fail("DSH package version must remain exact-pinned");
 if (failures.length === 0) pass("standalone DSH and Resource Probe remain manual, read-only and secret-free");
 
-if (failures.length) {
-  for (const message of failures) console.error("FAIL " + message);
-  process.exitCode = 1;
-} else {
-  console.log("POOL_CONTRACT_VALIDATION=PASS");
-}
 
 
 // Documentation must not reopen retired dispatch or contradict the current cloud-first decision.
@@ -113,3 +107,10 @@ if (!jarvisArchitecture.includes("Superseding decision — cloud-first Jarvis co
   fail("Jarvis architecture must contain the current cloud-first superseding decision");
 }
 if (failures.length === 0) pass("current cloud-first architecture and Contour A/B boundary are documented");
+
+if (failures.length) {
+  for (const message of failures) console.error("FAIL " + message);
+  process.exitCode = 1;
+} else {
+  console.log("POOL_CONTRACT_VALIDATION=PASS");
+}
