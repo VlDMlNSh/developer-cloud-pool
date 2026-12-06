@@ -8,7 +8,7 @@ async function refresh() {
     $("service-status").dataset.state = data.service_status === "ok" ? "ok" : "error";
     $("service-detail").textContent = data.stage.toUpperCase() + " · " + data.service;
     $("runner-count").textContent = String(data.active_runners);
-    $("database-status").textContent = data.configured_database ? "CONFIGURED" : "NOT CONFIGURED";
+    $("database-status").textContent = (data.database_status || "not_configured").replaceAll("_", " ").toUpperCase();
     $("dispatch-status").textContent = data.dispatch_enabled ? "ENABLED" : "DISABLED";
     $("updated").textContent = "API snapshot · " + new Date(data.generated_at).toLocaleTimeString();
   } catch {
