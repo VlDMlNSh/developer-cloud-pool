@@ -2,10 +2,10 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-06 — Pass 210 Dictator architecture evaluation
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
+Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (branch API read-back, 2026-12-06)
 Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
 Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
@@ -2344,4 +2344,24 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - All future GitHub mutations must include explicit branch `feat/pass207-cloud-observer-preview` or another named feature branch.
 
 Contour A NOT ACCEPTED; Contour B BLOCKED.
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 210 — Dictator architecture evaluation (2026-12-06)
+
+- Report: docs/reports/2026-12-06-pass210-dictator-architecture-evaluation.md
+- Checkpoint: docs/checkpoints/2026-12-06-pass210-dictator-architecture-evaluation.md
+- ADR: docs/architecture/adr/ADR-0210-telegram-dictator-architecture-reuse.md
+- Reviewed TelegramMessenger/Dictator main SHA `bb3aaa175471daebbf64483cce8b7acd8c9305e2`, setup/architecture/usage docs and CONTRIBUTING.
+- GitHub repository metadata reports `license: null`; root contents have no LICENSE file. No source/binary reuse; architecture-only adaptation. Dictator is integrated as a Telegram macOS submodule and requires that checkout/build context.
+- Reusable patterns: local/host policy enforcement, Allow/Ask/Never, secret proxy outside guest, owner-paired remote bot, bounded task envelope, durable session/run mapping, audit journal, retryable background delivery. Cloud Pool implementation must be cloud-native and Mac-independent.
+- Documentation discrepancy: setup diagram labels VM “no NIC”; architecture docs state NAT internet is enabled by default and can be disabled. Do not assume default guest network isolation without runtime verification.
+- Cloud Pool canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. Branch API reports `protected=false`; ruleset #26550182 reports active PR-required/no bypass. Because direct doc commits previously landed on default, effective enforcement remains NOT VERIFIED.
+- PR #235 OPEN/DRAFT/UNMERGED; head `48f3658cbdc6f9626602967d284764bc4fbc55fe`; 0 reviews. Feature branch diverges; no merge.
+- Exact-head CI at that prior head: Pages Preview Smoke #47697424997, Observer Validation #47697424988, Pool Contract Validation #47697424971 — all SUCCESS. No code tests for this docs-only pass.
+- Preview from Pass 209: https://preview-pass209.developer-cloud-pool.pages.dev. Last verified health: D1 connected, pool not_running, 0 runners, owner auth/admission/provider execution false, dispatch disabled.
+- Gemini controller absent on canonical; four-agent dispatch NOT RUN. No Telegram bot/token, Mac install, provider call or production mutation.
+- Contour A NOT ACCEPTED; Contour B BLOCKED. Actual time NOT MEASURED.
+- Next: owner resolves effective branch protection; then implement owner-authenticated, non-dispatching D1 task admission with replay protection/audit. Telegram becomes a thin ingress only after this gate.
+
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
