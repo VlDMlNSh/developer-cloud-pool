@@ -1,18 +1,23 @@
-# Pass 216 checkpoint — paved-road reset
+# Pass 217 checkpoint — Jarvis Cloud Core first vertical slice
 
 Date: 2026-12-07  
-Status: VERIFIED documentation/contract change; application runtime NOT RUN; Contour A NOT ACCEPTED.
+Status: **IMPLEMENTED; refreshed dependency lock generated; final PR CI pending; NOT DEPLOYED; Contour A NOT ACCEPTED.**
 
-- Canonical default branch `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
-- Working branch: `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07`; PR #236 is OPEN/DRAFT/UNMERGED. Its pre-pass head was `5be2c7bc459f0657f2e4831b93c16d03ee271a88`.
-- Root cause fixed in documentation: README no longer tells operators to set `POOL_DISPATCH_ENABLED=true`; dispatch remains disabled and legacy supervisor/worker remain retired.
-- Current architecture decision: Cloudflare Workers + Agents SDK + Durable Objects SQLite for the first cloud chat slice; GitHub Actions only later as bounded ephemeral executor.
-- Reuse: adapt MIT Agents Starter; reuse MIT Agents SDK; defer OpenHands; reject Dify for this path; exclude paid Containers/Sandbox.
-- Added a static regression guard and expanded CI path filters.
-- No deployment, production changes, paid resources, model/provider call, secret access, workflow dispatch or merge.
-- PR merge-result Pool Contract Validation: SUCCESS, latest run `47707066573`, job `146263929565`, merge SHA `2ff2ed26f8ca372de44830482d9ac7b200330db7` for PR code head `8bce8fc5f5c2aed778c0bc1f4880659b25ee8c9c`; logs confirm dispatch=false, 5/5 workflow YAML parse, pool contract PASS, README dispatch guard PASS and cloud-first boundary PASS. Exact-head-only CI NOT VERIFIED.
-- Gemini/Claude execution NOT RUN; no approved controller dispatch or verified Server 3 session.
+- Canonical default branch `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (unchanged).
+- Working branch: `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07`; PR #236 OPEN / DRAFT / UNMERGED; base remains canonical.
+- Pass target: branch head `6d010ffc74b7778800dcd9ac8037da04c7b25084` at start of implementation.
+- Implemented `cloudflare/jarvis-core`: responsive React chat UI, Agents SDK AIChatAgent, Durable Object SQLite persistence, recovery, bounded history, Workers AI createAI model candidate, four static contract tests, npm lock and CI workflow.
+- Security scope: no dynamic MCP registration, shell, filesystem, arbitrary network tools, task admission or GitHub workflow dispatch. No authentication yet; public deployment prohibited until owner-only edge authentication is implemented and tested.
+- Initial CI on old upstream dependency set: run `47708353974`, job `146267991604`, SUCCESS (npm ci, 4/4 contract tests, oxlint 0 warnings/errors, TypeScript check, Vite build). This run predates dependency security correction and is not final qualification.
+- Security audit then found 26 total advisories (1 low, 5 moderate, 16 high, 4 critical); production tree included 18 advisories (1 low, 5 moderate, 10 high, 2 critical). CI correctly failed closed.
+- Reuse First update: official Cloudflare starter manifest was stale against current Cloudflare releases. Upgraded to agents 0.35.0, @cloudflare/ai-chat 0.12.4, AI SDK 7, @ai-sdk/provider 4; removed deprecated workers-ai-provider and migrated to agents/models/ai-sdk createAI.
+- Regenerated lockfile via temporary, branch-scoped lock refresh workflow. Job run `47708880180` / job `146269652597` completed dependency resolution and reported `found 0 vulnerabilities`; bot commit `102fb828bbd04e53c7944078cc5e7d814eb352a3`. Temporary workflow was removed immediately afterwards.
+- Final PR CI for the refreshed lock and final source changes is pending; do not mark the app build or audit as VERIFIED until the new run completes.
+- No Workers AI request, secret access, deployment, paid resource, workflow dispatch, D1 write, merge or production change.
+- Gemini roles NOT RUN (approved controller/security gates not available); Claude NOT RUN (Server 3 identity/session unverified).
+- Workers AI free entitlement, model availability, quota and live inference NOT VERIFIED.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
-- Report: `docs/reports/2026-12-07-pass216-paved-road-reset.md`.
-- ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`.
-- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+Next: finish exact-head CI and security audit, fix any defects, then implement owner-only authentication and test it before a protected preview deployment.
+
+Canonical MediaHub map (separate project; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
