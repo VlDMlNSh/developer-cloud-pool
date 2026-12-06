@@ -2317,7 +2317,13 @@ Canonical MediaHub map (separate project; Contour B remains blocked): https://gi
 - Security: read-only repository permission; same-repository PR guard; HTTPS-only URL validation; reject URL credentials, query/fragment, localhost, local suffixes and IP literals; browser is used only for navigation and accessibility snapshot.
 - Runtime model: GitHub-hosted runners are ephemeral. Agent Browser and Chrome are installed per job and disappear with the VM; this does NOT create a persistent browser server or qualify the Cloud Pool executor.
 - Reuse: official `vercel-labs/agent-browser`, Apache-2.0; official CLI and Chrome for Testing, no paid browser provider.
-- Validation status at publication: implementation committed to a stacked draft PR; hosted installation/smoke result pending Actions execution. Do not mark installed/verified until run logs and artifact are inspected.
+- Final PR head: `6ebde6cd4604f419162e7b7ae8f80e05d6e551dc`; PR #237 OPEN/DRAFT/UNMERGED, stacked on PR #236.
+- Pool Contract Validation run `47708389908` / job `146268108460`: SUCCESS.
+- Agent Browser hosted-runner run `47708390002` / job `146268109010`: SUCCESS.
+- Node 22.23.5; Agent Browser 0.45.0; Chrome for Testing 158.0.8127.107; doctor 8 pass / 1 optional ffmpeg warning / 0 fail.
+- Successfully browsed `https://agent-browser.dev/`; 14,190-byte accessibility snapshot verified in artifact `16012800373` (SHA-256 `dfcf2440757919ac1ac2c320e0d25c4b0eca27f939ce665e08ca94da4ce88abc`).
+- Manual workflow_dispatch is defined but becomes available only after this PR chain reaches the default branch. The current successful use is PR-triggered.
+- Agent Browser is installed per ephemeral job only; no persistent browser daemon/VM and no Cloud Pool executor qualification.
 - No default-branch mutation, merge, production deployment, provider/model calls, secret reads, or Contour B work.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Report: `docs/reports/2026-12-07-pass217-agent-browser-hosted-runner.md`.
