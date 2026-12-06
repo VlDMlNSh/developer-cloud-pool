@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #101827; color: #e8eef8; font-synthesis: none; text-rendering: optimizeLegibility; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(ellipse at 50% -20%, #203957 0%, #101827 58%); }
+button, textarea { font: inherit; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid #78b7ff; outline-offset: 3px; }
+.shell { width: min(100%, 980px); min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; padding: 0 22px; }
+.topbar { min-height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #29374a; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg,#83c5ff,#4779dc); color: #071321; font-size: 24px; font-weight: 800; }
+.brand h1 { margin: 0; font-size: 18px; letter-spacing: .02em; }
+.brand p { margin: 3px 0 0; color: #91a4bc; font-size: 12px; }
+.connection { display: flex; align-items: center; gap: 8px; color: #a9bad0; font-size: 12px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #e2a04b; }
+.dot.online { background: #45cb8b; box-shadow: 0 0 12px #45cb8b88; }
+.conversation { flex: 1; min-height: 0; padding: 30px 0 22px; }
+.welcome { max-width: 640px; margin: clamp(42px, 12vh, 120px) auto 0; text-align: center; }
+.eyebrow { color: #7fb9f2; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.welcome h2 { margin: 16px 0 10px; font-size: clamp(28px, 5vw, 42px); letter-spacing: -.04em; }
+.welcome p { max-width: 540px; margin: 0 auto; color: #a6b6ca; font-size: 14px; line-height: 1.7; }
+.messages { display: flex; flex-direction: column; gap: 24px; }
+.message { max-width: 82%; padding: 16px 18px; border: 1px solid #2b3a50; border-radius: 16px; background: #172337; }
+.message.user { align-self: flex-end; background: #1c3654; border-color: #315477; }
+.message.assistant { align-self: flex-start; }
+.message-label { margin-bottom: 8px; color: #8db9e8; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.message-content p { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.message-content p:last-child { margin-bottom: 0; }
+.composer-wrap { position: sticky; bottom: 0; padding: 14px 0 max(18px, env(safe-area-inset-bottom)); background: linear-gradient(180deg, #10182700, #101827 22%); }
+.composer { display: flex; align-items: flex-end; gap: 12px; padding: 12px; border: 1px solid #34445a; border-radius: 18px; background: #172337; box-shadow: 0 12px 40px #0004; }
+.composer textarea { flex: 1; min-width: 0; resize: vertical; max-height: 180px; border: 0; outline: 0; color: #edf4ff; background: transparent; padding: 8px; line-height: 1.5; }
+.composer textarea::placeholder { color: #71859e; }
+.send-button { min-width: 76px; min-height: 42px; border: 0; border-radius: 12px; background: #79b9f4; color: #0c1a2a; font-weight: 750; cursor: pointer; }
+.send-button:disabled { opacity: .4; cursor: not-allowed; }
+.stop-button { background: #d78a72; }
+.composer-meta { display: flex; justify-content: space-between; gap: 12px; padding: 10px 4px 0; color: #788ca5; font-size: 11px; }
+.text-button { border: 0; padding: 0; background: transparent; color: #91bde8; cursor: pointer; font-size: 11px; }
+.text-button:disabled { opacity: .4; cursor: not-allowed; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 600px) {
+  .shell { padding: 0 14px; }
+  .topbar { min-height: 70px; }
+  .brand-mark { width: 38px; height: 38px; }
+  .conversation { padding-top: 16px; }
+  .welcome { margin-top: 12vh; }
+  .message { max-width: 94%; padding: 13px 14px; }
+  .composer { gap: 8px; padding: 9px; }
+  .send-button { min-width: 64px; }
+  .composer-meta { font-size: 10px; }
+}
