@@ -16,6 +16,8 @@ on:
     paths:
       - ".github/workflows/**"
       - "scripts/**"
+      - "README.md"
+      - "docs/architecture/**"
 
 permissions:
   contents: read
