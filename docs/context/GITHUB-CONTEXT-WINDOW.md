@@ -2308,3 +2308,23 @@ The Pass 207 headline `19.5% ≈ 20%` is an end-to-end acceptance-readiness esti
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 209 — hosted D1 connected to live preview (2026-12-06)
+
+- Report: docs/reports/2026-12-06-pass209-hosted-d1-preview.md
+- Checkpoint: docs/checkpoints/2026-12-06-pass209-hosted-d1-preview.md
+- Created D1 database developer-cloud-pool-preview, UUID c8c0e4c4-5bb6-4b28-968e-510645747bdf, jurisdiction eu. Current size 40,960 bytes, 3 tables, 1 migration row, 2 audit events, 4 append-only triggers verified. D1 query metadata reports serving region EEUR and primary.
+- Preview binding POOL_DB is configured in Pages deployment_configs.preview only. Production D1 binding absent; production config unchanged. fail_open=false preview-only patch rejected because Cloudflare requires equal values in preview/production; both remain true.
+- Deployed Preview branch preview-pass209: https://preview-pass209.developer-cloud-pool.pages.dev ; immutable URL https://7c9a0ba3.developer-cloud-pool.pages.dev ; deployment ID 7c9a0ba3-4b50-4489-8084-0ad165c130ab ; environment preview ; deploy stage success. Source SHA 133a6f27714bbf2eb79fd285ef5b54da58ec6638.
+- Worker source: cloudflare/pages/_worker.js. Migration: cloudflare/pages/migrations/0001_cloud_pool_preview_runtime_state.sql. Hono API now reads one parameterized D1 runtime-state row. UI reports live D1 status. No public mutations; API errors are fail-closed and redact DB details.
+- Public health read: service ok, configured_database true, database_status connected, stage preview, pool not_running, 0 runners, owner_auth false, provider_execution false, dispatch disabled. D1 state source_sha was updated to 133a6f... and audit event cloud_pool.preview.d1_connected appended.
+- TDD test red #47696538505 (3 expected D1 failures, 2 existing tests pass), then green Observer Validation #47696745087/job #146231353231 (5/5, syntax, UI); latest current-head CI after D1 smoke change: Observer #47697099862 SUCCESS, Pool Contract #47697099824 SUCCESS, Pages Preview Smoke #47697099817 SUCCESS, tested head bc4ae2e1764baa97b4a03c19f67d403d366c4732.
+- Free plan documented limits: 5M rows read/day, 100k writes/day, 10 databases/account, 500MB/database, 5GB aggregate; actual account subscription still NOT VERIFIED because Billing:Read unavailable; no paid upgrade/fallback.
+- Governance incident: create_file calls lacking explicit branch wrote two docs directly to canonical: 1f90ea95b60bf0dc7b56140f6bd1726b3a06294b and 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd. Only docs/config metadata; no runtime, secrets or production resource changed. Same files were copied to feature branch with explicit branch. Canonical moved from 34e8c055d20874966382a9de1b0c4ed341a667d2 to 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd. GET /branches/Основной reports protected=false and protection.enabled=false while ruleset #26550182 reports enforcement active, PR required, bypass never. Governance effect is NOT VERIFIED; no merge or dispatch until owner resolves discrepancy. All future writes must specify feature branch explicitly.
+- PR #235 remains OPEN/DRAFT/UNMERGED, feature branch head at time of record bc4ae2e1764baa97b4a03c19f67d403d366c4732. Compared with new canonical, feature 36 ahead / 2 behind, diverged. No merge.
+- Gemini workflow remains NOT FOUND on canonical. Four agent dispatch NOT RUN. D1 has no owner authentication, task admission or executor capacity.
+- Contour A NOT ACCEPTED; Contour B BLOCKED. Actual time NOT MEASURED.
+- Next: free owner authentication and authenticated, non-dispatching task admission receipts on hosted D1; keep Gemini/production dispatch disabled until gates pass.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
