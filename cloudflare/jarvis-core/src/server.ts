@@ -5,7 +5,7 @@ import { routeAgentRequest } from "agents";
 
 export class ChatAgent extends AIChatAgent<Env> {
   maxPersistedMessages = 80;
-  chatRecovery = true;
+  // AIChatAgent 0.12 enables durable recovery by default; keep SDK defaults.
 
   async onChatMessage(_onFinish: unknown, options?: OnChatMessageOptions) {
     const cloudflareAI = createAI({ binding: this.env.AI });
