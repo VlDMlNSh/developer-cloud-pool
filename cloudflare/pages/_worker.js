@@ -14,10 +14,10 @@ const API_SECURITY = {
   "Cache-Control": "no-store",
   "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
 };
-function jsonResponse(payload, status = 200, head = false) {
+function jsonResponse(payload, status = 200, head = false, extraHeaders = {}) {
   return new Response(head ? null : JSON.stringify(payload), {
     status,
-    headers: { ...API_SECURITY, "Content-Type": "application/json" }
+    headers: { ...API_SECURITY, "Content-Type": "application/json", ...extraHeaders }
   });
 }
 async function readRuntimeState(env) {
@@ -73,6 +73,9 @@ export default {
       }, 200, isHead);
     }
     if (url.pathname.startsWith("/api/")) {
+      if (request.method !== "GET" && !isHead) {
+        return jsonResponse({ error: "METHOD_NOT_ALLOWED" }, 405, false, { "Allow": "GET, HEAD" });
+      }
       return jsonResponse({ error: "NOT_FOUND" }, 404, isHead);
     }
     if (request.method !== "GET" && !isHead) {
