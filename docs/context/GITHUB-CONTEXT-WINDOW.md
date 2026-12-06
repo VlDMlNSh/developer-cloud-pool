@@ -2258,3 +2258,12 @@ This addendum supersedes older runtime/HEAD statements elsewhere in this histori
 - Next: use a supported authorized route to run the read-only runner probe; reconcile PR #224/#218; implement non-dispatching durable task admission; then qualify one free provider route with per-account isolation.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 214 publication and verification update
+
+- Audit PR #236: https://github.com/VlDMlNSh/developer-cloud-pool/pull/236 — OPEN / DRAFT / UNMERGED, based on canonical `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, 3 commits ahead / 0 behind at creation.
+- Latest audit report: `docs/reports/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`.
+- Latest audit checkpoint: `docs/checkpoints/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`.
+- PR #236 exact-head workflow lookup returned no runs; it is documentation-only and application CI path filters do not require a run. CI NOT RUN; independent review NOT RUN.
+- The report/checkpoint were amended after PR creation to record publication and CI status. Re-read PR head before any subsequent update.
