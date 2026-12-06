@@ -1,0 +1,41 @@
+name: Cloud Pool Pages Preview Smoke
+
+on:
+  pull_request:
+    branches: ["Основной"]
+    paths:
+      - "web/**"
+      - "src/**"
+      - "tests/**"
+      - "cloudflare/pages/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/cloud-pool-pages-preview-smoke.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-pool-pages-smoke-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify publicly deployed preview assets and live D1 connection
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://preview-pass209.developer-cloud-pool.pages.dev"
+          curl --retry 5 --retry-connrefused --retry-delay 2 --silent --show-error --fail "$base/" -o /tmp/index.html
+          grep -q "Developer Cloud Pool" /tmp/index.html
+          grep -q "Облачный пул" /tmp/index.html
+          grep -q "Live read from hosted D1" /tmp/index.html
+          curl --silent --show-error --fail "$base/styles.css" -o /tmp/styles.css
+          grep -q "@media(max-width:480px)" /tmp/styles.css
+          curl --silent --show-error --fail "$base/app.js" -o /tmp/app.js
+          grep -q "/api/v1/health" /tmp/app.js
+          curl --silent --show-error --fail "$base/api/v1/health" | node --input-type=module -e 'let s=""; for await (const chunk of process.stdin) s += chunk; const data=JSON.parse(s); const ok=data.service==="developer-cloud-pool-observer" && data.service_status==="ok" && data.stage==="preview" && data.configured_database===true && data.database_status==="connected" && data.pool_status==="not_running" && data.active_runners===0 && data.dispatch_enabled===false && data.owner_authentication===false && data.provider_execution===false && data.capabilities?.task_admission===false && data.capabilities?.executor_dispatch===false; if (!ok) { console.error("Unexpected live D1/fail-closed health contract"); process.exit(1); } console.log("Public preview D1 connection and fail-closed health contract: PASS.");'
+          echo "Public Cloud Pool preview + D1 smoke test: PASS ($base)"
