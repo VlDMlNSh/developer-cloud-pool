@@ -2,13 +2,13 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-07 — Pass 214 Cloud Pool runtime and API credential utilization audit
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
-This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+Observed canonical default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (branch API read-back, 2026-12-07)
+Current audit working branch: `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07` (based on canonical HEAD; not merged)
+Latest audit report: `docs/reports/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`; checkpoint: `docs/checkpoints/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`
+This document is maintained on the Pass 214 audit branch and is NOT merged into the default branch. Do not represent the audit branch as canonical production code.
 
 ---
 
@@ -2234,5 +2234,27 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Formal independent/external review: NOT RUN. PR #168 remains OPEN / DRAFT / UNMERGED. No dispatch, hosted D1, deployment, provider calls, merge, or execution authorization.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 214 — Cloud Pool runtime and API credential utilization audit (2026-12-07)
+
+This addendum supersedes older runtime/HEAD statements elsewhere in this historical context file.
+
+- Canonical default branch `Основной` HEAD at audit: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Canonical Context Window was stale before this update (header 2026-11-08; old observed SHA `197ba98...`). The updated copy is on `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07`, based on canonical HEAD and NOT merged.
+- Cloudflare Pages observer preview is available at `https://preview-pass209.developer-cloud-pool.pages.dev/`; it is not a qualified task-execution control plane. D1 evidence is preview-only.
+- Canonical default workflow inventory: five workflows. `pool-supervisor.yml` is retired heartbeat; `pool-worker.yml` deliberately refuses legacy execution; `runner-resource-probe.yml` is manual/read-only; `dsh-runtime-evaluation.yml` is manual profile smoke with no API credentials and no model task; `pool-contract-validation.yml` is CI.
+- Scheduled supervisor run `47674105107` / job `146159763159` SUCCESS on SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`; log explicitly shows `POOL_DISPATCH_ENABLED: false` and says D1-backed admission + qualified CODE executor are not deployed. This proves a heartbeat runner, not an active pool worker.
+- No Gemini batch dispatch controller is present in the canonical five-workflow inventory. Gemini dispatch NOT RUN.
+- PR #235 observer preview remains OPEN/DRAFT, latest observed head `c6aa5e84df57c9f6b790db896198a60ec422124f`; exact-head CI success is PR validation, not deployment or agent execution.
+- PR #224 runner resource probe remains OPEN/DRAFT. PR #218 four-agent integration remains OPEN/DRAFT and stacked; inspected `next-event-controller.yml` is read-only owner event collection, not Gemini dispatch.
+- GitHub connector does not support secrets endpoints. Secret presence, validity, account identity and quota are NOT VERIFIED. No secret values were accessed. Canonical DSH evaluation supplies no model/API credentials.
+- Runner Resource Probe and DSH Evaluation were NOT RUN in this audit; no GitHub workflow-dispatch action is exposed by the connected tools.
+- No production deploy, D1 write, secret read, provider call, Gemini dispatch, paid fallback, merge or Contour B work.
+- Cloud Pool execution runtime NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: `docs/reports/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`; checkpoint: `docs/checkpoints/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`.
+- Next: use a supported authorized route to run the read-only runner probe; reconcile PR #224/#218; implement non-dispatching durable task admission; then qualify one free provider route with per-account isolation.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
