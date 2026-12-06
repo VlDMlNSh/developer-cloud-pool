@@ -34,7 +34,7 @@ Cloud-first, policy-governed Jarvis runtime and remote development environment.
 
 - [Jarvis Cloud Core](cloudflare/jarvis-core/README.md): responsive chat UI, Agents SDK AIChatAgent, Durable Object SQLite persistence, bounded history, chat recovery and Workers AI createAI candidate.
 - It exposes no MCP registration, shell, filesystem, task admission or workflow dispatch. Owner authentication is not yet implemented; public deployment is prohibited until an owner-only edge access policy is verified.
-- Dependency baseline: agents 0.35.0, @cloudflare/ai-chat 0.12.4, AI SDK 7, and createAI. The previous starter lock had 26 advisories (including critical findings); a regenerated lock after the supported SDK upgrade reported zero vulnerabilities. The refreshed lock still awaits PR CI verification.
+- Dependency baseline: agents 0.35.0, @cloudflare/ai-chat 0.12.4, AI SDK 7, and createAI. The previous starter lock had 26 advisories (including critical findings); a regenerated lock after the supported SDK upgrade reported zero vulnerabilities. The refreshed 313-package lock and application pass PR CI on code head `71821bbd29e0662e25e5e70f68e97c18c3569f81` (run `47709242964`); npm reports zero vulnerabilities.
 
 ## Architecture and evidence
 
