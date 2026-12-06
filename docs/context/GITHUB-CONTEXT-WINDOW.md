@@ -2384,3 +2384,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: owner resolves effective ruleset enforcement, then implement owner-authenticated D1 admission with replay protection and immutable audit. llm.asm remains future benchmark only.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 212 — Cloud Pool runtime and governance revalidation (2026-12-06)
+
+- Canonical default branch `Основной` ref resolves to `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #235 remains OPEN/DRAFT/UNMERGED; head `0baadd6ccc1094e0fb38561f532f9c7523a4f1a5`; zero reviews. Exact-head CI 3/3 SUCCESS (runs 47698546217, 47698546133, 47698546132).
+- Ruleset #26550182 is active for `refs/heads/Основной`, requires PR, thread resolution, has zero required approvals and no bypass. Direct branch-protection endpoint returns 403 to current connector; effective protection NOT VERIFIED. Historical direct default-branch commits and PR base divergence remain a governance blocker.
+- Preview Pages deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab` is live and successful; source SHA `133a6f27714bbf2eb79fd285ef5b54da58ec6638`. Public health and dashboard read successfully.
+- Preview D1 `c8c0e4c4-5bb6-4b28-968e-510645747bdf` is bound only to Preview. Direct SELECT confirms migration v1, 3 application tables, 4 immutable/append-only triggers, 1 runtime row, 2 audit events, primary region EEUR. Runtime is `not_running`, 0 runners, dispatch disabled.
+- Owner auth, task admission, executor dispatch, provider execution, credential access and production mutations remain false. No secrets read, no provider calls, no production mutations.
+- Issues #94/#96 conflict on agent qualification policy; current owner master instruction asks four roles. Canonical workflow list does not contain the Gemini batch dispatch controller. Gemini dispatch NOT RUN.
+- Toolchain available: GitHub, Cloudflare, TinyFish, Context7 and Superpowers. No additional plugin is necessary for the current launch critical path; avoid redundant/paid hosting or analytics services.
+- Next: after owner confirms effective default-branch protection, implement preview owner authentication, then durable D1 task admission with idempotency/replay protection and append-only audit. Keep provider execution/dispatch disabled.
+- Detailed evidence: `docs/reports/2026-12-06-pass212-cloud-pool-runtime-governance-revalidation.md`; checkpoint: `docs/checkpoints/2026-12-06-pass212-cloud-pool-runtime-governance-revalidation.md`.
