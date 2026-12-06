@@ -2365,3 +2365,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: owner resolves effective branch protection; then implement owner-authenticated, non-dispatching D1 task admission with replay protection/audit. Telegram becomes a thin ingress only after this gate.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 211 — llm.asm evaluation (2026-12-06)
+
+- Report: docs/reports/2026-12-06-pass211-llm-asm-evaluation.md
+- Checkpoint: docs/checkpoints/2026-12-06-pass211-llm-asm-evaluation.md
+- ADR: docs/architecture/adr/ADR-0211-llm-asm-evaluation.md
+- Reviewed https://github.com/alesha-pro/llm.asm at main SHA `4329d9dd47dbe6484dba1863e0409ae3583f8409`; MIT license verified; current API metadata 6,344 stars / 931 forks; active.
+- Current upstream docs differ from supplied summary: Linux Qwen3-0.6B FAST_Q8 static ELF 33,248 bytes + BSS 631,872; Q8_0 weights ~613.66 MiB; bare-metal flagship README now describes Qwen4-35B-A3B on RTX 3090. Performance claims remain upstream claims, not independently verified.
+- SECURITY.md warns shared privileged Ring-0 address space, plaintext HTTP :8080, bearer-token replay until reboot, and broad remote tool access if enabled. Bare-metal appliance rejected as Cloud Pool worker/control plane.
+- Decision: Linux inference engine optional future benchmark only, under unprivileged network-restricted sandbox; no dependencies/source/binary/model artifacts added. Qwen3-0.6B not qualified for coordinator/security/repository reasoning.
+- Cloud Pool canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; branch API says `protected=false`; ruleset #26550182 says active PR-required/no bypass. Effective governance NOT VERIFIED.
+- PR #235 remains OPEN/DRAFT/UNMERGED, head `4dcfafbf9a0a8a493612f6649b5524f958a84f49`, 46 ahead / 2 behind, 0 reviews. Exact-head CI 3/3 SUCCESS (#47698155880, #47698155922, #47698155892).
+- Issue #94 four-child Gemini qualification vs later Issue #96 amendment removing mandatory four-child launch/per-/next requirement conflict; current user master instruction requests four roles. Resolve before dispatch.
+- Gemini NOT RUN; no provider calls, no production changes. Preview Pass 209 read-only D1 connected; 0 runners, auth/admission false, dispatch disabled.
+- Contour A NOT ACCEPTED; Contour B BLOCKED. Actual time NOT MEASURED.
+- Next: owner resolves effective ruleset enforcement, then implement owner-authenticated D1 admission with replay protection and immutable audit. llm.asm remains future benchmark only.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
