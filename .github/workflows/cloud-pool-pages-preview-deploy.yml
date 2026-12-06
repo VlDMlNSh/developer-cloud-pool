@@ -1,0 +1,69 @@
+name: Cloud Pool Pages Preview Deploy
+
+on:
+  pull_request:
+    branches: ["Основной"]
+    paths:
+      - "web/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/cloud-pool-pages-preview-deploy.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-pool-pages-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      CLOUDFLARE_ACCOUNT_ID: c3bdc38d5b8dd4a3525add3674f4536a
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify deployment credential is configured without exposing it
+        shell: bash
+        run: |
+          if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is not configured for this repository. Add a Pages:Write scoped token as an Actions secret; do not paste it into source or chat."
+            exit 1
+          fi
+          echo "Cloudflare deployment credential presence: VERIFIED (value not read or printed)."
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Install pinned Wrangler
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Deploy static preview (production branch remains untouched)
+        run: >-
+          npx wrangler pages deploy ./web
+          --project-name developer-cloud-pool
+          --branch preview-pass208
+          --commit-hash "$GITHUB_SHA"
+          --commit-message "Cloud Pool read-only observer preview"
+      - name: Smoke-test public preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://preview-pass208.developer-cloud-pool.pages.dev"
+          for attempt in {1..10}; do
+            if curl --silent --show-error --fail "$url/" -o /tmp/cloud-pool-preview.html; then
+              break
+            fi
+            sleep 3
+          done
+          grep -q "DEVELOPER CLOUD POOL" /tmp/cloud-pool-preview.html
+          curl --silent --show-error --fail "$url/styles.css" -o /dev/null
+          curl --silent --show-error --fail "$url/app.js" -o /dev/null
+          echo "Preview smoke test: PASS ($url)"
