@@ -13,6 +13,7 @@ const supervisor = read(".github/workflows/pool-supervisor.yml");
 const supervisorScript = read("scripts/pool-supervisor.mjs");
 const dsh = read(".github/workflows/dsh-runtime-evaluation.yml");
 const resource = read(".github/workflows/runner-resource-probe.yml");
+const browser = read(".github/workflows/agent-browser-smoke.yml");
 const readme = read("README.md");
 const jarvisArchitecture = read("docs/architecture/JARVIS-HYBRID-PLATFORM-REFERENCE-ARCHITECTURE.md");
 
@@ -21,7 +22,8 @@ const workflows = [
   ".github/workflows/pool-supervisor.yml",
   ".github/workflows/pool-worker.yml",
   ".github/workflows/dsh-runtime-evaluation.yml",
-  ".github/workflows/runner-resource-probe.yml"
+  ".github/workflows/runner-resource-probe.yml",
+  ".github/workflows/agent-browser-smoke.yml"
 ].map((path) => [path, read(path)]);
 
 for (const [path, source] of workflows) {
@@ -114,3 +116,21 @@ if (failures.length) {
 } else {
   console.log("POOL_CONTRACT_VALIDATION=PASS");
 }
+
+
+if (!/^permissions:\\s*\\n\\s+contents:\\s*read/m.test(browser)) {
+  fail("Agent Browser workflow must have read-only contents permission");
+}
+if (!/workflow_dispatch:/.test(browser) || !/pull_request:/.test(browser)) {
+  fail("Agent Browser workflow must support manual browsing and PR smoke validation");
+}
+if (!/agent-browser@0\\.45\\.0/.test(browser) || !/agent-browser install --with-deps/.test(browser)) {
+  fail("Agent Browser workflow must pin the reviewed CLI package and install Chrome with Linux dependencies");
+}
+if (/secrets\\.|GITHUB_TOKEN|persist-credentials:\\s*true/i.test(browser)) {
+  fail("Agent Browser workflow must not access secrets or persist checkout credentials");
+}
+if (!/TARGET_URL/.test(browser) || !/https:/.test(browser) || !/localhost/.test(browser)) {
+  fail("Agent Browser workflow must validate a public HTTPS target and reject localhost");
+}
+if (failures.length === 0) pass("Agent Browser workflow is pinned, read-only, secret-free and URL-constrained");
