@@ -89,3 +89,10 @@ The default branch workflow directory contains five workflows:
 6. Qualify each independent account and Gemini role separately, recording account reference, model, quota limits, run ID and artifact digest without exposing credentials.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Audit publication
+
+- Draft PR #236: https://github.com/VlDMlNSh/developer-cloud-pool/pull/236
+- PR head at creation: `756ca524e3bac47cd9b3d26599014e219740d573`, based directly on canonical `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (3 commits ahead, 0 behind).
+- Exact-head workflow lookup returned no runs. This is a docs-only change and current workflow path filters do not require the application CI suite; CI for PR #236 is NOT RUN. No independent review yet.
