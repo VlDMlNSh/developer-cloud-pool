@@ -2262,3 +2262,29 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 ## Progress metric correction (2026-12-05)
 
 The Pass 207 headline `19.5% ≈ 20%` is an end-to-end acceptance-readiness estimate only; it is not cumulative engineering progress. It is superseded as a project headline and must not be compared with the previously communicated 50% engineering-progress estimate. No evidence of a 30-point regression exists. Preserve 50% as provisional historical engineering-progress baseline, NOT independently re-audited. Live end-to-end deployed acceptance path is 0% proven at audit time (Cloudflare inventory: 0 Workers, 0 D1; GitHub Pages candidate returned 404; Cloudflare public URL lookup invalid_url, endpoint status NOT VERIFIED). PR #235 head at audit `8da2c114a97c8e815aa0ed2630c200be077a842a`, two workflows SUCCESS, PR OPEN/DRAFT/UNMERGED, 14 ahead / 0 behind canonical, no reviews/comments. Future reports must show separate cumulative engineering progress, deployed capability, and acceptance readiness, each with explicit numerator/denominator and evidence. No unlike-metric comparisons.
+
+
+## Pass 208 — deployment and four-agent launch attempt (2026-12-06)
+
+### Cloudflare deployment attempt
+
+- Account read-only inventory: Workers scripts `0`; D1 databases `0`; Pages projects `0` before attempt.
+- Account workers.dev subdomain is reserved as `jarvis-developer-cloud-pool`.
+- Workers subscription lookup returned HTTP 403 because this connection lacks `billing:read`; plan and billing entitlement remain NOT VERIFIED. Account-level default usage model reports `standard`; this is not evidence of Free entitlement. Cloudflare pricing documentation distinguishes Free Workers from Standard/Paid usage; do not deploy an invokable Worker until the account entitlement is confirmed.
+- Attempted to create a Cloudflare Pages project `developer-cloud-pool` connected to public GitHub repository `VlDMlNSh/developer-cloud-pool`, with production deployments disabled and preview-only intent. Cloudflare rejected the request with HTTP 401 / error 8000011: internal issue with Cloudflare Pages Git installation. No Pages project was created and no deployment occurred.
+- Direct-upload alternative is not executable through the current Cloudflare connector: its API action exposes request method/path/query/body/contentType but cannot attach the short-lived Pages upload JWT as an Authorization header for the asset upload endpoints. No upload token was requested or exposed.
+- No Worker, Pages project, D1 database, route, binding, or secret was created or changed.
+
+### Four Gemini agent audit
+
+- Canonical `Основной` tree contains no `.github/workflows/gemini-batch-dispatch-controller.yml`.
+- PR #107 remains OPEN/DRAFT/UNMERGED, head `027492668e7721a5371b38997bc76a6cd6a50cd4`, based on historical canonical SHA `e38f87099e0edd1bb918c9b9f2b8ad3422b9d32b` (not current canonical `34e8c055d20874966382a9de1b0c4ed341a667d2`). Its changed files contain only a candidate Node script, tests, docs, and a contract workflow edit; it does not add the required Gemini dispatch-controller workflow.
+- Candidate script defines four isolated roles and four environment variable names, but its existence does not prove that the corresponding GitHub secrets are configured, distinct independent-account credentials, quota, or successful API access. Secret metadata endpoint was not available through the connected GitHub tool. No secret values were read.
+- Agent dispatch: NOT RUN. No controller run IDs exist for this pass. Do not count the four agent slots as active capacity.
+
+### Pass 208 result
+
+- Deployment: BLOCKED by Cloudflare Pages Git integration error 8000011; Worker deployment additionally blocked pending verification of Free entitlement because default usage model is `standard` and billing read is unavailable.
+- Gemini: BLOCKED; approved workflow absent from canonical; PR #107 is stale Draft candidate and lacks the workflow.
+- No infrastructure mutations succeeded. No paid fallback used.
+- Next concrete owner action: repair/re-authorize Cloudflare Pages GitHub integration in Cloudflare dashboard, then retry Pages project creation. Separately grant read-only Billing Read scope if Cloudflare Workers Free entitlement must be verified; do not grant Billing Write. For Gemini, first bring the controller workflow onto current canonical through reviewed PR and verify secret *names/presence* without reading values, then dispatch only through that workflow.
