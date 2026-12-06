@@ -13,6 +13,7 @@ const supervisor = read(".github/workflows/pool-supervisor.yml");
 const supervisorScript = read("scripts/pool-supervisor.mjs");
 const dsh = read(".github/workflows/dsh-runtime-evaluation.yml");
 const resource = read(".github/workflows/runner-resource-probe.yml");
+const browser = read(".github/workflows/agent-browser-smoke.yml");
 const readme = read("README.md");
 const jarvisArchitecture = read("docs/architecture/JARVIS-HYBRID-PLATFORM-REFERENCE-ARCHITECTURE.md");
 
@@ -21,7 +22,8 @@ const workflows = [
   ".github/workflows/pool-supervisor.yml",
   ".github/workflows/pool-worker.yml",
   ".github/workflows/dsh-runtime-evaluation.yml",
-  ".github/workflows/runner-resource-probe.yml"
+  ".github/workflows/runner-resource-probe.yml",
+  ".github/workflows/agent-browser-smoke.yml"
 ].map((path) => [path, read(path)]);
 
 for (const [path, source] of workflows) {
@@ -107,6 +109,24 @@ if (!jarvisArchitecture.includes("Superseding decision — cloud-first Jarvis co
   fail("Jarvis architecture must contain the current cloud-first superseding decision");
 }
 if (failures.length === 0) pass("current cloud-first architecture and Contour A/B boundary are documented");
+
+
+if (!browser.includes("permissions:\n  contents: read")) {
+  fail("Agent Browser workflow must have read-only contents permission");
+}
+if (!browser.includes("workflow_dispatch:") || !browser.includes("pull_request:")) {
+  fail("Agent Browser workflow must support manual browsing and PR smoke validation");
+}
+if (!browser.includes("agent-browser@0.45.0") || !browser.includes("agent-browser install --with-deps")) {
+  fail("Agent Browser workflow must pin the reviewed CLI package and install Chrome with Linux dependencies");
+}
+if (browser.includes("secrets.") || browser.includes("GITHUB_TOKEN") || browser.includes("persist-credentials: true")) {
+  fail("Agent Browser workflow must not access secrets or persist checkout credentials");
+}
+if (!browser.includes("TARGET_URL") || !browser.includes("https:") || !browser.includes("localhost")) {
+  fail("Agent Browser workflow must validate a public HTTPS target and reject localhost");
+}
+if (failures.length === 0) pass("Agent Browser workflow is pinned, read-only, secret-free and URL-constrained");
 
 if (failures.length) {
   for (const message of failures) console.error("FAIL " + message);

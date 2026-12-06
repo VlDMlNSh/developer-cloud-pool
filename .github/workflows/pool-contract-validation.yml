@@ -4,11 +4,14 @@ on:
   pull_request:
     branches:
       - "Основной"
+      - "docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07"
     paths:
       - ".github/workflows/**"
       - "scripts/**"
       - "README.md"
       - "docs/architecture/**"
+      - "docs/reports/2026-12-07-pass217-agent-browser-hosted-runner.md"
+      - "docs/checkpoints/2026-12-07-pass217-agent-browser-hosted-runner.md"
       - "docs/reports/2026-11-18-contour-a-broad-plan-and-legacy-dispatch-retirement.md"
   push:
     branches:

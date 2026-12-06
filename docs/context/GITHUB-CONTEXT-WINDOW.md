@@ -2307,3 +2307,25 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: implement the minimal Cloudflare Agents SDK chat slice on a dedicated code branch, add pinned dependencies and PR CI, then verify the free entitlement before any preview deployment.
 
 Canonical MediaHub map (separate project; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 217 — Agent Browser on GitHub-hosted runner (2026-12-07)
+
+- Target base: canonical `Основной` @ `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; stacked on PR #236 head `6d010ffc74b7778800dcd9ac8037da04c7b25084`.
+- Scope: isolated, read-only Agent Browser smoke workflow on GitHub-hosted Ubuntu; exact npm package pin `agent-browser@0.45.0`; Node 22; Chrome for Testing; artifact-only snapshot evidence.
+- Trigger: PR validation and manual `workflow_dispatch` with an HTTPS public URL. No cookies, credentials, repository secrets, model keys, writes, or arbitrary shell inputs.
+- Security: read-only repository permission; same-repository PR guard; HTTPS-only URL validation; reject URL credentials, query/fragment, localhost, local suffixes and IP literals; browser is used only for navigation and accessibility snapshot.
+- Runtime model: GitHub-hosted runners are ephemeral. Agent Browser and Chrome are installed per job and disappear with the VM; this does NOT create a persistent browser server or qualify the Cloud Pool executor.
+- Reuse: official `vercel-labs/agent-browser`, Apache-2.0; official CLI and Chrome for Testing, no paid browser provider.
+- Final PR head: `6ebde6cd4604f419162e7b7ae8f80e05d6e551dc`; PR #237 OPEN/DRAFT/UNMERGED, stacked on PR #236.
+- Pool Contract Validation run `47708389908` / job `146268108460`: SUCCESS.
+- Agent Browser hosted-runner run `47708390002` / job `146268109010`: SUCCESS.
+- Node 22.23.5; Agent Browser 0.45.0; Chrome for Testing 158.0.8127.107; doctor 8 pass / 1 optional ffmpeg warning / 0 fail.
+- Successfully browsed `https://agent-browser.dev/`; 14,190-byte accessibility snapshot verified in artifact `16012800373` (SHA-256 `dfcf2440757919ac1ac2c320e0d25c4b0eca27f939ce665e08ca94da4ce88abc`).
+- Manual workflow_dispatch is defined but becomes available only after this PR chain reaches the default branch. The current successful use is PR-triggered.
+- Agent Browser is installed per ephemeral job only; no persistent browser daemon/VM and no Cloud Pool executor qualification.
+- No default-branch mutation, merge, production deployment, provider/model calls, secret reads, or Contour B work.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: `docs/reports/2026-12-07-pass217-agent-browser-hosted-runner.md`.
+- Checkpoint: `docs/checkpoints/2026-12-07-pass217-agent-browser-hosted-runner.md`.
+
