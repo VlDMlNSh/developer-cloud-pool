@@ -1,4 +1,6 @@
-# DeepSeek Harness adoption and cloud-first build plan
+> **Superseded on 2026-12-07:** DSH is no longer the first Jarvis conversational runtime. The current paved road is Cloudflare Workers + Agents SDK for chat/state, followed by separately governed GitHub Actions execution. This document remains historical evaluation guidance for a possible future task-executor profile only. DSH is developer-preview and not security-qualified; do not dispatch it or enable legacy pool dispatch from this document. See [current ADR](ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md).
+
+# DeepSeek Harness evaluation plan (historical candidate)
 
 **Date:** 2026-11-04  
 **Status:** DESIGN ACCEPTED FOR EVALUATION / DEPLOYMENT NOT STARTED  
