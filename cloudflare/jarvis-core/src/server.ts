@@ -1,6 +1,6 @@
 import { AIChatAgent, type OnChatMessageOptions } from "@cloudflare/ai-chat";
-import { convertToModelMessages, pruneMessages, stepCountIs, streamText } from "ai";
-import { createWorkersAI } from "workers-ai-provider";
+import { convertToModelMessages, pruneMessages, streamText } from "ai";
+import { createAI } from "agents/models/ai-sdk";
 import { routeAgentRequest } from "agents";
 
 export class ChatAgent extends AIChatAgent<Env> {
@@ -8,12 +8,12 @@ export class ChatAgent extends AIChatAgent<Env> {
   chatRecovery = true;
 
   async onChatMessage(_onFinish: unknown, options?: OnChatMessageOptions) {
-    const workersai = createWorkersAI({ binding: this.env.AI });
+    const cloudflareAI = createAI({ binding: this.env.AI });
     const result = streamText({
-      model: workersai("@cf/google/gemma-4-26b-a4b-it", {
+      model: cloudflareAI("@cf/zai-org/glm-4.7-flash", {
         sessionAffinity: this.sessionAffinity
       }),
-      system: [
+      instructions: [
         "You are Jarvis, the conversational assistant for Developer Cloud Pool.",
         "Respond in the user's language. Be precise, transparent, and security-conscious.",
         "This first slice is chat-only. You have no tools, no shell, no filesystem access, no workflow dispatch, and no authority to change external systems.",
@@ -25,7 +25,6 @@ export class ChatAgent extends AIChatAgent<Env> {
         toolCalls: "before-last-2-messages",
         reasoning: "before-last-message"
       }),
-      stopWhen: stepCountIs(1),
       abortSignal: options?.abortSignal
     });
 
