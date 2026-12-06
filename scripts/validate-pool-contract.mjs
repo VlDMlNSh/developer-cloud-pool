@@ -14,7 +14,6 @@ const supervisorScript = read("scripts/pool-supervisor.mjs");
 const dsh = read(".github/workflows/dsh-runtime-evaluation.yml");
 const resource = read(".github/workflows/runner-resource-probe.yml");
 const browser = read(".github/workflows/agent-browser-smoke.yml");
-const browser = read(".github/workflows/agent-browser-smoke.yml");
 const readme = read("README.md");
 const jarvisArchitecture = read("docs/architecture/JARVIS-HYBRID-PLATFORM-REFERENCE-ARCHITECTURE.md");
 
