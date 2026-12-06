@@ -2286,3 +2286,23 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next critical path: clean-base integration assessment for PR #224/#218/#228; refresh stale canonical Context Window; implement authenticated non-dispatching durable admission; qualify sandbox without assuming nested KVM; only later provider smoke via approved controller.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 216 — paved-road reset and cloud-first runtime decision (2026-12-07)
+
+- Canonical default `Основной` HEAD verified at start: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Working branch: `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07`; PR #236 OPEN/DRAFT/UNMERGED. Pre-pass head: `5be2c7bc459f0657f2e4831b93c16d03ee271a88`.
+- Root-cause correction: canonical README previously instructed operators to set `POOL_DISPATCH_ENABLED=true`, which contradicted the retired heartbeat-only Supervisor and fail-closed Worker. README now explicitly prohibits manual re-enablement; static validator rejects this regression.
+- Current paved road: adapt official MIT Cloudflare Agents Starter + reuse Agents SDK for chat and durable conversation state; then add authenticated control plane; then one bounded GitHub Actions executor; then model routing and multi-agent orchestration; independent Contour A acceptance last.
+- Cloudflare Workers AI free entitlement/quota and actual route remain NOT VERIFIED. Durable Objects free eligibility must be checked against the connected account. No paid fallback.
+- Cloudflare Containers/Sandbox excluded from this path because paid-plan dependence violates the free-only constraint.
+- DSH remains a possible future executor evaluation only; not the first chat runtime, not security-qualified, and no dispatch.
+- README, hybrid architecture, DSH plan, ADR, report, checkpoint, contract validator and CI path filters updated on this branch. Canonical default remains unchanged until review/merge.
+- Static validator and CI have not yet run on the new head; exact-head CI pending. No local runner available through GitHub connector.
+- No deployment, provider/model request, secret access, workflow dispatch, D1 write, merge or production change.
+- Gemini roles NOT RUN (approved controller absent from canonical workflow inventory); Claude NOT RUN (Server 3 identity/session unverified).
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: `docs/reports/2026-12-07-pass216-paved-road-reset.md`; checkpoint: `docs/checkpoints/2026-12-07-pass216-paved-road-reset.md`; ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`.
+- Next: implement the minimal Cloudflare Agents SDK chat slice on a dedicated code branch, add pinned dependencies and PR CI, then verify the free entitlement before any preview deployment.
+
+Canonical MediaHub map (separate project; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
