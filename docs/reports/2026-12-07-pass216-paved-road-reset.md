@@ -33,6 +33,11 @@ The canonical README still instructed operators to set `POOL_DISPATCH_ENABLED=tr
 5. Expanded Pool Contract Validation path filters so README and architecture changes run the regression guard.
 6. Appended the current decision and evidence to the Context Window; added this report and checkpoint.
 
+## Cloudflare inventory (read-only)
+
+- Connected Cloudflare account metadata resolves to one account. Read-only API inventory: Workers scripts `0`; Pages projects `1` (`developer-cloud-pool`, production branch `Основной`); D1 databases `1` (`developer-cloud-pool-preview`); workers.dev subdomain `jarvis-developer-cloud-pool`.
+- No Worker script is deployed in this account at this read-back. The Pages project and preview D1 do not prove an Agents SDK runtime exists. Billing/free-plan entitlement, Workers AI free quota and AI binding availability remain NOT VERIFIED.
+
 ## Validation
 
 - GitHub branch/ref and PR metadata re-read before changes.
