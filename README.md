@@ -2,13 +2,13 @@
 
 Cloud-first, policy-governed Jarvis runtime and remote development environment.
 
-## Current verified status — 2026-12-07
+## Current verified status — 2026-12-07 (Pass 217)
 
-- **Contour A: NOT ACCEPTED.** The repository contains validated components and prototypes, not a fully qualified live cloud pool.
+- **Contour A: NOT ACCEPTED.** The first Jarvis cloud chat slice is implemented in draft PR #236; it is not deployed, authenticated, or qualified. The full Cloud Development Pool is not accepted.
 - The canonical default branch is `Основной`; observed SHA at Pass 216 start: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
 - The Pages preview at [preview-pass209](https://preview-pass209.developer-cloud-pool.pages.dev/) is an observer/UI preview, not an authenticated task-execution control plane.
 - The canonical Supervisor is retired heartbeat-only; the legacy Worker intentionally fails closed. No task dispatch or general-purpose executor is qualified.
-- Provider credentials, account identities, independent quotas and live model routes remain NOT VERIFIED. Do not read or print secret values.
+- Workers AI free entitlement, selected model availability, quota and successful inference remain NOT VERIFIED. Provider credentials, independent account identities and quota isolation also remain NOT VERIFIED. Do not read or print secret values.
 - `POOL_DISPATCH_ENABLED` must remain unset/false. **Never enable it as a manual setup step.** Any future dispatch implementation requires the full Contour A gates and independent approval.
 - Local hardware is optional future capacity. The first usable Jarvis must operate in the cloud without a home server or physical equipment.
 
@@ -30,10 +30,17 @@ Cloud-first, policy-governed Jarvis runtime and remote development environment.
 - Never expose arbitrary shell, filesystem, MCP endpoint or workflow selection to chat users. Tools are explicit allowlists with schema validation and approval where needed.
 - Never enable dispatch, invoke model/provider credentials, create billable resources or deploy production without the required gates and explicit authorization.
 
+## First implemented cloud slice
+
+- [Jarvis Cloud Core](cloudflare/jarvis-core/README.md): responsive chat UI, Agents SDK AIChatAgent, Durable Object SQLite persistence, bounded history, chat recovery and Workers AI createAI candidate.
+- It exposes no MCP registration, shell, filesystem, task admission or workflow dispatch. Owner authentication is not yet implemented; public deployment is prohibited until an owner-only edge access policy is verified.
+- Dependency baseline: agents 0.35.0, @cloudflare/ai-chat 0.12.4, AI SDK 7, and createAI. The previous starter lock had 26 advisories (including critical findings); a regenerated lock after the supported SDK upgrade reported zero vulnerabilities. The refreshed lock still awaits PR CI verification.
+
 ## Architecture and evidence
 
 - [Cloud-first Jarvis architecture](docs/architecture/JARVIS-HYBRID-PLATFORM-REFERENCE-ARCHITECTURE.md)
 - [Cloudflare Agents SDK adoption ADR](docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md)
+- [Pass 217 Jarvis Cloud Core implementation report](docs/reports/2026-12-07-pass217-jarvis-cloud-core-implementation.md)
 - [DeepSeek Harness evaluation (historical candidate)](docs/architecture/DEEPSEEK-HARNESS-ADOPTION-AND-CLOUD-FIRST-PLAN.md)
 - [20-slot GitHub execution architecture](docs/architecture/CLOUD-POOL-20-RUNNER-ARCHITECTURE.md)
 - [GitHub Context Window](docs/context/GITHUB-CONTEXT-WINDOW.md)
