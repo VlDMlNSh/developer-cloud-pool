@@ -1,13 +1,13 @@
 # Jarvis Cloud Core — first vertical slice
 
-This adapts the official MIT-licensed Cloudflare Agents Starter and uses the Agents SDK and Workers AI. Upstream source reviewed at commit 389de4b3d7988f1b9da00c9a5ee0fa41ba8fc749; the upstream MIT notice is retained in LICENSE.
+This adapts the official MIT-licensed Cloudflare Agents Starter and uses the current Agents SDK chat runtime and createAI provider. Upstream source reviewed at commit 389de4b3d7988f1b9da00c9a5ee0fa41ba8fc749; the upstream MIT notice is retained in LICENSE.
 
 ## Included
 
 - React chat UI responsive down to mobile widths.
 - Cloudflare Agents SDK AIChatAgent on a Durable Object with SQLite-backed message persistence.
 - Resumable chat recovery enabled and history bounded to 80 persisted messages.
-- Workers AI model route candidate: @cf/google/gemma-4-26b-a4b-it.
+- Workers AI model route candidate: @cf/zai-org/glm-4.7-flash, via the current Agents SDK createAI provider.
 - No MCP registration, shell, filesystem, arbitrary network tools, task admission, GitHub workflow dispatch or external side effects.
 - Chat-only system contract: the model must not claim to have executed work.
 
@@ -15,7 +15,7 @@ This adapts the official MIT-licensed Cloudflare Agents Starter and uses the Age
 
 **Implementation candidate only — not deployed, not authenticated, and not qualified.** The current app has no owner authentication. Do not deploy it to a public URL until Cloudflare Access or an equivalent verified owner-only edge authentication policy is applied and tested. No production deployment is authorized by this change.
 
-Workers AI account entitlement, model availability, free quota and successful live inference are NOT VERIFIED. Wrangler uses the upstream remote AI binding pattern; running a chat request can consume account quota. Do not send model requests until free entitlement and quota are confirmed. There is no paid fallback.
+Dependency versions are aligned with Agents 0.35.0, AI Chat 0.12.4 and AI SDK 7. Workers AI account entitlement, model availability, free quota and successful live inference are NOT VERIFIED. Wrangler uses the upstream remote AI binding pattern; running a chat request can consume account quota. Do not send model requests until free entitlement and quota are confirmed. There is no paid fallback.
 
 ## Local validation
 
