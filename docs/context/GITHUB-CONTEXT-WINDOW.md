@@ -2306,7 +2306,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Gemini roles NOT RUN (approved controller absent from canonical workflow inventory); Claude NOT RUN (Server 3 identity/session unverified).
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Report: `docs/reports/2026-12-07-pass217-jarvis-cloud-core-implementation.md`; checkpoint: `docs/checkpoints/2026-12-07-pass217-jarvis-cloud-core.md`; ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`.
-- Pass 217: first chat slice implemented on the existing PR #236 branch at code commit `102fb828bbd04e53c7944078cc5e7d814eb352a3`; temporary lock refresh workflow removed. Refreshed dependency tree reports 0 vulnerabilities; final PR CI is pending.
+- Pass 217: first chat slice implemented on the existing PR #236 branch at code commit `102fb828bbd04e53c7944078cc5e7d814eb352a3`; temporary lock refresh workflow removed. Refreshed dependency tree reports 0 vulnerabilities; final PR CI is VERIFIED PASS.
 - Jarvis slice has no owner authentication and is not deployed. Workers AI entitlement, model availability, quota and live inference remain NOT VERIFIED. Do not deploy publicly or send model requests until gates pass.
 - Next: complete final CI/audit verification, then implement owner-only authentication and test it before protected preview deployment.
 
