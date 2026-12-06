@@ -27,6 +27,7 @@ jobs:
           cache-dependency-path: cloudflare/jarvis-core/package-lock.json
       - name: Resolve patched dependency tree
         run: |
+          rm -f package-lock.json
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm audit fix --package-lock-only --ignore-scripts --no-fund || true
       - name: Commit refreshed lockfile
