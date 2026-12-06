@@ -36,7 +36,7 @@ The canonical README still instructed operators to set `POOL_DISPATCH_ENABLED=tr
 ## Validation
 
 - GitHub branch/ref and PR metadata re-read before changes.
-- Static contract checks were updated but **not executed locally**; GitHub Actions exact-head validation is pending PR update.
+- GitHub Actions PR merge-result validation run `47706674839` / job `146262685113`: SUCCESS. Logs confirm `POOL_DISPATCH_ENABLED: false`, all five workflow YAML files parse, the pool security contracts pass, and the new documentation guard reports both dispatch prohibition and cloud-first boundary PASS. The runner checked merge-result SHA `49567ece25ced0dd2e3dba8b03b60a6e7ef964fb` for PR head `673f585e4fa6b12ffcdb9c3b47bd0c13da10faf9`. Exact head-only CI remains NOT VERIFIED; local execution was not available.
 - No app build, browser E2E, Cloudflare account entitlement check, live model request, task execution or deployment was performed.
 - Independent review: NOT RUN.
 - Gemini roles: NOT RUN (approved controller/security gates not available in canonical workflow inventory).
