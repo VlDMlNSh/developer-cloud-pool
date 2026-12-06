@@ -2,13 +2,13 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-06 — Pass 210 Dictator architecture evaluation
+Last refreshed: 2026-12-06 — Pass 213 Pages Worker contract hardening and exact-head CI
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (branch API read-back, 2026-12-06)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
-This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+Observed canonical default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (commit read-back, 2026-12-06)
+Current engineering working branch: `feat/pass207-cloud-observer-preview` (PR #235 OPEN/DRAFT/UNMERGED; this context copy is not canonical default)
+Latest pass report: `docs/reports/2026-12-06-pass213-pages-worker-contract-hardening.md`; checkpoint: `docs/checkpoints/2026-12-06-pass213-pages-worker-contract-hardening.md`
+This document is maintained on the PR #235 working branch and is NOT merged into the default branch. Do not represent this working branch as canonical production code.
 
 ---
 
@@ -2407,3 +2407,23 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Report and checkpoint files are present and read back from the branch.
 - Exact-head CI at `3d08120ce984b445a6288d56faecb8ff61aee915`: workflow syntax/security invariants SUCCESS; Observer Validation SUCCESS (run 47699426138); Pool Contract Validation SUCCESS (run 47699426095); Pages Preview Smoke SUCCESS (run 47699426125). 3/3 workflows green.
 - This final documentation commit changes no runtime source or deployed preview.
+
+
+## Pass 213 — Pages Worker contract hardening (2026-12-06)
+
+- Canonical default branch `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #235 working branch `feat/pass207-cloud-observer-preview`, final head `777678883c2e1fe497ffd6c1f1dff48eb0e6cdef`; OPEN/DRAFT/UNMERGED, 56 commits, 31 files, 0 formal reviews and 0 inline threads.
+- Compare canonical...PR #235: DIVERGED, 56 ahead / 2 behind; merge base `34e8c055d20874966382a9de1b0c4ed341a667d2`. No merge.
+- Fixed Pages Worker API method contract: all non-GET/HEAD methods on `/api/*` return 405 with `Allow: GET, HEAD`; unknown GET/HEAD API paths remain 404.
+- Added `tests/pages-worker.test.js` to exercise the actual Pages advanced-mode Worker (previous tests imported only Hono `src/index.js`).
+- Exact final-head CI: Observer Validation run `47700336398` / job `146242690971` SUCCESS; 12 tests passed, 0 failed; Pool Contract Validation run `47700336384` SUCCESS; Pages Preview Smoke run `47700336385` SUCCESS.
+- Pages Preview Smoke is external-baseline evidence only: fixed URL `preview-pass209.developer-cloud-pool.pages.dev`; D1 state source SHA `133a6f27714bbf2eb79fd285ef5b54da58ec6638`. It does not prove PR #235 is deployed. Track this as a provenance/CI semantics gap.
+- Direct local test run NOT RUN because this environment could not resolve github.com; GitHub Actions exact-head test evidence is available.
+- Ruleset #26550182 reported active, PR required, 0 approvals and no bypass; direct branch-protection read 403; effective enforcement NOT VERIFIED. Historical direct default documentation commits remain a governance discrepancy.
+- Preview D1 remains preview-only. Pool not_running, 0 runners; owner auth, task admission, provider execution, credential access and dispatch false. Cloudflare account Free entitlement NOT VERIFIED.
+- Gemini controller absent from canonical Cloud Pool workflows; four-agent dispatch NOT RUN. No secrets read, provider calls, D1 writes, deployment, production mutation, merge or paid resources.
+- Report: `docs/reports/2026-12-06-pass213-pages-worker-contract-hardening.md`; checkpoint: `docs/checkpoints/2026-12-06-pass213-pages-worker-contract-hardening.md`.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: reconcile PR #235's base/scope after governance confirmation; correct preview-smoke provenance; then owner authentication and durable non-dispatching admission.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
