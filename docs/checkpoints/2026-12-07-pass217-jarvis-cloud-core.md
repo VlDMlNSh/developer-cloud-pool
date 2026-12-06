@@ -20,6 +20,6 @@ Status: **VERIFIED code/build/tests/dependency audit on code head; NOT DEPLOYED;
 - Workers AI free entitlement, model availability, quota and live inference NOT VERIFIED.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 
-Next: finish exact-head CI and security audit, fix any defects, then implement owner-only authentication and test it before a protected preview deployment.
+Next: implement owner-only authentication and negative security tests; then verify Workers AI free entitlement/quota before a protected preview deployment.
 
 Canonical MediaHub map (separate project; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
