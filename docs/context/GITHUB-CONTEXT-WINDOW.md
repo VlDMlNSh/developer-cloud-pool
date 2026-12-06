@@ -2328,3 +2328,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: free owner authentication and authenticated, non-dispatching task admission receipts on hosted D1; keep Gemini/production dispatch disabled until gates pass.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 209 final exact-head readback (2026-12-06)
+
+- Report: docs/reports/2026-12-06-pass209-hosted-d1-preview.md
+- Checkpoint: docs/checkpoints/2026-12-06-pass209-hosted-d1-preview.md
+- Final PR #235 head: 3788c13a4dccf6bdfee179f52e98e38eeb01efda.
+- Exact-head Observer Validation #47697324875/job #146233196342 SUCCESS: npm ci, syntax checks, 5/5 tests, UI validator.
+- Exact-head Pool Contract Validation #47697324868/job #146233168992 SUCCESS.
+- Exact-head Pages Preview Smoke #47697324851/job #146233178985 SUCCESS against preview-pass209; D1 connected and dispatch/admission false.
+- PR #235 remains OPEN/DRAFT/UNMERGED; 0 reviews and 0 inline comments. No merge.
+- Canonical SHA is 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd. Compare canonical...feature head is DIVERGED, 39 ahead/2 behind, merge-base 34e8c055d20874966382a9de1b0c4ed341a667d2.
+- Governance incident: direct documentation-only commits 1f90ea95b60bf0dc7b56140f6bd1726b3a06294b and 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd landed on canonical after omitted branch argument. Runtime/production/secrets unchanged; same files copied onto feature branch with explicit branch. Branch API reports protected=false and protection.enabled=false while ruleset #26550182 reports active PR-only/no bypass. Governance effective enforcement NOT VERIFIED. No more default writes, no merge, no Gemini dispatch until owner resolves branch protection discrepancy.
+- All future GitHub mutations must include explicit branch `feat/pass207-cloud-observer-preview` or another named feature branch.
+
+Contour A NOT ACCEPTED; Contour B BLOCKED.
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
