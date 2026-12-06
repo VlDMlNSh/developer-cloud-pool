@@ -61,7 +61,7 @@ Official compatibility notes require Agents 0.35.0 or later for AI Chat 0.12.4, 
 - Public preview: BLOCKED pending owner-only authentication and free entitlement/quota verification.
 - Cloud Pool task executor/model router/quota isolation: NOT QUALIFIED.
 - Contour A: NOT ACCEPTED. Contour B: BLOCKED.
-- Current PR head after documentation-only updates: `6114a82b28395e6023e66afc467d85ac85ba4041`; Jarvis source code is unchanged from the verified code head above.
+- Subsequent PR commits updated documentation only; no Jarvis source files changed after the verified code head above. Re-read the live PR ref before the next pass.
 - Next bounded pass: implement owner-only authentication, add negative security tests, then verify Cloudflare free entitlement and quota before a protected preview.
 
 Canonical MediaHub map (separate project; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
