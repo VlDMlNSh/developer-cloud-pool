@@ -1,7 +1,7 @@
 # Pass 217 — Jarvis Cloud Core first vertical slice
 
 Date: 2026-12-07  
-Status: **IMPLEMENTED; dependency lock refreshed; final CI pending; NOT DEPLOYED; Contour A NOT ACCEPTED.**
+Status: **VERIFIED code/build/tests/dependency audit on code head; NOT DEPLOYED; Contour A NOT ACCEPTED.**
 
 ## Target and scope
 
@@ -49,7 +49,10 @@ Official compatibility notes require Agents 0.35.0 or later for AI Chat 0.12.4, 
 - Initial implementation run `47708353974` / job `146267991604`: SUCCESS on the pre-upgrade lock. It ran npm ci, 4/4 static tests, oxlint (0 warnings/errors), TypeScript and Vite build. This is not final dependency qualification.
 - Security-gate run `47708581358` / job `146268701447`: FAILED as expected because the old lock had 18 production advisories. This prevented unsafe qualification.
 - Lock refresh run `47708880180` / job `146269652597`: dependency lock regenerated; npm audit fix reported 0 vulnerabilities; bot push succeeded.
-- PR CI on the refreshed lock and final source head is pending. Until that run passes, final implementation status remains NOT VERIFIED.
+- A first run on the refreshed dependencies found a type error because the code explicitly assigned a boolean to the new ChatRecoveryConfig type. Removed the override; AI Chat 0.12 has durable recovery enabled by default.
+- Final Jarvis Cloud Core PR run `47709242964` / job `146270809720`: SUCCESS on code head `71821bbd29e0662e25e5e70f68e97c18c3569f81`. npm ci and full + production audit report 0 vulnerabilities; 4/4 tests pass; oxlint 0 warnings/errors; Wrangler types generated; TypeScript passes; Vite 8.4.1 builds Worker and client bundles.
+- Pool Contract Validation run `47709243029` / job `146270809439`: SUCCESS; dispatch=false, 6/6 workflow YAML files parse, README dispatch prohibition and cloud-first/Contour boundary PASS.
+- These runs verify the code head. Subsequent documentation-only commits do not change the Jarvis source.
 
 ## Status and next step
 
