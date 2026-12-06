@@ -44,7 +44,7 @@ The canonical README still instructed operators to set `POOL_DISPATCH_ENABLED=tr
 
 ## Status and next step
 
-- Documentation and static regression guard: pending exact-head CI after commit.
+- Documentation and static regression guard: **VERIFIED** by PR merge-result Pool Contract Validation run `47706791781`, job `146263059350`, merge-result SHA `91ace0014cfd50ac750042a72b759f67314932cf` for PR head `88cdda847516124040e051eac71ac97e5c20793b`. Logs show dispatch=false, 5/5 workflow YAML parse, pool contract PASS, README dispatch prohibition PASS and cloud-first/Contour boundary PASS. Exact head-only CI remains NOT VERIFIED.
 - Cloudflare Agents SDK implementation: PLANNED, not yet integrated.
 - Cloud Pool executor: NOT QUALIFIED; dispatch remains disabled.
 - Contour A: NOT ACCEPTED. Contour B: BLOCKED.
