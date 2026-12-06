@@ -1,0 +1,16 @@
+{
+  "project": "developer-cloud-pool",
+  "environment": "preview",
+  "bindings": {
+    "POOL_DB": {
+      "type": "d1",
+      "database_name": "developer-cloud-pool-preview",
+      "database_id": "c8c0e4c4-5bb6-4b28-968e-510645747bdf",
+      "jurisdiction": "eu"
+    }
+  },
+  "production": {
+    "bindings": {}
+  },
+  "dispatch_enabled": false
+}
