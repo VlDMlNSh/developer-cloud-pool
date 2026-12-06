@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-07 — Pass 216 paved-road reset and cloud-first runtime decision
+Last refreshed: 2026-12-07 — Pass 217 Jarvis Cloud Core first vertical slice and dependency security correction
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed canonical default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (branch API read-back, 2026-12-07)
 Current audit working branch: `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07` (live branch ref; based on canonical HEAD; not merged; re-read SHA from GitHub before each pass)
-Latest report: `docs/reports/2026-12-07-pass216-paved-road-reset.md`; checkpoint: `docs/checkpoints/2026-12-07-pass216-paved-road-reset.md`; ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`
+Latest report: `docs/reports/2026-12-07-pass217-jarvis-cloud-core-implementation.md`; checkpoint: `docs/checkpoints/2026-12-07-pass217-jarvis-cloud-core.md`; ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`
 This document is maintained on the Pass 214 audit branch and is NOT merged into the default branch. Do not represent the audit branch as canonical production code.
 
 ---
@@ -2300,10 +2300,14 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - README, hybrid architecture, DSH plan, ADR, report, checkpoint, contract validator and CI path filters updated on this branch. Canonical default remains unchanged until review/merge.
 - Latest PR merge-result Pool Contract Validation run `47706791781` / job `146263059350` SUCCESS on merge SHA `91ace0014cfd50ac750042a72b759f67314932cf` for PR head `88cdda847516124040e051eac71ac97e5c20793b`; logs confirm dispatch=false, 5/5 YAML parse, contract validation PASS, README dispatch guard PASS and cloud-first boundary PASS. Exact-head-only CI remains NOT VERIFIED. No local runner available through GitHub connector.
 - Read-only Cloudflare account inventory: 0 Worker scripts; Pages project `developer-cloud-pool` on production branch `Основной`; one D1 database `developer-cloud-pool-preview`; workers.dev subdomain exists. No Agents SDK Worker deployed. Billing/free entitlement and Workers AI quota remain NOT VERIFIED.
+- Pass 217 implementation: `cloudflare/jarvis-core/` added with responsive React chat, AIChatAgent, Durable Object SQLite history, recovery, Workers AI createAI candidate, lockfile, four contract tests and PR CI. No public auth; deployment prohibited.
+- Dependency upgrade: agents 0.35.0, @cloudflare/ai-chat 0.12.4, AI SDK 7, @ai-sdk/provider 4; deprecated workers-ai-provider removed. Previous lock audit found 26 advisories (4 critical); regenerated lock reported zero vulnerabilities. Final PR CI pending.
 - No deployment, provider/model request, secret access, workflow dispatch, D1 write, merge or production change.
 - Gemini roles NOT RUN (approved controller absent from canonical workflow inventory); Claude NOT RUN (Server 3 identity/session unverified).
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
-- Report: `docs/reports/2026-12-07-pass216-paved-road-reset.md`; checkpoint: `docs/checkpoints/2026-12-07-pass216-paved-road-reset.md`; ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`.
-- Next: implement the minimal Cloudflare Agents SDK chat slice on a dedicated code branch, add pinned dependencies and PR CI, then verify the free entitlement before any preview deployment.
+- Report: `docs/reports/2026-12-07-pass217-jarvis-cloud-core-implementation.md`; checkpoint: `docs/checkpoints/2026-12-07-pass217-jarvis-cloud-core.md`; ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`.
+- Pass 217: first chat slice implemented on the existing PR #236 branch at code commit `102fb828bbd04e53c7944078cc5e7d814eb352a3`; temporary lock refresh workflow removed. Refreshed dependency tree reports 0 vulnerabilities; final PR CI is pending.
+- Jarvis slice has no owner authentication and is not deployed. Workers AI entitlement, model availability, quota and live inference remain NOT VERIFIED. Do not deploy publicly or send model requests until gates pass.
+- Next: complete final CI/audit verification, then implement owner-only authentication and test it before protected preview deployment.
 
 Canonical MediaHub map (separate project; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
