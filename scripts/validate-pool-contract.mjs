@@ -97,7 +97,11 @@ if (failures.length) {
 
 
 // Documentation must not reopen retired dispatch or contradict the current cloud-first decision.
-if (/POOL_DISPATCH_ENABLED\\s*=\\s*true/.test(readme)) {
+const legacyDispatchEnablePattern = /POOL_DISPATCH_ENABLED\s*=\s*true/;
+if (!legacyDispatchEnablePattern.test("POOL_DISPATCH_ENABLED=true")) {
+  fail("dispatch documentation regression guard must detect the literal enable instruction");
+}
+if (legacyDispatchEnablePattern.test(readme)) {
   fail("README must not instruct operators to enable the retired dispatch variable");
 } else {
   pass("README does not instruct operators to enable legacy pool dispatch");
