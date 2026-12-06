@@ -14,6 +14,7 @@ const supervisorScript = read("scripts/pool-supervisor.mjs");
 const dsh = read(".github/workflows/dsh-runtime-evaluation.yml");
 const resource = read(".github/workflows/runner-resource-probe.yml");
 const browser = read(".github/workflows/agent-browser-smoke.yml");
+const browser = read(".github/workflows/agent-browser-smoke.yml");
 const readme = read("README.md");
 const jarvisArchitecture = read("docs/architecture/JARVIS-HYBRID-PLATFORM-REFERENCE-ARCHITECTURE.md");
 
@@ -110,27 +111,27 @@ if (!jarvisArchitecture.includes("Superseding decision — cloud-first Jarvis co
 }
 if (failures.length === 0) pass("current cloud-first architecture and Contour A/B boundary are documented");
 
+
+if (!browser.includes("permissions:\n  contents: read")) {
+  fail("Agent Browser workflow must have read-only contents permission");
+}
+if (!browser.includes("workflow_dispatch:") || !browser.includes("pull_request:")) {
+  fail("Agent Browser workflow must support manual browsing and PR smoke validation");
+}
+if (!browser.includes("agent-browser@0.45.0") || !browser.includes("agent-browser install --with-deps")) {
+  fail("Agent Browser workflow must pin the reviewed CLI package and install Chrome with Linux dependencies");
+}
+if (browser.includes("secrets.") || browser.includes("GITHUB_TOKEN") || browser.includes("persist-credentials: true")) {
+  fail("Agent Browser workflow must not access secrets or persist checkout credentials");
+}
+if (!browser.includes("TARGET_URL") || !browser.includes("https:") || !browser.includes("localhost")) {
+  fail("Agent Browser workflow must validate a public HTTPS target and reject localhost");
+}
+if (failures.length === 0) pass("Agent Browser workflow is pinned, read-only, secret-free and URL-constrained");
+
 if (failures.length) {
   for (const message of failures) console.error("FAIL " + message);
   process.exitCode = 1;
 } else {
   console.log("POOL_CONTRACT_VALIDATION=PASS");
 }
-
-
-if (!/^permissions:\\s*\\n\\s+contents:\\s*read/m.test(browser)) {
-  fail("Agent Browser workflow must have read-only contents permission");
-}
-if (!/workflow_dispatch:/.test(browser) || !/pull_request:/.test(browser)) {
-  fail("Agent Browser workflow must support manual browsing and PR smoke validation");
-}
-if (!/agent-browser@0\\.45\\.0/.test(browser) || !/agent-browser install --with-deps/.test(browser)) {
-  fail("Agent Browser workflow must pin the reviewed CLI package and install Chrome with Linux dependencies");
-}
-if (/secrets\\.|GITHUB_TOKEN|persist-credentials:\\s*true/i.test(browser)) {
-  fail("Agent Browser workflow must not access secrets or persist checkout credentials");
-}
-if (!/TARGET_URL/.test(browser) || !/https:/.test(browser) || !/localhost/.test(browser)) {
-  fail("Agent Browser workflow must validate a public HTTPS target and reject localhost");
-}
-if (failures.length === 0) pass("Agent Browser workflow is pinned, read-only, secret-free and URL-constrained");
