@@ -10,7 +10,7 @@ Status: VERIFIED documentation/contract change; application runtime NOT RUN; Con
 - Reuse: adapt MIT Agents Starter; reuse MIT Agents SDK; defer OpenHands; reject Dify for this path; exclude paid Containers/Sandbox.
 - Added a static regression guard and expanded CI path filters.
 - No deployment, production changes, paid resources, model/provider call, secret access, workflow dispatch or merge.
-- PR merge-result Pool Contract Validation: SUCCESS, run `47706674839`, job `146262685113`, merge SHA `49567ece25ced0dd2e3dba8b03b60a6e7ef964fb`; logs confirm dispatch=false, 5/5 workflow YAML parse, pool contract PASS, README dispatch guard PASS and cloud-first boundary PASS. Exact-head-only CI NOT VERIFIED.
+- PR merge-result Pool Contract Validation: SUCCESS, latest run `47706791781`, job `146263059350`, merge SHA `91ace0014cfd50ac750042a72b759f67314932cf` for PR head `88cdda847516124040e051eac71ac97e5c20793b`; logs confirm dispatch=false, 5/5 workflow YAML parse, pool contract PASS, README dispatch guard PASS and cloud-first boundary PASS. Exact-head-only CI NOT VERIFIED.
 - Gemini/Claude execution NOT RUN; no approved controller dispatch or verified Server 3 session.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Report: `docs/reports/2026-12-07-pass216-paved-road-reset.md`.
