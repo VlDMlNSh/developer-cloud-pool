@@ -57,10 +57,11 @@ Official compatibility notes require Agents 0.35.0 or later for AI Chat 0.12.4, 
 ## Status and next step
 
 - Chat code slice: IMPLEMENTED in draft PR #236.
-- Build/typecheck/test/security on refreshed lock: NOT VERIFIED pending the new PR run.
+- Build/typecheck/test/security on refreshed lock: **VERIFIED PASS** on code head `71821bbd29e0662e25e5e70f68e97c18c3569f81` (run `47709242964`, job `146270809720`).
 - Public preview: BLOCKED pending owner-only authentication and free entitlement/quota verification.
 - Cloud Pool task executor/model router/quota isolation: NOT QUALIFIED.
 - Contour A: NOT ACCEPTED. Contour B: BLOCKED.
-- Next bounded pass: close exact-head CI/audit, fix any failures, then implement owner-only authentication before protected preview.
+- Current PR head after documentation-only updates: `6114a82b28395e6023e66afc467d85ac85ba4041`; Jarvis source code is unchanged from the verified code head above.
+- Next bounded pass: implement owner-only authentication, add negative security tests, then verify Cloudflare free entitlement and quota before a protected preview.
 
 Canonical MediaHub map (separate project; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
