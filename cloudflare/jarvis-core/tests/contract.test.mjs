@@ -20,7 +20,7 @@ test("chat runtime exposes no dynamic MCP, shell, or task dispatch tools", async
 
 test("model route is Workers AI and does not silently select a paid fallback", async () => {
   const server = await read("../src/server.ts");
-  assert.match(server, /createWorkersAI\(\{ binding: this\.env\.AI \}\)/);
+  assert.match(server, /createAI\\(\\{ binding: this\\.env\\.AI \\}\\)/);
   assert.match(server, /@cf\/google\/gemma-4-26b-a4b-it/);
   assert.doesNotMatch(server, /OPENAI_API_KEY|ANTHROPIC_API_KEY|GEMINI_API_KEY|fallbackModel/);
 });
