@@ -1,7 +1,7 @@
 # ADR — Cloudflare Agents SDK as the first Jarvis cloud runtime
 
 - **Date:** 2026-12-07
-- **Status:** ACCEPTED AS IMPLEMENTATION DIRECTION; NOT IMPLEMENTED / NOT DEPLOYED
+- **Status:** ACCEPTED AS IMPLEMENTATION DIRECTION; FIRST CHAT SLICE IMPLEMENTED IN DRAFT PR #236; NOT DEPLOYED / NOT QUALIFIED
 - **Scope:** Developer Cloud Pool, Contour A only
 - **Decision owner:** repository owner
 - **Target baseline:** canonical `Основной` at `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`
@@ -36,6 +36,14 @@ Upstream starter behavior is not automatically accepted as safe: random weather 
 7. Use GitHub Actions hosted jobs as bounded, ephemeral executors only after admission, immutable target SHA, repo allowlist, job permissions, concurrency/quota, artifact provenance and recovery contracts are qualified.
 8. Preserve the existing Pages observer preview until a deliberate, tested migration to Workers is approved. Do not disrupt or overwrite the preview as part of this ADR.
 9. Keep production deployment, paid resources and dispatch disabled until their explicit gates are satisfied.
+
+## Pass 217 implementation update
+
+The first chat-only vertical slice now exists at `cloudflare/jarvis-core/` in draft PR #236. It adapts the MIT starter but does not copy its demo MCP registration or sample tools. It includes a responsive React chat, `AIChatAgent`, Durable Object SQLite message persistence, `maxPersistedMessages = 80`, chat recovery, Workers AI through `createAI`, a pinned package lock and four static contract tests. No auth, public deployment, model request, task execution or privileged tool is included.
+
+A security review of the upstream starter's then-current lockfile found 26 npm advisories (1 low, 5 moderate, 16 high, 4 critical; 18 were in the production dependency tree). The dependency set was upgraded together to `agents@0.35.0`, `@cloudflare/ai-chat@0.12.4`, AI SDK 7 and `@ai-sdk/provider@4`; deprecated `workers-ai-provider` was removed in favor of `createAI`. The regenerated lockfile contains 313 packages and the lock-refresh job reported zero vulnerabilities. PR CI against this refreshed lock is still pending. Official upgrade guidance requires Agents 0.35.0 or later with AI Chat 0.12.4 and recommends `createAI` instead of `workers-ai-provider`.
+
+This implementation is still **not deployable to a public endpoint**: owner authentication / Cloudflare Access is not implemented. Workers AI account entitlement, model availability, free quota and a successful live inference remain NOT VERIFIED.
 
 ## Non-goals
 
