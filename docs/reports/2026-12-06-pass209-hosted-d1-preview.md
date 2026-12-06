@@ -178,3 +178,15 @@ Pass 210: implement an owner-only authentication boundary for the live Preview u
 The repository branch protection discrepancy cannot be repaired through the available GitHub connector actions. In GitHub, inspect repository Settings → Rules → Rulesets / Branches and ensure the default branch `Основной` is actually protected against direct pushes, with PR required and no bypass. Expected evidence: a direct-write policy is enforced and `GET /branches/Основной` no longer reports protection disabled (or an equivalent ruleset enforcement readback confirms direct updates are rejected).
 
 Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Final exact-head and governance readback — 2026-12-06
+
+- Final PR #235 head: `3788c13a4dccf6bdfee179f52e98e38eeb01efda`.
+- Exact-head Cloud Pool Observer Validation #47697324875 / job #146233196342: COMPLETED / SUCCESS; npm ci, syntax check, 5/5 tests and UI validator PASS.
+- Exact-head Pool Contract Validation #47697324868 / job #146233168992: COMPLETED / SUCCESS.
+- Exact-head Cloud Pool Pages Preview Smoke #47697324851 / job #146233178985: COMPLETED / SUCCESS; checked preview-pass209 public HTML, CSS, JS and D1-connected health contract with dispatch/task admission disabled.
+- PR #235 remains OPEN / DRAFT / UNMERGED; reviews 0, inline comments 0. No merge performed.
+- Current canonical SHA: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. Current compare canonical...PR head: DIVERGED, feature branch 39 commits ahead / 2 behind, merge base remains `34e8c055d20874966382a9de1b0c4ed341a667d2`.
+- Canonical branch API reports `protected=false` and `protection.enabled=false`; ruleset #26550182 reports enforcement active and bypass never. Because direct documentation commits were accepted despite that ruleset readback, effective governance remains NOT VERIFIED. No further default-branch writes, merges or dispatches.
+- All GitHub file writes after detection used explicit feature branch `feat/pass207-cloud-observer-preview`.
