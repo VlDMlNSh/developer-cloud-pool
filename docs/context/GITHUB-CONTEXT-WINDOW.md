@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-07 — Pass 214 Cloud Pool runtime and API credential utilization audit
+Last refreshed: 2026-12-07 — Pass 216 paved-road reset and cloud-first runtime decision
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed canonical default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (branch API read-back, 2026-12-07)
-Current audit working branch: `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07` (based on canonical HEAD; not merged)
-Latest audit report: `docs/reports/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`; checkpoint: `docs/checkpoints/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`
+Current audit working branch: `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07` (live branch ref; based on canonical HEAD; not merged; re-read SHA from GitHub before each pass)
+Latest report: `docs/reports/2026-12-07-pass216-paved-road-reset.md`; checkpoint: `docs/checkpoints/2026-12-07-pass216-paved-road-reset.md`; ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`
 This document is maintained on the Pass 214 audit branch and is NOT merged into the default branch. Do not represent the audit branch as canonical production code.
 
 ---
