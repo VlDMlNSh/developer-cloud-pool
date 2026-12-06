@@ -19,3 +19,5 @@ Status: VERIFIED audit; Cloud Pool execution runtime NOT RUN; Contour A NOT ACCE
 
 Report: docs/reports/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+- Audit documentation published as draft PR #236, head `756ca524e3bac47cd9b3d26599014e219740d573`, canonical base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 3 commits ahead, 0 behind. Exact-head CI has no runs (docs-only path filters); independent review NOT RUN.
