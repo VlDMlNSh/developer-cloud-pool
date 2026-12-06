@@ -2267,3 +2267,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Latest audit checkpoint: `docs/checkpoints/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`.
 - PR #236 exact-head workflow lookup returned no runs; it is documentation-only and application CI path filters do not require a run. CI NOT RUN; independent review NOT RUN.
 - The report/checkpoint were amended after PR creation to record publication and CI status. Re-read PR head before any subsequent update.
+
+
+## Pass 215 — Cloud-First Jarvis readiness scorecard (2026-12-07)
+
+- Canonical default branch `Основной` remains at `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no new default-branch commit since Pass 214.
+- PR #236 remains OPEN/DRAFT/UNMERGED. Its audit branch now contains Pass 215 report and checkpoint.
+- Evidence-weighted Cloud-First Jarvis readiness estimate: **26/100**. Retrospective Pass 214 baseline using the same rubric: **26/100**. Functional delta since prior audit: **+0 percentage points**; this pass added no runtime capability. Score is a maturity estimate, not an SLA or code-completion percentage (confidence medium-low, ±5 pp).
+- Corrected evidence omission: PR #224's exact-head Runner Resource Probe did run in CI, run `46722543937`, job `142911586219`, SUCCESS. Runner: Ubuntu 24.04.5, 4 vCPU, 15 GiB RAM, 145 GiB root, 84.69 GiB workspace; KVM device present but KVM read/write denied; Firecracker jailer absent; no agents installed, secrets accessed, or worker profile qualified. The canonical workflow_dispatch probe was not run in this session.
+- PR #218 exact-head Isolated D1 Ledger Proof run `46755599779` SUCCESS; logs show 9 test files / 145 tests passed (admission, lease fencing, reconciliation, migrations, identity, owner event). It remains a stacked unmerged PR; this is component proof, not a deployed scheduler or model-agent run.
+- PR #235 exact-head observer checks `47704750554`, `47704750565`, `47704750583` all SUCCESS; observer preview only, not authenticated console or worker pool.
+- PR #228 exact-head contract validation `47179263852` SUCCESS; confirms fail-closed dispatch disabled, not runtime execution.
+- Inspected PRs #224/#218/#228/#235/#236 have no formal reviews. PR #236 exact-head CI has no runs.
+- No provider/model calls, Gemini/Claude execution, secret access, production deployment, production D1 write, merge, or Contour B work.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Detailed scorecard: `docs/reports/2026-12-07-pass215-cloud-first-jarvis-readiness-scorecard.md`.
+- Checkpoint: `docs/checkpoints/2026-12-07-pass215-cloud-first-jarvis-readiness.md`.
+- Next critical path: clean-base integration assessment for PR #224/#218/#228; refresh stale canonical Context Window; implement authenticated non-dispatching durable admission; qualify sandbox without assuming nested KVM; only later provider smoke via approved controller.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
