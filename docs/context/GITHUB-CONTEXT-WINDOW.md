@@ -2298,7 +2298,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Cloudflare Containers/Sandbox excluded from this path because paid-plan dependence violates the free-only constraint.
 - DSH remains a possible future executor evaluation only; not the first chat runtime, not security-qualified, and no dispatch.
 - README, hybrid architecture, DSH plan, ADR, report, checkpoint, contract validator and CI path filters updated on this branch. Canonical default remains unchanged until review/merge.
-- PR merge-result Pool Contract Validation run `47706674839` / job `146262685113` SUCCESS on merge SHA `49567ece25ced0dd2e3dba8b03b60a6e7ef964fb` for PR head `673f585e4fa6b12ffcdb9c3b47bd0c13da10faf9`; logs confirm dispatch=false, 5/5 YAML parse, contract validation PASS, README dispatch guard PASS and cloud-first boundary PASS. Exact-head-only CI remains NOT VERIFIED. No local runner available through GitHub connector.
+- Latest PR merge-result Pool Contract Validation run `47706791781` / job `146263059350` SUCCESS on merge SHA `91ace0014cfd50ac750042a72b759f67314932cf` for PR head `88cdda847516124040e051eac71ac97e5c20793b`; logs confirm dispatch=false, 5/5 YAML parse, contract validation PASS, README dispatch guard PASS and cloud-first boundary PASS. Exact-head-only CI remains NOT VERIFIED. No local runner available through GitHub connector.
 - No deployment, provider/model request, secret access, workflow dispatch, D1 write, merge or production change.
 - Gemini roles NOT RUN (approved controller absent from canonical workflow inventory); Claude NOT RUN (Server 3 identity/session unverified).
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
