@@ -1,0 +1,105 @@
+name: Agent Browser — Hosted Runner Smoke
+
+on:
+  pull_request:
+    branches:
+      - "Основной"
+      - "docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07"
+    paths:
+      - ".github/workflows/agent-browser-smoke.yml"
+      - "scripts/validate-pool-contract.mjs"
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Public HTTPS page to inspect (no credentials, query string or fragment)"
+        required: false
+        type: string
+        default: "https://agent-browser.dev"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-browser-smoke-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-smoke:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout without persisting credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+
+      - name: Validate public HTTPS target
+        shell: bash
+        env:
+          TARGET_URL: ${{ inputs.url || 'https://agent-browser.dev' }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import net from "node:net";
+          const raw = process.env.TARGET_URL;
+          let url;
+          try { url = new URL(raw); } catch { throw new Error("TARGET_URL is not a valid URL"); }
+          const host = url.hostname.toLowerCase();
+          if (url.protocol !== "https:") throw new Error("Only HTTPS targets are allowed");
+          if (url.username || url.password || url.search || url.hash) throw new Error("Credentials, query strings and fragments are not allowed");
+          if (net.isIP(host) || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || !host.includes(".")) {
+            throw new Error("Local, IP-literal and non-public hostnames are not allowed");
+          }
+          console.log("Approved public HTTPS host: " + host);
+          NODE
+
+      - name: Install pinned Agent Browser CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global agent-browser@0.45.0
+          agent-browser install --with-deps
+          agent-browser --version
+          agent-browser doctor
+
+      - name: Browse and capture read-only accessibility snapshot
+        shell: bash
+        env:
+          TARGET_URL: ${{ inputs.url || 'https://agent-browser.dev' }}
+        run: |
+          set -euo pipefail
+          mkdir -p browser-evidence
+          agent-browser open "$TARGET_URL"
+          agent-browser get url > browser-evidence/final-url.txt
+          agent-browser snapshot > browser-evidence/accessibility-snapshot.txt
+          bytes="$(wc -c < browser-evidence/accessibility-snapshot.txt)"
+          if [ "$bytes" -gt 1048576 ]; then
+            echo "::error::Snapshot exceeded the 1 MiB evidence limit."
+            exit 1
+          fi
+          agent-browser close
+          {
+            echo "## Agent Browser hosted-runner smoke"
+            echo
+            echo "- CLI: agent-browser 0.45.0"
+            echo "- Node: $(node --version)"
+            echo "- Target host: $(node -e 'console.log(new URL(process.env.TARGET_URL).hostname)' )"
+            echo "- Snapshot bytes: $bytes"
+            echo "- Mode: read-only navigation + accessibility snapshot"
+            echo "- Secrets and authenticated profiles: not used"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agent-browser-smoke-${{ github.run_id }}
+          path: browser-evidence/
+          if-no-files-found: warn
+          retention-days: 1
