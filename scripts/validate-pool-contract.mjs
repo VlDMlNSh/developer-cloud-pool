@@ -13,6 +13,8 @@ const supervisor = read(".github/workflows/pool-supervisor.yml");
 const supervisorScript = read("scripts/pool-supervisor.mjs");
 const dsh = read(".github/workflows/dsh-runtime-evaluation.yml");
 const resource = read(".github/workflows/runner-resource-probe.yml");
+const readme = read("README.md");
+const jarvisArchitecture = read("docs/architecture/JARVIS-HYBRID-PLATFORM-REFERENCE-ARCHITECTURE.md");
 
 const workflows = [
   ".github/workflows/pool-contract-validation.yml",
@@ -92,3 +94,18 @@ if (failures.length) {
 } else {
   console.log("POOL_CONTRACT_VALIDATION=PASS");
 }
+
+
+// Documentation must not reopen retired dispatch or contradict the current cloud-first decision.
+if (/POOL_DISPATCH_ENABLED\\s*=\\s*true/.test(readme)) {
+  fail("README must not instruct operators to enable the retired dispatch variable");
+} else {
+  pass("README does not instruct operators to enable legacy pool dispatch");
+}
+if (!readme.includes("Cloudflare Agents SDK") || !readme.includes("Contour A: NOT ACCEPTED") || !readme.includes("Contour B remains BLOCKED")) {
+  fail("README must identify the current cloud-first runtime and acceptance boundary");
+}
+if (!jarvisArchitecture.includes("Superseding decision — cloud-first Jarvis core") || !jarvisArchitecture.includes("Cloudflare Workers + Workers Static Assets + official Cloudflare Agents SDK")) {
+  fail("Jarvis architecture must contain the current cloud-first superseding decision");
+}
+if (failures.length === 0) pass("current cloud-first architecture and Contour A/B boundary are documented");
