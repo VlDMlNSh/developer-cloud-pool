@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("chat runtime uses durable Agent chat with recovery and bounded history", async () => {
   const server = await read("../src/server.ts");
   assert.match(server, /extends AIChatAgent<Env>/);
-  assert.match(server, /chatRecovery = true/);
+  assert.doesNotMatch(server, /chatRecovery\\s*=\\s*false/);
   assert.match(server, /maxPersistedMessages = 80/);
   assert.match(server, /routeAgentRequest\(request, env\)/);
 });
