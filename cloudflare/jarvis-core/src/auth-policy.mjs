@@ -22,7 +22,10 @@ export function getTrustedCloudflareClientIp(headers) {
     value.length > 45 ||
     value !== value.trim() ||
     value.includes(",") ||
-    /[\u0000-\u0020\u007f]/.test(value)
+    [...value].some((character) => {
+      const codePoint = character.codePointAt(0) ?? 0;
+      return codePoint <= 0x20 || codePoint === 0x7f;
+    })
   ) {
     return null;
   }
