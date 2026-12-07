@@ -45,3 +45,14 @@ test("chat routing occurs only after a live server-side session and same-origin 
   assert.match(server, /isExactHttpsOrigin\(request\.headers\.get\("Origin"\) \?\? "", config\.origin\)/);
   assert.match(server, /await authStore\(env\)\.revokeSession\(await sha256Hex\(token\), Date\.now\(\)\)/);
 });
+
+test("Worker applies the common security header policy after every handled route", async () => {
+  const server = await read("../src/server.ts");
+  const headers = await read("../src/security-headers.mjs");
+  assert.match(server, /return applySecurityHeaders\(response, env\.PUBLIC_ORIGIN \?\? ""\)/);
+  assert.match(server, /INTERNAL_SERVER_ERROR/);
+  assert.match(headers, /if \(response\.status === 101\) return response/);
+  assert.match(headers, /Content-Security-Policy/);
+  assert.match(headers, /Strict-Transport-Security/);
+  assert.match(headers, /Permissions-Policy/);
+});
