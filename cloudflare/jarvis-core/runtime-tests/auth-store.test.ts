@@ -1,0 +1,117 @@
+import { describe, expect, it } from "vitest";
+import { env } from "cloudflare:workers";
+import {
+  evictDurableObject,
+  runDurableObjectAlarm,
+  runInDurableObject
+} from "cloudflare:test";
+import { AuthStore } from "../src/server.ts";
+
+const namespace = env.AUTH_STORE as DurableObjectNamespace<AuthStore>;
+
+function newStore() {
+  const stub = namespace.get(namespace.idFromName(crypto.randomUUID()));
+  return stub;
+}
+
+describe("AuthStore on the Workers Durable Objects runtime", () => {
+  it("persists OAuth state across isolate eviction and consumes it once", async () => {
+    const stub = newStore();
+    const now = Date.now();
+
+    const created = await runInDurableObject(stub, (instance) =>
+      instance.createOAuthState("state-hash", "pkce-verifier", now + 600_000, now)
+    );
+    expect(created).toBe(true);
+
+    await evictDurableObject(stub);
+
+    const consumed = await runInDurableObject(stub, (instance) =>
+      instance.consumeOAuthState("state-hash", now + 1)
+    );
+    const replay = await runInDurableObject(stub, (instance) =>
+      instance.consumeOAuthState("state-hash", now + 2)
+    );
+
+    expect(consumed).toBe("pkce-verifier");
+    expect(replay).toBeNull();
+  });
+
+  it("allows only one successful consumer under concurrent OAuth-state replay", async () => {
+    const stub = newStore();
+    const now = Date.now();
+
+    await runInDurableObject(stub, (instance) =>
+      instance.createOAuthState("concurrent-state", "single-use-verifier", now + 600_000, now)
+    );
+
+    const results = await Promise.all(
+      Array.from({ length: 8 }, () =>
+        runInDurableObject(stub, (instance) =>
+          instance.consumeOAuthState("concurrent-state", now + 1)
+        )
+      )
+    );
+
+    expect(results.filter((value) => value === "single-use-verifier")).toHaveLength(1);
+    expect(results.filter((value) => value === null)).toHaveLength(7);
+  });
+
+  it("enforces session capacity and supports lookup, revocation and expiry", async () => {
+    const stub = newStore();
+    const now = Date.now();
+
+    const results = await runInDurableObject(stub, (instance) => {
+      const created = Array.from({ length: 10 }, (_, index) =>
+        instance.createSession(`token-${index}`, "12345", "jarvis-owner", now, now + 60_000)
+      );
+      const overflow = instance.createSession("token-overflow", "12345", "jarvis-owner", now, now + 60_000);
+      const active = instance.getSession("token-0", now + 1);
+      instance.revokeSession("token-0", now + 2);
+      const revoked = instance.getSession("token-0", now + 3);
+      const expired = instance.getSession("token-1", now + 60_000);
+      return { created, overflow, active, revoked, expired };
+    });
+
+    expect(results.created.every(Boolean)).toBe(true);
+    expect(results.overflow).toBe(false);
+    expect(results.active?.owner_id).toBe("12345");
+    expect(results.revoked).toBeNull();
+    expect(results.expired).toBeNull();
+  });
+
+  it("enforces the per-client OAuth start limit using persisted DO state", async () => {
+    const stub = newStore();
+
+    const decisions = [];
+    for (let index = 0; index < 11; index += 1) {
+      decisions.push(
+        await runInDurableObject(stub, (instance) =>
+          instance.consumeOAuthStartAttempt("198.51.100.77")
+        )
+      );
+    }
+
+    expect(decisions.slice(0, 10).every((decision) => decision.allowed)).toBe(true);
+    expect(decisions[10]).toMatchObject({
+      allowed: false,
+      scope: "client"
+    });
+  });
+
+  it("runs the scheduled Durable Object alarm without losing active rate-limit state", async () => {
+    const stub = newStore();
+
+    const first = await runInDurableObject(stub, (instance) =>
+      instance.consumeOAuthStartAttempt("198.51.100.88")
+    );
+    expect(first.allowed).toBe(true);
+
+    await expect(runDurableObjectAlarm(stub)).resolves.toBe(true);
+
+    const second = await runInDurableObject(stub, (instance) =>
+      instance.consumeOAuthStartAttempt("198.51.100.88")
+    );
+    expect(second.allowed).toBe(true);
+  });
+});
