@@ -18,7 +18,10 @@ import {
   isAllowedGitHubOwnerId,
   hasExactOAuthScope,
   isValidGitHubLogin,
-  buildGitHubAuthorizationUrl
+  buildGitHubAuthorizationUrl,
+  OAUTH_START_WINDOW_MS,
+  evaluateOAuthStartRateLimit,
+  getTrustedCloudflareClientIp
 } from "./auth-policy.mjs";
 import { applySecurityHeaders } from "./security-headers.mjs";
 
@@ -45,6 +48,8 @@ const GITHUB_AUTHORIZATION_SERVER = {
 };
 
 export class AuthStore extends DurableObject<JarvisEnv> {
+  private rateLimitHmacKey: CryptoKey | null = null;
+
   constructor(ctx: DurableObjectState, env: JarvisEnv) {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
@@ -56,6 +61,22 @@ export class AuthStore extends DurableObject<JarvisEnv> {
       );
       ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS oauth_states_expiry ON oauth_states(expires_at)");
       ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires_at)");
+      ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS oauth_start_events (event_id INTEGER PRIMARY KEY AUTOINCREMENT, client_hash TEXT NOT NULL, created_at INTEGER NOT NULL)");
+      ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS oauth_start_events_created_at ON oauth_start_events(created_at)");
+      ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS oauth_start_events_client ON oauth_start_events(client_hash, created_at)");
+
+      let keyBytes = await ctx.storage.get<Uint8Array>("oauth_start_ip_hmac_key");
+      if (!(keyBytes instanceof Uint8Array) || keyBytes.length !== 32) {
+        keyBytes = crypto.getRandomValues(new Uint8Array(32));
+        await ctx.storage.put("oauth_start_ip_hmac_key", keyBytes);
+      }
+      this.rateLimitHmacKey = await crypto.subtle.importKey(
+        "raw",
+        new Uint8Array(keyBytes),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
     });
   }
 
@@ -71,6 +92,48 @@ export class AuthStore extends DurableObject<JarvisEnv> {
       expiresAt
     );
     return true;
+  }
+
+  async consumeOAuthStartAttempt(clientIp: string): Promise<ReturnType<typeof evaluateOAuthStartRateLimit>> {
+    if (!this.rateLimitHmacKey) throw new Error("OAUTH_RATE_LIMIT_KEY_UNAVAILABLE");
+
+    const now = Date.now();
+    const utcDay = new Date(now).toISOString().slice(0, 10);
+    const signature = await crypto.subtle.sign(
+      "HMAC",
+      this.rateLimitHmacKey,
+      new TextEncoder().encode(utcDay + "\\0" + clientIp)
+    );
+    const clientHash = base64Url(new Uint8Array(signature));
+    const sql = this.ctx.storage.sql;
+
+    // Expired event rows are pruned on every attempt. The global 50-event cap
+    // bounds the table even under a high-cardinality source-IP flood.
+    sql.exec(
+      "DELETE FROM oauth_start_events WHERE created_at <= ?",
+      now - OAUTH_START_WINDOW_MS
+    );
+    const events = sql.exec<{ client_hash: string; created_at: number }>(
+      "SELECT client_hash, created_at FROM oauth_start_events ORDER BY created_at ASC"
+    ).toArray();
+    const decision = evaluateOAuthStartRateLimit(events, clientHash, now);
+
+    if (decision.allowed) {
+      sql.exec(
+        "INSERT INTO oauth_start_events (client_hash, created_at) VALUES (?, ?)",
+        clientHash,
+        now
+      );
+      const nextExpiry = sql.exec<{ next_expiry: number }>(
+        "SELECT MIN(created_at) + ? AS next_expiry FROM oauth_start_events",
+        OAUTH_START_WINDOW_MS
+      ).toArray()[0]?.next_expiry;
+      if (typeof nextExpiry === "number") {
+        await this.ctx.storage.setAlarm(nextExpiry);
+      }
+    }
+
+    return decision;
   }
 
   consumeOAuthState(stateHash: string, now: number): string | null {
@@ -125,6 +188,22 @@ export class AuthStore extends DurableObject<JarvisEnv> {
       now,
       tokenHash
     );
+  }
+
+  async alarm(): Promise<void> {
+    const now = Date.now();
+    const sql = this.ctx.storage.sql;
+    sql.exec(
+      "DELETE FROM oauth_start_events WHERE created_at <= ?",
+      now - OAUTH_START_WINDOW_MS
+    );
+    const nextExpiry = sql.exec<{ next_expiry: number }>(
+      "SELECT MIN(created_at) + ? AS next_expiry FROM oauth_start_events",
+      OAUTH_START_WINDOW_MS
+    ).toArray()[0]?.next_expiry;
+    if (typeof nextExpiry === "number") {
+      await this.ctx.storage.setAlarm(nextExpiry);
+    }
   }
 }
 
@@ -185,6 +264,19 @@ function jsonError(status: number, error: string, cookies: string[] = []): Respo
   return new Response(JSON.stringify({ error }), { status, headers });
 }
 
+function oauthStartRateLimitError(retryAfterSeconds: number): Response {
+  const retryAfter = Math.max(1, Math.min(600, Math.ceil(retryAfterSeconds)));
+  return new Response(JSON.stringify({ error: "OAUTH_START_RATE_LIMITED" }), {
+    status: 429,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Pragma": "no-cache",
+      "Retry-After": String(retryAfter)
+    }
+  });
+}
+
 function redirect(location: string, status: number, cookies: string[] = []): Response {
   const headers = new Headers({
     Location: location,
@@ -216,7 +308,12 @@ async function startGitHubOAuth(request: Request, env: JarvisEnv): Promise<Respo
   const config = getOAuthConfiguration(request, env);
   if (!config || !env.AUTH_STORE) return jsonError(503, "AUTHENTICATION_NOT_CONFIGURED");
 
+  const clientIp = getTrustedCloudflareClientIp(request.headers);
+  if (!clientIp) return jsonError(503, "CLIENT_IDENTITY_UNAVAILABLE");
+
   try {
+    const rateLimit = await authStore(env).consumeOAuthStartAttempt(clientIp);
+    if (!rateLimit.allowed) return oauthStartRateLimitError(rateLimit.retryAfterSeconds);
     const state = oauth.generateRandomState();
     const verifier = oauth.generateRandomCodeVerifier();
     if (!isOpaqueToken(state) || !isOpaqueToken(verifier)) {
