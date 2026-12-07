@@ -18,8 +18,10 @@ test("all Worker and static asset requests are behind the owner authentication g
 test("GitHub OAuth callback uses one-use state, PKCE verifier and exact owner identity", async () => {
   const server = await read("../src/server.ts");
   const policy = await read("../src/auth-policy.mjs");
-  assert.match(server, /consumeOAuthState\(await sha256Hex\(state\), now\)/);
-  assert.match(server, /code_verifier: verifier/);
+  assert.match(server, /await authStore\(env\)\.consumeOAuthState\(await sha256Hex\(state\), now\)/);
+  assert.match(server, /authorizationCodeGrantRequest\(/);
+  assert.match(server, /config\.redirectUri,\s*verifier\s*\)/);
+  assert.match(server, /await oauth\.calculatePKCECodeChallenge\(verifier\)/);
   assert.match(policy, /code_challenge_method/);
   assert.match(server, /isAllowedGitHubOwnerId\(profile\.id, config\.allowedUserId\)/);
   assert.match(server, /hasExactOAuthScope\(profileResponse\.headers\.get\("X-OAuth-Scopes"\) \?\? ""\)/);
@@ -28,7 +30,7 @@ test("GitHub OAuth callback uses one-use state, PKCE verifier and exact owner id
 
 test("session records contain only the owner identity and a one-way session-token hash", async () => {
   const server = await read("../src/server.ts");
-  assert.match(server, /await sha256Hex\(sessionToken\)/);
+  assert.match(server, /await authStore\(env\)\.createSession\([\s\S]*?await sha256Hex\(sessionToken\)/);
   assert.match(server, /token_hash TEXT PRIMARY KEY/);
   assert.match(server, /owner_id TEXT NOT NULL/);
   assert.doesNotMatch(server, /access_token TEXT|github_token TEXT|provider_secret TEXT/i);
@@ -41,5 +43,5 @@ test("chat routing occurs only after a live server-side session and same-origin 
   assert.ok(sessionGate >= 0);
   assert.ok(routeCall > sessionGate);
   assert.match(server, /isExactHttpsOrigin\(request\.headers\.get\("Origin"\) \?\? "", config\.origin\)/);
-  assert.match(server, /revokeSession\(await sha256Hex\(token\), Date\.now\(\)\)/);
+  assert.match(server, /await authStore\(env\)\.revokeSession\(await sha256Hex\(token\), Date\.now\(\)\)/);
 });

@@ -223,7 +223,7 @@ async function startGitHubOAuth(request: Request, env: JarvisEnv): Promise<Respo
     }
     const challenge = await oauth.calculatePKCECodeChallenge(verifier);
     const now = Date.now();
-    const created = authStore(env).createOAuthState(
+    const created = await authStore(env).createOAuthState(
       await sha256Hex(state),
       verifier,
       now + OAUTH_STATE_TTL_SECONDS * 1000,
@@ -273,7 +273,7 @@ async function finishGitHubOAuth(request: Request, env: JarvisEnv): Promise<Resp
     }
 
     const now = Date.now();
-    const verifier = authStore(env).consumeOAuthState(await sha256Hex(state), now);
+    const verifier = await authStore(env).consumeOAuthState(await sha256Hex(state), now);
     if (!verifier) return jsonError(400, "OAUTH_STATE_EXPIRED_OR_REPLAYED", [clearState]);
 
     const tokenResponse = await oauth.authorizationCodeGrantRequest(
@@ -324,7 +324,7 @@ async function finishGitHubOAuth(request: Request, env: JarvisEnv): Promise<Resp
     const sessionToken = randomOpaqueToken();
     const issuedAt = Date.now();
     const expiresAt = issuedAt + SESSION_TTL_SECONDS * 1000;
-    const created = authStore(env).createSession(
+    const created = await authStore(env).createSession(
       await sha256Hex(sessionToken),
       String(profile.id),
       profile.login,
@@ -359,7 +359,7 @@ async function logout(request: Request, env: JarvisEnv): Promise<Response> {
   }
   const token = cookieValue(request.headers.get("Cookie"), SESSION_COOKIE);
   if (token && env.AUTH_STORE) {
-    authStore(env).revokeSession(await sha256Hex(token), Date.now());
+    await authStore(env).revokeSession(await sha256Hex(token), Date.now());
   }
   return new Response(null, {
     status: 204,
