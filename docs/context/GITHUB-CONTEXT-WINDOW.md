@@ -2268,3 +2268,11 @@ Authenticated Cloudflare profile exposes one account. Metadata-only GET requests
 **Current disposition:** PR #236 code CI VERIFIED; Cloudflare observer preview metadata VERIFIED; live Jarvis authentication/runtime NOT VERIFIED; task execution and general-purpose executors NOT QUALIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED. No dispatch, provider inference, secret access, deployment or merge was performed.
 
 Detailed evidence: [2026-12-07 reconciliation report](../reports/2026-12-07-next-cloud-runtime-reconciliation.md); [checkpoint](../checkpoints/2026-12-07-next-cloud-runtime-reconciliation.md).
+
+
+## 2026-12-07 follow-up — preliminary Jarvis security review
+
+- PR #236 code SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519` was statically reviewed (server OAuth/session flow, policy module, Worker routing, HTML entrypoint, Wrangler bindings, and tests). Positive controls include PKCE S256, one-time state, exact owner numeric ID, exact read:user scope, opaque hashed session, revocation and Worker-first auth gate.
+- Preliminary review COMMENT (not approval or independent qualification): [review 6217222421](https://github.com/VlDMlNSh/developer-cloud-pool/pull/236#pullrequestreview-6217222421).
+- Follow-up tracking issue [#239](https://github.com/VlDMlNSh/developer-cloud-pool/issues/239): OAuth initiation throttling (global 50-state cap alone permits temporary owner-login denial), browser response security headers/CSP, and behavioral AuthStore/Worker integration tests.
+- PR #236 remains DRAFT; no deploy, credentials, provider calls, or task dispatch. Independent security review is still required.
