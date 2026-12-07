@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-07 — Pass 228 Cloud runtime and npm execution-path reconciliation
+Last refreshed: 2026-12-07 — Pass 230 Cloudflare runtime inventory and Workers test qualification path
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (verified Git ref read-back)
@@ -2489,3 +2489,24 @@ Evidence links:
 - Exact-head Jarvis CI: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725627
 - Exact-head Pool Contract CI: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725636
 - Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 230 addendum — Cloudflare runtime inventory and Workers test qualification path (2026-12-07)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. PR #236 code HEAD: `c58131a5816cda78bb49a8f8dad090f8394464c8`, OPEN/DRAFT/UNMERGED. PR #238 documentation branch receives this report/checkpoint and remains OPEN/DRAFT/UNMERGED.
+- Read-only Cloudflare inventory: Pages project `developer-cloud-pool` exists. Latest successful preview deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab` is from branch `preview-pass209`, commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`. This is an observer/UI preview, not PR #236 Jarvis deployment.
+- Standalone Worker Scripts list: 0. Durable Object namespaces: 0. One D1 database `developer-cloud-pool-preview`, EU jurisdiction, 0 tables. This D1 instance is not the Durable Object SQLite AuthStore/ChatAgent runtime. Dedicated Jarvis Worker/AuthStore/ChatAgent runtime remains NOT DEPLOYED / NOT VERIFIED.
+- PR #236 exact-head check-runs on `c58131a5816cda78bb49a8f8dad090f8394464c8`: Jarvis Cloud Core #47867725627 and Pool Contract Validation #47867725636 SUCCESS. Existing suite: 33/33 Node tests, audits 0 vulnerabilities, lint/typecheck/build pass. Workers/DO integration tests remain NOT RUN. Independent exact-head security review NOT RUN; owner COMMENT is anchored to older SHA `6e3f4c7313a30c35082e1095b7ad4c2cd09cc1d4`.
+- Issue #239 remains OPEN. It requires deterministic Worker/AuthStore behavior tests for concurrent/replayed state, session expiry/revocation/capacity, route auth/origin, response headers, throttling and independent final-SHA security review.
+- Ruleset #26550182 is ACTIVE on `refs/heads/Основной`; PR, resolved review threads, deletion/non-fast-forward restrictions, no bypass. Required approving review count is 0; independent review remains a project gate.
+- REUSE: Cloudflare's first-party MIT `@cloudflare/vitest-plugin@1.10.3` + Vitest 5. Official docs recommend this for Workers/Pages unit and integration tests; it runs in Miniflare/Workers runtime with per-file storage isolation. Cloudflare docs state Vitest 5 support from plugin >=1.4.0. Current Vite 8.4.1 / Node 22.16.0 candidate peer fit was previously inspected, but installation, lockfile regeneration and runtime compatibility are NOT VERIFIED.
+- Use `cloudflareTest()` with explicit synthetic Miniflare bindings. Do not load Wrangler `.dev.vars`/ `.env` or remote AI bindings in tests; stub Workers AI and outbound fetch. Cloudflare documents `@msw/cloudflare` for outbound request mocks. No dependency was installed in this pass.
+- MediaHub `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; PR #437 merged at `7cbbc0025ce01b8c476d512cfc5e12dc35fd952c`; PR #441 remains open/unmerged with no formal reviews and stale/dirty merge state. No Contour B work.
+- No secrets, provider calls, dispatch, resource mutation, deployment, merge or production action. Gemini/Claude NOT RUN; qualified executors 0; throughput/recovery/quota metrics NOT MEASURED.
+- Report: [Pass 230](../reports/2026-12-07-pass230-cloudflare-runtime-and-vitest-reconciliation.md). Checkpoint: [Pass 230](../checkpoints/2026-12-07-pass230-cloudflare-runtime-and-vitest-reconciliation.md).
+- Next: add pinned `@cloudflare/vitest-plugin` and Vitest with a reproducible lockfile update; preserve Node suite; add isolated Worker/DO integration tests (state replay/concurrency, session lifecycle, auth/origin/headers, rate-limit/alarm, DO persistence/restart, WebSocket pass-through) with AI/network stubbed; run RED/GREEN and exact-head CI; then independent security review. Keep PR #236 Draft; no deploy/merge.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
