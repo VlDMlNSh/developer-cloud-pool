@@ -2383,3 +2383,21 @@ Detailed evidence: [2026-12-07 reconciliation report](../reports/2026-12-07-next
 - Next: establish a reproducible npm-capable environment/least-privilege lockfile artifact path; add offline Workers Vitest integration suite, mock AI and outbound network, prove RED/GREEN and exact-head CI. Keep PR #236 Draft; no deploy/dispatch.
 - **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
 - Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 227 addendum — npm runner and Workers Vitest compatibility (2026-12-07)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; PR #236 code HEAD `0074e2a85df7698892b00003a68f129367ca2aef` OPEN / DRAFT / UNMERGED; PR #238 docs pre-pass HEAD `7d7b796b3a25e25e0346e0cdcf3d03e321157afd` OPEN / DRAFT / UNMERGED; Issue #239 OPEN.
+- Cloud Pool repository is public. Standard GitHub-hosted `ubuntu-24.04` runners are documented free/unlimited for public repositories. PR #236 Jarvis workflow on its branch uses Node 22, `npm ci`, audits, type generation, Node tests, lint/typecheck and build; permissions `contents:read`, checkout `persist-credentials:false`.
+- Canonical `runner-resource-probe.yml` is workflow_dispatch and read-only; it does not install dependencies. Current connected GitHub toolset exposes no workflow-dispatch action.
+- Local runtime Node 22.16.0/npm 10.9.2/Git 2.47.3; no checkout in known workspaces, no cached Vitest packages; `git ls-remote` failed due DNS resolution for github.com. npm install, lockfile generation and tests NOT RUN.
+- Current package-lock resolves Vite 8.4.1, Wrangler 4.171.0, `@cloudflare/vite-plugin` 1.72.1, `@types/node` 26.6.11. First-party `@cloudflare/vitest-plugin@1.10.3` peer range is Vitest `^4.1.0 || ^5.0.0`; Vitest 5.0.5 supports Node `^22.12.0 || ^24.0.0 || >=26.0.0` and Vite `^6.4.0 || ^7.0.0 || ^8.0.0`. Pair is metadata-peer-compatible with the current lockfile, not install/runtime qualified.
+- Reuse first-party Cloudflare Workers Vitest integration; preserve Node `node:test`. Harness requires `remoteBindings:false`, explicit AI and outbound fetch mocks, explicit `runDurableObjectAlarm()`. Miniflare/workerd is not a hardened sandbox for untrusted code.
+- Cloudflare inventory: Pages project present, Worker scripts 0, DO namespaces 0, preview D1 present; no hosted Jarvis runtime. SentinelX operational hosts 0; Mac mini offline; mh-dev-01/02 disabled. Gemini/Claude NOT RUN.
+- No secrets read/changed, provider/model requests, workflow dispatch, deploy, cloud resource mutation, merge or production action. Engineering time NOT MEASURED; qualified executors 0; runtime metrics NOT MEASURED.
+- Pass 227 report: [2026-12-07-pass227-npm-runner-vitest-compatibility.md](../reports/2026-12-07-pass227-npm-runner-vitest-compatibility.md). Checkpoint: [2026-12-07-pass227-npm-runner-vitest-compatibility.md](../checkpoints/2026-12-07-pass227-npm-runner-vitest-compatibility.md).
+- Next: use authorized public GitHub Actions runner to generate/review lockfile without write credentials in PR-controlled code; add separate offline Workers Vitest suite, prove RED/GREEN and exact-head CI. No deployment/dispatch; keep Contour B blocked.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
