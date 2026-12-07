@@ -26,7 +26,14 @@ export function getTrustedCloudflareClientIp(headers) {
   ) {
     return null;
   }
-  return isIP(value) === 0 ? null : value.toLowerCase();
+  const version = isIP(value);
+  if (version === 0) return null;
+  if (version === 4) return value;
+  try {
+    return new URL("http://[" + value + "]/").hostname.slice(1, -1);
+  } catch {
+    return null;
+  }
 }
 
 function retryAfterSeconds(oldestTimestamp, now) {
