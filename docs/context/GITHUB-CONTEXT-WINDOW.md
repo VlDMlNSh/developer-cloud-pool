@@ -2,10 +2,10 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-07 — canonical/PR/Cloudflare runtime reconciliation (see current addendum below)
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
+Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (verified Git ref read-back)
 Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
 Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
@@ -47,8 +47,8 @@ Contour B is explicitly deferred. It must not be pulled forward because a scope 
 
 ## 3. Repository state, branches and governance
 
-- Repository metadata currently reports default branch `Основной`, public repository, pushed_at 2026-11-06T12:17:27Z, open issues count 28.
-- Observed default HEAD: `64d2636d4500127e635c214ccfb722c6b3fcda80`.
+- Repository metadata and canonical refs rechecked 2026-12-07; see current addendum at end for exact HEAD, PR, CI, ruleset and Cloudflare resource evidence.
+- Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
 - Branch API returned `protected=false` for `Основной` and all listed feature/docs branches. This field alone does NOT establish whether a repository ruleset is effective.
 - Active repository ruleset collection returned one active ruleset: ID `26550182`, name `Основной — verified`, target branch, enforcement active. Its current conditions/rules must be read directly before any merge or dispatch; do not infer effective protections solely from the collection listing.
 - Historical Issue #1 evidence (2026-11-04) reported exact selector `refs/heads/Основной`, PR required, zero required approvals, deletion/non-fast-forward restrictions, review-thread resolution enabled, no bypass actors, and `POOL_DISPATCH_ENABLED=false` read back through owner-authenticated GitHub CLI. Treat the variable read-back and detailed ruleset condition as historical until rechecked; do not read secret values.
@@ -2236,3 +2236,35 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## 2026-12-07 — Current verified reconciliation (supersedes stale snapshot above)
+
+
+- Repository default branch: `Основной`; observed canonical HEAD `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Active ruleset `26550182`, `Основной — verified`, applies to `refs/heads/Основной`; requires PR, prevents deletion/non-fast-forward, requires resolved review threads, but has **0 required approving reviews**. Project policy still requires independent security/architecture review.
+- Latest open Jarvis PR: [#236](https://github.com/VlDMlNSh/developer-cloud-pool/pull/236), OPEN/DRAFT/UNMERGED, head `6e3f4c7313a30c35082e1095b7ad4c2cd09cc1d4`, base SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. Formal reviews: 0.
+- PR #236 code SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519`: Jarvis Cloud Core run [47769797853](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47769797853) SUCCESS (17/17 tests, npm audits 0 vulnerabilities, Oxlint, TypeScript, Worker/client production builds); Pool Contract Validation [47769797815](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47769797815) SUCCESS. Later PR head commit is documented as docs-only.
+- Canonical HEAD has recent successful runs [47770430140](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47770430140) and [47770430040](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47770430040), but these are not evidence of live agent execution. The latest run list also contains earlier failures on older SHAs; current PR code CI is separately identified above.
+
+## Cloudflare read-only resource inventory
+Authenticated Cloudflare profile exposes one account. Metadata-only GET requests found:
+- Pages project `developer-cloud-pool` exists, production branch `Основной`.
+- Latest deployment is a successful **preview** deployment, URL [7c9a0ba3.developer-cloud-pool.pages.dev](https://7c9a0ba3.developer-cloud-pool.pages.dev), alias [preview-pass209.developer-cloud-pool.pages.dev](https://preview-pass209.developer-cloud-pool.pages.dev), branch `preview-pass209`, commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, deployed 2026-12-06T20:18:19Z. This is an observer/UI preview, not authenticated Jarvis or a qualified execution control plane.
+- Preview deployment references D1 binding `POOL_DB`, database name `developer-cloud-pool-preview`, jurisdiction `eu`, size 40,960 bytes, **0 tables**.
+- Cloudflare API returned an empty list for Worker scripts and an empty list for Durable Object namespaces. Pages Functions deployment metadata exists, but no standalone Worker scripts or Durable Object namespaces are listed in the account inventory.
+- This is not a complete billing/free-tier entitlement proof. Free entitlement, quotas, usage, and potential costs remain NOT VERIFIED. No resources were created or changed.
+
+## MediaHub Gemini controller / Agent 4
+- MediaHub canonical `main` HEAD observed `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Main controller workflow supports modes `probe`, `agents`, and `review`; its description explicitly states agents mode dispatches **three roles**. The controller's PR path filters do not include an Agent 4 child workflow.
+- PR [#760](https://github.com/VlDMlNSh/mediahub-os/pull/760), proposed fourth isolated Gemini Agent 4, remains OPEN/DRAFT/UNMERGED at `56bfc1b9ef324e100b4b9bd6d770d0247e8301ed`; seven exact-head CI workflows succeeded on 2026-12-01, but formal PR reviews are zero. Secret existence, account identity separation, quota separation, live key validity and actual Agent 4 dispatch remain NOT VERIFIED / NOT RUN.
+- No controller dispatch was attempted. No Gemini/Claude agent run IDs were created in this pass.
+
+
+
+**Current disposition:** PR #236 code CI VERIFIED; Cloudflare observer preview metadata VERIFIED; live Jarvis authentication/runtime NOT VERIFIED; task execution and general-purpose executors NOT QUALIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED. No dispatch, provider inference, secret access, deployment or merge was performed.
+
+Detailed evidence: [2026-12-07 reconciliation report](../reports/2026-12-07-next-cloud-runtime-reconciliation.md); [checkpoint](../checkpoints/2026-12-07-next-cloud-runtime-reconciliation.md).
