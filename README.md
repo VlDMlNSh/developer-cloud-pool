@@ -2,7 +2,7 @@
 
 Cloud-first, policy-governed Jarvis runtime and remote development environment.
 
-## Current verified status — 2026-12-07 (Pass 217)
+## Current verified status — 2026-12-07 (Pass 218)
 
 - **Contour A: NOT ACCEPTED.** The first Jarvis cloud chat slice is implemented in draft PR #236; it is not deployed, authenticated, or qualified. The full Cloud Development Pool is not accepted.
 - The canonical default branch is `Основной`; observed SHA at Pass 216 start: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
@@ -35,6 +35,14 @@ Cloud-first, policy-governed Jarvis runtime and remote development environment.
 - [Jarvis Cloud Core](cloudflare/jarvis-core/README.md): responsive chat UI, Agents SDK AIChatAgent, Durable Object SQLite persistence, bounded history, chat recovery and Workers AI createAI candidate.
 - It exposes no MCP registration, shell, filesystem, task admission or workflow dispatch. Owner authentication is not yet implemented; public deployment is prohibited until an owner-only edge access policy is verified.
 - Dependency baseline: agents 0.35.0, @cloudflare/ai-chat 0.12.4, AI SDK 7, and createAI. The previous starter lock had 26 advisories (including critical findings); a regenerated lock after the supported SDK upgrade reported zero vulnerabilities. The refreshed 313-package lock and application pass PR CI on code head `71821bbd29e0662e25e5e70f68e97c18c3569f81` (run `47709242964`); npm reports zero vulnerabilities.
+
+## Pass 218 — owner authentication implementation candidate
+
+- Implemented a GitHub OAuth Code + PKCE S256 flow using vendored oauth4webapi 3.8.9 (MIT, zero runtime dependencies), with 10-minute one-time state and exact owner numeric-ID allowlist.
+- Added AuthStore Durable Object SQLite persistence for one-time OAuth state and opaque 8-hour sessions; only session-token SHA-256 hashes and owner identity are stored. No OAuth access token is persisted.
+- Protected all static assets with Worker-first auth middleware; /agents/* additionally requires a same-origin Origin; UI has a CSRF-checked logout action.
+- Synthetic-only OAuth and fail-closed auth tests are added. Credentials, live OAuth, Workers Free entitlement, browser/device E2E and deployment remain NOT VERIFIED / NOT RUN pending configuration and security review.
+- Evidence: [Pass 218 report](docs/reports/2026-12-07-pass218-owner-github-oauth-auth-runtime.md), [checkpoint](docs/checkpoints/2026-12-07-pass218-owner-github-oauth-auth-runtime.md).
 
 ## Architecture and evidence
 

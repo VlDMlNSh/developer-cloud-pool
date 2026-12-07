@@ -93,3 +93,25 @@ Requires independent evidence for UI on phone/desktop, auth, task routing/admiss
 ## Reversal
 
 Reconsider only if Cloudflare free entitlements cannot support the conversational slice, Agents SDK lacks a required verified capability, or measured limits make the route infeasible. Any alternative must meet the same no-paid-fallback and security criteria and be recorded as a new ADR.
+
+
+## Authentication decision correction — 2026-12-07 (Pass 218)
+
+Cloudflare Zero Trust Access is not the selected path. Repository Issue #22 records that Access onboarding required payment details unavailable under the owner's no-card constraint and selected application-level GitHub OAuth instead. The live Cloudflare API check also returned access.api.error.not_enabled; no attempt was made to enable Access.
+
+The Jarvis Worker now implements an owner-only GitHub OAuth path in draft PR #236:
+
+1. Authorization Code flow with PKCE S256, using the MIT-licensed, zero-dependency oauth4webapi 3.8.9 runtime. The vendored ESM is unmodified from upstream panva/oauth4webapi tag v3.8.9; upstream built-entry blob SHA: 73db3349285a33d229c5e49a3dc170d9e7ff0384. The upstream MIT license is retained under cloudflare/jarvis-core/vendor/.
+2. Random state and a PKCE verifier are stored server-side. The state record is one-use and expires after 10 minutes.
+3. The callback validates state, exchanges the code server-side, requests only read:user, and rejects a token or GitHub API response with any additional OAuth scope. Authorization uses the exact immutable numeric GitHub user ID, not the login string.
+4. The GitHub access token is not stored. The app persists only an opaque session-token hash, owner ID/login, issue/expiry time and revocation state in one AuthStore SQLite Durable Object. Cookie lifetime is eight hours.
+5. The session cookie is __Host-jarvis_session, Secure, HttpOnly, SameSite=Lax, Path=/, host-only. Static assets execute through Worker auth middleware. Agent routes additionally validate the exact HTTPS Origin. Logout revokes the server-side session and validates Origin.
+
+Required environment: PUBLIC_ORIGIN, GITHUB_OAUTH_CLIENT_ID, GITHUB_OAUTH_CLIENT_SECRET (secret), and GITHUB_ALLOWED_USER_ID. The callback URI must be PUBLIC_ORIGIN + /auth/github/callback. No values or credentials were read, created, or committed in this pass. If any value/binding is absent, the Worker returns AUTHENTICATION_NOT_CONFIGURED.
+
+Security/acceptance limits:
+- Synthetic tests do not prove live GitHub OAuth, configured owner identity, hosted Durable Object persistence, browser/mobile behavior or independent security review.
+- No Cloudflare Access application was enabled; no paid onboarding was attempted.
+- Worker-first static asset protection increases Worker request volume; Workers Free entitlement and request/DO quotas remain NOT VERIFIED. Do not deploy until free-tier eligibility and budget are verified.
+- OAuth configuration, exact callback registration, live auth and session revocation remain NOT RUN. Production or public preview deployment is not authorized by this ADR amendment.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.

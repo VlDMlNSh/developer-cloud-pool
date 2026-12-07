@@ -2311,3 +2311,26 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: implement owner-only authentication and negative security tests, then verify Workers AI free entitlement/quota before a protected preview deployment.
 
 Canonical MediaHub map (separate project; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 218 — owner GitHub OAuth runtime implementation (2026-12-07)
+
+- Canonical base: Основной @ 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd.
+- Target working-branch HEAD before changes: 2de6affc1534c5429c989d91603b8e0a836b2dbe.
+- PR #236 remains OPEN / DRAFT / UNMERGED; formal independent reviews remain zero at pass start.
+- Current PR exact-head CI before Pass 218: Jarvis Cloud Core run 47709484236 (SUCCESS); Pool Contract Validation run 47709484156 (SUCCESS). These predate Pass 218 changes.
+- Added GitHub OAuth Authorization Code + PKCE S256 using vendored MIT oauth4webapi 3.8.9 (zero dependencies, Cloudflare Workers supported). Upstream built-entry Git blob: 73db3349285a33d229c5e49a3dc170d9e7ff0384; upstream LICENSE retained.
+- Added one-use OAuth state and PKCE verifier storage, exact read:user scope enforcement, exact immutable numeric owner ID authorization, hashed opaque sessions, expiry and server-side revocation in an additive SQLite Durable Object migration.
+- Static assets now pass through Worker-first auth middleware; /agents/* requires a valid session and same-origin HTTPS Origin. Added logout UI and CSRF-checked POST endpoint.
+- Added auth policy tests, Worker auth-contract tests and synthetic-only OAuth protocol test.
+- Required environment (not configured): PUBLIC_ORIGIN, GITHUB_OAUTH_CLIENT_ID, GITHUB_OAUTH_CLIENT_SECRET (secret), GITHUB_ALLOWED_USER_ID. No credentials or values were accessed or set.
+- Cloudflare Access is disabled and excluded from the selected architecture per Issue #22 no-card constraint. No attempt to enable it.
+- Pass 218 code SHA, exact-head CI and final PR head: pending at this checkpoint update.
+- Live OAuth / Cloudflare DO runtime / browser-phone-desktop E2E / independent security review: NOT RUN.
+- Workers Free entitlement, Worker-first request costs, DO quotas, Workers AI quota/model: NOT VERIFIED.
+- No model request, deploy, dispatch, merge or production mutation. Gemini NOT RUN; Claude NOT RUN.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Report: docs/reports/2026-12-07-pass218-owner-github-oauth-auth-runtime.md  
+Checkpoint: docs/checkpoints/2026-12-07-pass218-owner-github-oauth-auth-runtime.md  
+Next: exact-head CI, resolve failures, independently review OAuth/session boundary, then only after approval configure protected GitHub OAuth environment and run E2E.

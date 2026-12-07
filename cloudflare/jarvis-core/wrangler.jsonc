@@ -7,14 +7,19 @@
   "ai": { "binding": "AI", "remote": true },
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/agents/*"]
+    "run_worker_first": true
   },
   "durable_objects": {
     "bindings": [
       {
         "class_name": "ChatAgent",
         "name": "ChatAgent"
+      },
+      {
+        "class_name": "AuthStore",
+        "name": "AUTH_STORE"
       }
     ]
   },
@@ -22,6 +27,10 @@
     {
       "new_sqlite_classes": ["ChatAgent"],
       "tag": "v1"
+    },
+    {
+      "new_sqlite_classes": ["AuthStore"],
+      "tag": "v2"
     }
   ]
 }

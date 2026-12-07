@@ -13,9 +13,19 @@ This adapts the official MIT-licensed Cloudflare Agents Starter and uses the cur
 
 ## Status and deployment boundary
 
-**Implementation candidate only — not deployed, not authenticated, and not qualified.** The current app has no owner authentication. Do not deploy it to a public URL until Cloudflare Access or an equivalent verified owner-only edge authentication policy is applied and tested. No production deployment is authorized by this change.
+**Authentication code implemented in draft PR #236; NOT CONFIGURED, NOT LIVE-TESTED, NOT DEPLOYED and NOT QUALIFIED.** The Worker fails closed unless the GitHub OAuth configuration is present and the owner numeric ID matches the exact allowlist. Cloudflare Access is disabled and is not part of this design. Public deployment remains prohibited until owner configuration, live OAuth verification, independent security review and protected-preview approval are complete.
 
 Dependency versions are aligned with Agents 0.35.0, AI Chat 0.12.4 and AI SDK 7. The previous starter lock audit found 26 advisories; the refreshed 313-package lock now reports zero vulnerabilities. Workers AI account entitlement, model availability, free quota and successful live inference are NOT VERIFIED. Wrangler uses the upstream remote AI binding pattern; running a chat request can consume account quota. Do not send model requests until free entitlement and quota are confirmed. There is no paid fallback.
+
+## Owner authentication contract
+
+- GitHub OAuth Authorization Code flow with PKCE S256, single-use server-side state (10-minute expiry), and exact immutable numeric GitHub user ID allowlisting.
+- OAuth requests only `read:user`; callback checks both the token scope and `X-OAuth-Scopes` and rejects broader/inherited scopes. No repository scope is requested.
+- OAuth client secret and access token stay server-side. The access token is used only for the GitHub profile lookup and is not persisted by Jarvis.
+- Sessions use an opaque 256-bit `__Host-jarvis_session` cookie (`Secure`, `HttpOnly`, `SameSite=Lax`, `Path=/`, no `Domain`) with an 8-hour maximum lifetime. Only the SHA-256 token hash and owner identity are stored in the `AuthStore` Durable Object. Logout revokes the server-side session and checks exact `Origin`.
+- `AUTH_STORE` is an additive SQLite Durable Object migration. Static assets run through the Worker first; `/agents/*` requires a live session and exact same-origin `Origin`.
+- Required bindings/variables: `PUBLIC_ORIGIN`, `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` (secret), and `GITHUB_ALLOWED_USER_ID` (canonical numeric owner ID). The OAuth App callback must be exactly PUBLIC_ORIGIN + `/auth/github/callback`. Values are not included in source or logs.
+- No account configuration or credentials have been created/read. Missing configuration produces `AUTHENTICATION_NOT_CONFIGURED`; do not deploy until all gates pass.
 
 ## Local validation
 
@@ -28,12 +38,12 @@ Requires Node.js 22.12+ (Vite 8) and npm.
     npm run build
     npm run dev
 
-Local development does not prove Cloudflare deployment or a live model route. The generated env.d.ts is ignored; npm run types creates it.
+Tests use synthetic GitHub endpoints only and do not prove live OAuth interoperability, owner configuration, hosted Durable Object persistence, or protected routing. Local development does not prove Cloudflare deployment or a live model route. The generated env.d.ts is ignored; npm run types creates it.
 
 ## Next gates
 
 1. Verify account Workers AI free entitlement and selected model availability without reading any secrets.
-2. Add and test owner-only authentication before any remote preview deployment.
+2. Configure and live-test the GitHub OAuth App and owner allowlist in a protected environment; require independent security review before preview.
 3. Build and deploy only to a protected preview after CI and explicit preview authorization.
 4. Test phone/desktop, reconnect and persisted conversation behavior with evidence.
 5. Keep privileged task execution outside this chat runtime.
