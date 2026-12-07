@@ -383,48 +383,49 @@ async function logout(request: Request, env: JarvisEnv): Promise<Response> {
 export default {
   async fetch(request: Request, env: JarvisEnv) {
     const response = await (async (): Promise<Response> => {
-    const url = new URL(request.url);
-    const config = getOAuthConfiguration(request, env);
-    if (!config || !env.AUTH_STORE || !env.ASSETS) {
-      return jsonError(503, "AUTHENTICATION_NOT_CONFIGURED");
-    }
-
-    if (url.pathname === "/auth/github/start") {
-      return request.method === "GET"
-        ? startGitHubOAuth(request, env)
-        : jsonError(405, "METHOD_NOT_ALLOWED");
-    }
-    if (url.pathname === "/auth/github/callback") {
-      return request.method === "GET"
-        ? finishGitHubOAuth(request, env)
-        : jsonError(405, "METHOD_NOT_ALLOWED", [clearSecureCookie(OAUTH_STATE_COOKIE)]);
-    }
-    if (url.pathname === "/auth/logout") {
-      return request.method === "POST"
-        ? logout(request, env)
-        : jsonError(405, "METHOD_NOT_ALLOWED");
-    }
-    if (url.pathname.startsWith("/auth/")) return jsonError(404, "NOT_FOUND");
-
-    const session = await currentSession(request, env);
-    if (!session) {
-      if (url.pathname === "/" || url.pathname === "/index.html") {
-        return redirect(config.origin + "/auth/github/start", 302);
+      const url = new URL(request.url);
+      const config = getOAuthConfiguration(request, env);
+      if (!config || !env.AUTH_STORE || !env.ASSETS) {
+        return jsonError(503, "AUTHENTICATION_NOT_CONFIGURED");
       }
-      return jsonError(401, "AUTHENTICATION_REQUIRED");
-    }
 
-    if (url.pathname.startsWith("/agents/")) {
-      if (!isExactHttpsOrigin(request.headers.get("Origin") ?? "", config.origin)) {
-        return jsonError(403, "AGENT_ORIGIN_REJECTED");
+      if (url.pathname === "/auth/github/start") {
+        return request.method === "GET"
+          ? startGitHubOAuth(request, env)
+          : jsonError(405, "METHOD_NOT_ALLOWED");
       }
-      return (await routeAgentRequest(request, env)) ?? jsonError(404, "NOT_FOUND");
-    }
+      if (url.pathname === "/auth/github/callback") {
+        return request.method === "GET"
+          ? finishGitHubOAuth(request, env)
+          : jsonError(405, "METHOD_NOT_ALLOWED", [clearSecureCookie(OAUTH_STATE_COOKIE)]);
+      }
+      if (url.pathname === "/auth/logout") {
+        return request.method === "POST"
+          ? logout(request, env)
+          : jsonError(405, "METHOD_NOT_ALLOWED");
+      }
+      if (url.pathname.startsWith("/auth/")) return jsonError(404, "NOT_FOUND");
 
-    if (request.method !== "GET" && request.method !== "HEAD") {
-      return jsonError(405, "METHOD_NOT_ALLOWED");
-    }
-      return env.ASSETS.fetch(request);
+      const session = await currentSession(request, env);
+      if (!session) {
+        if (url.pathname === "/" || url.pathname === "/index.html") {
+          return redirect(config.origin + "/auth/github/start", 302);
+        }
+        return jsonError(401, "AUTHENTICATION_REQUIRED");
+      }
+
+      if (url.pathname.startsWith("/agents/")) {
+        if (!isExactHttpsOrigin(request.headers.get("Origin") ?? "", config.origin)) {
+          return jsonError(403, "AGENT_ORIGIN_REJECTED");
+        }
+        return (await routeAgentRequest(request, env)) ?? jsonError(404, "NOT_FOUND");
+      }
+
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return jsonError(405, "METHOD_NOT_ALLOWED");
+      }
+        return env.ASSETS.fetch(request);
+
     })().catch(() => jsonError(500, "INTERNAL_SERVER_ERROR"));
     return applySecurityHeaders(response, env.PUBLIC_ORIGIN ?? "");
   }
