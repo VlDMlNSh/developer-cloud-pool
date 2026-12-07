@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-07 — Pass 225 Workers Vitest harness readiness; exact-head CI and Cloudflare inventory reconciled
+Last refreshed: 2026-12-07 — Pass 228 Cloud runtime and npm execution-path reconciliation
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (verified Git ref read-back)
@@ -2399,5 +2399,25 @@ Detailed evidence: [2026-12-07 reconciliation report](../reports/2026-12-07-next
 - No secrets read/changed, provider/model requests, workflow dispatch, deploy, cloud resource mutation, merge or production action. Engineering time NOT MEASURED; qualified executors 0; runtime metrics NOT MEASURED.
 - Pass 227 report: [2026-12-07-pass227-npm-runner-vitest-compatibility.md](../reports/2026-12-07-pass227-npm-runner-vitest-compatibility.md). Checkpoint: [2026-12-07-pass227-npm-runner-vitest-compatibility.md](../checkpoints/2026-12-07-pass227-npm-runner-vitest-compatibility.md).
 - Next: use authorized public GitHub Actions runner to generate/review lockfile without write credentials in PR-controlled code; add separate offline Workers Vitest suite, prove RED/GREEN and exact-head CI. No deployment/dispatch; keep Contour B blocked.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 228 addendum — Cloud runtime / npm execution-path reconciliation (2026-12-07)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #236 code HEAD `0074e2a85df7698892b00003a68f129367ca2aef`, OPEN / DRAFT / UNMERGED. Exact-head Jarvis CI 47775415098 and Pool Contract Validation 47775415104 remain SUCCESS. Existing Jarvis workflow evidence covers 33/33 Node tests, npm audits, Wrangler types, lint/typecheck and production builds; no Workers Vitest suite exists.
+- PR #238 docs branch pre-pass HEAD `c6ba3b60b446f0dbf084ca759eac84acda7154b5`, OPEN / DRAFT / UNMERGED; no exact-head pull_request workflow runs. Issue #239 OPEN.
+- Ruleset #26550182 remains active on `refs/heads/Основной`: PR required, review-thread resolution required, deletion/non-fast-forward blocked, zero required approvals, no bypass. PR #236 has only owner preliminary COMMENT on older SHA; independent review NOT RUN. PR #238 has zero formal reviews.
+- Cloudflare read-only inventory rechecked: Pages project `developer-cloud-pool` present on `Основной`; Worker scripts 0; Durable Object namespaces 0; preview D1 `developer-cloud-pool-preview` present (schema not checked in this pass). Hosted Jarvis Worker/AuthStore runtime is NOT DEPLOYED.
+- PR #236 package manifest still uses `node --test tests/*.test.mjs`; Vitest and `@cloudflare/vitest-plugin` are absent. Wrangler keeps AI binding `remote: true`; future offline tests must explicitly stub AI and outbound fetch and explicitly invoke DO alarms.
+- First-party Cloudflare Workers Vitest plugin reuse remains preferred. Candidate `@cloudflare/vitest-plugin@1.10.3` + Vitest `5.0.5` are peer-metadata-compatible with locked Vite 8.4.1 and Node 22.16.0 only; npm install/runtime compatibility NOT VERIFIED.
+- No workflow-dispatch action is exposed by the connected GitHub tools. Local Node 22.16/npm 10.9/Git 2.47 available; fresh `git ls-remote` failed due unresolved `github.com`; npm lockfile generation and Worker/DO tests NOT RUN. Do not supply write-capable credentials to PR-controlled code or lifecycle scripts.
+- SentinelX operational hosts 0; Mac mini offline; mh-dev-01/02 disabled. Gemini dispatch NOT RUN; Claude Code NOT RUN / NOT QUALIFIED; qualified executors 0.
+- No secrets read/changed, provider/model requests, workflow dispatch, cloud resource mutation, deploy, merge or production action. Runtime metrics and elapsed engineering time NOT MEASURED.
+- Pass 228 report: [2026-12-07-pass228-cloud-runtime-npm-execution-reconciliation.md](../reports/2026-12-07-pass228-cloud-runtime-npm-execution-reconciliation.md). Checkpoint: [2026-12-07-pass228-cloud-runtime-npm-execution-reconciliation.md](../checkpoints/2026-12-07-pass228-cloud-runtime-npm-execution-reconciliation.md).
+- Next: establish trusted lockfile artifact generation/handoff without PR write credentials; add isolated Workers Vitest suite; prove RED/GREEN and exact-head CI; secure independent review. Keep PR #236 Draft; no deployment.
 - **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
 - Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
