@@ -78,3 +78,10 @@ All tests must use synthetic identities and mocked network boundaries. Local Min
 - Hosted runtime / throughput / queue latency / recovery / quota utilization: NOT MEASURED.
 - Defects: no new defect asserted; runtime integration evidence remains a qualification gap.
 - Next bounded pass: introduce a separate Workers Vitest integration harness using a reproducibly generated lockfile; run RED then GREEN tests for AuthStore and the OAuth start route; keep remote bindings and external network mocked; run exact-head CI. Do not deploy or configure OAuth credentials.
+
+
+## 8. Final read-back — cloud and cross-project inventory
+
+- Cloudflare read-only inventory: Pages project `developer-cloud-pool`, production branch `Основной`; Worker scripts: 0; Durable Object namespaces: 0. This confirms there is no deployed Jarvis Worker/AuthStore runtime in the observed account inventory. Pages project existence alone is not a running cloud pool.
+- MediaHub `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; Agent 4 PR #760 HEAD `56bfc1b9ef324e100b4b9bd6d770d0247e8301ed`, OPEN / DRAFT / UNMERGED; canonical controller source still contains only Agent 1–3 roles. Agent 4 not qualified or dispatched.
+- Final docs branch read-back after this report/checkpoint/Context Window update: PR #238 HEAD `f826527b2aed6830f6487ea368e0c72890614572`; report, checkpoint and Context Window all read back successfully. Exact-head CI for this new docs SHA: NOT RUN / NOT VERIFIED at the time of this pass.
