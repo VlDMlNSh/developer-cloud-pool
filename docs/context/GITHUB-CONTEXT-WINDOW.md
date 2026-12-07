@@ -2550,3 +2550,24 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - **Next:** obtain CI execution evidence for PR #240; correct any runtime/config failures; replace temporary test-tool install with pinned package.json + fully regenerated/committed package-lock; add Worker route/auth/origin/security-header and mocked outbound/AI tests; retain Node suite; then independent security review on the final exact SHA. Do not merge or deploy before governance and acceptance gates.
 - Checkpoint: [Pass 232](../checkpoints/2026-12-07-pass232-workers-runtime-tests.md).
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 233 — Workers runtime suite verified in CI (2026-12-07)
+
+- Canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; unchanged.
+- PR #236 remains OPEN/DRAFT/UNMERGED at `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- PR #240 remains OPEN/DRAFT/UNMERGED at `a99fd5d8074d11a9164ef0fc48f3f400ce9954e6`, stacked on PR #236.
+- Exact PR #240 CI [run #47909409501](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47909409501) SUCCESS; tested merge-result `7e699d46c5c1f9a9de90aedaa08a3267cf6ed197`.
+- Workers runtime tests: 5/5 passed in local workerd. Existing Node tests: 33/33 passed. Contract tests, Wrangler types, Oxlint (0 warnings/errors), TypeScript and production Worker/client build passed.
+- Pass 233 PR #240 changes: four files, 156 additions, one deletion. Tests cover DO OAuth-state single-use/persistence/concurrency, session lifecycle/capacity, per-client rate limit and alarm invocation.
+- TypeScript now includes `@cloudflare/vitest-plugin/types`. The CI bootstrap explicitly pins Vitest 4.1.0, `@cloudflare/vitest-plugin` 1.10.3, `@modelcontextprotocol/client` 2.4.0 and `@babel/core` 8.1.5 in the ephemeral install command.
+- **Dependency qualification gap:** the runtime test packages remain uncommitted in package.json/package-lock. Install summary reported two moderate vulnerabilities; subsequent npm audit returned zero against the unchanged lockfile. The test-tool dependency tree is therefore NOT VERIFIED. Next pass must add exact dependencies to the manifest, regenerate and commit the lockfile, run clean npm ci and audit the complete tree.
+- Worker HTTP route/auth/origin/security-header/redirect/WebSocket integration, browser E2E, hosted DO persistence and independent security review remain NOT RUN / NOT VERIFIED. Build passed with large-client-chunk, sourcemap and Node deprecation warnings.
+- Issue #239 remains OPEN; Pass 233 comment ID `7494869364`. PR #240 comment ID `7494870511`.
+- SentinelX: 0 connected hosts; one Mac mini offline; two hosts disabled. Claude Code NOT RUN. Gemini Agents 1–4 NOT RUN; no controller dispatch. No qualified executors, queue/throughput/quota measurements.
+- No secret values read, no model/provider request, deployment, merge or production mutation.
+- **Status:** runtime AuthStore suite VERIFIED in CI; full dependency qualification NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- **Next:** reproducible pinned package manifest/lockfile and full audit, then extend Worker HTTP integration tests and obtain independent exact-final-SHA security review.
+- Report: [Pass 233](../reports/2026-12-07-pass233-workers-runtime-ci-success.md).
+- Checkpoint: [Pass 233](../checkpoints/2026-12-07-pass233-workers-runtime-ci-success.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
