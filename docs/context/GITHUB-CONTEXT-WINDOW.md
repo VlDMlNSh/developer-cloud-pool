@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-07 — Pass 230 Cloudflare runtime inventory and Workers test qualification path
+Last refreshed: 2026-12-07 — Pass 231 Issue #239 reconciliation and Workers runtime test qualification
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (verified Git ref read-back)
@@ -2507,6 +2507,25 @@ Evidence links:
 - No secrets, provider calls, dispatch, resource mutation, deployment, merge or production action. Gemini/Claude NOT RUN; qualified executors 0; throughput/recovery/quota metrics NOT MEASURED.
 - Report: [Pass 230](../reports/2026-12-07-pass230-cloudflare-runtime-and-vitest-reconciliation.md). Checkpoint: [Pass 230](../checkpoints/2026-12-07-pass230-cloudflare-runtime-and-vitest-reconciliation.md).
 - Next: add pinned `@cloudflare/vitest-plugin` and Vitest with a reproducible lockfile update; preserve Node suite; add isolated Worker/DO integration tests (state replay/concurrency, session lifecycle, auth/origin/headers, rate-limit/alarm, DO persistence/restart, WebSocket pass-through) with AI/network stubbed; run RED/GREEN and exact-head CI; then independent security review. Keep PR #236 Draft; no deploy/merge.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 231 addendum — Issue #239 implementation reconciliation and Workers test-runtime gap (2026-12-07)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. PR #236 remains OPEN/DRAFT/UNMERGED at `c58131a5816cda78bb49a8f8dad090f8394464c8`. PR #238 documentation branch receives Pass 231 report/checkpoint and remains OPEN/DRAFT/UNMERGED.
+- Reconciled Issue #239: the current PR #236 code SHA already contains `src/security-headers.mjs` and five Node tests in `tests/security-headers.test.mjs`; CSP including `frame-ancestors 'none'`, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HTTPS-origin HSTS and unchanged WebSocket 101 pass-through are implemented.
+- OAuth-start rate-limit implementation is also present in `src/auth-policy.mjs` and `src/server.ts`: trusted direct Cloudflare edge identity, rolling per-client/global limits, HMAC pseudonymization, fail-closed missing/untrusted identity and Durable Object cleanup alarm. `tests/oauth-start-rate-limit.test.mjs` covers the policy and trusted identity cases. This is implementation + Node unit-test evidence only; real Worker ingress and DO storage/concurrency/restart/alarm behavior remain NOT RUN.
+- Exact-head CI for PR #236 `c58131a5816cda78bb49a8f8dad090f8394464c8`: Jarvis run `47867725627` SUCCESS; Pool Contract run `47867725636` SUCCESS. Retrieved job log confirms Node tests 33/33, full and production audits each 0 vulnerabilities, Oxlint 0 warnings/0 errors, typecheck and Vite 8.4.1 Worker/client builds pass. A dependency/toolchain `url.parse()` deprecation warning appears in the log; track as non-blocking maintenance.
+- Package distinction verified from package.json + package-lock at the same SHA: `@cloudflare/vite-plugin` is installed (range `^1.46.0`, lock resolves `1.72.1`); `vitest` and `@cloudflare/vitest-plugin` are absent. Do not confuse the build/dev plugin with the separate Workers test integration.
+- REUSE: Cloudflare first-party `@cloudflare/vitest-plugin` with compatible Vitest. Official docs recommend it for Workers/Pages unit and integration testing inside local `workerd`/Miniflare, including Durable Objects and isolated storage. Configure explicit synthetic bindings and avoid Wrangler config loading to prevent local `.dev.vars` / `.env` ingestion; mock Workers AI (remote-only) and outbound fetch. Do not set `remote:false` for Workers AI.
+- No dependency installation or lock regeneration: available execution container has Node 22.16.0/npm 10.9.2, but outbound DNS to github.com failed. No local test run or new workflow dispatch. Existing GitHub CI evidence was read; no claim of newly executed tests.
+- Issue #239 remains OPEN pending Workers runtime behavior tests and independent security review of exact final code SHA. PR #236 remains Draft; no deployment/merge.
+- Report: [Pass 231](../reports/2026-12-07-pass231-issue239-runtime-test-reconciliation.md). Checkpoint: [Pass 231](../checkpoints/2026-12-07-pass231-issue239-runtime-test-reconciliation.md).
+- Next: create a dedicated implementation branch from immutable PR #236 head; add pinned Vitest + `@cloudflare/vitest-plugin` and reproducible lockfile; configure offline synthetic runtime without Wrangler env-file loading; stub AI/fetch; add Worker/DO tests for state concurrency/replay, sessions, rate-limit/alarm cleanup, route auth/origin/headers and SQLite restart; preserve Node suite; RED/GREEN; exact-head CI; independent exact-final-SHA security review. No deploy/merge.
 - **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
