@@ -62,3 +62,16 @@ test("WebSocket upgrade responses are returned unchanged", () => {
   const upgrade = { status: 101, headers: new Headers(), body: null };
   assert.strictEqual(applySecurityHeaders(upgrade, "https://jarvis.example"), upgrade);
 });
+
+test("security headers are attached to authentication error responses", async () => {
+  const response = new Response(JSON.stringify({ error: "AUTHENTICATION_REQUIRED" }), {
+    status: 401,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+  });
+  const hardened = applySecurityHeaders(response, "https://jarvis.example");
+  assert.equal(hardened.status, 401);
+  assert.equal(hardened.headers.get("Content-Security-Policy")?.includes("frame-ancestors 'none'"), true);
+  assert.equal(hardened.headers.get("X-Content-Type-Options"), "nosniff");
+  assert.equal(hardened.headers.get("Strict-Transport-Security"), "max-age=31536000");
+  assert.deepEqual(await hardened.json(), { error: "AUTHENTICATION_REQUIRED" });
+});
