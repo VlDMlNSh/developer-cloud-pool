@@ -12,7 +12,7 @@ export default defineConfig({
         compatibilityDate: "2026-12-07",
         compatibilityFlags: ["nodejs_compat"],
         durableObjects: {
-          AUTH_STORE: { className: "AuthStore" }
+          AUTH_STORE: { className: "AuthStore", useSQLite: true }
         }
       }
     })
