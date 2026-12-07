@@ -2421,3 +2421,22 @@ Detailed evidence: [2026-12-07 reconciliation report](../reports/2026-12-07-next
 - Next: establish trusted lockfile artifact generation/handoff without PR write credentials; add isolated Workers Vitest suite; prove RED/GREEN and exact-head CI; secure independent review. Keep PR #236 Draft; no deployment.
 - **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
 - Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 229 addendum — OAuth edge-identity regression test correction (2026-12-07)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #236 final code SHA: `c58131a5816cda78bb49a8f8dad090f8394464c8`, OPEN / DRAFT / UNMERGED. PR #238 docs pre-pass SHA: `837435f63d3794cce136955200c286ed4a3784f8`, OPEN / DRAFT / UNMERGED. Issue #239 OPEN.
+- Corrected a test defect in `cloudflare/jarvis-core/tests/oauth-start-rate-limit.test.mjs`: previous test source used doubled backslashes and therefore tested printable backslash sequences rather than actual tab, NUL and unit-separator bytes. New test uses JS escapes and explicitly asserts code points `[9, 0, 31]`. Production code unchanged. New test blob `5a30683309f234bf6b17790df228e3383e31f105`.
+- Exact-head CI on `c58131a5816cda78bb49a8f8dad090f8394464c8`: Jarvis Cloud Core [47867725627](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725627) SUCCESS; npm ci; 33/33 Node tests; production and full npm audits 0 vulnerabilities; lint 0 warnings/errors; Wrangler types, TypeScript, Worker/client production builds success. Pool Contract Validation [47867725636](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725636) SUCCESS; dispatch-disabled assertion, YAML and contract checks pass.
+- Non-blocking diagnostics: transitive Node deprecation warnings (`punycode`, `url.parse()`) and Vite/Rolldown client chunk-size warning.
+- Correction to Pass 228: `cloudflare/jarvis-core/package-lock.json` already exists (lockfileVersion 3); `npm ci` succeeds. Missing dependencies are Vitest and `@cloudflare/vitest-plugin`; lockfile regeneration is needed only when adding these.
+- Cloudflare inventory last verified: Pages project present, Worker scripts 0, Durable Object namespaces 0, preview D1 present. Hosted Jarvis runtime NOT DEPLOYED.
+- Governance: ruleset #26550182 active; PR #236 only owner preliminary COMMENT on old SHA; independent exact-head security review NOT RUN. SentinelX operational hosts 0; Mac mini offline; mh-dev-01/02 disabled. Gemini/Claude NOT RUN.
+- No secrets read/changed, provider calls, dispatch, cloud resource mutations, deployment, production action or merge. Workers/DO integration suite NOT RUN.
+- Pass 229 report: [2026-12-07-pass229-oauth-edge-identity-test-correction.md](../reports/2026-12-07-pass229-oauth-edge-identity-test-correction.md). Checkpoint: [2026-12-07-pass229-oauth-edge-identity-test-correction.md](../checkpoints/2026-12-07-pass229-oauth-edge-identity-test-correction.md).
+- Next: add Cloudflare Workers Vitest plugin + Vitest with reproducible lockfile update, retain Node suite, implement isolated Worker/DO integration tests, RED/GREEN and exact-head CI. Keep PR #236 Draft; no deployment.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
