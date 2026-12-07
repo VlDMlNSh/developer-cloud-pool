@@ -2320,3 +2320,20 @@ Detailed evidence: [2026-12-07 reconciliation report](../reports/2026-12-07-next
 - Next bounded mission: add Cloudflare Vitest integration tests using the documented Workers test harness for AuthStore/Worker concurrent admission, edge identity, 429/503 response behavior, SQLite persistence/restart and alarm expiry/cleanup; then request an independent review on the exact final code SHA. Keep all deploy/dispatch gates closed.
 - Detailed evidence: [Pass 222 report](../reports/2026-12-07-pass222-oauth-start-rate-limiting.md); [Pass 222 checkpoint](../checkpoints/2026-12-07-pass222-oauth-start-rate-limiting.md).
 - Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 223 addendum — Worker / Durable Object integration-test readiness (2026-12-07)
+
+- Canonical Cloud Pool `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #236 code branch exact HEAD re-read: `0074e2a85df7698892b00003a68f129367ca2aef`, OPEN / DRAFT / UNMERGED. Exact-head Jarvis CI run `47775415098` / job `146481398358` SUCCESS; Pool Contract Validation run `47775415104` / job `146481398445` SUCCESS. These checks do not replace Worker/DO integration tests.
+- Issue #239 remains OPEN. Its runtime integration acceptance gap remains unresolved.
+- PR #238 documentation branch at Pass 223 start: `4f01e309b1ca62ff0ca8f27ba2f4b39f33475208`; new Pass 223 report and checkpoint added on this branch. Exact-head CI for the pre-pass docs SHA had no runs; status pending / NOT VERIFIED. Re-read branch ref for the current docs head.
+- Reuse First decision: use first-party Cloudflare `@cloudflare/vitest-plugin` for a separate Workers-runtime integration suite, retain existing Node `node:test` policy/unit suite. Official references: https://developers.cloudflare.com/workers/testing/vitest-integration/ ; https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/ ; https://developers.cloudflare.com/durable-objects/examples/testing-with-durable-objects/ ; https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-to-vitest-plugin/.
+- At PR #236 code HEAD, `package.json` and `package-lock.json` contain neither Vitest nor `@cloudflare/vitest-plugin`; existing test script is `node --test tests/*.test.mjs`. Therefore dependency/peer compatibility and lockfile reproducibility remain NOT VERIFIED. No speculative dependency edits were made because npm lock generation and RED/GREEN execution were unavailable through the GitHub-only file workflow.
+- AuthStore/Worker test matrix, compatibility gate, and next-step plan are in [Pass 223 report](../reports/2026-12-07-pass223-worker-do-integration-test-readiness.md) and [Pass 223 checkpoint](../checkpoints/2026-12-07-pass223-worker-do-integration-test-readiness.md).
+- PR #236 formal review record remains repository-owner COMMENTED and explicitly preliminary, not independent security qualification. PR #238 has zero formal reviews. Ruleset #26550182 applies to `refs/heads/Основной`, requires PR + resolved review threads, prevents deletion/non-fast-forward, but required approval count is zero; project independent-review gate still applies.
+- MediaHub `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; Agent 4 PR #760 remains OPEN / DRAFT / UNMERGED. Gemini/Claude dispatch NOT RUN; qualified executors 0.
+- No secrets read/changed, provider/model requests, dispatches, deploys, resource mutations, merges or production actions. Hosted Worker/DO behavior, throughput, queue latency, recovery and quota utilization NOT MEASURED. Engineering elapsed time NOT MEASURED.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.** Next bounded pass: generate lockfile with npm in reproducible environment, add isolated Workers Vitest tests for AuthStore/Worker rate limiting, concurrency, persistence, alarms, fail-closed routing, response headers and WebSocket pass-through; mock external network/Workers AI; prove RED/GREEN and exact-head CI. Keep PR #236 draft and do not deploy.
