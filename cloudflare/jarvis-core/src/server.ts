@@ -102,7 +102,7 @@ export class AuthStore extends DurableObject<JarvisEnv> {
     const signature = await crypto.subtle.sign(
       "HMAC",
       this.rateLimitHmacKey,
-      new TextEncoder().encode(utcDay + "\\0" + clientIp)
+      new TextEncoder().encode(clientIp)
     );
     const clientHash = base64Url(new Uint8Array(signature));
     const sql = this.ctx.storage.sql;
