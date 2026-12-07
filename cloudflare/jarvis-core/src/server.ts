@@ -20,6 +20,7 @@ import {
   isValidGitHubLogin,
   buildGitHubAuthorizationUrl
 } from "./auth-policy.mjs";
+import { applySecurityHeaders } from "./security-headers.mjs";
 
 interface JarvisEnv extends Env {
   AUTH_STORE: DurableObjectNamespace<AuthStore>;
@@ -381,6 +382,7 @@ async function logout(request: Request, env: JarvisEnv): Promise<Response> {
 
 export default {
   async fetch(request: Request, env: JarvisEnv) {
+    const response = await (async (): Promise<Response> => {
     const url = new URL(request.url);
     const config = getOAuthConfiguration(request, env);
     if (!config || !env.AUTH_STORE || !env.ASSETS) {
@@ -422,6 +424,8 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return jsonError(405, "METHOD_NOT_ALLOWED");
     }
-    return env.ASSETS.fetch(request);
+      return env.ASSETS.fetch(request);
+    })().catch(() => jsonError(500, "INTERNAL_SERVER_ERROR"));
+    return applySecurityHeaders(response, env.PUBLIC_ORIGIN ?? "");
   }
 } satisfies ExportedHandler<JarvisEnv>;
