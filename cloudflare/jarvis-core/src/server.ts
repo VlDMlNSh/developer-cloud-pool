@@ -3,7 +3,7 @@ import { AIChatAgent, type OnChatMessageOptions } from "@cloudflare/ai-chat";
 import { convertToModelMessages, pruneMessages, streamText } from "ai";
 import { createAI } from "agents/models/ai-sdk";
 import { routeAgentRequest } from "agents";
-import * as oauth from "./vendor/oauth4webapi-3.8.9.mjs";
+import * as oauth from "../vendor/oauth4webapi-3.8.9.mjs";
 import {
   OAUTH_STATE_COOKIE,
   SESSION_COOKIE,
