@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-07 — canonical/PR/Cloudflare runtime reconciliation (see current addendum below)
+Last refreshed: 2026-12-07 — Pass 221 Jarvis Worker response-security hardening and exact-head CI verification
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (verified Git ref read-back)
@@ -2276,3 +2276,23 @@ Detailed evidence: [2026-12-07 reconciliation report](../reports/2026-12-07-next
 - Preliminary review COMMENT (not approval or independent qualification): [review 6217222421](https://github.com/VlDMlNSh/developer-cloud-pool/pull/236#pullrequestreview-6217222421).
 - Follow-up tracking issue [#239](https://github.com/VlDMlNSh/developer-cloud-pool/issues/239): OAuth initiation throttling (global 50-state cap alone permits temporary owner-login denial), browser response security headers/CSP, and behavioral AuthStore/Worker integration tests.
 - PR #236 remains DRAFT; no deploy, credentials, provider calls, or task dispatch. Independent security review is still required.
+
+
+## Pass 221 — Jarvis Worker response-security hardening (2026-12-07)
+
+- Canonical Cloud Pool branch Основной HEAD remains 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd.
+- Implementation PR [#236](https://github.com/VlDMlNSh/developer-cloud-pool/pull/236) remains OPEN / DRAFT / UNMERGED; working branch docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07; exact final head b77841029becd8c8c10e11f60652ddfbe3556a6c; base remains the canonical SHA above.
+- Pass 221 implemented common Worker response security headers in cloudflare/jarvis-core/src/security-headers.mjs and integrated them in src/server.ts. Headers include CSP with frame-ancestors 'none' and an exact configured-host WSS connect allowlist, HSTS max-age 31536000 only for a valid HTTPS origin, nosniff, X-Frame-Options DENY, no-referrer and restrictive Permissions-Policy. HTTP 101 WebSocket upgrade responses are returned unchanged; regular response metadata, body and cookies are preserved.
+- Five code files changed: new security-headers.mjs, new security-headers.d.mts, updated server.ts, new security-headers.test.mjs, updated auth-runtime-contract.test.mjs. No dependencies or lockfile changed; native Worker/Web APIs were reused.
+- Exact-head Jarvis CI [47773053799](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47773053799), job 146473764282: SUCCESS on b77841029becd8c8c10e11f60652ddfbe3556a6c; 23/23 tests, full and production npm audits 0 vulnerabilities, Wrangler types, Oxlint 0 warnings/errors, TypeScript, Worker/client production builds all SUCCESS. Non-blocking transitive Node deprecation warnings for punycode/url.parse were present in runner logs.
+- Exact-head Pool Contract Validation [47773053864](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47773053864), job 146473809833: SUCCESS; dispatch validation false/disabled, workflow syntax passed, POOL_CONTRACT_VALIDATION=PASS.
+- Issue [#239](https://github.com/VlDMlNSh/developer-cloud-pool/issues/239) remains OPEN. Remaining gaps: trusted edge client identity contract and per-client OAuth-start throttling; deterministic behavioral AuthStore/Worker integration tests covering concurrency/replay/expiry/capacity/session revocation/route auth/origin. Static helper/build success does not replace these.
+- PR #236 still has no independent security approval. Review #6217222421 is an owner COMMENT, not approval. Ruleset #26550182 remains active on refs/heads/Основной but requires zero approving reviews; project independent security review remains mandatory.
+- Documentation PR [#238](https://github.com/VlDMlNSh/developer-cloud-pool/pull/238) remains OPEN / DRAFT / UNMERGED; docs branch exact-head CI not verified. Pass 221 report and checkpoint are being added to that documentation branch; this does not change canonical branch.
+- Cloudflare read-only metadata inventory 2026-12-07: Pages project developer-cloud-pool exists, production branch Основной; latest preview is still preview-pass209 / commit 133a6f27714bbf2eb79fd285ef5b54da58ec6638 from 2026-12-06. Production Pages deployments empty, Worker scripts empty, Durable Object namespaces empty. This preview is an observer UI, not authenticated Jarvis. Workers Free entitlement/quota/billing exposure NOT VERIFIED.
+- MediaHub main HEAD 1694cde38c7b7d69baf9676b4908c1bb6e197fbe. Approved main controller source still describes agents mode as three roles. Agent 4 PR [#760](https://github.com/VlDMlNSh/mediahub-os/pull/760) remains OPEN / DRAFT / UNMERGED at 56bfc1b9ef324e100b4b9bd6d770d0247e8301ed, 0 formal reviews. No Gemini/Claude dispatch; no credential values or account identities inspected.
+- Qualified general-purpose executors: 0 demonstrated. Throughput, queue latency, recovery time and quota utilization NOT MEASURED. Actual elapsed engineering time NOT MEASURED. No completion percentage claimed.
+- No secret read, provider/model call, resource creation, deployment, merge, production mutation or Contour B work. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next bounded mission: establish a trusted client-identity source at the edge, then implement/test OAuth-start rate limiting and add deterministic AuthStore/Worker integration tests; keep PR #236 draft and all deploy/dispatch gates closed until independent review and hosted browser qualification.
+- Detailed evidence: [Pass 221 report](../reports/2026-12-07-pass221-jarvis-response-security-hardening.md); [Pass 221 checkpoint](../checkpoints/2026-12-07-pass221-jarvis-response-security-hardening.md).
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
