@@ -47,9 +47,13 @@ jobs:
       - name: Generate Cloudflare binding types
         run: npm run types
       - name: Install pinned Workers runtime test tooling
-        run: npm install --no-save --package-lock=false --legacy-peer-deps vitest@4.1.0 @cloudflare/vitest-plugin@1.10.3
+        run: npm install --no-save --package-lock=false --legacy-peer-deps vitest@4.1.0 @cloudflare/vitest-plugin@1.10.3 @modelcontextprotocol/client@2.4.0
       - name: Workers runtime integration tests
         run: npx --no-install vitest run --config vitest.runtime.config.ts
+      - name: Audit runtime test dependency tree
+        run: |
+          npm audit --json > runtime-test-audit.json || true
+          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("runtime-test-audit.json","utf8")); console.log("Runtime test dependency audit:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name,v] of Object.entries(a.vulnerabilities ?? {})) console.log(name, v.severity, "direct="+v.isDirect, "fix="+JSON.stringify(v.fixAvailable));'
       - name: Contract tests
         run: npm test
       - name: Lint and typecheck
