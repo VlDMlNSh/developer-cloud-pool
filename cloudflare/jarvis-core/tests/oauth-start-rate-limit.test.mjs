@@ -36,7 +36,16 @@ test("equivalent IPv6 spellings map to one canonical client identity", () => {
 });
 
 test("control bytes in the edge identity are rejected", () => {
-  for (const value of ["198.51.100.20\\t", "198.51.100.20\\u0000", "198.51.100.20\\u001f"]) {
+  const invalidControlValues = [
+    "198.51.100.20\t",
+    "198.51.100.20\u0000",
+    "198.51.100.20\u001f"
+  ];
+  assert.deepEqual(
+    invalidControlValues.map((value) => value.charCodeAt(value.length - 1)),
+    [9, 0, 31]
+  );
+  for (const value of invalidControlValues) {
     assert.equal(getTrustedIp({ get: () => value }), null);
   }
 });
