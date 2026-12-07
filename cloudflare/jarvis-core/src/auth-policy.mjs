@@ -1,3 +1,5 @@
+import { isIP } from "node:net";
+
 export const OAUTH_STATE_COOKIE = "__Host-jarvis_oauth_state";
 export const SESSION_COOKIE = "__Host-jarvis_session";
 export const OAUTH_STATE_TTL_SECONDS = 600;
@@ -6,6 +8,89 @@ export const REQUIRED_GITHUB_SCOPE = "read:user";
 
 const OPAQUE_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 const GITHUB_ID = /^[1-9][0-9]{0,19}$/;
+
+export const OAUTH_START_WINDOW_MS = 10 * 60 * 1000;
+export const OAUTH_START_PER_CLIENT_LIMIT = 10;
+export const OAUTH_START_GLOBAL_LIMIT = 50;
+
+export function getTrustedCloudflareClientIp(headers) {
+  if (!headers || typeof headers.get !== "function") return null;
+  const value = headers.get("CF-Connecting-IP");
+  if (
+    typeof value !== "string" ||
+    value.length === 0 ||
+    value.length > 45 ||
+    value !== value.trim() ||
+    value.includes(",") ||
+    /[\\u0000-\\u0020\\u007f]/.test(value)
+  ) {
+    return null;
+  }
+  return isIP(value) === 0 ? null : value.toLowerCase();
+}
+
+function retryAfterSeconds(oldestTimestamp, now) {
+  return Math.max(
+    1,
+    Math.min(
+      OAUTH_START_WINDOW_MS / 1000,
+      Math.ceil((oldestTimestamp + OAUTH_START_WINDOW_MS - now) / 1000)
+    )
+  );
+}
+
+function deniedRateLimitDecision(scope, retryAfter) {
+  return {
+    allowed: false,
+    scope,
+    retryAfterSeconds: retryAfter
+  };
+}
+
+export function evaluateOAuthStartRateLimit(events, clientHash, now) {
+  if (
+    !Array.isArray(events) ||
+    typeof clientHash !== "string" ||
+    clientHash.length === 0 ||
+    !Number.isSafeInteger(now)
+  ) {
+    return deniedRateLimitDecision("invalid-state", OAUTH_START_WINDOW_MS / 1000);
+  }
+
+  for (const event of events) {
+    if (
+      !event ||
+      typeof event.client_hash !== "string" ||
+      !Number.isSafeInteger(event.created_at)
+    ) {
+      return deniedRateLimitDecision("invalid-state", OAUTH_START_WINDOW_MS / 1000);
+    }
+    if (event.created_at > now) {
+      return deniedRateLimitDecision("clock-skew", OAUTH_START_WINDOW_MS / 1000);
+    }
+  }
+
+  const activeEvents = events.filter(
+    (event) => event.created_at > now - OAUTH_START_WINDOW_MS
+  );
+
+  if (activeEvents.length >= OAUTH_START_GLOBAL_LIMIT) {
+    const oldest = Math.min(...activeEvents.map((event) => event.created_at));
+    return deniedRateLimitDecision("global", retryAfterSeconds(oldest, now));
+  }
+
+  const clientEvents = activeEvents.filter((event) => event.client_hash === clientHash);
+  if (clientEvents.length >= OAUTH_START_PER_CLIENT_LIMIT) {
+    const oldest = Math.min(...clientEvents.map((event) => event.created_at));
+    return deniedRateLimitDecision("client", retryAfterSeconds(oldest, now));
+  }
+
+  return {
+    allowed: true,
+    scope: null,
+    retryAfterSeconds: 0
+  };
+}
 
 export function isOpaqueToken(value) {
   return typeof value === "string" && OPAQUE_TOKEN.test(value);
