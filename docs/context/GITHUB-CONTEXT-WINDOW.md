@@ -2320,17 +2320,17 @@ Canonical MediaHub map (separate project; Contour B remains blocked): https://gi
 - PR #236 remains OPEN / DRAFT / UNMERGED; formal independent reviews remain zero at pass start.
 - Current PR exact-head CI before Pass 218: Jarvis Cloud Core run 47709484236 (SUCCESS); Pool Contract Validation run 47709484156 (SUCCESS). These predate Pass 218 changes.
 - Added GitHub OAuth Authorization Code + PKCE S256 using vendored MIT oauth4webapi 3.8.9 (zero dependencies, Cloudflare Workers supported). Upstream built-entry Git blob: 73db3349285a33d229c5e49a3dc170d9e7ff0384; upstream LICENSE retained.
-- Added one-use OAuth state and PKCE verifier storage, exact read:user scope enforcement, exact immutable numeric owner ID authorization, hashed opaque sessions, expiry and server-side revocation in an additive SQLite Durable Object migration.
+- Added one-use OAuth state and PKCE verifier storage, exact read:user scope enforcement, exact immutable numeric owner ID authorization, hashed opaque sessions, expiry and server-side revocation in an additive SQLite Durable Object migration. Durable Object RPCs are awaited; each request re-checks the stored owner ID against the live allowlist.
 - Static assets now pass through Worker-first auth middleware; /agents/* requires a valid session and same-origin HTTPS Origin. Added logout UI and CSRF-checked POST endpoint.
 - Added auth policy tests, Worker auth-contract tests and synthetic-only OAuth protocol test.
 - Required environment (not configured): PUBLIC_ORIGIN, GITHUB_OAUTH_CLIENT_ID, GITHUB_OAUTH_CLIENT_SECRET (secret), GITHUB_ALLOWED_USER_ID. No credentials or values were accessed or set.
 - Cloudflare Access is disabled and excluded from the selected architecture per Issue #22 no-card constraint. No attempt to enable it.
-- Pass 218 code SHA, exact-head CI and final PR head: pending at this checkpoint update.
-- Live OAuth / Cloudflare DO runtime / browser-phone-desktop E2E / independent security review: NOT RUN.
+- Verified Pass 218 code SHA: `d1486b9195e82a3c66d0099edfd57a8819f5e519`. Exact code-head CI: Jarvis run `47769797853` / job `146463276695` SUCCESS (17/17 tests; full + production npm audits 0; Oxlint 0; TypeScript pass; Vite Worker/client production builds); Pool Contract Validation run `47769797815` / job `146463276258` SUCCESS (dispatch=false, YAML/security contracts pass).
+- Live OAuth / hosted Cloudflare DO runtime / browser-phone-desktop E2E / independent security review: NOT RUN. PR #236 has no formal reviews.
 - Workers Free entitlement, Worker-first request costs, DO quotas, Workers AI quota/model: NOT VERIFIED.
-- No model request, deploy, dispatch, merge or production mutation. Gemini NOT RUN; Claude NOT RUN.
+- No model request, deploy, dispatch, merge or production mutation. Gemini NOT RUN; Claude NOT RUN. Active ruleset #26550182 applies to canonical `Основной`, requiring PR and resolved review threads but zero approving reviews; project independent review gate remains mandatory.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 
 Report: docs/reports/2026-12-07-pass218-owner-github-oauth-auth-runtime.md  
 Checkpoint: docs/checkpoints/2026-12-07-pass218-owner-github-oauth-auth-runtime.md  
-Next: exact-head CI, resolve failures, independently review OAuth/session boundary, then only after approval configure protected GitHub OAuth environment and run E2E.
+Next: independent security/architecture review of OAuth, Durable Object RPC, cookie/session and owner allowlist boundaries. After approval configure dedicated GitHub OAuth environment, verify Workers Free + DO quotas, then live OAuth and mobile/desktop E2E. Keep PR draft and no deployment.

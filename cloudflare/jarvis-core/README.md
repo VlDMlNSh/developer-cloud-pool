@@ -38,7 +38,7 @@ Requires Node.js 22.12+ (Vite 8) and npm.
     npm run build
     npm run dev
 
-Tests use synthetic GitHub endpoints only and do not prove live OAuth interoperability, owner configuration, hosted Durable Object persistence, or protected routing. Local development does not prove Cloudflare deployment or a live model route. The generated env.d.ts is ignored; npm run types creates it.
+Exact-head PR CI at code SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519` (run `47769797853`) passed 17/17 tests, both npm audits with 0 vulnerabilities, Oxlint, TypeScript and Worker/client production builds. Tests use synthetic GitHub endpoints only and do not prove live OAuth interoperability, owner configuration, hosted Durable Object persistence, or protected routing. Local development does not prove Cloudflare deployment or a live model route. The generated env.d.ts is ignored; npm run types creates it.
 
 ## Next gates
 

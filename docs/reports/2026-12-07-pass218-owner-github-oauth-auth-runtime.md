@@ -1,7 +1,7 @@
 # Pass 218 — GitHub OAuth owner-authentication runtime
 
 Date: 2026-12-07  
-Status before CI: IMPLEMENTED IN DRAFT PR / STATIC TESTS AND WORKER BUILD PENDING / NOT CONFIGURED / NOT DEPLOYED / NOT QUALIFIED.
+Status: IMPLEMENTED / CI VERIFIED on code SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519` / NOT CONFIGURED / NOT LIVE-TESTED / NOT DEPLOYED / NOT QUALIFIED.
 
 ## Immutable baseline and scope
 
@@ -38,10 +38,11 @@ Status before CI: IMPLEMENTED IN DRAFT PR / STATIC TESTS AND WORKER BUILD PENDIN
 ## Tests and verification
 
 - Added auth-policy negative tests for cookie shape/duplication, security attributes, HTTPS Origin, exact numeric owner IDs, scope restriction, session expiry/revocation and callback URL constraints.
-- Added runtime contract tests for Worker-first assets, missing-config fail-closed behavior, state consume, PKCE integration, token/session storage separation, auth-before-Agent routing, Origin checks and logout revocation.
+- Added runtime contract tests for Worker-first assets, missing-config fail-closed behavior, awaited state consumption, PKCE integration, token/session storage separation, auth-before-Agent routing, per-request owner allowlist checks, Origin checks and logout revocation. Added `.d.mts` declarations for both `.mjs` modules so TypeScript checks the vendored OAuth API and policy-module import surface.
 - Added synthetic oauth4webapi 3.8.9 protocol test with mocked GitHub token/profile responses; no external OAuth request occurs in the test.
-- Static review of code: pending exact-head CI.
-- CI on current final code SHA: PENDING.
+- Exact code SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519`: [Jarvis Cloud Core run 47769797853](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47769797853), job `146463276695`, SUCCESS. Steps: npm ci; full and production audit (0 vulnerabilities); Wrangler binding type generation; 17/17 tests; Oxlint (0 warnings/errors); TypeScript; Vite 8.4.1 production builds for Worker and client.
+- Same exact code SHA: [Pool Contract Validation run 47769797815](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47769797815), job `146463276258`, SUCCESS. Logs confirm `POOL_DISPATCH_ENABLED: false`, workflow security assertions and `POOL_CONTRACT_VALIDATION=PASS`.
+- Intermediate CI was intentionally used to fail closed and correct defects: run `47769002570` exposed two stale contract assertions (15/17 tests); run `47769384339` passed all tests but caught missing type declarations and type narrowing; run `47769636241` caught the incorrect relative path to the vendored OAuth module. These were fixed before the successful exact code SHA above.
 - Live OAuth / Cloudflare runtime / Durable Object hosted test: NOT RUN.
 - Browser iPhone/desktop E2E: NOT RUN.
 - Independent security review: NOT RUN.
@@ -59,10 +60,16 @@ Status before CI: IMPLEMENTED IN DRAFT PR / STATIC TESTS AND WORKER BUILD PENDIN
 - No IP-based login rate limiter was added; DO caps bound pending state/session rows but do not constitute full abuse protection.
 - No authorization for tasks, model tools, shell, files, MCP, workflow dispatch or external operations is added.
 
+## Governance and PR disposition
+
+- PR #236 remains OPEN / DRAFT / UNMERGED; current code SHA verified by CI is listed above. No formal independent reviews are recorded.
+- Active repository ruleset `26550182` applies to `refs/heads/Основной`: requires pull requests, deletion/non-fast-forward protection and resolved review threads. It sets `required_approving_review_count: 0`; project governance nevertheless requires independent security/architecture review before merge and preview. No merge is permitted in this pass.
+- Canonical base remains `Основной` @ `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` at the PR metadata read.
+
 ## Disposition
 
 Contour A: NOT ACCEPTED.  
 Contour B: BLOCKED.  
 Merge/deploy/dispatch: NOT AUTHORIZED / NOT RUN.
 
-Next: validate exact-head CI; fix any build/test failures. Then independently review the OAuth/session code and only after that configure a dedicated GitHub OAuth App in the protected deployment environment, validate free quota and run authenticated browser E2E.
+Next: obtain independent security/architecture review of OAuth/DO/session boundaries. After approval, configure a dedicated GitHub OAuth App in a protected environment, verify Workers Free/DO request quota without reading secret values, run live OAuth and authenticated mobile/desktop E2E, then evaluate the remaining Contour A gates. Keep PR draft and do not merge/deploy.
