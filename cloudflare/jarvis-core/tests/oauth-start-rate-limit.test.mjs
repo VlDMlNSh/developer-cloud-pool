@@ -28,6 +28,19 @@ test("trusted client identity accepts valid IPv6 and canonicalizes its casing", 
   );
 });
 
+test("equivalent IPv6 spellings map to one canonical client identity", () => {
+  const full = getTrustedIp({ get: () => "2001:0DB8:0:0:0:0:0:1" });
+  const compressed = getTrustedIp({ get: () => "2001:db8::1" });
+  assert.equal(full, "2001:db8::1");
+  assert.equal(compressed, "2001:db8::1");
+});
+
+test("control bytes in the edge identity are rejected", () => {
+  for (const value of ["198.51.100.20\\t", "198.51.100.20\\u0000", "198.51.100.20\\u001f"]) {
+    assert.equal(getTrustedIp({ get: () => value }), null);
+  }
+});
+
 test("missing edge identity never falls back to spoofable proxy headers", () => {
   for (const headers of [
     new Headers(),
