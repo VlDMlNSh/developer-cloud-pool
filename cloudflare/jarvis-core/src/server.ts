@@ -30,7 +30,7 @@ interface JarvisEnv extends Env {
   GITHUB_ALLOWED_USER_ID?: string;
 }
 
-interface StoredSession {
+interface StoredSession extends Record<string, string | number | null> {
   owner_id: string;
   owner_login: string;
   issued_at: number;
@@ -317,7 +317,12 @@ async function finishGitHubOAuth(request: Request, env: JarvisEnv): Promise<Resp
     }
 
     const profile = await profileResponse.json() as { id?: number; login?: string };
-    if (!isAllowedGitHubOwnerId(profile.id, config.allowedUserId) || !isValidGitHubLogin(profile.login)) {
+    const ownerLogin = profile.login;
+    if (
+      !isAllowedGitHubOwnerId(profile.id, config.allowedUserId) ||
+      typeof ownerLogin !== "string" ||
+      !isValidGitHubLogin(ownerLogin)
+    ) {
       return jsonError(403, "GITHUB_OWNER_NOT_ALLOWED", [clearState]);
     }
 
@@ -327,7 +332,7 @@ async function finishGitHubOAuth(request: Request, env: JarvisEnv): Promise<Resp
     const created = await authStore(env).createSession(
       await sha256Hex(sessionToken),
       String(profile.id),
-      profile.login,
+      ownerLogin,
       issuedAt,
       expiresAt
     );
@@ -349,7 +354,11 @@ async function finishGitHubOAuth(request: Request, env: JarvisEnv): Promise<Resp
 async function currentSession(request: Request, env: JarvisEnv) {
   const token = cookieValue(request.headers.get("Cookie"), SESSION_COOKIE);
   if (!token || !env.AUTH_STORE) return null;
-  return authStore(env).getSession(await sha256Hex(token), Date.now());
+  const session = await authStore(env).getSession(await sha256Hex(token), Date.now());
+  if (!session || !isAllowedGitHubOwnerId(session.owner_id, env.GITHUB_ALLOWED_USER_ID ?? "")) {
+    return null;
+  }
+  return session;
 }
 
 async function logout(request: Request, env: JarvisEnv): Promise<Response> {
