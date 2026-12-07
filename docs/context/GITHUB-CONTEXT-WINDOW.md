@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-07 — Pass 222 trusted edge identity and OAuth-start rate limiting; exact-head CI verified
+Last refreshed: 2026-12-07 — Pass 225 Workers Vitest harness readiness; exact-head CI and Cloudflare inventory reconciled
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (verified Git ref read-back)
@@ -2344,3 +2344,23 @@ Detailed evidence: [2026-12-07 reconciliation report](../reports/2026-12-07-next
 - Cloudflare read-only inventory confirms one Pages project `developer-cloud-pool` on production branch `Основной`, **0 Worker scripts and 0 Durable Object namespaces**. Thus no hosted Jarvis Worker/AuthStore runtime is currently present in the observed account inventory. This is stronger evidence than a design or CI result: Cloud Pool is not yet a running deployed Jarvis service.
 - MediaHub PR #760 exact head re-read: `56bfc1b9ef324e100b4b9bd6d770d0247e8301ed`, OPEN / DRAFT / UNMERGED; controller source readback has Agent 1–3 only. Agent 4 NOT QUALIFIED / NOT DISPATCHED.
 - Pass 223 report and checkpoint include this inventory read-back. Docs exact-head CI remains NOT RUN / NOT VERIFIED; no source code changes in this pass.
+
+
+---
+
+## Pass 225 addendum — Workers Vitest harness readiness (2026-12-07)
+
+- Canonical base/default ref remains `Основной` @ `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, confirmed as current base on PR #236 and #238.
+- PR #236 remains OPEN / DRAFT / UNMERGED at `0074e2a85df7698892b00003a68f129367ca2aef`; exact-head Jarvis CI run 47775415098 and Pool Contract Validation run 47775415104 are SUCCESS. Existing evidence is 33/33 Node tests + npm audit 0; no Worker/DO integration suite yet.
+- PR #238 remains OPEN / DRAFT / UNMERGED. Its branch HEAD before Pass 225 was `5f7f6e107e9d9e9fdeab00166ec51b328b3d511a`.
+- Issue #239 OPEN. PR #236 has only owner COMMENTED preliminary static review on older SHA `6e3f4c7313a30c35082e1095b7ad4c2cd09cc1d4`; PR #238 has no formal reviews.
+- Ruleset #26550182 active on `refs/heads/Основной`, PR required, deletion/non-fast-forward blocked, review threads must be resolved, zero required approving reviews, no bypass actors.
+- Cloudflare read-only inventory: Pages project `developer-cloud-pool` present; Worker scripts 0; DO namespaces 0; D1 `developer-cloud-pool-preview` present (UUID `c8c0e4c4-5bb6-4b28-968e-510645747bdf`; table contents not inspected).
+- PR #236 package manifest/lock have no Vitest or `@cloudflare/vitest-plugin`; existing test command is Node `node --test`. Vite `^8.1.0`, Wrangler `^4.113.0`, `@cloudflare/vite-plugin` `^1.46.0`; lockfile v3. Wrangler AI binding has `remote:true`.
+- Official Cloudflare Vitest docs recommend `@cloudflare/vitest-plugin` for Workers runtime tests. Offline CI must set `remoteBindings:false`, explicitly stub Workers AI and mock outbound fetch; remoteBindings false alone does not block arbitrary outbound network. DO alarms must be triggered with `runDurableObjectAlarm()`, not fake timers. Miniflare is not a hardened sandbox for untrusted code.
+- No connected SentinelX hosts. Mac mini offline; mh-dev-01/02 disabled. Ephemeral container Node 22.16.0/npm 10.9.2 but no repo checkout; git clone failed DNS. npm install, lockfile generation and tests NOT RUN.
+- No source changes, secrets access, provider calls, dispatch, deployment, Cloudflare resource mutation or merge.
+- Pass 225 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/next-2026-12-07-cloud-runtime-reconciliation/docs/reports/2026-12-07-pass225-vitest-harness-readiness.md
+- Pass 225 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/next-2026-12-07-cloud-runtime-reconciliation/docs/checkpoints/2026-12-07-pass225-vitest-harness-readiness.md
+- Next: reproduce npm install/lockfile in an authorized npm-capable environment; add isolated Workers Vitest suite with remote AI/network stubs; prove RED/GREEN and exact-head CI. Keep PR #236 Draft; do not deploy.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
