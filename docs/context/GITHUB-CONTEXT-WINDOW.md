@@ -2364,3 +2364,22 @@ Detailed evidence: [2026-12-07 reconciliation report](../reports/2026-12-07-next
 - Pass 225 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/next-2026-12-07-cloud-runtime-reconciliation/docs/checkpoints/2026-12-07-pass225-vitest-harness-readiness.md
 - Next: reproduce npm install/lockfile in an authorized npm-capable environment; add isolated Workers Vitest suite with remote AI/network stubs; prove RED/GREEN and exact-head CI. Keep PR #236 Draft; do not deploy.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+---
+
+## Pass 226 addendum — code PR metadata and Contour A state reconciliation (2026-12-07)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #236 remains OPEN / DRAFT / UNMERGED at `0074e2a85df7698892b00003a68f129367ca2aef`; PR #238 docs branch pre-pass HEAD `ceb457fcb4288b29493fa556c5eb098f6dd2793c`, OPEN / DRAFT / UNMERGED; Issue #239 OPEN.
+- Corrected PR #236 body in place: prior description referenced stale Pass 218/older application SHAs. New description records current HEAD, Pass 221/222 security-header and OAuth rate-limit work, exact-head CI, unverified live runtime/integration/review gaps. PR remains Draft; no code SHA changed.
+- Exact-head PR #236 CI remains Jarvis run 47775415098/job 146481398358 SUCCESS (33/33 Node tests, npm audit 0, lint/type/build pass) and Pool Contract Validation run 47775415104/job 146481398445 SUCCESS. These are not Worker/DO integration tests.
+- Active ruleset #26550182 on canonical branch: PR required, deletion/non-fast-forward blocked, review threads resolved, required approvals 0, no bypass actors. PR #236 only has owner-authored preliminary COMMENT on older SHA; independent review NOT RUN. PR #238 has no formal reviews.
+- Cloudflare read-only inventory: Pages project `developer-cloud-pool` present; Worker scripts 0; DO namespaces 0; preview D1 present. No hosted Jarvis Worker/AuthStore runtime.
+- SentinelX connected hosts 0; Mac mini enrolled/offline; mh-dev-01/02 disabled. Claude Code NOT RUN / NOT QUALIFIED.
+- Current package manifest remains Node `node --test`; Vitest and `@cloudflare/vitest-plugin` absent. Wrangler has SQLite DO ChatAgent/AuthStore and Workers AI `remote:true`. No npm-capable checkout; dependency/lockfile changes and Worker/DO integration tests NOT RUN.
+- No secrets read/changed, provider/model calls, Gemini/Claude dispatch, deployment, cloud resource mutation, merge or production action. Engineering time NOT MEASURED; runtime throughput, recovery and quotas NOT MEASURED; qualified executors 0.
+- Pass 226 report: [2026-12-07-pass226-pr-metadata-reconciliation.md](../reports/2026-12-07-pass226-pr-metadata-reconciliation.md). Checkpoint: [2026-12-07-pass226-pr-metadata-reconciliation.md](../checkpoints/2026-12-07-pass226-pr-metadata-reconciliation.md).
+- Next: establish a reproducible npm-capable environment/least-privilege lockfile artifact path; add offline Workers Vitest integration suite, mock AI and outbound network, prove RED/GREEN and exact-head CI. Keep PR #236 Draft; no deploy/dispatch.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
