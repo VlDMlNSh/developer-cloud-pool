@@ -27,6 +27,14 @@ Dependency versions are aligned with Agents 0.35.0, AI Chat 0.12.4 and AI SDK 7.
 - Required bindings/variables: `PUBLIC_ORIGIN`, `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` (secret), and `GITHUB_ALLOWED_USER_ID` (canonical numeric owner ID). The OAuth App callback must be exactly PUBLIC_ORIGIN + `/auth/github/callback`. Values are not included in source or logs.
 - No account configuration or credentials have been created/read. Missing configuration produces `AUTHENTICATION_NOT_CONFIGURED`; do not deploy until all gates pass.
 
+## OAuth-start abuse controls (code CI-verified; hosted behavior not yet qualified)
+
+- The public Worker login-start route accepts client identity only from Cloudflare's `CF-Connecting-IP` edge header. Missing, malformed or multi-valued identity fails closed with `503 CLIENT_IDENTITY_UNAVAILABLE`; it does not fall back to `X-Forwarded-For`, `X-Real-IP` or caller-provided proxy headers.
+- The existing single-owner `AuthStore` Durable Object enforces a rolling 10-minute limit of 10 starts per canonical client IP and 50 starts globally. Excess requests receive HTTP 429 with `Retry-After`.
+- Only an HMAC-SHA-256 pseudonymous client identifier and timestamp are stored in the existing DO SQLite state. The raw client IP is not persisted or logged. The HMAC key is generated locally by the DO and held in its storage; event rows expire after the rolling window, with a DO alarm for cleanup.
+- This identity contract applies to direct incoming Cloudflare-routed public requests. Do not route same-zone Worker subrequests into the login-start handler as if they were direct visitor requests; Cloudflare documents special `CF-Connecting-IP` behavior for same-zone Worker subrequests.
+- This code path has exact-head CI coverage only. Hosted DO concurrency, restart/alarm cleanup and live edge-header behavior are NOT RUN / NOT VERIFIED. Do not treat this as a completed independent security review or as protection against volumetric edge denial-of-service.
+
 ## Local validation
 
 Requires Node.js 22.12+ (Vite 8) and npm.
