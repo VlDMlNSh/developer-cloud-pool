@@ -98,7 +98,6 @@ export class AuthStore extends DurableObject<JarvisEnv> {
     if (!this.rateLimitHmacKey) throw new Error("OAUTH_RATE_LIMIT_KEY_UNAVAILABLE");
 
     const now = Date.now();
-    const utcDay = new Date(now).toISOString().slice(0, 10);
     const signature = await crypto.subtle.sign(
       "HMAC",
       this.rateLimitHmacKey,
