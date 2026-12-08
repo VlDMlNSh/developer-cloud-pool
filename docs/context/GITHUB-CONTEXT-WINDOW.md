@@ -1,3 +1,24 @@
+## CURRENT VERIFIED SNAPSHOT — Pass 250 (2026-12-08)
+
+- Canonical default `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code write, merge or deployment.
+- PR #237 remains OPEN/DRAFT/UNMERGED at `c66f49786f238ad7e5fc71881580367bda2f4469`. Its hosted browser run [47708527128](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47708527128), job 146268558143, COMPLETED/SUCCESS. Logs verify Agent Browser 0.45.0, Chrome for Testing 158.0.8127.107, `agent-browser doctor`, HTTPS navigation to `https://agent-browser.dev/`, accessibility snapshot and artifact upload. Artifact ID 16012770872; SHA-256 `9e4d09ef3a7cf6b79baa64c22a213e60c85cdbdec755a465095a498029ddb96a`. Runner smoke VERIFIED; this is not Jarvis browser E2E or persistent executor qualification.
+- Correction to Pass 249: its statement that hosted browser execution was NOT RUN was incorrect. Jarvis UI/CSP/built-assets/authenticated same-origin WebSocket/reconnect/mobile-desktop E2E remains NOT RUN / NOT VERIFIED.
+- Browser workflow logs show a non-blocking Node.js 20 deprecation/runtime warning for pinned checkout/setup-node/upload-artifact actions being forced to Node.js 24. Track action compatibility.
+- PR #243 remains OPEN/DRAFT/UNMERGED at `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; exact-head CI run [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) SUCCESS; formal reviews 0; independent security review NOT RUN.
+- PR #244 remains OPEN/DRAFT/UNMERGED. Its latest documentation head is advanced by Pass 249/250 docs commits; exact-head PR CI NOT VERIFIED; formal reviews 0.
+- Issue #239 OPEN. Static CSP and Workerd WebSocket integration evidence exists, but browser validation of Jarvis build artifacts and hosted ingress remains outstanding.
+- Ruleset #26550182 active on canonical branch: PR required, deletion/non-fast-forward blocked, review-thread resolution required, approving review count 0, no bypass actors.
+- Reuse: existing Agent Browser CLI smoke workflow, Cloudflare Agents SDK + ChatAgent + Vitest/workerd. No new dependency.
+- Cloudflare hosted Worker/DO and account free-tier/billing entitlement remain NOT VERIFIED (last read-only inventory Worker Scripts 0, DO namespaces 0; Billing Read unavailable).
+- No secrets read, provider/model calls, Gemini/Claude dispatch, Cloudflare writes, deployment, merge, production changes, or Contour B work. Local tests NOT RUN.
+- Readiness estimate remains 25/100 (engineering estimate, not measured KPI); no day-over-day delta.
+- Pass 249 report with Pass 250 correction: [Browser/CSP qualification reconciliation](../reports/2026-12-08-pass249-browser-csp-qualification-reconciliation.md).
+- Pass 249 checkpoint with Pass 250 correction: [Browser/CSP qualification checkpoint](../checkpoints/2026-12-08-pass249-browser-csp-qualification-reconciliation.md).
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Next: use the existing browser runner to test controlled Jarvis-built assets and a non-secret local/preview harness; capture response headers, CSP console violations and same-origin Agent WebSocket behavior. Do not provision Cloudflare resources until account entitlement/permissions are verified.
+
+---
+
 ## CURRENT VERIFIED SNAPSHOT — Pass 249 (2026-12-08)
 
 - Canonical default `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical writes, merge or deployment.
