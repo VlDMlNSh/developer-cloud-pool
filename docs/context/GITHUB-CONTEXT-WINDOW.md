@@ -2631,3 +2631,10 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Keep PRs #236/#240/#241 Draft and Issue #239 OPEN. Next: mitigate F-01 with a bounded edge anti-abuse control, add deterministic multi-identity and rolling-window recovery tests, run exact-head CI, then obtain independent final-SHA security review. No merge/deploy.
 - Report: [Pass 236](../reports/2026-12-08-pass236-jarvis-security-static-review.md). Checkpoint: [Pass 236](../checkpoints/2026-12-08-pass236-jarvis-security-static-review.md).
 - **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+
+
+### Pass 236 dispatch-gate clarification — Gemini
+
+- MediaHub `main` controller exists at `.github/workflows/gemini-batch-dispatch-controller.yml`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8`. It is repository-scoped: its general `agents` mode resolves/validates the target SHA in `VlDMlNSh/mediahub-os`; its `review` mode is explicitly pinned to unrelated FCC SHA `074f20eb495666946a14410ab88d566aaa754f24` and a fixed FCC-only task. Neither mode is an authorized route to review Cloud Pool PR #241 at `bc5b79274234cb9e7ff495cb5149519f9a617f5c`.
+- Cloud Pool canonical tree contains no Gemini/agent/dispatch workflow. Available GitHub connector actions expose no workflow-dispatch operation; GitHub fetch supports GET-only workflow reads. Secret/variable values were not accessed and presence metadata is NOT VERIFIED.
+- Therefore Gemini roles 1–3 are **NOT RUN** for this Cloud Pool pass. Do not dispatch the MediaHub controller with an unrelated target or repurpose its fixed review task. Claude Code remains NOT RUN. Independent Cloud Pool security review remains outstanding.
