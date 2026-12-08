@@ -16,7 +16,8 @@
     "deploy": "vite build && wrangler deploy",
     "types": "wrangler types env.d.ts",
     "check": "oxlint src/ && tsc --noEmit",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:runtime": "vitest run --config vitest.runtime.config.ts"
   },
   "dependencies": {
     "@ai-sdk/provider": "^4.0.0",
@@ -36,7 +37,11 @@
     "oxlint": "^1.71.0",
     "typescript": "^6.0.3",
     "vite": "^8.1.0",
-    "wrangler": "^4.113.0"
+    "wrangler": "^4.113.0",
+    "vitest": "4.1.12",
+    "@cloudflare/vitest-plugin": "1.10.3",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@babel/core": "8.1.5"
   },
   "allowScripts": {
     "core-js-pure@3.49.0": true,
