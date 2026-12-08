@@ -38,7 +38,7 @@ jobs:
           cache: npm
           cache-dependency-path: cloudflare/jarvis-core/package-lock.json
       - name: Install committed dependency lockfile
-        run: npm ci
+        run: npm ci --legacy-peer-deps
       - name: Audit production dependency tree
         run: npm audit --omit=dev --audit-level=high
       - name: Audit complete runtime-test dependency tree
