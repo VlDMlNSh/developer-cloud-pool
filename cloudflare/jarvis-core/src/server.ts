@@ -149,10 +149,14 @@ export class AuthStore extends DurableObject<JarvisEnv> {
     return { accepted: true, reason: null, retryAfterSeconds: 0 };
   }
 
-  async consumeOAuthStartAttempt(clientIp: string): Promise<ReturnType<typeof evaluateOAuthStartRateLimit>> {
+  async consumeOAuthStartAttempt(
+    clientIp: string,
+    now = Date.now()
+  ): Promise<ReturnType<typeof evaluateOAuthStartRateLimit>> {
     if (!this.rateLimitHmacKey) throw new Error("OAUTH_RATE_LIMIT_KEY_UNAVAILABLE");
-
-    const now = Date.now();
+    if (!Number.isSafeInteger(now)) {
+      return evaluateOAuthStartRateLimit([], "", now);
+    }
     const signature = await crypto.subtle.sign(
       "HMAC",
       this.rateLimitHmacKey,
