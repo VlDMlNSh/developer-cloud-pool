@@ -99,6 +99,22 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     });
   });
 
+  it("atomically consumes a Turnstile token fingerprint only once under concurrent replay", async () => {
+    const stub = newStore();
+    const now = Date.now();
+
+    const results = await Promise.all(
+      Array.from({ length: 8 }, () =>
+        runInDurableObject(stub, (instance) =>
+          instance.consumeTurnstileToken("a".repeat(64), now + 300_000, now)
+        )
+      )
+    );
+
+    expect(results.filter((result) => result.accepted)).toHaveLength(1);
+    expect(results.filter((result) => result.reason === "replay")).toHaveLength(7);
+  });
+
   it("runs the scheduled Durable Object alarm without losing active rate-limit state", async () => {
     const stub = newStore();
 
