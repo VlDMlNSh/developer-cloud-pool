@@ -37,34 +37,7 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: cloudflare/jarvis-core/package-lock.json
-      - name: Generate pinned Workers runtime dependency manifest
-        run: |
-          node --input-type=module <<'NODE'
-          import fs from "node:fs";
-          const path = "package.json";
-          const pkg = JSON.parse(fs.readFileSync(path, "utf8"));
-          pkg.devDependencies ??= {};
-          pkg.scripts ??= {};
-          pkg.scripts["test:runtime"] = "vitest run --config vitest.runtime.config.ts";
-          Object.assign(pkg.devDependencies, {
-            "vitest": "4.1.12",
-            "@cloudflare/vitest-plugin": "1.10.3",
-            "@modelcontextprotocol/client": "2.4.0",
-            "@babel/core": "8.1.5"
-          });
-          fs.writeFileSync(path, JSON.stringify(pkg, null, 2) + String.fromCharCode(10));
-          NODE
-      - name: Generate reproducible npm lockfile
-        run: npm install --package-lock-only --ignore-scripts --legacy-peer-deps --no-audit --fund=false
-      - name: Preserve generated manifest and lockfile
-        uses: actions/upload-artifact@v4
-        with:
-          name: jarvis-runtime-test-dependency-lock
-          path: |
-            cloudflare/jarvis-core/package.json
-            cloudflare/jarvis-core/package-lock.json
-          if-no-files-found: error
-      - name: Clean install from generated lockfile
+      - name: Install committed locked dependencies
         run: npm ci --legacy-peer-deps
       - name: Audit production dependency tree
         run: npm audit --omit=dev --audit-level=high
@@ -100,47 +73,3 @@ jobs:
         run: npm run check
       - name: Production build (no deploy)
         run: npm run build
-
-  persist-runtime-dependencies:
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 240 && github.event.pull_request.head.ref == 'feat/pass232-workers-runtime-tests' && github.event.pull_request.head.repo.full_name == github.repository
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: write
-    steps:
-      - name: Checkout the verified PR branch
-        uses: actions/checkout@v5
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
-          persist-credentials: false
-      - name: Download generated package manifest and lockfile
-        uses: actions/download-artifact@v4
-        with:
-          name: jarvis-runtime-test-dependency-lock
-          path: .
-      - name: Commit the verified dependency graph to the PR branch
-        id: persist
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cloudflare/jarvis-core/package.json cloudflare/jarvis-core/package-lock.json
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Generated dependency graph already matches the PR branch."
-            exit 0
-          fi
-          git commit -m "build(jarvis): pin and lock Workers runtime test dependencies"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-          auth_header="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git -c "http.extraheader=AUTHORIZATION: basic $auth_header" push origin "HEAD:$PR_HEAD_REF"
-      - name: Dispatch exact-head verification on the committed dependency graph
-        if: steps.persist.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
-          GH_REPO: ${{ github.repository }}
-        run: gh workflow run .github/workflows/jarvis-cloud-core.yml --repo "$GH_REPO" --ref "$PR_HEAD_REF"
