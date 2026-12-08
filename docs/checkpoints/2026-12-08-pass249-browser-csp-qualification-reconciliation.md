@@ -15,3 +15,14 @@
 - Report: [Pass 249 browser/CSP reconciliation](../reports/2026-12-08-pass249-browser-csp-qualification-reconciliation.md).
 - Context: [GITHUB-CONTEXT-WINDOW.md](../context/GITHUB-CONTEXT-WINDOW.md).
 - Next: qualify the ephemeral browser workflow and target a controlled built Jarvis artifact; obtain independent review; resolve Billing Read authorization before preview provisioning.
+
+
+## Pass 250 correction — Agent Browser runner (2026-12-08)
+
+- Corrects Pass 249: hosted browser execution was not NOT RUN.
+- PR #237 run [47708527128](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47708527128), job 146268558143, COMPLETED/SUCCESS.
+- Verified from job logs: Agent Browser 0.45.0 install, Chrome for Testing 158.0.8127.107, `doctor` success, public HTTPS navigation to agent-browser.dev, accessibility snapshot and artifact upload.
+- Artifact ID 16012770872; SHA-256 `9e4d09ef3a7cf6b79baa64c22a213e60c85cdbdec755a465095a498029ddb96a`.
+- Runner smoke VERIFIED. Jarvis UI/CSP/WebSocket browser E2E remains NOT RUN / NOT VERIFIED; persistent executor NOT qualified.
+- Non-blocking Node.js 20-to-24 action runtime warning observed.
+- No secrets, provider calls, Cloudflare writes, deployment, merge or Contour B work.
