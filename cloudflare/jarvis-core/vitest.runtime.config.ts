@@ -15,7 +15,9 @@ export default defineConfig({
           PUBLIC_ORIGIN: "https://jarvis.example.test",
           GITHUB_OAUTH_CLIENT_ID: "synthetic-oauth-client",
           GITHUB_OAUTH_CLIENT_SECRET: "synthetic-not-a-credential",
-          GITHUB_ALLOWED_USER_ID: "12345"
+          GITHUB_ALLOWED_USER_ID: "12345",
+          TURNSTILE_SITE_KEY: "synthetic-turnstile-sitekey",
+          TURNSTILE_SECRET_KEY: "synthetic-turnstile-not-a-credential"
         },
         serviceBindings: {
           ASSETS: async (request: Request) => {
@@ -30,7 +32,8 @@ export default defineConfig({
           }
         },
         durableObjects: {
-          AUTH_STORE: { className: "AuthStore", useSQLite: true }
+          AUTH_STORE: { className: "AuthStore", useSQLite: true },
+          ChatAgent: { className: "ChatAgent", useSQLite: true }
         }
       }
     })

@@ -10,14 +10,15 @@ test("security policy is strict and scopes WebSocket connections to the configur
 
   const csp = hardened.headers.get("Content-Security-Policy") ?? "";
   assert.match(csp, /default-src 'self'/);
-  assert.match(csp, /script-src 'self'/);
+  assert.match(csp, /script-src 'self' https:\/\/challenges\.cloudflare\.com/);
+  assert.match(csp, /frame-src https:\/\/challenges\.cloudflare\.com/);
   assert.match(csp, /style-src 'self'/);
   assert.match(csp, /object-src 'none'/);
   assert.match(csp, /base-uri 'self'/);
   assert.match(csp, /frame-ancestors 'none'/);
   assert.match(csp, /form-action 'self'/);
-  assert.match(csp, /connect-src 'self' wss:\/\/jarvis\.example/);
-  assert.doesNotMatch(csp, /https?:\/\/|wss:\/\/[^ ;]+\*/);
+  assert.match(csp, /connect-src 'self' https:\/\/challenges\.cloudflare\.com wss:\/\/jarvis\.example/);
+  assert.doesNotMatch(csp, /https?:\/\/[^ ;]*\*/);
   assert.equal(hardened.headers.get("Strict-Transport-Security"), "max-age=31536000");
   assert.equal(hardened.headers.get("X-Content-Type-Options"), "nosniff");
   assert.equal(hardened.headers.get("X-Frame-Options"), "DENY");
@@ -54,7 +55,10 @@ test("non-HTTPS or malformed origins do not receive HSTS or a guessed WebSocket 
   for (const origin of ["http://localhost:8787", "not-an-origin", "https://jarvis.example/path"]) {
     const hardened = applySecurityHeaders(new Response("ok"), origin);
     assert.equal(hardened.headers.has("Strict-Transport-Security"), false);
-    assert.match(hardened.headers.get("Content-Security-Policy") ?? "", /connect-src 'self'(?:;|$)/);
+    assert.match(
+      hardened.headers.get("Content-Security-Policy") ?? "",
+      /connect-src 'self' https:\/\/challenges\.cloudflare\.com(?:;|$)/
+    );
   }
 });
 

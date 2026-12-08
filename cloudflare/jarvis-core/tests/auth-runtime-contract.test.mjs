@@ -56,3 +56,18 @@ test("Worker applies the common security header policy after every handled route
   assert.match(headers, /Strict-Transport-Security/);
   assert.match(headers, /Permissions-Policy/);
 });
+
+
+test("owner OAuth start requires server-side Turnstile verification before durable admission", async () => {
+  const server = await read("../src/server.ts");
+  const headers = await read("../src/security-headers.mjs");
+  const verification = server.indexOf("await verifyTurnstileToken({");
+  const redemption = server.indexOf("consumeTurnstileToken(", verification);
+  const rateLimit = server.indexOf("consumeOAuthStartAttempt(", verification);
+  assert.ok(verification >= 0);
+  assert.ok(redemption > verification);
+  assert.ok(rateLimit > redemption);
+  assert.ok(server.includes('request.method === "POST"'));
+  assert.ok(server.includes('data-action="${TURNSTILE_EXPECTED_ACTION}"'));
+  assert.ok(headers.includes("https://challenges.cloudflare.com"));
+});

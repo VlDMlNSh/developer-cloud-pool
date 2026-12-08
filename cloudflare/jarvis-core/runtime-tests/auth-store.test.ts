@@ -6,6 +6,7 @@ import {
   runInDurableObject
 } from "cloudflare:test";
 import { AuthStore } from "../src/server.ts";
+import { OAUTH_START_WINDOW_MS } from "../src/auth-policy.mjs";
 
 const namespace = env.AUTH_STORE as DurableObjectNamespace<AuthStore>;
 
@@ -97,6 +98,95 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
       allowed: false,
       scope: "client"
     });
+  });
+
+  it("enforces the global OAuth start limit across distinct clients and recovers after expiry", async () => {
+    const stub = newStore();
+    const now = Date.now();
+    const allowed = [];
+
+    for (let client = 1; client <= 5; client += 1) {
+      for (let attempt = 0; attempt < 10; attempt += 1) {
+        allowed.push(
+          await runInDurableObject(stub, (instance) =>
+            instance.consumeOAuthStartAttempt(`198.51.100.${client}`, now)
+          )
+        );
+      }
+    }
+
+    expect(allowed).toHaveLength(50);
+    expect(allowed.every((decision) => decision.allowed)).toBe(true);
+
+    const ownerDenied = await runInDurableObject(stub, (instance) =>
+      instance.consumeOAuthStartAttempt("198.51.100.200", now)
+    );
+    expect(ownerDenied).toMatchObject({ allowed: false, scope: "global" });
+
+    const recovered = await runInDurableObject(stub, (instance) =>
+      instance.consumeOAuthStartAttempt("198.51.100.200", now + OAUTH_START_WINDOW_MS + 1)
+    );
+    expect(recovered).toMatchObject({ allowed: true, scope: null });
+  });
+
+  it("allows a Turnstile fingerprint to be redeemed again only after its expiry boundary", async () => {
+    const stub = newStore();
+    const now = Date.now();
+    const fingerprint = "b".repeat(64);
+
+    const first = await runInDurableObject(stub, (instance) =>
+      instance.consumeTurnstileToken(fingerprint, now + 1_000, now)
+    );
+    const replay = await runInDurableObject(stub, (instance) =>
+      instance.consumeTurnstileToken(fingerprint, now + 2_000, now + 999)
+    );
+    const afterExpiry = await runInDurableObject(stub, (instance) =>
+      instance.consumeTurnstileToken(fingerprint, now + 3_000, now + 1_000)
+    );
+
+    expect(first).toMatchObject({ accepted: true, reason: null });
+    expect(replay).toMatchObject({ accepted: false, reason: "replay" });
+    expect(afterExpiry).toMatchObject({ accepted: true, reason: null });
+  });
+
+  it("rejects replay-ledger overflow and reclaims bounded capacity after expiry", async () => {
+    const stub = newStore();
+    const now = Date.now();
+
+    const inserted = await Promise.all(
+      Array.from({ length: 50 }, (_, index) =>
+        runInDurableObject(stub, (instance) =>
+          instance.consumeTurnstileToken(index.toString(16).padStart(64, "0"), now + 5_000, now)
+        )
+      )
+    );
+    const overflow = await runInDurableObject(stub, (instance) =>
+      instance.consumeTurnstileToken("f".repeat(64), now + 10_000, now)
+    );
+    const recovered = await runInDurableObject(stub, (instance) =>
+      instance.consumeTurnstileToken("f".repeat(64), now + 10_000, now + 5_000)
+    );
+
+    expect(inserted.every((result) => result.accepted)).toBe(true);
+    expect(overflow).toMatchObject({ accepted: false, reason: "capacity" });
+    expect(overflow.retryAfterSeconds).toBe(5);
+    expect(recovered).toMatchObject({ accepted: true, reason: null });
+  });
+
+  it("atomically consumes a Turnstile token fingerprint only once under concurrent replay", async () => {
+    const stub = newStore();
+    const now = Date.now();
+
+    const results = await Promise.all(
+      Array.from({ length: 8 }, () =>
+        runInDurableObject(stub, (instance) =>
+          instance.consumeTurnstileToken("a".repeat(64), now + 300_000, now)
+        )
+      )
+    );
+
+    expect(results.filter((result) => result.accepted)).toHaveLength(1);
+    expect(results.filter((result) => result.reason === "replay")).toHaveLength(7);
   });
 
   it("runs the scheduled Durable Object alarm without losing active rate-limit state", async () => {

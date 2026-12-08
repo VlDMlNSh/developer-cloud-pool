@@ -45,3 +45,17 @@ export function buildGitHubAuthorizationUrl(parameters: {
   state: string;
   codeChallenge: string;
 }): URL;
+
+export const TURNSTILE_EXPECTED_ACTION: string;
+export const TURNSTILE_TOKEN_TTL_MS: number;
+export interface TurnstileVerificationResult {
+  valid: boolean;
+  reason: "rejected" | "unavailable" | null;
+}
+export function verifyTurnstileToken(parameters: {
+  secret: string;
+  token: string;
+  expectedHostname: string;
+  expectedAction?: string;
+  fetcher?: typeof fetch;
+}): Promise<TurnstileVerificationResult>;

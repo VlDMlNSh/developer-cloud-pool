@@ -200,3 +200,73 @@ export function buildGitHubAuthorizationUrl({ clientId, redirectUri, state, code
   url.searchParams.set("allow_signup", "false");
   return url;
 }
+
+
+export const TURNSTILE_EXPECTED_ACTION = "oauth_start";
+export const TURNSTILE_TOKEN_TTL_MS = 5 * 60 * 1000;
+
+const TURNSTILE_SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+/**
+ * Verify a browser-issued Turnstile token. Fail closed on network, HTTP, JSON,
+ * success, action, or hostname errors. The visitor IP is deliberately not sent
+ * to Siteverify; local rate limiting keeps its own HMAC pseudonym boundary.
+ */
+export async function verifyTurnstileToken({
+  secret,
+  token,
+  expectedHostname,
+  expectedAction = TURNSTILE_EXPECTED_ACTION,
+  fetcher = fetch
+}) {
+  if (
+    typeof secret !== "string" ||
+    secret.length === 0 ||
+    secret.length > 512 ||
+    typeof token !== "string" ||
+    token.length === 0 ||
+    token.length > 2048 ||
+    !/^[\x21-\x7e]+$/.test(token) ||
+    typeof expectedHostname !== "string" ||
+    expectedHostname.length === 0 ||
+    typeof expectedAction !== "string" ||
+    expectedAction.length === 0 ||
+    typeof fetcher !== "function"
+  ) {
+    return { valid: false, reason: "rejected" };
+  }
+
+  let response;
+  try {
+    response = await fetcher(TURNSTILE_SITEVERIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret, response: token }),
+      signal: AbortSignal.timeout(5000)
+    });
+  } catch {
+    return { valid: false, reason: "unavailable" };
+  }
+
+  if (!response || !response.ok) {
+    return { valid: false, reason: "unavailable" };
+  }
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    return { valid: false, reason: "unavailable" };
+  }
+
+  if (
+    !result ||
+    result.success !== true ||
+    result.hostname !== expectedHostname ||
+    result.action !== expectedAction
+  ) {
+    return { valid: false, reason: "rejected" };
+  }
+
+  return { valid: true, reason: null };
+}
