@@ -2638,3 +2638,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - MediaHub `main` controller exists at `.github/workflows/gemini-batch-dispatch-controller.yml`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8`. It is repository-scoped: its general `agents` mode resolves/validates the target SHA in `VlDMlNSh/mediahub-os`; its `review` mode is explicitly pinned to unrelated FCC SHA `074f20eb495666946a14410ab88d566aaa754f24` and a fixed FCC-only task. Neither mode is an authorized route to review Cloud Pool PR #241 at `bc5b79274234cb9e7ff495cb5149519f9a617f5c`.
 - Cloud Pool canonical tree contains no Gemini/agent/dispatch workflow. Available GitHub connector actions expose no workflow-dispatch operation; GitHub fetch supports GET-only workflow reads. Secret/variable values were not accessed and presence metadata is NOT VERIFIED.
 - Therefore Gemini roles 1–3 are **NOT RUN** for this Cloud Pool pass. Do not dispatch the MediaHub controller with an unrelated target or repurpose its fixed review task. Claude Code remains NOT RUN. Independent Cloud Pool security review remains outstanding.
+
+
+---
+
+## Pass 237 — OAuth distributed-abuse mitigation design (2026-12-08)
+
+- Code target reviewed: PR #241 HEAD `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PRs #236/#240/#241 remain OPEN/DRAFT/UNMERGED. PR #241 formal review records remain 0. Existing exact-head CI run [48004811736](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48004811736) remains SUCCESS; not rerun in Pass 237.
+- Reuse First decision: Cloudflare Turnstile is the preferred pre-state-allocation bot gate. Validate Siteverify server-side, fail closed, constrain action and hostname, bound token size/time, and do not put tokens in URLs/logs. Keep Durable Object limits as final bounded resource guards.
+- Cloudflare Free WAF rate limiting is supplementary only: one rule, limited path/verified-bot match, per-IP counting, 10-second period/mitigation. It does not resolve distributed exhaustion of the shared OAuth budget.
+- Proposed implementation: same-origin POST `/auth/github/start`; reject GET/alternate bypasses; validate Turnstile before allocating OAuth state; then preserve existing PKCE/state/session flow. CI uses documented test keys and mocked Siteverify only.
+- Cloudflare API read-only `GET /zones` returned `total_count: 0`; SentinelX saved integration inventory returned 0. Therefore actual ingress, hostnames, widget and Worker secret binding remain NOT VERIFIED. No credentials/secrets read and no Cloudflare resources changed.
+- Pass 237 is design/docs only: 0 code changes, 0 tests, 0 new CI, 0 independent reviews, 0 deployments/merges. Actual elapsed engineering time NOT MEASURED.
+- F-01 remains OPEN and blocks security qualification. PR #241 exact-head review count 0. Gemini/Claude NOT RUN.
+- Report: [Pass 237](../reports/2026-12-08-pass237-oauth-abuse-control-design.md). Checkpoint: [Pass 237](../checkpoints/2026-12-08-pass237-oauth-abuse-control-design.md).
+- Next: obtain an authorized Turnstile widget + Worker secret configuration path for the real Jarvis hostname, then implement the POST flow and offline Siteverify contract tests. No deployment until exact-host browser and ingress qualification.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
