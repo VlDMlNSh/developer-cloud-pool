@@ -2678,3 +2678,27 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Fact time: NOT MEASURED. Throughput, queue latency, uptime, recovery time and quota utilization: NOT MEASURED. No completion percentage claimed.
 - Disposition: code implementation SUCCEEDED; exact-head CI VERIFIED; independent security review and hosted runtime qualification NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: independent security review of PR #243 exact HEAD; validate the widget configuration and hostname; only after those checks, seek owner-authorized protected preview and live browser verification. Do not close Issue #239 until the full acceptance criteria pass.
+
+
+---
+
+## Pass 239 — Cloudflare runtime and Turnstile readiness audit (2026-12-08)
+
+- Scope: read-only Cloudflare account inventory and exact-head GitHub gate recheck. No Worker/Pages/D1/Turnstile resources, secrets, DNS, routes, or deployments were mutated.
+- Cloudflare account identity: one account is available through the connected Cloudflare integration. This is not evidence about separately held accounts.
+- Pages: project `developer-cloud-pool`, URL `https://developer-cloud-pool.pages.dev`, configured production branch `Основной`; Pages project has no connected Git source in the returned project metadata and no custom domains. Latest deployment is PREVIEW from `preview-pass209`, commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, created 2026-12-06T20:18:17Z. It is not a production deployment.
+- Runtime inventory: Worker scripts 0; Durable Object namespaces 0; D1 databases 1 (`developer-cloud-pool-preview`); account zones 0; Turnstile widgets 0. No hosted Jarvis Worker/AuthStore ingress was found.
+- Turnstile readiness: PR #243 expects a public `TURNSTILE_SITE_KEY` and Worker secret `TURNSTILE_SECRET_KEY`, but no widget currently exists. Do not create a widget against the Pages preview hostname: the intended OAuth Worker ingress hostname/custom domain is not established, and the Worker/DO runtime is not provisioned. Creating a widget now would bind it to a provisional host and would not complete server-side Siteverify configuration. Required sequence: establish the approved Worker hostname and protected preview route; create a Managed widget restricted to that exact hostname; bind the sitekey as a public Worker variable and the secret through the Worker secret API without reading it back; then run live Siteverify and browser tests.
+- CSP documentation checked: Cloudflare requires `https://challenges.cloudflare.com` in `script-src` and `frame-src`; `connect-src 'self'` is required for pre-clearance. PR #243's stated script/frame/connect allowlist is consistent with the relevant guidance. See https://developers.cloudflare.com/turnstile/reference/content-security-policy/.
+- PR #243 recheck: OPEN/DRAFT/UNMERGED, head `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, base `bc5b79274234cb9e7ff495cb5149519f9a617f5c`, mergeable=true. Exact-head workflow run #48069928064 remains COMPLETED/SUCCESS. Formal reviews 0; review threads 0. Independent security review remains NOT RUN.
+- Issue #239 remains OPEN. No basis to close it or qualify the live OAuth/Agent/WebSocket path.
+- TinyFish: profile metadata shows an existing Cloudflare sign-in claim, but browser automation was NOT RUN because the TinyFish wallet reports a negative balance (-$0.44) and states that new runs will not start until funds are added. No top-up, auto-reload, or paid fallback was initiated. Cloudflare's connected API integration provided the necessary read-only inventory, so no UI automation was needed for this pass.
+- No secrets or key values were read. No Gemini/Claude dispatch, model call, merge, production deployment, paid fallback, or Contour B work.
+- Tests in this pass: NOT RUN (configuration/inventory audit only). Existing PR exact-head CI evidence was re-read, not rerun.
+- Metrics: actual engineering time NOT MEASURED; throughput/queue/recovery/quota utilization NOT MEASURED; no completion percentage claimed.
+- Disposition: Cloudflare inventory audit SUCCEEDED; live runtime/configuration qualification NOT VERIFIED; PR #243 exact-head CI VERIFIED; independent review NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: independently review PR #243; establish the intended Worker ingress hostname and protected preview topology; then provision the Worker/DO runtime and Turnstile widget/secret bindings only against that confirmed hostname. Preserve Draft/no-deploy posture until all governance gates pass.
+
+Report: ../reports/2026-12-08-pass239-cloudflare-readiness-audit.md
+Checkpoint: ../checkpoints/2026-12-08-pass239-cloudflare-readiness-audit.md
+Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
