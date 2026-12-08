@@ -16,3 +16,9 @@ Date: 2026-12-08
 - Next: authorized Turnstile widget + Worker secret configuration path, then implement and test the POST flow; do not deploy before browser and ingress qualification.
 
 **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+
+
+## Publication record
+- Documentation PR: [#242](https://github.com/VlDMlNSh/developer-cloud-pool/pull/242), OPEN / DRAFT; base is the Pass 236 documentation branch, not canonical.
+- Initial PR head when opened: `7597f7acab2453abab06dfd3de8b1b9f2485ce22`; final head will be recorded in the Context Window after this checkpoint update.
+- PR diff scope verified before publication update: exactly 3 files (report, checkpoint, Context Window), 124 additions, 0 deletions. No code changed.
