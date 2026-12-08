@@ -28,6 +28,8 @@ Static diff/read-back confirms the expected two-file change and no unrelated fil
 
 ## GitHub validation
 
+- Documentation PR #244 remains OPEN/DRAFT/UNMERGED at latest docs HEAD `764aaf91f8b7f4790f919db5d0c84e8c899b7381`; exact-head pull_request runs 0; formal reviews 0; threads 0. Documentation CI NOT VERIFIED.
+
 - PR #243 remains OPEN/DRAFT/UNMERGED, base PR #241 SHA `bc5b79274234cb9e7ff495cb5149519f9a617f5c`.
 - New exact-head run: [Jarvis Cloud Core run 48101285899](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48101285899), terminal status `completed / success` on exact HEAD `90d80678088f59f302948d7dadff7876374a18c8`. Workers runtime: 2 files / 22 tests passed (AuthStore 9, Worker HTTP 13); Node tests: 41/41 passed; oxlint: 0 warnings / 0 errors; TypeScript check passed; Vite production build passed (no deploy). Exact-head CI VERIFIED.
 - Combined commit statuses: 0 at query time.
