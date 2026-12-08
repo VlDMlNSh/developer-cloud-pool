@@ -2508,3 +2508,24 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Next Cloud Pool orchestration step: perform Reuse First and security/contract review to adapt the proven controller pattern to `developer-cloud-pool` with repo-scoped least privilege, separate secret/variable names, fixed role scopes, HMAC, idempotency, exact-branch provenance and artifact digest monitoring. This must be a reviewed canonical PR before any Cloud Pool Gemini dispatch.
 - Latest Pass 243 report includes terminal child outcomes and this repository-scope boundary: [Pass 243 report](../reports/2026-12-08-pass243-gemini-controller-dispatch.md). Cloud Pool documentation PR #244 latest head after report/context writes is expected to be read back before claiming the final head; exact-head CI remains NOT VERIFIED.
 
+
+
+## CURRENT VERIFIED SNAPSHOT — Pass 251 (2026-12-08 19:37 Europe/Vilnius)
+
+- Canonical default `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; recent commit API confirms this SHA. Direct Cyrillic branch endpoint lookup returned 404; use the commit endpoint and PR base metadata as the evidence source, not a fabricated ref response.
+- Default-branch Context Window remains last refreshed 2026-11-08 and is stale. Working documentation PR #244 branch Context Window was refreshed in this pass.
+- PR #244 OPEN/DRAFT/UNMERGED, head before Pass 251 `a0c5956a8dc1224efb5811fa8a9ea22b2d9efa15`, base canonical; exact-head pull_request runs 0 and formal reviews 0. Documentation CI/review NOT VERIFIED.
+- Latest pre-pass report/checkpoint were Pass 249; Pass 251 report and checkpoint are added in this working branch. Do not call PR #244 merged or canonical.
+- PR #240 head `7522ca20745d35d406827ea600e16083ed96ab68`: exact-head run `48002508009`, job `147260791909`, SUCCESS; reviews 0.
+- PR #241 head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`: exact-head run `48004811736`, job `147268369891`, SUCCESS; reviews 0.
+- PR #243 head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`: exact-head run `48102720733`, job `147606075621`, SUCCESS (14 summarized steps); reviews 0. This verifies its CI only, not hosted OAuth, deployed security headers or independent acceptance.
+- PR #242 head `1f60b04dcf12474fa4e9111a79ae1b90b4a2ec58`: exact-head run collection empty; reviews 0.
+- PRs #24/#25/#30/#31 remain OPEN/DRAFT/UNMERGED on old base SHAs. Their exact current-head CI and independent review were not refreshed in Pass 251; NOT VERIFIED. PR #31 is synthetic read-adapter work and does not establish a current-base path-segment fix.
+- Issues #1, #22, #26, #140 and #239 remain OPEN. #22 protected web console and #26 account-isolated routing/quota remain NOT QUALIFIED. #1 records a historical zero-approval ruleset setting.
+- Direct ruleset #26550182 read confirms active selector `refs/heads/Основной`, PR required, zero required approvals, stale-review dismissal, review-thread resolution, deletion/non-fast-forward restrictions, no bypass actors. This is not independent security acceptance.
+- The historical Pass 243 Gemini controller campaign occurred in MediaHub OS, not Cloud Pool; terminal result was 2/3 child tasks successful and controller campaign FAILURE. It is not Cloud Pool executor evidence and no dispatch occurred in Pass 251.
+- Cloudflare account-specific billing entitlement and live hosted runtime remain NOT VERIFIED; prior Pass 245/249 evidence reported Worker Scripts 0, Durable Object namespaces 0, one preview D1 DB and billing/subscription HTTP 403. Do not treat this historical inventory as a fresh live read.
+- Pass 251 performed GitHub read-only audit plus documentation-only writes. No source/runtime changes, local tests, workflow/agent dispatch, DSH, Resource Probe, secret reads, provider calls, Cloudflare mutations, deployment, merge or production writes.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
+- Pass 251 report: `docs/reports/2026-12-08-pass251-cloud-pool-daily-audit.md`; checkpoint: `docs/checkpoints/2026-12-08-pass251-cloud-pool-daily-audit.md`.
+- Next bounded step: independent security review of PR #243 immutable SHA, then verify no-charge entitlement; no deployment before review, exact-head CI, protections and governance gates.
