@@ -72,3 +72,15 @@ This is the prior batch, not the current batch's completion evidence.
 4. Continue Cloud Pool Worker/Auth qualification only after independent review and account no-charge eligibility evidence.
 
 **Conclusion:** three-agent dispatch is RUNNING through the approved controller; Contour A remains NOT ACCEPTED. Contour B remains BLOCKED.
+
+
+## Critical repository-scope boundary
+
+The discovered controller is an approved **MediaHub OS** controller, not a Cloud Pool controller. Its dispatch payloads and child workflows target `VlDMlNSh/mediahub-os`, its child prompts explicitly check out that repository, and its immutable target is MediaHub `main`. It cannot be treated as an executor for `VlDMlNSh/developer-cloud-pool`.
+
+Therefore:
+- This pass proves the MediaHub three-agent controller can dispatch and produce two draft evidence PRs, with one agent blocked by free-tier quota.
+- It does **not** prove or launch Gemini workers against the Cloud Pool repository.
+- Cloud Pool canonical still lacks the approved controller and Cloud Pool-specific child task contracts. No alternate dispatch path was used.
+- The next Cloud Pool-specific orchestration step is a reviewed, least-privilege port/adaptation of the proven controller pattern into Cloud Pool, with separate Cloud Pool secret/variable names, fixed role scopes, HMAC verification, exact-branch provenance, idempotency and artifact-digest monitoring. This requires a dedicated security/contract pass before dispatch; do not simply copy the MediaHub workflow unchanged.
+
