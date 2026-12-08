@@ -2592,3 +2592,24 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Report: [Pass 234](../reports/2026-12-08-pass234-workers-dependency-lockfile-integration.md).
 - Checkpoint: [Pass 234](../checkpoints/2026-12-08-pass234-workers-dependency-lockfile-integration.md).
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 235 — Jarvis Worker HTTP integration tests (2026-12-08)
+
+- Canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical branch change.
+- PR #236 auth/core remains OPEN/DRAFT at `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- PR #240 Workers AuthStore test base remains OPEN/DRAFT at `7522ca20745d35d406827ea600e16083ed96ab68`.
+- Added stacked Draft PR #241, branch `feat/pass235-worker-http-integration`, exact HEAD `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; base is PR #240 branch, exact base SHA `7522ca20745d35d406827ea600e16083ed96ab68`.
+- New file `cloudflare/jarvis-core/runtime-tests/worker-http.test.ts`, blob `f48ac6534432a08855f271bc40465bbf4cf9bf9b`: 10 real Worker-handler HTTP cases using local workerd, synthetic OAuth/session data and the existing SQLite AuthStore.
+- Updated `cloudflare/jarvis-core/vitest.runtime.config.ts`, blob `88f14dfb5bc2d3077037ab8672b01c00d0932cbb`, to use synthetic bindings and a local ASSETS service binding. `remoteBindings:false`; no Wrangler config or local `.dev.vars/.env` loading. No new dependencies.
+- Exact-head Actions [run 48004811736](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48004811736) SUCCESS on PR #241 HEAD; job `147268369891`.
+- Runtime suite: 2 files / 15 tests PASS (new HTTP 10/10; AuthStore 5/5), Vitest duration 9.20 seconds. Node suite 33/33 PASS. npm ci installed/audited 231 packages; production audit 0 vulnerabilities; full dependency audit 0 advisories. Contract, Wrangler types, Oxlint, TypeScript and production Worker/client build PASS. No deploy step.
+- PR #241 has 2 files changed (215 additions, 1 deletion), remains OPEN/DRAFT; formal review records 0. No security acceptance implied.
+- Test boundaries: no real GitHub OAuth exchange, GitHub API, AI inference, external provider, dispatch, deployment or production mutation. The ASSETS binding is synthetic; built-asset/browser/mobile E2E remains NOT VERIFIED.
+- Issue #239 remains OPEN. Independent security/provenance review of exact final stack, live OAuth/configuration, hosted Worker/DO persistence/recovery, browser E2E and executor/quota qualification remain NOT RUN / NOT VERIFIED.
+- No secrets accessed, no provider call, no Gemini/Claude dispatch. Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Report: [Pass 235](../reports/2026-12-08-pass235-jarvis-worker-http-integration.md).
+- Checkpoint: [Pass 235](../checkpoints/2026-12-08-pass235-jarvis-worker-http-integration.md).
+- Next: obtain independent review of the exact PR #241 stack, then browser E2E against built assets and separately gated hosted OAuth/Worker/DO qualification. No merge/deploy.
