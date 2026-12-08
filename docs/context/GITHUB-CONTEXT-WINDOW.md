@@ -2638,3 +2638,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - MediaHub `main` controller exists at `.github/workflows/gemini-batch-dispatch-controller.yml`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8`. It is repository-scoped: its general `agents` mode resolves/validates the target SHA in `VlDMlNSh/mediahub-os`; its `review` mode is explicitly pinned to unrelated FCC SHA `074f20eb495666946a14410ab88d566aaa754f24` and a fixed FCC-only task. Neither mode is an authorized route to review Cloud Pool PR #241 at `bc5b79274234cb9e7ff495cb5149519f9a617f5c`.
 - Cloud Pool canonical tree contains no Gemini/agent/dispatch workflow. Available GitHub connector actions expose no workflow-dispatch operation; GitHub fetch supports GET-only workflow reads. Secret/variable values were not accessed and presence metadata is NOT VERIFIED.
 - Therefore Gemini roles 1–3 are **NOT RUN** for this Cloud Pool pass. Do not dispatch the MediaHub controller with an unrelated target or repurpose its fixed review task. Claude Code remains NOT RUN. Independent Cloud Pool security review remains outstanding.
+
+
+---
+
+## Pass 238 — Cloud Pool qualification reconciliation (2026-12-08)
+
+- Report/checkpoint: [Pass 238 checkpoint](../checkpoints/2026-12-08-pass238-cloud-runtime-qualification-reconciliation.md).
+- Canonical `Основной` HEAD verified: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. Working docs PR #238 is OPEN/DRAFT/UNMERGED on `docs/next-2026-12-07-cloud-runtime-reconciliation`; its observed head before this update was `af8d0c6ffce7500a08806b49f49ab06e9662f7eb`.
+- PR #241 remains OPEN/DRAFT/UNMERGED at `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. Exact-head Jarvis Cloud Core run [48004811736](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48004811736), job `147268369891`, SUCCESS. This includes Workers runtime tests, contract tests, audits, type generation, lint/typecheck and production build. Formal reviews 0; review threads 0.
+- PR #241 tests negative cross-origin Agent handling but does not establish a successful same-origin authenticated Agent/WebSocket lifecycle or browser E2E. These remain NOT VERIFIED.
+- Issue #239 remains OPEN: F-01 distributed exhaustion of the shared OAuth-start budget remains OPEN; F-02 Cloudflare ingress/origin-bypass posture NOT VERIFIED; F-03 positive same-origin Agent/WebSocket and built-asset browser behavior NOT VERIFIED.
+- PR #236 remains OPEN/DRAFT/UNMERGED at `c58131a5816cda78bb49a8f8dad090f8394464c8`; exact-head runs [47867725627](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725627) and [47867725636](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725636) SUCCESS. PR #240 remains OPEN/DRAFT/UNMERGED at `7522ca20745d35d406827ea600e16083ed96ab68`; exact-head run [48002508009](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48002508009) SUCCESS per PR #238 record. None establishes hosted deployment or independent approval.
+- PR #242 remains OPEN/DRAFT/UNMERGED and documents Turnstile as the REUSE candidate for distributed OAuth abuse mitigation; no runtime implementation or deployment is claimed.
+- Cloud Pool ruleset #26550182 is active for `refs/heads/Основной`; PR and review-thread resolution required, approval count 0, bypass actors 0. Independent security review remains a project gate.
+- Cloudflare connected identity resolved to one account. Read-only inventory: 0 visible zones, 0 Worker scripts, 0 Turnstile widgets. No secrets read. This does not establish inventory for other separately held accounts.
+- MediaHub OS `main` HEAD: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. Agent 4 PR #760 remains OPEN/DRAFT/UNMERGED in observed list. Do not repurpose its repository-scoped controller for Cloud Pool. No Gemini/Claude dispatch.
+- This pass was read-only for application code: 0 code changes, 0 tests run in-session, existing CI evidence re-read only. Independent review NOT RUN; hosted Worker/DO and browser E2E NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: verify hostname/ingress and authorized Turnstile configuration path; implement Siteverify before OAuth state allocation with deterministic multi-identity saturation/expiry tests; add positive same-origin Agent/WebSocket and built-asset browser E2E. Keep PRs Draft and no deploy until gates pass.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
