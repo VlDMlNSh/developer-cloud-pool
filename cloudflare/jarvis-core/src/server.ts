@@ -20,8 +20,11 @@ import {
   isValidGitHubLogin,
   buildGitHubAuthorizationUrl,
   OAUTH_START_WINDOW_MS,
+  TURNSTILE_EXPECTED_ACTION,
+  TURNSTILE_TOKEN_TTL_MS,
   evaluateOAuthStartRateLimit,
-  getTrustedCloudflareClientIp
+  getTrustedCloudflareClientIp,
+  verifyTurnstileToken
 } from "./auth-policy.mjs";
 import { applySecurityHeaders } from "./security-headers.mjs";
 
@@ -32,6 +35,8 @@ interface JarvisEnv extends Env {
   GITHUB_OAUTH_CLIENT_ID?: string;
   GITHUB_OAUTH_CLIENT_SECRET?: string;
   GITHUB_ALLOWED_USER_ID?: string;
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
 }
 
 interface StoredSession extends Record<string, string | number | null> {
@@ -64,6 +69,8 @@ export class AuthStore extends DurableObject<JarvisEnv> {
       ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS oauth_start_events (event_id INTEGER PRIMARY KEY AUTOINCREMENT, client_hash TEXT NOT NULL, created_at INTEGER NOT NULL)");
       ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS oauth_start_events_created_at ON oauth_start_events(created_at)");
       ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS oauth_start_events_client ON oauth_start_events(client_hash, created_at)");
+      ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS turnstile_tokens (token_hash TEXT PRIMARY KEY NOT NULL, expires_at INTEGER NOT NULL)");
+      ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS turnstile_tokens_expiry ON turnstile_tokens(expires_at)");
 
       let keyBytes = await ctx.storage.get<Uint8Array>("oauth_start_ip_hmac_key");
       if (!(keyBytes instanceof Uint8Array) || keyBytes.length !== 32) {
@@ -92,6 +99,54 @@ export class AuthStore extends DurableObject<JarvisEnv> {
       expiresAt
     );
     return true;
+  }
+
+  consumeTurnstileToken(
+    tokenHash: string,
+    expiresAt: number,
+    now: number
+  ): { accepted: boolean; reason: "replay" | "capacity" | "invalid-state" | null; retryAfterSeconds: number } {
+    if (
+      !/^[a-f0-9]{64}$/.test(tokenHash) ||
+      !Number.isSafeInteger(expiresAt) ||
+      !Number.isSafeInteger(now) ||
+      expiresAt <= now
+    ) {
+      return { accepted: false, reason: "invalid-state", retryAfterSeconds: TURNSTILE_TOKEN_TTL_MS / 1000 };
+    }
+
+    const sql = this.ctx.storage.sql;
+    sql.exec("DELETE FROM turnstile_tokens WHERE expires_at <= ?", now);
+    const existing = sql.exec<{ token_hash: string }>(
+      "SELECT token_hash FROM turnstile_tokens WHERE token_hash = ?",
+      tokenHash
+    ).toArray()[0];
+    if (existing) return { accepted: false, reason: "replay", retryAfterSeconds: 0 };
+
+    // Bound the replay ledger to the same maximum volume as global OAuth admission.
+    // Only SHA-256 token fingerprints are persisted, never challenge tokens.
+    const count = sql.exec<{ count: number }>(
+      "SELECT COUNT(*) AS count FROM turnstile_tokens"
+    ).toArray()[0]?.count ?? 0;
+    if (count >= 50) {
+      const nextExpiry = sql.exec<{ next_expiry: number }>(
+        "SELECT MIN(expires_at) AS next_expiry FROM turnstile_tokens"
+      ).toArray()[0]?.next_expiry;
+      return {
+        accepted: false,
+        reason: "capacity",
+        retryAfterSeconds: typeof nextExpiry === "number"
+          ? Math.max(1, Math.ceil((nextExpiry - now) / 1000))
+          : TURNSTILE_TOKEN_TTL_MS / 1000
+      };
+    }
+
+    sql.exec(
+      "INSERT INTO turnstile_tokens (token_hash, expires_at) VALUES (?, ?)",
+      tokenHash,
+      expiresAt
+    );
+    return { accepted: true, reason: null, retryAfterSeconds: 0 };
   }
 
   async consumeOAuthStartAttempt(clientIp: string): Promise<ReturnType<typeof evaluateOAuthStartRateLimit>> {
@@ -303,14 +358,129 @@ function authStore(env: JarvisEnv) {
   return env.AUTH_STORE.get(env.AUTH_STORE.idFromName("jarvis-owner-auth-v1"));
 }
 
+async function readTurnstileFormToken(request: Request): Promise<string | null> {
+  const contentType = (request.headers.get("Content-Type") ?? "")
+    .split(";")[0]
+    ?.trim()
+    .toLowerCase();
+  if (contentType !== "application/x-www-form-urlencoded") return null;
+
+  const contentLength = request.headers.get("Content-Length");
+  if (contentLength !== null && (!/^\d+$/.test(contentLength) || Number(contentLength) > 4096)) {
+    return null;
+  }
+
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  let size = 0;
+  let text = "";
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  try {
+    while (true) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      size += chunk.value.byteLength;
+      if (size > 4096) {
+        await reader.cancel();
+        return null;
+      }
+      text += decoder.decode(chunk.value, { stream: true });
+    }
+    text += decoder.decode();
+  } catch {
+    return null;
+  } finally {
+    reader.releaseLock();
+  }
+
+  const entries = [...new URLSearchParams(text).entries()];
+  if (entries.length !== 1 || entries[0]?.[0] !== "cf-turnstile-response") return null;
+  const token = entries[0][1];
+  return token.length > 0 && token.length <= 2048 ? token : null;
+}
+
+function renderOwnerLoginPage(siteKey: string): Response {
+  const escapedSiteKey = siteKey.replace(/[&<>"']/g, (character) => {
+    switch (character) {
+      case "&": return "&amp;";
+      case "<": return "&lt;";
+      case ">": return "&gt;";
+      case '"': return "&quot;";
+      case "'": return "&#39;";
+      default: return "";
+    }
+  });
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Jarvis — Owner sign-in</title>
+</head>
+<body>
+  <main>
+    <h1>Jarvis</h1>
+    <p>Verify this browser before continuing to the owner GitHub sign-in.</p>
+    <form method="POST" action="/auth/github/start">
+      <div class="cf-turnstile" data-sitekey="${escapedSiteKey}" data-action="${TURNSTILE_EXPECTED_ACTION}"></div>
+      <button type="submit">Continue with GitHub</button>
+    </form>
+    <noscript>JavaScript is required to complete the browser verification.</noscript>
+  </main>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Pragma": "no-cache"
+    }
+  });
+}
+
 async function startGitHubOAuth(request: Request, env: JarvisEnv): Promise<Response> {
   const config = getOAuthConfiguration(request, env);
   if (!config || !env.AUTH_STORE) return jsonError(503, "AUTHENTICATION_NOT_CONFIGURED");
+  if (!env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY) {
+    return jsonError(503, "TURNSTILE_NOT_CONFIGURED");
+  }
 
   const clientIp = getTrustedCloudflareClientIp(request.headers);
   if (!clientIp) return jsonError(503, "CLIENT_IDENTITY_UNAVAILABLE");
 
   try {
+    const token = await readTurnstileFormToken(request);
+    if (!token) return jsonError(400, "TURNSTILE_TOKEN_REQUIRED");
+
+    const verification = await verifyTurnstileToken({
+      secret: env.TURNSTILE_SECRET_KEY,
+      token,
+      expectedHostname: new URL(config.origin).hostname,
+      expectedAction: TURNSTILE_EXPECTED_ACTION
+    });
+    if (!verification.valid) {
+      return verification.reason === "unavailable"
+        ? jsonError(503, "TURNSTILE_UNAVAILABLE")
+        : jsonError(403, "TURNSTILE_REJECTED");
+    }
+
+    const now = Date.now();
+    const redemption = await authStore(env).consumeTurnstileToken(
+      await sha256Hex(token),
+      now + TURNSTILE_TOKEN_TTL_MS,
+      now
+    );
+    if (!redemption.accepted) {
+      if (redemption.reason === "replay") return jsonError(403, "TURNSTILE_TOKEN_REPLAYED");
+      if (redemption.reason === "capacity") {
+        return oauthStartRateLimitError(redemption.retryAfterSeconds);
+      }
+      return jsonError(503, "TURNSTILE_REDEMPTION_FAILED");
+    }
+
     const rateLimit = await authStore(env).consumeOAuthStartAttempt(clientIp);
     if (!rateLimit.allowed) return oauthStartRateLimitError(rateLimit.retryAfterSeconds);
     const state = oauth.generateRandomState();
@@ -319,7 +489,6 @@ async function startGitHubOAuth(request: Request, env: JarvisEnv): Promise<Respo
       return jsonError(503, "OAUTH_RANDOM_GENERATION_FAILED");
     }
     const challenge = await oauth.calculatePKCECodeChallenge(verifier);
-    const now = Date.now();
     const created = await authStore(env).createOAuthState(
       await sha256Hex(state),
       verifier,
@@ -486,7 +655,7 @@ export default {
       }
 
       if (url.pathname === "/auth/github/start") {
-        return request.method === "GET"
+        return request.method === "POST"
           ? startGitHubOAuth(request, env)
           : jsonError(405, "METHOD_NOT_ALLOWED");
       }
@@ -505,7 +674,10 @@ export default {
       const session = await currentSession(request, env);
       if (!session) {
         if (url.pathname === "/" || url.pathname === "/index.html") {
-          return redirect(config.origin + "/auth/github/start", 302);
+          if (!env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY) {
+            return jsonError(503, "TURNSTILE_NOT_CONFIGURED");
+          }
+          return renderOwnerLoginPage(env.TURNSTILE_SITE_KEY);
         }
         return jsonError(401, "AUTHENTICATION_REQUIRED");
       }
