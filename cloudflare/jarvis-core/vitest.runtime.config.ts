@@ -2,7 +2,7 @@ import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vitest/config";
 
 // Deliberately do not load wrangler.jsonc or .dev.vars/.env.
-// The suite uses synthetic bindings and the local workerd runtime only.
+// All application values are synthetic and the suite uses local workerd only.
 export default defineConfig({
   plugins: [
     cloudflareTest({
@@ -11,6 +11,24 @@ export default defineConfig({
       miniflare: {
         compatibilityDate: "2026-12-07",
         compatibilityFlags: ["nodejs_compat"],
+        bindings: {
+          PUBLIC_ORIGIN: "https://jarvis.example.test",
+          GITHUB_OAUTH_CLIENT_ID: "synthetic-oauth-client",
+          GITHUB_OAUTH_CLIENT_SECRET: "synthetic-not-a-credential",
+          GITHUB_ALLOWED_USER_ID: "12345"
+        },
+        serviceBindings: {
+          ASSETS: async (request: Request) => {
+            const path = new URL(request.url).pathname;
+            if (path === "/" || path === "/index.html") {
+              return new Response(
+                "<!doctype html><title>Jarvis Worker test asset</title>",
+                { headers: { "Content-Type": "text/html; charset=utf-8" } }
+              );
+            }
+            return new Response("Not Found", { status: 404 });
+          }
+        },
         durableObjects: {
           AUTH_STORE: { className: "AuthStore", useSQLite: true }
         }
