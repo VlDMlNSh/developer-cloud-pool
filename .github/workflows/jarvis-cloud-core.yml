@@ -58,8 +58,8 @@ jobs:
         with:
           name: jarvis-runtime-test-dependency-lock
           path: |
-            package.json
-            package-lock.json
+            cloudflare/jarvis-core/package.json
+            cloudflare/jarvis-core/package-lock.json
           if-no-files-found: error
       - name: Clean install from generated lockfile
         run: npm ci --legacy-peer-deps
