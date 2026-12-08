@@ -29,7 +29,7 @@ Static diff/read-back confirms the expected two-file change and no unrelated fil
 ## GitHub validation
 
 - PR #243 remains OPEN/DRAFT/UNMERGED, base PR #241 SHA `bc5b79274234cb9e7ff495cb5149519f9a617f5c`.
-- New exact-head run: [Jarvis Cloud Core run 48101285899](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48101285899), observed `in_progress` at the final query. Exact-head CI result NOT YET VERIFIED.
+- New exact-head run: [Jarvis Cloud Core run 48101285899](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48101285899), terminal status `completed / success` on exact HEAD `90d80678088f59f302948d7dadff7876374a18c8`. Workers runtime: 2 files / 22 tests passed (AuthStore 9, Worker HTTP 13); Node tests: 41/41 passed; oxlint: 0 warnings / 0 errors; TypeScript check passed; Vite production build passed (no deploy). Exact-head CI VERIFIED.
 - Combined commit statuses: 0 at query time.
 - Formal reviews: 0; review threads: 0. Independent security review NOT RUN.
 - PR #244 remains OPEN/DRAFT/UNMERGED at docs HEAD `b1b88c94a692fd2267af2368fd66e5d0beb73f2f`; exact-head pull_request runs: 0; reviews: 0; threads: 0.
@@ -57,14 +57,14 @@ Account identity used: `c3bdc38d5b8dd4a3525add3674f4536a`.
 
 - Source/test read-back at exact new SHA: VERIFIED.
 - Diff review: VERIFIED; two intended files only.
-- GitHub Actions exact-head CI: RUNNING at observation; result NOT VERIFIED.
+- GitHub Actions exact-head CI: VERIFIED SUCCESS, run 48101285899. Logs confirm 22/22 Workers runtime tests, 41/41 Node tests, lint/typecheck and production build success. Non-blocking log warnings: vendor/dependency sourcemap files missing and client JS chunk >500 kB.
 - Local test execution: NOT RUN (no local checkout/runtime execution path in this session).
 - Independent review: NOT RUN.
 - Secrets read: 0. Provider/model calls: 0. Dispatches: 0. Billing/resource writes: 0. Deployments: 0. Merges: 0.
 
 ## Remaining blockers
 
-- Wait for exact-head CI run 48101285899 and inspect job logs/result.
+- Exact-head CI run 48101285899 is green; inspect/retain logs and do not treat it as independent review or hosted qualification.
 - Issue #239 remains OPEN until final exact-head evidence, browser/security-header/Agent transport qualification, hosted ingress verification and independent security review are complete.
 - Hosted Cloudflare runtime is absent on the inspected account (zero Worker scripts and zero DO namespaces).
 - Billing Read authorization remains missing.
