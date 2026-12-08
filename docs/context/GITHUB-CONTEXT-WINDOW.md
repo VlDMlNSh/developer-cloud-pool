@@ -1,3 +1,25 @@
+## CURRENT VERIFIED SNAPSHOT — Pass 246 (2026-12-08)
+
+- Canonical Cloud Pool default branch `Основной` remains the PR base SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code changes, merge or deployment.
+- Working documentation branch `docs/pass239-cloudflare-hosted-readiness-2026-12-08` exists; PR #244 remains OPEN/DRAFT/UNMERGED at exact HEAD `d4e0e64a17741a81c41cda7e10033bab32162894`.
+- PR #244 exact-head `pull_request` workflow query returned 0 runs; combined commit statuses 0; formal reviews 0; review threads 0. Documentation CI and independent review NOT VERIFIED.
+- PR #243 remains OPEN/DRAFT/UNMERGED at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, stacked on PR #241 head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. Exact-head run `48069928064` Jarvis Cloud Core SUCCESS; formal reviews 0, review threads 0, combined statuses 0. This is existing CI evidence, not independent security qualification or deployment.
+- PR #236 implementation HEAD remains `c58131a5816cda78bb49a8f8dad090f8394464c8`; PR #240 test HEAD `7522ca20745d35d406827ea600e16083ed96ab68`; PR #241 HTTP test HEAD `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. These remain open draft stacked PRs; their prior exact-head CI successes do not establish integrated hosted behavior.
+- Issue #239 remains OPEN. Static read-only review of PR #243 final patch confirms Turnstile pre-admission flow: POST-only OAuth start, bounded URL-encoded body parsing, fixed Siteverify endpoint, exact hostname/action checks, fail-closed errors, SHA-256 token fingerprint replay ledger, then per-client/global OAuth admission. Runtime tests cover valid/invalid challenge, token replay, trusted IP handling and per-client throttling.
+- Remaining test gap for Issue #239: current PR #243 Worker HTTP tests do not demonstrate multi-identity/global-budget saturation followed by legitimate-owner denial and expiry/recovery; AuthStore runtime tests shown on this head cover per-client rate limiting and concurrent Turnstile-token replay but not replay-ledger expiry/capacity recovery. This is a qualification gap, not a claim that an exploitable bypass has been demonstrated. Keep Issue #239 OPEN.
+- Cloudflare official docs confirm Siteverify server validation is mandatory, tokens are max 2,048 chars, expire after 300 seconds and are single-use; duplicate-redemption detection is eventually consistent under close concurrency. Local AuthStore fingerprint redemption is a useful additional guard, but it does not establish distributed anti-abuse or ingress topology. See https://developers.cloudflare.com/turnstile/get-started/server-side-validation/ and https://developers.cloudflare.com/turnstile/get-started/.
+- Fresh read-only Cloudflare inventory for account `c3bdc38d5b8dd4a3525add3674f4536a`: Worker Scripts 0; Durable Object namespaces 0; D1 databases 1 (`developer-cloud-pool-preview`). Subscription GET remains HTTP 403 requiring `billing:read` or `billing:write`; billing usage GET remains HTTP 403 requiring `billing:read`. No Billing Write was requested/used. Account plan, subscription and free-tier eligibility NOT VERIFIED.
+- Reuse decision: REUSE Cloudflare Turnstile (first-party anti-abuse service) and existing Cloudflare Vitest/workerd test infrastructure. No additional dependency or runtime resource created; BUILD only the missing deterministic multi-identity and expiry/capacity regression coverage when source-execution path is available.
+- No source checkout/build/test run in this pass; local tests NOT RUN. No secrets read, provider/model request, Gemini/Claude dispatch, billing mutation, resource mutation, deployment, merge, production change or Contour B work.
+- Progress: carry forward 25/100 engineering estimate without recalculation; it is not a measured KPI. Hosted Worker/DO runtime remains 0 on fresh inventory. No day-over-day delta claimed.
+- Pass 246 action: refreshed GitHub PR/CI/review state; read-only Cloudflare inventory and billing permission diagnosis; reviewed PR #243 patch and runtime test coverage against Issue #239; updated Context Window and Pass 246 report/checkpoint.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+- Pass 246 report: [2026-12-08 Pass 246 Turnstile security qualification gap](../reports/2026-12-08-pass246-turnstile-security-qualification-gap.md).
+- Pass 246 checkpoint: [2026-12-08 Pass 246 checkpoint](../checkpoints/2026-12-08-pass246-turnstile-security-qualification-gap.md).
+- Next: close the test gap with deterministic multi-identity/global-budget saturation, legitimate-owner denial and expiry/recovery tests; add Turnstile replay-ledger expiry/capacity tests; run exact-head CI; obtain independent security review; resolve Billing Read-only authorization; do not deploy until all gates pass.
+
+---
+
 ## CURRENT VERIFIED SNAPSHOT — Pass 245 (2026-12-08)
 
 - Cloud Pool canonical default branch `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code change, merge or deployment in this pass.
