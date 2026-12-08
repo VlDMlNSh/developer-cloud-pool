@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-07 — Pass 231 Issue #239 reconciliation and Workers runtime test qualification
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
+Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (verified Git ref read-back)
+Documentation continuation branch: `docs/next-2026-12-07-cloud-runtime-reconciliation` (PR #238, OPEN / DRAFT / UNMERGED)
+Latest documentation branch update: Pass 221 report, checkpoint and Context Window refresh committed on PR #238 branch; read the live PR ref for current head because this Context Window is itself part of that branch
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ---
@@ -47,8 +47,8 @@ Contour B is explicitly deferred. It must not be pulled forward because a scope 
 
 ## 3. Repository state, branches and governance
 
-- Repository metadata currently reports default branch `Основной`, public repository, pushed_at 2026-11-06T12:17:27Z, open issues count 28.
-- Observed default HEAD: `64d2636d4500127e635c214ccfb722c6b3fcda80`.
+- Repository metadata and canonical refs rechecked 2026-12-07; see current addendum at end for exact HEAD, PR, CI, ruleset and Cloudflare resource evidence.
+- Observed default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
 - Branch API returned `protected=false` for `Основной` and all listed feature/docs branches. This field alone does NOT establish whether a repository ruleset is effective.
 - Active repository ruleset collection returned one active ruleset: ID `26550182`, name `Основной — verified`, target branch, enforcement active. Its current conditions/rules must be read directly before any merge or dispatch; do not infer effective protections solely from the collection listing.
 - Historical Issue #1 evidence (2026-11-04) reported exact selector `refs/heads/Основной`, PR required, zero required approvals, deletion/non-fast-forward restrictions, review-thread resolution enabled, no bypass actors, and `POOL_DISPATCH_ENABLED=false` read back through owner-authenticated GitHub CLI. Treat the variable read-back and detailed ruleset condition as historical until rechecked; do not read secret values.
@@ -2236,3 +2236,469 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## 2026-12-07 — Current verified reconciliation (supersedes stale snapshot above)
+
+
+- Repository default branch: `Основной`; observed canonical HEAD `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Active ruleset `26550182`, `Основной — verified`, applies to `refs/heads/Основной`; requires PR, prevents deletion/non-fast-forward, requires resolved review threads, but has **0 required approving reviews**. Project policy still requires independent security/architecture review.
+- Latest open Jarvis PR: [#236](https://github.com/VlDMlNSh/developer-cloud-pool/pull/236), OPEN/DRAFT/UNMERGED, head `6e3f4c7313a30c35082e1095b7ad4c2cd09cc1d4`, base SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. Formal reviews: 0.
+- PR #236 code SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519`: Jarvis Cloud Core run [47769797853](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47769797853) SUCCESS (17/17 tests, npm audits 0 vulnerabilities, Oxlint, TypeScript, Worker/client production builds); Pool Contract Validation [47769797815](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47769797815) SUCCESS. Later PR head commit is documented as docs-only.
+- Canonical HEAD has recent successful runs [47770430140](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47770430140) and [47770430040](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47770430040), but these are not evidence of live agent execution. The latest run list also contains earlier failures on older SHAs; current PR code CI is separately identified above.
+
+## Cloudflare read-only resource inventory
+Authenticated Cloudflare profile exposes one account. Metadata-only GET requests found:
+- Pages project `developer-cloud-pool` exists, production branch `Основной`.
+- Latest deployment is a successful **preview** deployment, URL [7c9a0ba3.developer-cloud-pool.pages.dev](https://7c9a0ba3.developer-cloud-pool.pages.dev), alias [preview-pass209.developer-cloud-pool.pages.dev](https://preview-pass209.developer-cloud-pool.pages.dev), branch `preview-pass209`, commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, deployed 2026-12-06T20:18:19Z. This is an observer/UI preview, not authenticated Jarvis or a qualified execution control plane.
+- Preview deployment references D1 binding `POOL_DB`, database name `developer-cloud-pool-preview`, jurisdiction `eu`, size 40,960 bytes, **0 tables**.
+- Cloudflare API returned an empty list for Worker scripts and an empty list for Durable Object namespaces. Pages Functions deployment metadata exists, but no standalone Worker scripts or Durable Object namespaces are listed in the account inventory.
+- This is not a complete billing/free-tier entitlement proof. Free entitlement, quotas, usage, and potential costs remain NOT VERIFIED. No resources were created or changed.
+
+## MediaHub Gemini controller / Agent 4
+- MediaHub canonical `main` HEAD observed `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Main controller workflow supports modes `probe`, `agents`, and `review`; its description explicitly states agents mode dispatches **three roles**. The controller's PR path filters do not include an Agent 4 child workflow.
+- PR [#760](https://github.com/VlDMlNSh/mediahub-os/pull/760), proposed fourth isolated Gemini Agent 4, remains OPEN/DRAFT/UNMERGED at `56bfc1b9ef324e100b4b9bd6d770d0247e8301ed`; seven exact-head CI workflows succeeded on 2026-12-01, but formal PR reviews are zero. Secret existence, account identity separation, quota separation, live key validity and actual Agent 4 dispatch remain NOT VERIFIED / NOT RUN.
+- No controller dispatch was attempted. No Gemini/Claude agent run IDs were created in this pass.
+
+
+
+**Current disposition:** PR #236 code CI VERIFIED; Cloudflare observer preview metadata VERIFIED; live Jarvis authentication/runtime NOT VERIFIED; task execution and general-purpose executors NOT QUALIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED. No dispatch, provider inference, secret access, deployment or merge was performed.
+
+Detailed evidence: [2026-12-07 reconciliation report](../reports/2026-12-07-next-cloud-runtime-reconciliation.md); [checkpoint](../checkpoints/2026-12-07-next-cloud-runtime-reconciliation.md).
+
+
+## 2026-12-07 follow-up — preliminary Jarvis security review
+
+- PR #236 code SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519` was statically reviewed (server OAuth/session flow, policy module, Worker routing, HTML entrypoint, Wrangler bindings, and tests). Positive controls include PKCE S256, one-time state, exact owner numeric ID, exact read:user scope, opaque hashed session, revocation and Worker-first auth gate.
+- Preliminary review COMMENT (not approval or independent qualification): [review 6217222421](https://github.com/VlDMlNSh/developer-cloud-pool/pull/236#pullrequestreview-6217222421).
+- Follow-up tracking issue [#239](https://github.com/VlDMlNSh/developer-cloud-pool/issues/239): OAuth initiation throttling (global 50-state cap alone permits temporary owner-login denial), browser response security headers/CSP, and behavioral AuthStore/Worker integration tests.
+- PR #236 remains DRAFT; no deploy, credentials, provider calls, or task dispatch. Independent security review is still required.
+
+
+## Pass 221 — Jarvis Worker response-security hardening (2026-12-07)
+
+- Canonical Cloud Pool branch Основной HEAD remains 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd.
+- Implementation PR [#236](https://github.com/VlDMlNSh/developer-cloud-pool/pull/236) remains OPEN / DRAFT / UNMERGED; working branch docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07; exact final head b77841029becd8c8c10e11f60652ddfbe3556a6c; base remains the canonical SHA above.
+- Pass 221 implemented common Worker response security headers in cloudflare/jarvis-core/src/security-headers.mjs and integrated them in src/server.ts. Headers include CSP with frame-ancestors 'none' and an exact configured-host WSS connect allowlist, HSTS max-age 31536000 only for a valid HTTPS origin, nosniff, X-Frame-Options DENY, no-referrer and restrictive Permissions-Policy. HTTP 101 WebSocket upgrade responses are returned unchanged; regular response metadata, body and cookies are preserved.
+- Five code files changed: new security-headers.mjs, new security-headers.d.mts, updated server.ts, new security-headers.test.mjs, updated auth-runtime-contract.test.mjs. No dependencies or lockfile changed; native Worker/Web APIs were reused.
+- Exact-head Jarvis CI [47773053799](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47773053799), job 146473764282: SUCCESS on b77841029becd8c8c10e11f60652ddfbe3556a6c; 23/23 tests, full and production npm audits 0 vulnerabilities, Wrangler types, Oxlint 0 warnings/errors, TypeScript, Worker/client production builds all SUCCESS. Non-blocking transitive Node deprecation warnings for punycode/url.parse were present in runner logs.
+- Exact-head Pool Contract Validation [47773053864](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47773053864), job 146473809833: SUCCESS; dispatch validation false/disabled, workflow syntax passed, POOL_CONTRACT_VALIDATION=PASS.
+- Issue [#239](https://github.com/VlDMlNSh/developer-cloud-pool/issues/239) remains OPEN. Remaining gaps: trusted edge client identity contract and per-client OAuth-start throttling; deterministic behavioral AuthStore/Worker integration tests covering concurrency/replay/expiry/capacity/session revocation/route auth/origin. Static helper/build success does not replace these.
+- PR #236 still has no independent security approval. Review #6217222421 is an owner COMMENT, not approval. Ruleset #26550182 remains active on refs/heads/Основной but requires zero approving reviews; project independent security review remains mandatory.
+- Documentation PR [#238](https://github.com/VlDMlNSh/developer-cloud-pool/pull/238) remains OPEN / DRAFT / UNMERGED; docs branch exact-head CI not verified. Pass 221 report and checkpoint are committed on that documentation branch; Context Window was refreshed in the same documentation update chain. PR #238 exact-head CI remains NOT VERIFIED; latest ref and checks must be read live, and this does not change canonical branch.
+- Cloudflare read-only metadata inventory 2026-12-07: Pages project developer-cloud-pool exists, production branch Основной; latest preview is still preview-pass209 / commit 133a6f27714bbf2eb79fd285ef5b54da58ec6638 from 2026-12-06. Production Pages deployments empty, Worker scripts empty, Durable Object namespaces empty. This preview is an observer UI, not authenticated Jarvis. Workers Free entitlement/quota/billing exposure NOT VERIFIED.
+- MediaHub main HEAD 1694cde38c7b7d69baf9676b4908c1bb6e197fbe. Approved main controller source still describes agents mode as three roles. Agent 4 PR [#760](https://github.com/VlDMlNSh/mediahub-os/pull/760) remains OPEN / DRAFT / UNMERGED at 56bfc1b9ef324e100b4b9bd6d770d0247e8301ed, 0 formal reviews. No Gemini/Claude dispatch; no credential values or account identities inspected.
+- Qualified general-purpose executors: 0 demonstrated. Throughput, queue latency, recovery time and quota utilization NOT MEASURED. Actual elapsed engineering time NOT MEASURED. No completion percentage claimed.
+- No secret read, provider/model call, resource creation, deployment, merge, production mutation or Contour B work. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next bounded mission: establish a trusted client-identity source at the edge, then implement/test OAuth-start rate limiting and add deterministic AuthStore/Worker integration tests; keep PR #236 draft and all deploy/dispatch gates closed until independent review and hosted browser qualification.
+- Detailed evidence: [Pass 221 report](../reports/2026-12-07-pass221-jarvis-response-security-hardening.md); [Pass 221 checkpoint](../checkpoints/2026-12-07-pass221-jarvis-response-security-hardening.md).
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 222 — trusted edge identity and OAuth-start rate limiting (2026-12-07)
+
+- Canonical Cloud Pool `Основной` HEAD remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR [#236](https://github.com/VlDMlNSh/developer-cloud-pool/pull/236) remains OPEN / DRAFT / UNMERGED; implementation branch `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07`; target at pass start `b77841029becd8c8c10e11f60652ddfbe3556a6c`; final code+README head `0074e2a85df7698892b00003a68f129367ca2aef`; canonical base remains unchanged.
+- Pass 222 reused the existing AuthStore Durable Object, SQLite storage, DO alarm, Worker Web Crypto and Node compatibility `node:net.isIP`; no new npm dependency, Worker, DO class/namespace or Cloudflare resource.
+- `getTrustedCloudflareClientIp` accepts only a valid single `CF-Connecting-IP` on direct Cloudflare-routed incoming requests, canonicalizes IPv6, rejects control bytes/multi-value/malformed values, and does not fall back to `X-Forwarded-For`, `X-Real-IP` or caller-supplied proxy headers. Missing/invalid identity fails closed with 503.
+- Existing AuthStore class now enforces 10 OAuth-start attempts per client / rolling 10 minutes and 50 attempts globally / rolling 10 minutes. Rejections are 429 with `Retry-After`. The client key is HMAC-SHA-256 using a random 256-bit key generated and stored inside the DO. Only HMAC pseudonym + timestamp is written to SQLite; raw IP is not persisted or application-logged. Expiry is cleaned on requests and by a DO alarm. IPv6 equivalent textual forms normalize to one identity; there is no UTC-midnight hash rotation that would reset a rolling cap.
+- Cloudflare built-in Workers Rate Limiting was not chosen as a strict global counter because Cloudflare docs describe it as per-location and eventually consistent: https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/. Cloudflare also documents special `CF-Connecting-IP` behavior for same-zone Worker subrequests: https://developers.cloudflare.com/fundamentals/reference/http-headers/. Any future same-zone Worker proxy to this login route needs an authenticated trusted-caller identity contract; this implementation assumes direct public ingress.
+- New test file `cloudflare/jarvis-core/tests/oauth-start-rate-limit.test.mjs`; Jarvis Core README now documents limits, header trust and caveats. Pass 222 implementation changed five files. TDD RED run [47774464418](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47774464418) on test-only SHA `27d300c9cd4f4c0ec03e605d32246bee660be0a2`: 23 prior tests pass, 8 new assertions fail on missing policy exports (expected RED phase).
+- Final exact-head Jarvis CI [47775415098](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47775415098), job 146481398358, SUCCESS on `0074e2a85df7698892b00003a68f129367ca2aef`: 33/33 tests, full and production npm audits 0 vulnerabilities, Wrangler types, Oxlint 0 warnings/errors, TypeScript, Worker/client production builds success. Non-blocking diagnostics: transitive Node deprecations for punycode/url.parse and Vite chunk >500 kB warning.
+- Exact-head Pool Contract Validation [47775415104](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47775415104), job 146481398445, SUCCESS: dispatch validation false/disabled, workflow YAML checks, `POOL_CONTRACT_VALIDATION=PASS`.
+- Issue [#239](https://github.com/VlDMlNSh/developer-cloud-pool/issues/239) remains OPEN; Pass 222 evidence was posted in comment [7475525166](https://github.com/VlDMlNSh/developer-cloud-pool/issues/239#issuecomment-7475525166). Response header and rate-limit implementation portions are complete; actual hosted Worker/DO integration behavior and independent review remain open.
+- No Cloudflare-hosted DO integration tests yet for concurrent admission, storage persistence/restart, alarm cleanup and 429/503 response contracts. Live edge-header ingress behavior and same-zone subrequest boundary are NOT VERIFIED because there is no deployed Jarvis Worker.
+- Cloudflare read-only resource inventory: Pages project exists; latest preview still Pass209 / commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638` from 2026-12-06; production Pages deployments empty, Worker scripts 0, DO namespaces 0. Workers Free entitlement/quota/billing exposure NOT VERIFIED; Cloudflare pricing docs do not prove this account's plan/usage.
+- MediaHub canonical `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; controller main remains three-role; Agent 4 PR [#760](https://github.com/VlDMlNSh/mediahub-os/pull/760) remains OPEN / DRAFT / UNMERGED at `56bfc1b9ef324e100b4b9bd6d770d0247e8301ed`, 0 formal reviews. No Gemini/Claude dispatch.
+- Documentation PR [#238](https://github.com/VlDMlNSh/developer-cloud-pool/pull/238) remains OPEN / DRAFT / UNMERGED. Pass 222 report and checkpoint are committed on its branch; live head and exact-head CI must be read from GitHub before relying on them. Docs CI remains NOT VERIFIED unless a named exact-head run is found.
+- Ruleset #26550182 remains active on `refs/heads/Основной`, requires PR and resolved threads, but has zero approving reviews. PR #236 still has only owner COMMENT review #6217222421 on an older SHA; independent review NOT RUN.
+- Qualified general-purpose executors: 0. Throughput, queue latency, recovery time and quota utilization NOT MEASURED. Actual elapsed engineering time NOT MEASURED. No completion percentage claimed.
+- No secrets read, provider/model call, resource creation, deployment, merge, production mutation, Gemini/Claude dispatch or Contour B work. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next bounded mission: add Cloudflare Vitest integration tests using the documented Workers test harness for AuthStore/Worker concurrent admission, edge identity, 429/503 response behavior, SQLite persistence/restart and alarm expiry/cleanup; then request an independent review on the exact final code SHA. Keep all deploy/dispatch gates closed.
+- Detailed evidence: [Pass 222 report](../reports/2026-12-07-pass222-oauth-start-rate-limiting.md); [Pass 222 checkpoint](../checkpoints/2026-12-07-pass222-oauth-start-rate-limiting.md).
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 223 addendum — Worker / Durable Object integration-test readiness (2026-12-07)
+
+- Canonical Cloud Pool `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #236 code branch exact HEAD re-read: `0074e2a85df7698892b00003a68f129367ca2aef`, OPEN / DRAFT / UNMERGED. Exact-head Jarvis CI run `47775415098` / job `146481398358` SUCCESS; Pool Contract Validation run `47775415104` / job `146481398445` SUCCESS. These checks do not replace Worker/DO integration tests.
+- Issue #239 remains OPEN. Its runtime integration acceptance gap remains unresolved.
+- PR #238 documentation branch at Pass 223 start: `4f01e309b1ca62ff0ca8f27ba2f4b39f33475208`; new Pass 223 report and checkpoint added on this branch. Exact-head CI for the pre-pass docs SHA had no runs; status pending / NOT VERIFIED. Re-read branch ref for the current docs head.
+- Reuse First decision: use first-party Cloudflare `@cloudflare/vitest-plugin` for a separate Workers-runtime integration suite, retain existing Node `node:test` policy/unit suite. Official references: https://developers.cloudflare.com/workers/testing/vitest-integration/ ; https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/ ; https://developers.cloudflare.com/durable-objects/examples/testing-with-durable-objects/ ; https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-to-vitest-plugin/.
+- At PR #236 code HEAD, `package.json` and `package-lock.json` contain neither Vitest nor `@cloudflare/vitest-plugin`; existing test script is `node --test tests/*.test.mjs`. Therefore dependency/peer compatibility and lockfile reproducibility remain NOT VERIFIED. No speculative dependency edits were made because npm lock generation and RED/GREEN execution were unavailable through the GitHub-only file workflow.
+- AuthStore/Worker test matrix, compatibility gate, and next-step plan are in [Pass 223 report](../reports/2026-12-07-pass223-worker-do-integration-test-readiness.md) and [Pass 223 checkpoint](../checkpoints/2026-12-07-pass223-worker-do-integration-test-readiness.md).
+- PR #236 formal review record remains repository-owner COMMENTED and explicitly preliminary, not independent security qualification. PR #238 has zero formal reviews. Ruleset #26550182 applies to `refs/heads/Основной`, requires PR + resolved review threads, prevents deletion/non-fast-forward, but required approval count is zero; project independent-review gate still applies.
+- MediaHub `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; Agent 4 PR #760 remains OPEN / DRAFT / UNMERGED. Gemini/Claude dispatch NOT RUN; qualified executors 0.
+- No secrets read/changed, provider/model requests, dispatches, deploys, resource mutations, merges or production actions. Hosted Worker/DO behavior, throughput, queue latency, recovery and quota utilization NOT MEASURED. Engineering elapsed time NOT MEASURED.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.** Next bounded pass: generate lockfile with npm in reproducible environment, add isolated Workers Vitest tests for AuthStore/Worker rate limiting, concurrency, persistence, alarms, fail-closed routing, response headers and WebSocket pass-through; mock external network/Workers AI; prove RED/GREEN and exact-head CI. Keep PR #236 draft and do not deploy.
+
+
+### Pass 223 final read-back correction
+- Final docs branch HEAD after report/checkpoint final inventory append: `7ee214574813bf508b7056d0c58b5f854dc3aadb` at the moment of this Context Window update; re-read live ref before next work.
+- Cloudflare read-only inventory confirms one Pages project `developer-cloud-pool` on production branch `Основной`, **0 Worker scripts and 0 Durable Object namespaces**. Thus no hosted Jarvis Worker/AuthStore runtime is currently present in the observed account inventory. This is stronger evidence than a design or CI result: Cloud Pool is not yet a running deployed Jarvis service.
+- MediaHub PR #760 exact head re-read: `56bfc1b9ef324e100b4b9bd6d770d0247e8301ed`, OPEN / DRAFT / UNMERGED; controller source readback has Agent 1–3 only. Agent 4 NOT QUALIFIED / NOT DISPATCHED.
+- Pass 223 report and checkpoint include this inventory read-back. Docs exact-head CI remains NOT RUN / NOT VERIFIED; no source code changes in this pass.
+
+
+---
+
+## Pass 225 addendum — Workers Vitest harness readiness (2026-12-07)
+
+- Canonical base/default ref remains `Основной` @ `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, confirmed as current base on PR #236 and #238.
+- PR #236 remains OPEN / DRAFT / UNMERGED at `0074e2a85df7698892b00003a68f129367ca2aef`; exact-head Jarvis CI run 47775415098 and Pool Contract Validation run 47775415104 are SUCCESS. Existing evidence is 33/33 Node tests + npm audit 0; no Worker/DO integration suite yet.
+- PR #238 remains OPEN / DRAFT / UNMERGED. Its branch HEAD before Pass 225 was `5f7f6e107e9d9e9fdeab00166ec51b328b3d511a`.
+- Issue #239 OPEN. PR #236 has only owner COMMENTED preliminary static review on older SHA `6e3f4c7313a30c35082e1095b7ad4c2cd09cc1d4`; PR #238 has no formal reviews.
+- Ruleset #26550182 active on `refs/heads/Основной`, PR required, deletion/non-fast-forward blocked, review threads must be resolved, zero required approving reviews, no bypass actors.
+- Cloudflare read-only inventory: Pages project `developer-cloud-pool` present; Worker scripts 0; DO namespaces 0; D1 `developer-cloud-pool-preview` present (UUID `c8c0e4c4-5bb6-4b28-968e-510645747bdf`; table contents not inspected).
+- PR #236 package manifest/lock have no Vitest or `@cloudflare/vitest-plugin`; existing test command is Node `node --test`. Vite `^8.1.0`, Wrangler `^4.113.0`, `@cloudflare/vite-plugin` `^1.46.0`; lockfile v3. Wrangler AI binding has `remote:true`.
+- Official Cloudflare Vitest docs recommend `@cloudflare/vitest-plugin` for Workers runtime tests. Offline CI must set `remoteBindings:false`, explicitly stub Workers AI and mock outbound fetch; remoteBindings false alone does not block arbitrary outbound network. DO alarms must be triggered with `runDurableObjectAlarm()`, not fake timers. Miniflare is not a hardened sandbox for untrusted code.
+- No connected SentinelX hosts. Mac mini offline; mh-dev-01/02 disabled. Ephemeral container Node 22.16.0/npm 10.9.2 but no repo checkout; git clone failed DNS. npm install, lockfile generation and tests NOT RUN.
+- No source changes, secrets access, provider calls, dispatch, deployment, Cloudflare resource mutation or merge.
+- Pass 225 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/next-2026-12-07-cloud-runtime-reconciliation/docs/reports/2026-12-07-pass225-vitest-harness-readiness.md
+- Pass 225 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/next-2026-12-07-cloud-runtime-reconciliation/docs/checkpoints/2026-12-07-pass225-vitest-harness-readiness.md
+- Next: reproduce npm install/lockfile in an authorized npm-capable environment; add isolated Workers Vitest suite with remote AI/network stubs; prove RED/GREEN and exact-head CI. Keep PR #236 Draft; do not deploy.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+---
+
+## Pass 226 addendum — code PR metadata and Contour A state reconciliation (2026-12-07)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #236 remains OPEN / DRAFT / UNMERGED at `0074e2a85df7698892b00003a68f129367ca2aef`; PR #238 docs branch pre-pass HEAD `ceb457fcb4288b29493fa556c5eb098f6dd2793c`, OPEN / DRAFT / UNMERGED; Issue #239 OPEN.
+- Corrected PR #236 body in place: prior description referenced stale Pass 218/older application SHAs. New description records current HEAD, Pass 221/222 security-header and OAuth rate-limit work, exact-head CI, unverified live runtime/integration/review gaps. PR remains Draft; no code SHA changed.
+- Exact-head PR #236 CI remains Jarvis run 47775415098/job 146481398358 SUCCESS (33/33 Node tests, npm audit 0, lint/type/build pass) and Pool Contract Validation run 47775415104/job 146481398445 SUCCESS. These are not Worker/DO integration tests.
+- Active ruleset #26550182 on canonical branch: PR required, deletion/non-fast-forward blocked, review threads resolved, required approvals 0, no bypass actors. PR #236 only has owner-authored preliminary COMMENT on older SHA; independent review NOT RUN. PR #238 has no formal reviews.
+- Cloudflare read-only inventory: Pages project `developer-cloud-pool` present; Worker scripts 0; DO namespaces 0; preview D1 present. No hosted Jarvis Worker/AuthStore runtime.
+- SentinelX connected hosts 0; Mac mini enrolled/offline; mh-dev-01/02 disabled. Claude Code NOT RUN / NOT QUALIFIED.
+- Current package manifest remains Node `node --test`; Vitest and `@cloudflare/vitest-plugin` absent. Wrangler has SQLite DO ChatAgent/AuthStore and Workers AI `remote:true`. No npm-capable checkout; dependency/lockfile changes and Worker/DO integration tests NOT RUN.
+- No secrets read/changed, provider/model calls, Gemini/Claude dispatch, deployment, cloud resource mutation, merge or production action. Engineering time NOT MEASURED; runtime throughput, recovery and quotas NOT MEASURED; qualified executors 0.
+- Pass 226 report: [2026-12-07-pass226-pr-metadata-reconciliation.md](../reports/2026-12-07-pass226-pr-metadata-reconciliation.md). Checkpoint: [2026-12-07-pass226-pr-metadata-reconciliation.md](../checkpoints/2026-12-07-pass226-pr-metadata-reconciliation.md).
+- Next: establish a reproducible npm-capable environment/least-privilege lockfile artifact path; add offline Workers Vitest integration suite, mock AI and outbound network, prove RED/GREEN and exact-head CI. Keep PR #236 Draft; no deploy/dispatch.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 227 addendum — npm runner and Workers Vitest compatibility (2026-12-07)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; PR #236 code HEAD `0074e2a85df7698892b00003a68f129367ca2aef` OPEN / DRAFT / UNMERGED; PR #238 docs pre-pass HEAD `7d7b796b3a25e25e0346e0cdcf3d03e321157afd` OPEN / DRAFT / UNMERGED; Issue #239 OPEN.
+- Cloud Pool repository is public. Standard GitHub-hosted `ubuntu-24.04` runners are documented free/unlimited for public repositories. PR #236 Jarvis workflow on its branch uses Node 22, `npm ci`, audits, type generation, Node tests, lint/typecheck and build; permissions `contents:read`, checkout `persist-credentials:false`.
+- Canonical `runner-resource-probe.yml` is workflow_dispatch and read-only; it does not install dependencies. Current connected GitHub toolset exposes no workflow-dispatch action.
+- Local runtime Node 22.16.0/npm 10.9.2/Git 2.47.3; no checkout in known workspaces, no cached Vitest packages; `git ls-remote` failed due DNS resolution for github.com. npm install, lockfile generation and tests NOT RUN.
+- Current package-lock resolves Vite 8.4.1, Wrangler 4.171.0, `@cloudflare/vite-plugin` 1.72.1, `@types/node` 26.6.11. First-party `@cloudflare/vitest-plugin@1.10.3` peer range is Vitest `^4.1.0 || ^5.0.0`; Vitest 5.0.5 supports Node `^22.12.0 || ^24.0.0 || >=26.0.0` and Vite `^6.4.0 || ^7.0.0 || ^8.0.0`. Pair is metadata-peer-compatible with the current lockfile, not install/runtime qualified.
+- Reuse first-party Cloudflare Workers Vitest integration; preserve Node `node:test`. Harness requires `remoteBindings:false`, explicit AI and outbound fetch mocks, explicit `runDurableObjectAlarm()`. Miniflare/workerd is not a hardened sandbox for untrusted code.
+- Cloudflare inventory: Pages project present, Worker scripts 0, DO namespaces 0, preview D1 present; no hosted Jarvis runtime. SentinelX operational hosts 0; Mac mini offline; mh-dev-01/02 disabled. Gemini/Claude NOT RUN.
+- No secrets read/changed, provider/model requests, workflow dispatch, deploy, cloud resource mutation, merge or production action. Engineering time NOT MEASURED; qualified executors 0; runtime metrics NOT MEASURED.
+- Pass 227 report: [2026-12-07-pass227-npm-runner-vitest-compatibility.md](../reports/2026-12-07-pass227-npm-runner-vitest-compatibility.md). Checkpoint: [2026-12-07-pass227-npm-runner-vitest-compatibility.md](../checkpoints/2026-12-07-pass227-npm-runner-vitest-compatibility.md).
+- Next: use authorized public GitHub Actions runner to generate/review lockfile without write credentials in PR-controlled code; add separate offline Workers Vitest suite, prove RED/GREEN and exact-head CI. No deployment/dispatch; keep Contour B blocked.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 228 addendum — Cloud runtime / npm execution-path reconciliation (2026-12-07)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #236 code HEAD `0074e2a85df7698892b00003a68f129367ca2aef`, OPEN / DRAFT / UNMERGED. Exact-head Jarvis CI 47775415098 and Pool Contract Validation 47775415104 remain SUCCESS. Existing Jarvis workflow evidence covers 33/33 Node tests, npm audits, Wrangler types, lint/typecheck and production builds; no Workers Vitest suite exists.
+- PR #238 docs branch pre-pass HEAD `c6ba3b60b446f0dbf084ca759eac84acda7154b5`, OPEN / DRAFT / UNMERGED; no exact-head pull_request workflow runs. Issue #239 OPEN.
+- Ruleset #26550182 remains active on `refs/heads/Основной`: PR required, review-thread resolution required, deletion/non-fast-forward blocked, zero required approvals, no bypass. PR #236 has only owner preliminary COMMENT on older SHA; independent review NOT RUN. PR #238 has zero formal reviews.
+- Cloudflare read-only inventory rechecked: Pages project `developer-cloud-pool` present on `Основной`; Worker scripts 0; Durable Object namespaces 0; preview D1 `developer-cloud-pool-preview` present (schema not checked in this pass). Hosted Jarvis Worker/AuthStore runtime is NOT DEPLOYED.
+- PR #236 package manifest still uses `node --test tests/*.test.mjs`; Vitest and `@cloudflare/vitest-plugin` are absent. Wrangler keeps AI binding `remote: true`; future offline tests must explicitly stub AI and outbound fetch and explicitly invoke DO alarms.
+- First-party Cloudflare Workers Vitest plugin reuse remains preferred. Candidate `@cloudflare/vitest-plugin@1.10.3` + Vitest `5.0.5` are peer-metadata-compatible with locked Vite 8.4.1 and Node 22.16.0 only; npm install/runtime compatibility NOT VERIFIED.
+- No workflow-dispatch action is exposed by the connected GitHub tools. Local Node 22.16/npm 10.9/Git 2.47 available; fresh `git ls-remote` failed due unresolved `github.com`; npm lockfile generation and Worker/DO tests NOT RUN. Do not supply write-capable credentials to PR-controlled code or lifecycle scripts.
+- SentinelX operational hosts 0; Mac mini offline; mh-dev-01/02 disabled. Gemini dispatch NOT RUN; Claude Code NOT RUN / NOT QUALIFIED; qualified executors 0.
+- No secrets read/changed, provider/model requests, workflow dispatch, cloud resource mutation, deploy, merge or production action. Runtime metrics and elapsed engineering time NOT MEASURED.
+- Pass 228 report: [2026-12-07-pass228-cloud-runtime-npm-execution-reconciliation.md](../reports/2026-12-07-pass228-cloud-runtime-npm-execution-reconciliation.md). Checkpoint: [2026-12-07-pass228-cloud-runtime-npm-execution-reconciliation.md](../checkpoints/2026-12-07-pass228-cloud-runtime-npm-execution-reconciliation.md).
+- Next: establish trusted lockfile artifact generation/handoff without PR write credentials; add isolated Workers Vitest suite; prove RED/GREEN and exact-head CI; secure independent review. Keep PR #236 Draft; no deployment.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 229 addendum — OAuth edge-identity regression test correction (2026-12-07)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #236 final code SHA: `c58131a5816cda78bb49a8f8dad090f8394464c8`, OPEN / DRAFT / UNMERGED. PR #238 docs pre-pass SHA: `837435f63d3794cce136955200c286ed4a3784f8`, OPEN / DRAFT / UNMERGED. Issue #239 OPEN.
+- Corrected a test defect in `cloudflare/jarvis-core/tests/oauth-start-rate-limit.test.mjs`: previous test source used doubled backslashes and therefore tested printable backslash sequences rather than actual tab, NUL and unit-separator bytes. New test uses JS escapes and explicitly asserts code points `[9, 0, 31]`. Production code unchanged. New test blob `5a30683309f234bf6b17790df228e3383e31f105`.
+- Exact-head CI on `c58131a5816cda78bb49a8f8dad090f8394464c8`: Jarvis Cloud Core [47867725627](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725627) SUCCESS; npm ci; 33/33 Node tests; production and full npm audits 0 vulnerabilities; lint 0 warnings/errors; Wrangler types, TypeScript, Worker/client production builds success. Pool Contract Validation [47867725636](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725636) SUCCESS; dispatch-disabled assertion, YAML and contract checks pass.
+- Non-blocking diagnostics: transitive Node deprecation warnings (`punycode`, `url.parse()`) and Vite/Rolldown client chunk-size warning.
+- Correction to Pass 228: `cloudflare/jarvis-core/package-lock.json` already exists (lockfileVersion 3); `npm ci` succeeds. Missing dependencies are Vitest and `@cloudflare/vitest-plugin`; lockfile regeneration is needed only when adding these.
+- Cloudflare inventory last verified: Pages project present, Worker scripts 0, Durable Object namespaces 0, preview D1 present. Hosted Jarvis runtime NOT DEPLOYED.
+- Governance: ruleset #26550182 active; PR #236 only owner preliminary COMMENT on old SHA; independent exact-head security review NOT RUN. SentinelX operational hosts 0; Mac mini offline; mh-dev-01/02 disabled. Gemini/Claude NOT RUN.
+- No secrets read/changed, provider calls, dispatch, cloud resource mutations, deployment, production action or merge. Workers/DO integration suite NOT RUN.
+- Pass 229 report: [2026-12-07-pass229-oauth-edge-identity-test-correction.md](../reports/2026-12-07-pass229-oauth-edge-identity-test-correction.md). Checkpoint: [2026-12-07-pass229-oauth-edge-identity-test-correction.md](../checkpoints/2026-12-07-pass229-oauth-edge-identity-test-correction.md).
+- Next: add Cloudflare Workers Vitest plugin + Vitest with reproducible lockfile update, retain Node suite, implement isolated Worker/DO integration tests, RED/GREEN and exact-head CI. Keep PR #236 Draft; no deployment.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 230 — canonical/runtime and Cloudflare resource reconciliation (2026-12-07)
+
+### Immutable inputs and scope
+- Cloud Pool canonical branch `Основной` HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (read from GitHub branch API). Target under review: PR #236 code HEAD `c58131a5816cda78bb49a8f8dad090f8394464c8`; documentation working branch PR #238 HEAD before this pass: `4cfcd99c02e5133c7acef80ecfc792cae2407c47`.
+- Scope: read-only refresh of PR #236 exact-head CI/reviews, canonical ruleset, PR #238 state, and connected Cloudflare account resource inventory; reconcile current evidence and record next test-infrastructure gate.
+- Prohibited/omitted: no secret values or secret metadata reads; no provider/model requests; no workflow dispatch; no Gemini/Claude dispatch; no Cloudflare resource mutation, deploy, migration, OAuth configuration or production action; no merge; Contour B excluded.
+
+### Live GitHub state
+- Repository metadata: public; default branch `Основной`; permissions available through the connected GitHub integration include admin/push, but this is not authorization to bypass governance.
+- Branch endpoint reports `protected=false` for `Основной`; active repository ruleset #26550182 is the effective protection source read in this pass. Its exact selector is `refs/heads/Основной`; enforcement active; PR required; resolved review threads required; 0 required approvals; stale reviews dismissed on push; no bypass actors; deletion and non-fast-forward prohibited.
+- Canonical HEAD is `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. Its GitHub commit signature is unsigned; do not infer signed-commit provenance.
+- PR #236: OPEN / DRAFT / UNMERGED; branch `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07`; current head `c58131a5816cda78bb49a8f8dad090f8394464c8`; base canonical SHA above; mergeable state reported clean. Exact-head check-runs API returned two SUCCESS checks: Jarvis Cloud Core #47867725627 and Pool Contract Validation #47867725636. Reviews API returns one owner-authored COMMENT on older SHA `6e3f4c7313a30c35082e1095b7ad4c2cd09cc1d4`; no independent exact-head approval/review. PR #236 remains Draft and must not merge.
+- PR #238: OPEN / DRAFT / UNMERGED; docs branch `docs/next-2026-12-07-cloud-runtime-reconciliation`; pre-pass head `4cfcd99c02e5133c7acef80ecfc792cae2407c47`; base canonical SHA. It is the working documentation branch, not canonical implementation.
+
+### Cloudflare inventory read-back (connected account; metadata only)
+- Exactly one Cloudflare account is visible to the connection; account label and stable account reference were resolved for read-only inventory. No credential values were accessed.
+- Pages project `developer-cloud-pool` exists, production branch `Основной`; latest deployment is a successful PREVIEW deployment from branch `preview-pass209`, commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, created 2026-12-06T20:18:17Z. Preview alias: `https://preview-pass209.developer-cloud-pool.pages.dev/`. This is not the Jarvis Worker deployment and not proof of authenticated application readiness.
+- Pages preview configuration references D1 database `developer-cloud-pool-preview`, jurisdiction `eu`, observed `num_tables=0`, size 40,960 bytes. This is a real resource; it is not evidence that Jarvis AuthStore or chat state is deployed/persisted there.
+- Worker Scripts API returned an empty list (0 standalone Worker scripts). Durable Object namespaces API returned an empty list (0 namespaces). Pages project metadata contains generated Pages worker script names, but there is no independently listed standalone Jarvis Worker or deployed AuthStore namespace.
+- Therefore Jarvis Cloud Core in PR #236 remains NOT DEPLOYED. The preview Pages site and the Jarvis Workers/DO runtime must not be conflated.
+- Cloudflare account identity was confirmed through the connected profile; no billing plan/Workers Free entitlement endpoint was successfully inspected in this pass. Workers Free entitlement, Durable Objects quotas and Workers AI allocation/model access remain NOT VERIFIED.
+
+### Reuse-first decision and next technical gate
+- REUSE: existing Cloudflare Agents SDK + AIChatAgent + Durable Objects SQLite implementation in PR #236; retain as the existing cloud-chat vertical slice.
+- REUSE: Cloudflare's first-party Workers Vitest pool/integration testing stack is the preferred next test harness candidate. It is not yet in the package manifest/lockfile and has not been installed or executed. Existing `node:test` tests remain useful for pure policy functions but do not exercise Workers runtime, Durable Object SQLite transactions, concurrency, restart or alarm behavior.
+- BUILD/ADAPT: add a separate Worker/DO integration test suite with mocked AI and outbound fetch, `remoteBindings=false`, explicit alarm invocation and deterministic fixtures. Keep existing Node tests. Do not mount new tests into a production route.
+- The current exact-head CI proves 33 Node tests, audits, lint/typecheck and production builds; it does not prove hosted Worker/DO behavior or live OAuth.
+
+### Status and metrics
+- Cloud Pool canonical HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #236 exact-head checks: 2 SUCCESS; Node tests 33/33 per run evidence; npm full/production audits 0 vulnerabilities; lint/typecheck/build pass per job evidence.
+- PR #236 independent exact-head review: NOT RUN. Hosted Worker/DO integration suite: NOT RUN. Jarvis Worker deployment: NOT DEPLOYED. Standalone Worker scripts: 0. DO namespaces: 0. Preview D1 tables: 0. Qualified executors: 0 (latest Context Window inventory; not requalified here).
+- Actual engineering elapsed time and performance metrics: NOT MEASURED. No baseline/throughput claim.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+### Next mission
+Add the pinned Cloudflare Workers Vitest integration harness on PR #236's existing branch using a reproducible lockfile path; preserve the Node test suite. Implement tests for protected/unprotected route behavior, Worker entrypoint, DO SQLite persistence and one-use OAuth state, rate-limit concurrency, explicit alarm cleanup, session revocation, security headers and WebSocket pass-through. Mock Workers AI and external GitHub calls; remote bindings disabled; no credentials; run RED/GREEN and exact-head CI. Obtain independent security review only after final code SHA is fixed. Keep PR #236 Draft; no deployment or merge.
+
+Evidence links:
+- PR #236: https://github.com/VlDMlNSh/developer-cloud-pool/pull/236
+- PR #238: https://github.com/VlDMlNSh/developer-cloud-pool/pull/238
+- Issue #239: https://github.com/VlDMlNSh/developer-cloud-pool/issues/239
+- Exact-head Jarvis CI: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725627
+- Exact-head Pool Contract CI: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725636
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 230 addendum — Cloudflare runtime inventory and Workers test qualification path (2026-12-07)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. PR #236 code HEAD: `c58131a5816cda78bb49a8f8dad090f8394464c8`, OPEN/DRAFT/UNMERGED. PR #238 documentation branch receives this report/checkpoint and remains OPEN/DRAFT/UNMERGED.
+- Read-only Cloudflare inventory: Pages project `developer-cloud-pool` exists. Latest successful preview deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab` is from branch `preview-pass209`, commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`. This is an observer/UI preview, not PR #236 Jarvis deployment.
+- Standalone Worker Scripts list: 0. Durable Object namespaces: 0. One D1 database `developer-cloud-pool-preview`, EU jurisdiction, 0 tables. This D1 instance is not the Durable Object SQLite AuthStore/ChatAgent runtime. Dedicated Jarvis Worker/AuthStore/ChatAgent runtime remains NOT DEPLOYED / NOT VERIFIED.
+- PR #236 exact-head check-runs on `c58131a5816cda78bb49a8f8dad090f8394464c8`: Jarvis Cloud Core #47867725627 and Pool Contract Validation #47867725636 SUCCESS. Existing suite: 33/33 Node tests, audits 0 vulnerabilities, lint/typecheck/build pass. Workers/DO integration tests remain NOT RUN. Independent exact-head security review NOT RUN; owner COMMENT is anchored to older SHA `6e3f4c7313a30c35082e1095b7ad4c2cd09cc1d4`.
+- Issue #239 remains OPEN. It requires deterministic Worker/AuthStore behavior tests for concurrent/replayed state, session expiry/revocation/capacity, route auth/origin, response headers, throttling and independent final-SHA security review.
+- Ruleset #26550182 is ACTIVE on `refs/heads/Основной`; PR, resolved review threads, deletion/non-fast-forward restrictions, no bypass. Required approving review count is 0; independent review remains a project gate.
+- REUSE: Cloudflare's first-party MIT `@cloudflare/vitest-plugin@1.10.3` + Vitest 5. Official docs recommend this for Workers/Pages unit and integration tests; it runs in Miniflare/Workers runtime with per-file storage isolation. Cloudflare docs state Vitest 5 support from plugin >=1.4.0. Current Vite 8.4.1 / Node 22.16.0 candidate peer fit was previously inspected, but installation, lockfile regeneration and runtime compatibility are NOT VERIFIED.
+- Use `cloudflareTest()` with explicit synthetic Miniflare bindings. Do not load Wrangler `.dev.vars`/ `.env` or remote AI bindings in tests; stub Workers AI and outbound fetch. Cloudflare documents `@msw/cloudflare` for outbound request mocks. No dependency was installed in this pass.
+- MediaHub `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; PR #437 merged at `7cbbc0025ce01b8c476d512cfc5e12dc35fd952c`; PR #441 remains open/unmerged with no formal reviews and stale/dirty merge state. No Contour B work.
+- No secrets, provider calls, dispatch, resource mutation, deployment, merge or production action. Gemini/Claude NOT RUN; qualified executors 0; throughput/recovery/quota metrics NOT MEASURED.
+- Report: [Pass 230](../reports/2026-12-07-pass230-cloudflare-runtime-and-vitest-reconciliation.md). Checkpoint: [Pass 230](../checkpoints/2026-12-07-pass230-cloudflare-runtime-and-vitest-reconciliation.md).
+- Next: add pinned `@cloudflare/vitest-plugin` and Vitest with a reproducible lockfile update; preserve Node suite; add isolated Worker/DO integration tests (state replay/concurrency, session lifecycle, auth/origin/headers, rate-limit/alarm, DO persistence/restart, WebSocket pass-through) with AI/network stubbed; run RED/GREEN and exact-head CI; then independent security review. Keep PR #236 Draft; no deploy/merge.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 231 addendum — Issue #239 implementation reconciliation and Workers test-runtime gap (2026-12-07)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. PR #236 remains OPEN/DRAFT/UNMERGED at `c58131a5816cda78bb49a8f8dad090f8394464c8`. PR #238 documentation branch receives Pass 231 report/checkpoint and remains OPEN/DRAFT/UNMERGED.
+- Reconciled Issue #239: the current PR #236 code SHA already contains `src/security-headers.mjs` and five Node tests in `tests/security-headers.test.mjs`; CSP including `frame-ancestors 'none'`, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HTTPS-origin HSTS and unchanged WebSocket 101 pass-through are implemented.
+- OAuth-start rate-limit implementation is also present in `src/auth-policy.mjs` and `src/server.ts`: trusted direct Cloudflare edge identity, rolling per-client/global limits, HMAC pseudonymization, fail-closed missing/untrusted identity and Durable Object cleanup alarm. `tests/oauth-start-rate-limit.test.mjs` covers the policy and trusted identity cases. This is implementation + Node unit-test evidence only; real Worker ingress and DO storage/concurrency/restart/alarm behavior remain NOT RUN.
+- Exact-head CI for PR #236 `c58131a5816cda78bb49a8f8dad090f8394464c8`: Jarvis run `47867725627` SUCCESS; Pool Contract run `47867725636` SUCCESS. Retrieved job log confirms Node tests 33/33, full and production audits each 0 vulnerabilities, Oxlint 0 warnings/0 errors, typecheck and Vite 8.4.1 Worker/client builds pass. A dependency/toolchain `url.parse()` deprecation warning appears in the log; track as non-blocking maintenance.
+- Package distinction verified from package.json + package-lock at the same SHA: `@cloudflare/vite-plugin` is installed (range `^1.46.0`, lock resolves `1.72.1`); `vitest` and `@cloudflare/vitest-plugin` are absent. Do not confuse the build/dev plugin with the separate Workers test integration.
+- REUSE: Cloudflare first-party `@cloudflare/vitest-plugin` with compatible Vitest. Official docs recommend it for Workers/Pages unit and integration testing inside local `workerd`/Miniflare, including Durable Objects and isolated storage. Configure explicit synthetic bindings and avoid Wrangler config loading to prevent local `.dev.vars` / `.env` ingestion; mock Workers AI (remote-only) and outbound fetch. Do not set `remote:false` for Workers AI.
+- No dependency installation or lock regeneration: available execution container has Node 22.16.0/npm 10.9.2, but outbound DNS to github.com failed. No local test run or new workflow dispatch. Existing GitHub CI evidence was read; no claim of newly executed tests.
+- Issue #239 remains OPEN pending Workers runtime behavior tests and independent security review of exact final code SHA. PR #236 remains Draft; no deployment/merge.
+- Report: [Pass 231](../reports/2026-12-07-pass231-issue239-runtime-test-reconciliation.md). Checkpoint: [Pass 231](../checkpoints/2026-12-07-pass231-issue239-runtime-test-reconciliation.md).
+- Next: create a dedicated implementation branch from immutable PR #236 head; add pinned Vitest + `@cloudflare/vitest-plugin` and reproducible lockfile; configure offline synthetic runtime without Wrangler env-file loading; stub AI/fetch; add Worker/DO tests for state concurrency/replay, sessions, rate-limit/alarm cleanup, route auth/origin/headers and SQLite restart; preserve Node suite; RED/GREEN; exact-head CI; independent exact-final-SHA security review. No deploy/merge.
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 232 addendum — Workers AuthStore runtime test harness staged (2026-12-07)
+
+- Canonical Cloud Pool `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. Implementation PR #236 remains OPEN/DRAFT/UNMERGED at `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- Created feature branch `feat/pass232-workers-runtime-tests` from the exact immutable PR #236 implementation SHA. Draft stacked PR #240 targets PR #236's branch `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07`, with base SHA exactly `c58131a5816cda78bb49a8f8dad090f8394464c8`. PR #240 HEAD: `fe25c889e9b31703c1c3aa00f056b4188c2f0374`; OPEN/DRAFT/UNMERGED; mergeable=true at read-back. PR URL: https://github.com/VlDMlNSh/developer-cloud-pool/pull/240.
+- PR #240 adds `cloudflare/jarvis-core/vitest.runtime.config.ts` using first-party `@cloudflare/vitest-plugin`, `main: ./src/server.ts`, `remoteBindings: false`, explicit `nodejs_compat`, explicit AuthStore Durable Object binding with `useSQLite: true`, and no Wrangler config loading. Thus the test configuration does not intentionally load local `.dev.vars` or `.env`.
+- Added five Workers runtime test cases in `cloudflare/jarvis-core/runtime-tests/auth-store.test.ts`: OAuth state persistence across isolate eviction and one-time consumption; concurrent replay; session capacity/lookup/revocation/expiry; per-client rate limit; scheduled DO alarm invocation and state continuity. These are authored tests only, not passing test evidence.
+- Updated `.github/workflows/jarvis-cloud-core.yml` to install exact direct test tooling versions (Vitest `4.1.0`, `@cloudflare/vitest-plugin` `1.10.3`) with `npm install --no-save --package-lock=false`, then invoke the runtime suite before existing Node tests. This is intentionally provisional: test dependencies are not yet declared in `package.json`/committed `package-lock.json`; transitive dependency reproducibility and audit coverage are NOT VERIFIED. Do not qualify this as a completed dependency integration. A proper lockfile update is a required follow-up.
+- Exact PR #240 HEAD `fe25c889e9b31703c1c3aa00f056b4188c2f0374`: GitHub check-runs empty; combined statuses empty; Actions runs query for this SHA empty at read-back. Runtime tests and new workflow are therefore NOT RUN / NOT VERIFIED. The earlier PR #236 exact-head runs `47867725627` and `47867725636` remain SUCCESS only for PR #236's unchanged SHA; they do not validate PR #240.
+- Issue #239 updated with comment ID `7493886518` referencing PR #240 and the current evidence/limitations.
+- Reuse First: first-party MIT Cloudflare Workers Vitest plugin selected over custom harnesses; official Cloudflare docs support local workerd/Miniflare, DO runtime helpers, explicit test bindings, and offline testing with remote bindings disabled. Miniflare DO SQLite requires `useSQLite: true`; this was explicitly added. Sources: https://developers.cloudflare.com/workers/testing/vitest-integration/ ; https://developers.cloudflare.com/workers/testing/vitest-integration/test-apis/ ; https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/ ; https://www.npmjs.com/package/%40cloudflare/vitest-plugin.
+- Local npm registry access timed out; earlier GitHub DNS failure persists as an execution limitation. No local npm install, lock regeneration, local runtime test, or successful CI run for PR #240. No deployment, merge, production change, provider call, or secret read.
+- SentinelX host inventory: 0 connected hosts; one enrolled Mac mini offline; two hosts disabled by user. No confirmed online server 3; Claude Code NOT RUN. Gemini Agents 1–4 NOT RUN; no controller dispatch. Qualified executors remain 0. No queue/throughput/recovery/quota measurements were collected.
+- Pass metrics: 3 files changed in PR #240; 147 additions; 5 runtime test cases authored; actual elapsed engineering time and test duration NOT MEASURED.
+- **Status:** runtime test implementation PLANNED/STAGED in an OPEN DRAFT PR; CI/runtime evidence NOT VERIFIED; Issue #239 remains OPEN. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- **Next:** obtain CI execution evidence for PR #240; correct any runtime/config failures; replace temporary test-tool install with pinned package.json + fully regenerated/committed package-lock; add Worker route/auth/origin/security-header and mocked outbound/AI tests; retain Node suite; then independent security review on the final exact SHA. Do not merge or deploy before governance and acceptance gates.
+- Checkpoint: [Pass 232](../checkpoints/2026-12-07-pass232-workers-runtime-tests.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 233 — Workers runtime suite verified in CI (2026-12-07)
+
+- Canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; unchanged.
+- PR #236 remains OPEN/DRAFT/UNMERGED at `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- PR #240 remains OPEN/DRAFT/UNMERGED at `a99fd5d8074d11a9164ef0fc48f3f400ce9954e6`, stacked on PR #236.
+- Exact PR #240 CI [run #47909409501](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47909409501) SUCCESS; tested merge-result `7e699d46c5c1f9a9de90aedaa08a3267cf6ed197`.
+- Workers runtime tests: 5/5 passed in local workerd. Existing Node tests: 33/33 passed. Contract tests, Wrangler types, Oxlint (0 warnings/errors), TypeScript and production Worker/client build passed.
+- Pass 233 PR #240 changes: four files, 156 additions, one deletion. Tests cover DO OAuth-state single-use/persistence/concurrency, session lifecycle/capacity, per-client rate limit and alarm invocation.
+- TypeScript now includes `@cloudflare/vitest-plugin/types`. The CI bootstrap explicitly pins Vitest 4.1.0, `@cloudflare/vitest-plugin` 1.10.3, `@modelcontextprotocol/client` 2.4.0 and `@babel/core` 8.1.5 in the ephemeral install command.
+- **Dependency qualification gap:** the runtime test packages remain uncommitted in package.json/package-lock. Install summary reported two moderate vulnerabilities; subsequent npm audit returned zero against the unchanged lockfile. The test-tool dependency tree is therefore NOT VERIFIED. Next pass must add exact dependencies to the manifest, regenerate and commit the lockfile, run clean npm ci and audit the complete tree.
+- Worker HTTP route/auth/origin/security-header/redirect/WebSocket integration, browser E2E, hosted DO persistence and independent security review remain NOT RUN / NOT VERIFIED. Build passed with large-client-chunk, sourcemap and Node deprecation warnings.
+- Issue #239 remains OPEN; Pass 233 comment ID `7494869364`. PR #240 comment ID `7494870511`.
+- SentinelX: 0 connected hosts; one Mac mini offline; two hosts disabled. Claude Code NOT RUN. Gemini Agents 1–4 NOT RUN; no controller dispatch. No qualified executors, queue/throughput/quota measurements.
+- No secret values read, no model/provider request, deployment, merge or production mutation.
+- **Status:** runtime AuthStore suite VERIFIED in CI; full dependency qualification NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- **Next:** reproducible pinned package manifest/lockfile and full audit, then extend Worker HTTP integration tests and obtain independent exact-final-SHA security review.
+- Report: [Pass 233](../reports/2026-12-07-pass233-workers-runtime-ci-success.md).
+- Checkpoint: [Pass 233](../checkpoints/2026-12-07-pass233-workers-runtime-ci-success.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 234 — committed Workers test dependencies and exact-head CI verified (2026-12-08)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (unchanged).
+- PR #236: OPEN/DRAFT/UNMERGED, HEAD `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- PR #240: OPEN/DRAFT/UNMERGED, HEAD `7522ca20745d35d406827ea600e16083ed96ab68`, base PR #236 exact head `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- PR #240 files now include committed `package.json` and npm lockfile v3. Exact pins: Vitest 4.1.12, `@cloudflare/vitest-plugin` 1.10.3, `@modelcontextprotocol/client` 2.4.0, `@babel/core` 8.1.5. Added `test:runtime` script.
+- Final CI workflow is read-only and uses committed dependency files: `npm ci --legacy-peer-deps`, full production and complete dependency audits, Worker runtime tests, Node tests, typegen, lint/typecheck and build. Temporary installs, artifact uploads and workflow write permissions have been removed.
+- Exact-head CI [#48002508009](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48002508009), check-run `147260791909`, SUCCESS on PR #240 HEAD `7522ca20745d35d406827ea600e16083ed96ab68`.
+- Evidence from logs: npm ci installed 230 packages (231 audited); production audit 0 vulnerabilities; full dependency audit 0 advisories; Workers runtime 5/5; Node 33/33; contract tests passed; Wrangler types passed; Oxlint 0 warnings/errors; TypeScript passed; Vite 8.4.1 Worker/client production builds passed. No deploy step.
+- Earlier Vitest 4.1.0 produced 2 moderate advisories; moving to 4.1.12 removed them. Plain `npm ci` without peer-resolution flag was also tested and rejected optional Rolldown peer nodes; final pipeline explicitly uses `npm ci --legacy-peer-deps`, matching the committed lock-generation mode.
+- Worker HTTP route/auth/origin/security-header/redirect/WebSocket integration, built-asset CSP verification, phone/desktop browser E2E, hosted Cloudflare Worker/DO persistence/recovery, actual Workers AI quota, full scheduler/lease/recovery, independent security review remain NOT RUN / NOT VERIFIED.
+- PR #240 has no independent review records. Issue #239 remains OPEN. Active ruleset #26550182 on canonical requires PR + review thread resolution; configured approvals=0, but independent exact-final-SHA review remains a project acceptance requirement.
+- SentinelX: 0 online hosts; one Mac mini offline; two hosts disabled. Claude Code NOT RUN. Gemini Agents 1–4 NOT RUN; expected `.github/workflows/gemini-batch-dispatch-controller.yml` not found at canonical `Основной` SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (404), so no dispatch. Qualified executors 0; throughput/queue/recovery/quota metrics not measured.
+- No secrets read, provider/model request, deployment, merge or production mutation.
+- **Status:** committed dependency graph VERIFIED and exact-head CI SUCCESS; overall Contour A NOT ACCEPTED; Contour B BLOCKED.
+- **Next:** add Worker HTTP route/security integration tests with synthetic/no-network external bindings, then independent exact-final-SHA security review and protected phone/desktop browser E2E. No merge/deploy before all acceptance gates.
+- Report: [Pass 234](../reports/2026-12-08-pass234-workers-dependency-lockfile-integration.md).
+- Checkpoint: [Pass 234](../checkpoints/2026-12-08-pass234-workers-dependency-lockfile-integration.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 235 — Jarvis Worker HTTP integration tests (2026-12-08)
+
+- Canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical branch change.
+- PR #236 auth/core remains OPEN/DRAFT at `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- PR #240 Workers AuthStore test base remains OPEN/DRAFT at `7522ca20745d35d406827ea600e16083ed96ab68`.
+- Added stacked Draft PR #241, branch `feat/pass235-worker-http-integration`, exact HEAD `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; base is PR #240 branch, exact base SHA `7522ca20745d35d406827ea600e16083ed96ab68`.
+- New file `cloudflare/jarvis-core/runtime-tests/worker-http.test.ts`, blob `f48ac6534432a08855f271bc40465bbf4cf9bf9b`: 10 real Worker-handler HTTP cases using local workerd, synthetic OAuth/session data and the existing SQLite AuthStore.
+- Updated `cloudflare/jarvis-core/vitest.runtime.config.ts`, blob `88f14dfb5bc2d3077037ab8672b01c00d0932cbb`, to use synthetic bindings and a local ASSETS service binding. `remoteBindings:false`; no Wrangler config or local `.dev.vars/.env` loading. No new dependencies.
+- Exact-head Actions [run 48004811736](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48004811736) SUCCESS on PR #241 HEAD; job `147268369891`.
+- Runtime suite: 2 files / 15 tests PASS (new HTTP 10/10; AuthStore 5/5), Vitest duration 9.20 seconds. Node suite 33/33 PASS. npm ci installed/audited 231 packages; production audit 0 vulnerabilities; full dependency audit 0 advisories. Contract, Wrangler types, Oxlint, TypeScript and production Worker/client build PASS. No deploy step.
+- PR #241 has 2 files changed (215 additions, 1 deletion), remains OPEN/DRAFT; formal review records 0. No security acceptance implied.
+- Test boundaries: no real GitHub OAuth exchange, GitHub API, AI inference, external provider, dispatch, deployment or production mutation. The ASSETS binding is synthetic; built-asset/browser/mobile E2E remains NOT VERIFIED.
+- Issue #239 remains OPEN. Independent security/provenance review of exact final stack, live OAuth/configuration, hosted Worker/DO persistence/recovery, browser E2E and executor/quota qualification remain NOT RUN / NOT VERIFIED.
+- No secrets accessed, no provider call, no Gemini/Claude dispatch. Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Report: [Pass 235](../reports/2026-12-08-pass235-jarvis-worker-http-integration.md).
+- Checkpoint: [Pass 235](../checkpoints/2026-12-08-pass235-jarvis-worker-http-integration.md).
+- Next: obtain independent review of the exact PR #241 stack, then browser E2E against built assets and separately gated hosted OAuth/Worker/DO qualification. No merge/deploy.
+
+
+---
+
+## Pass 236 — Jarvis auth/session static security review (2026-12-08)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, unchanged.
+- PR #236 remains OPEN/DRAFT/UNMERGED at `c58131a5816cda78bb49a8f8dad090f8394464c8`; PR #240 remains OPEN/DRAFT/UNMERGED at `7522ca20745d35d406827ea600e16083ed96ab68`; PR #241 remains OPEN/DRAFT/UNMERGED at `bc5b79274234cb9e7ff495cb5149519f9a617f5c`.
+- Rechecked exact PR #241 workflow: run `48004811736`, job `147268369891`, SUCCESS on the exact HEAD. This is prior CI evidence; no tests were re-executed in Pass 236.
+- Performed an author-side static read of server/auth policy/security headers/runtime tests/config. This is **NOT INDEPENDENT**; PR #241 still has 0 formal review records and the independent final-SHA gate remains NOT RUN.
+- F-01 MEDIUM / OPEN: global OAuth-start event cap 50 and OAuth-state cap 50 do not stop distributed lockout. Five client IPs can each use the 10-attempt allowance and fill the global 10-minute budget; a legitimate owner from another IP is then blocked until expiry. This leaves the original Issue #239 availability risk materially unresolved despite per-client throttling. Requires edge abuse challenge/control plus deterministic multi-identity saturation/recovery tests.
+- F-02 deployment gate / NOT VERIFIED: the app trusts only `CF-Connecting-IP`; Cloudflare documents it as an edge-added header. This is safe only while every public ingress is Cloudflare-controlled and no alternate origin/internal path allows an untrusted caller to inject it. Actual Jarvis hosted ingress is not qualified.
+- F-03 functionality/test gate / NOT VERIFIED: tests reject cross-origin Agent requests but do not validate a positive same-origin authenticated Agent route, WebSocket lifecycle, live session revocation, or browser behavior on built assets.
+- Positive code controls observed: single fixed GitHub issuer; transaction-specific PKCE S256; HttpOnly/Secure/SameSite=Lax state cookie; state cookie/query binding and one-time DO state consumption; fixed HTTPS redirect; read:user scope and owner-ID allowlist; opaque hashed session token; expiry/revocation; exact-Origin logout and Agent guard; CSP/HSTS and related response headers. Static observations are not deployed qualification.
+- No code changes and no new tests in Pass 236. No secrets read, provider calls, dispatch, deployment, merge or production mutation. Gemini/Claude NOT RUN. Actual elapsed engineering time NOT MEASURED.
+- Keep PRs #236/#240/#241 Draft and Issue #239 OPEN. Next: mitigate F-01 with a bounded edge anti-abuse control, add deterministic multi-identity and rolling-window recovery tests, run exact-head CI, then obtain independent final-SHA security review. No merge/deploy.
+- Report: [Pass 236](../reports/2026-12-08-pass236-jarvis-security-static-review.md). Checkpoint: [Pass 236](../checkpoints/2026-12-08-pass236-jarvis-security-static-review.md).
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+
+
+### Pass 236 dispatch-gate clarification — Gemini
+
+- MediaHub `main` controller exists at `.github/workflows/gemini-batch-dispatch-controller.yml`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8`. It is repository-scoped: its general `agents` mode resolves/validates the target SHA in `VlDMlNSh/mediahub-os`; its `review` mode is explicitly pinned to unrelated FCC SHA `074f20eb495666946a14410ab88d566aaa754f24` and a fixed FCC-only task. Neither mode is an authorized route to review Cloud Pool PR #241 at `bc5b79274234cb9e7ff495cb5149519f9a617f5c`.
+- Cloud Pool canonical tree contains no Gemini/agent/dispatch workflow. Available GitHub connector actions expose no workflow-dispatch operation; GitHub fetch supports GET-only workflow reads. Secret/variable values were not accessed and presence metadata is NOT VERIFIED.
+- Therefore Gemini roles 1–3 are **NOT RUN** for this Cloud Pool pass. Do not dispatch the MediaHub controller with an unrelated target or repurpose its fixed review task. Claude Code remains NOT RUN. Independent Cloud Pool security review remains outstanding.
+
+
+---
+
+## Pass 238 — Cloud Pool qualification reconciliation (2026-12-08)
+
+- Report/checkpoint: [Pass 238 checkpoint](../checkpoints/2026-12-08-pass238-cloud-runtime-qualification-reconciliation.md).
+- Canonical `Основной` HEAD verified: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. Working docs PR #238 is OPEN/DRAFT/UNMERGED on `docs/next-2026-12-07-cloud-runtime-reconciliation`; its observed head before this update was `af8d0c6ffce7500a08806b49f49ab06e9662f7eb`.
+- PR #241 remains OPEN/DRAFT/UNMERGED at `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. Exact-head Jarvis Cloud Core run [48004811736](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48004811736), job `147268369891`, SUCCESS. This includes Workers runtime tests, contract tests, audits, type generation, lint/typecheck and production build. Formal reviews 0; review threads 0.
+- PR #241 tests negative cross-origin Agent handling but does not establish a successful same-origin authenticated Agent/WebSocket lifecycle or browser E2E. These remain NOT VERIFIED.
+- Issue #239 remains OPEN: F-01 distributed exhaustion of the shared OAuth-start budget remains OPEN; F-02 Cloudflare ingress/origin-bypass posture NOT VERIFIED; F-03 positive same-origin Agent/WebSocket and built-asset browser behavior NOT VERIFIED.
+- PR #236 remains OPEN/DRAFT/UNMERGED at `c58131a5816cda78bb49a8f8dad090f8394464c8`; exact-head runs [47867725627](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725627) and [47867725636](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47867725636) SUCCESS. PR #240 remains OPEN/DRAFT/UNMERGED at `7522ca20745d35d406827ea600e16083ed96ab68`; exact-head run [48002508009](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48002508009) SUCCESS per PR #238 record. None establishes hosted deployment or independent approval.
+- PR #242 remains OPEN/DRAFT/UNMERGED and documents Turnstile as the REUSE candidate for distributed OAuth abuse mitigation; no runtime implementation or deployment is claimed.
+- Cloud Pool ruleset #26550182 is active for `refs/heads/Основной`; PR and review-thread resolution required, approval count 0, bypass actors 0. Independent security review remains a project gate.
+- Cloudflare connected identity resolved to one account. Read-only inventory: 0 visible zones, 0 Worker scripts, 0 Turnstile widgets. No secrets read. This does not establish inventory for other separately held accounts.
+- MediaHub OS `main` HEAD: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. Agent 4 PR #760 remains OPEN/DRAFT/UNMERGED in observed list. Do not repurpose its repository-scoped controller for Cloud Pool. No Gemini/Claude dispatch.
+- This pass was read-only for application code: 0 code changes, 0 tests run in-session, existing CI evidence re-read only. Independent review NOT RUN; hosted Worker/DO and browser E2E NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: verify hostname/ingress and authorized Turnstile configuration path; implement Siteverify before OAuth state allocation with deterministic multi-identity saturation/expiry tests; add positive same-origin Agent/WebSocket and built-asset browser E2E. Keep PRs Draft and no deploy until gates pass.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 238 — Turnstile pre-admission gate implementation (2026-12-08)
+
+- Report: ../reports/2026-12-08-pass238-turnstile-oauth-gate.md; checkpoint: ../checkpoints/2026-12-08-pass238-turnstile-oauth-gate.md.
+- Canonical Cloud Pool Основной remains 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd; no canonical branch changes.
+- Implementation branch: feat/pass238-turnstile-oauth-gate-2026-12-08; base is PR #241 head bc5b79274234cb9e7ff495cb5149519f9a617f5c; final branch HEAD: a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd.
+- Draft PR #243 is OPEN/DRAFT/UNMERGED, base feat/pass235-worker-http-integration. Exactly 11 files changed.
+- Code adds a managed Turnstile form, POST-only /auth/github/start, bounded token-body parsing, mandatory Siteverify with exact PUBLIC_ORIGIN hostname and oauth_start action, 5-second timeout, fail-closed behavior, CSP directives for the Turnstile widget, and a Durable Object SHA-256 token-fingerprint replay ledger with five-minute expiry and a 50-entry cap. Existing HMAC-pseudonymous per-client/global OAuth limiter remains after successful challenge verification. No visitor IP is sent to Siteverify.
+- Exact-head Jarvis CI run 48069928064, job 147489734190, on SHA a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd: COMPLETED/SUCCESS. Workers runtime suite: 2 files passed; Node test suite: 41 passed; production and complete runtime dependency audits: 0 vulnerabilities; Wrangler types, contract tests, lint/typecheck and production Worker/client build succeeded. One Node DEP0169 deprecation warning for transitive url.parse() use remains non-blocking.
+- PR #243 formal reviews: 0; review threads: 0. Independent security review NOT RUN. PR #243 remains Draft; do not merge on CI alone.
+- Issue #239 remains OPEN. This mitigates automated OAuth-start budget exhaustion but does not prove resistance to distributed human-assisted challenges or volumetric denial of service; hosted ingress and live owner OAuth/Agent/WebSocket E2E remain NOT VERIFIED.
+- Cloudflare read-only inventory at pass time: one existing Pages project/preview; one preview EU D1 database with zero tables; standalone Worker scripts 0; Durable Object namespaces 0; zones 0. No hosted Jarvis Worker/AuthStore runtime was found. Workers AI inference NOT RUN.
+- Required future runtime config: TURNSTILE_SITE_KEY public binding and TURNSTILE_SECRET_KEY Worker secret, plus valid GitHub OAuth bindings. No key/secret values read, created or configured; no widget created; no deployment or infrastructure mutation.
+- Reuse First: ADAPT first-party Cloudflare Turnstile/Siteverify; no new runtime package. Retain the existing Durable Object rate limiter; no custom challenge service.
+- Gemini/Claude dispatch: NOT RUN. The MediaHub controller remains repository-scoped and the Cloud Pool repository has no approved Gemini dispatch controller. No secret access, provider/model request, paid fallback, merge, production action or Contour B work.
+- Fact time: NOT MEASURED. Throughput, queue latency, uptime, recovery time and quota utilization: NOT MEASURED. No completion percentage claimed.
+- Disposition: code implementation SUCCEEDED; exact-head CI VERIFIED; independent security review and hosted runtime qualification NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: independent security review of PR #243 exact HEAD; validate the widget configuration and hostname; only after those checks, seek owner-authorized protected preview and live browser verification. Do not close Issue #239 until the full acceptance criteria pass.
+
+
+---
+
+## Pass 239 — Cloudflare runtime and Turnstile readiness audit (2026-12-08)
+
+- Scope: read-only Cloudflare account inventory and exact-head GitHub gate recheck. No Worker/Pages/D1/Turnstile resources, secrets, DNS, routes, or deployments were mutated.
+- Cloudflare account identity: one account is available through the connected Cloudflare integration. This is not evidence about separately held accounts.
+- Pages: project `developer-cloud-pool`, URL `https://developer-cloud-pool.pages.dev`, configured production branch `Основной`; Pages project has no connected Git source in the returned project metadata and no custom domains. Latest deployment is PREVIEW from `preview-pass209`, commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, created 2026-12-06T20:18:17Z. It is not a production deployment.
+- Runtime inventory: Worker scripts 0; Durable Object namespaces 0; D1 databases 1 (`developer-cloud-pool-preview`); account zones 0; Turnstile widgets 0. No hosted Jarvis Worker/AuthStore ingress was found.
+- Turnstile readiness: PR #243 expects a public `TURNSTILE_SITE_KEY` and Worker secret `TURNSTILE_SECRET_KEY`, but no widget currently exists. Do not create a widget against the Pages preview hostname: the intended OAuth Worker ingress hostname/custom domain is not established, and the Worker/DO runtime is not provisioned. Creating a widget now would bind it to a provisional host and would not complete server-side Siteverify configuration. Required sequence: establish the approved Worker hostname and protected preview route; create a Managed widget restricted to that exact hostname; bind the sitekey as a public Worker variable and the secret through the Worker secret API without reading it back; then run live Siteverify and browser tests.
+- CSP documentation checked: Cloudflare requires `https://challenges.cloudflare.com` in `script-src` and `frame-src`; `connect-src 'self'` is required for pre-clearance. PR #243's stated script/frame/connect allowlist is consistent with the relevant guidance. See https://developers.cloudflare.com/turnstile/reference/content-security-policy/.
+- PR #243 recheck: OPEN/DRAFT/UNMERGED, head `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, base `bc5b79274234cb9e7ff495cb5149519f9a617f5c`, mergeable=true. Exact-head workflow run #48069928064 remains COMPLETED/SUCCESS. Formal reviews 0; review threads 0. Independent security review remains NOT RUN.
+- Issue #239 remains OPEN. No basis to close it or qualify the live OAuth/Agent/WebSocket path.
+- TinyFish: profile metadata shows an existing Cloudflare sign-in claim, but browser automation was NOT RUN because the TinyFish wallet reports a negative balance (-$0.44) and states that new runs will not start until funds are added. No top-up, auto-reload, or paid fallback was initiated. Cloudflare's connected API integration provided the necessary read-only inventory, so no UI automation was needed for this pass.
+- No secrets or key values were read. No Gemini/Claude dispatch, model call, merge, production deployment, paid fallback, or Contour B work.
+- Tests in this pass: NOT RUN (configuration/inventory audit only). Existing PR exact-head CI evidence was re-read, not rerun.
+- Metrics: actual engineering time NOT MEASURED; throughput/queue/recovery/quota utilization NOT MEASURED; no completion percentage claimed.
+- Disposition: Cloudflare inventory audit SUCCEEDED; live runtime/configuration qualification NOT VERIFIED; PR #243 exact-head CI VERIFIED; independent review NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: independently review PR #243; establish the intended Worker ingress hostname and protected preview topology; then provision the Worker/DO runtime and Turnstile widget/secret bindings only against that confirmed hostname. Preserve Draft/no-deploy posture until all governance gates pass.
+
+Report: ../reports/2026-12-08-pass239-cloudflare-readiness-audit.md
+Checkpoint: ../checkpoints/2026-12-08-pass239-cloudflare-readiness-audit.md
+Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
