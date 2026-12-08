@@ -34,13 +34,15 @@ Reconcile current Contour A readiness against the preceding engineering snapshot
 
 Continue with the existing Cloudflare Workers + Workers Static Assets + SQLite Durable Objects + Workers AI implementation already on PR #243. It is the narrowest reuse path and avoids introducing another orchestration framework or new dependency. Keep the existing D1 preview DB untouched: the current Jarvis runtime config has no D1 binding and no approved task-ledger contract. Public free-tier documentation is design evidence only, not account entitlement evidence.
 
-## Readiness estimate (explicit engineering estimate, not a measured KPI)
+## Readiness estimate — correction issued in Pass 242
 
-**Contour A end-to-end acceptance readiness: approximately 20/100.**
+**Contour A readiness: 25/100 (carry-forward from the prior day's assessment).**
 
-Scoring dimensions (weights total 100): repository/governance 10; authenticated web UI 15; hosted runtime 15; task scheduler/queue 15; worker execution 15; durable state/recovery 10; model routing/quota enforcement 10; security/audit/independent acceptance 10. Current score reflects: active PR/ruleset and static CI evidence; candidate auth/Worker code and local tests; but zero deployed Worker/DO resources, no live authenticated browser flow, no qualified task execution, no proven quota ledger, no account entitlement read and no independent review/acceptance.
+The 20/100 value originally entered in Pass 241 is RETRACTED. It resulted from changing the scoring method without preserving the previous baseline, and it did not reflect a project regression. Pass 242 keeps the previously reported 25/100 rather than manufacturing a new score. A full component-by-component recalibration must use one fixed rubric and be versioned before changing this number.
 
-This score must not be interpreted as “20% of a running pool” or as a statistically measured KPI. **Live hosted runtime is 0% deployed/qualified** on the observed account inventory. A numeric day-over-day delta cannot be asserted because the previous comparison snapshot did not record the same weighted score; the factual change is additional source/test evidence, not an operational launch milestone.
+This is an engineering estimate, not a measured operational KPI. It does not mean 25% of the cloud pool is running. The independently observed operational facts remain: Worker Scripts = 0; Durable Object namespaces = 0; D1 preview DB = 1; no deployed/qualified Jarvis runtime; subscription/billing access NOT VERIFIED; no independent security review or Contour A acceptance.
+
+The previous 25/100 remains the working baseline. Day-over-day change for this pass: **0 percentage points claimed**; source/test evidence increased, but no operational milestone was verified. The live hosted runtime deployment/qualification status is still 0%.
 
 ## Delta versus previous snapshot
 
