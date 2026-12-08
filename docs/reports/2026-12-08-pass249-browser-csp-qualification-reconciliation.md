@@ -40,3 +40,18 @@
 
 ## Next bounded step
 Qualify PR #237's hosted browser runner on its own exact head first, then adapt it to a controlled built Jarvis artifact/browser smoke (same-origin CSP, login page and Agent WebSocket) without credentials. Preserve ephemeral profile, no secrets, read-only permissions and artifact sanitization. In parallel, obtain independent security review on the immutable PR #243 stack and resolve Billing Read-only authorization before any preview resource creation.
+
+
+## Pass 250 correction — hosted Agent Browser execution evidence (2026-12-08)
+
+The Pass 249 narrative incorrectly classified PR #237's hosted browser run as NOT RUN. This addendum supersedes that specific statement.
+
+- PR #237 exact head remains `c66f49786f238ad7e5fc71881580367bda2f4469`.
+- Hosted run [47708527128](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47708527128), job `browser-smoke` (job ID `146268558143`): COMPLETED / SUCCESS.
+- Job logs confirm Node 22, pinned `agent-browser 0.45.0`, Chrome for Testing `158.0.8127.107`, successful `agent-browser doctor`, HTTPS navigation to `https://agent-browser.dev/`, accessibility snapshot creation and artifact upload.
+- Artifact ID `16012770872`; SHA-256 `9e4d09ef3a7cf6b79baa64c22a213e60c85cdbdec755a465095a498029ddb96a`; [artifact URL](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47708527128/artifacts/16012770872).
+- This proves an ephemeral GitHub-hosted browser runner works for a public external site. It does NOT prove Jarvis UI, Jarvis built assets, CSP compatibility, authentication, same-origin Agent WebSocket, reconnect, mobile/desktop layout, or persistent Cloud Pool execution.
+- Correct disposition: Agent Browser runner smoke = VERIFIED; Jarvis browser E2E = NOT RUN / NOT VERIFIED.
+- Run log includes a non-blocking GitHub Actions warning that several pinned actions target Node.js 20 while the runner forced Node.js 24. Track action-runtime compatibility before relying on this workflow long term.
+- No secrets, authenticated profile, form submission, model/provider call, Cloudflare write, deployment or merge.
+
