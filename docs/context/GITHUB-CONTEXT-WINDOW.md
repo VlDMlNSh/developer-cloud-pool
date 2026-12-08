@@ -2305,3 +2305,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Pass 242 work: corrected readiness reporting and revalidated live Cloudflare inventory + PR #243 exact-head CI/governance. No code changes, no tests run, no secret reads, no resource mutations, no provider calls, no deployment, no Gemini dispatch.
 - Next: restore/qualify approved Gemini controller only through reviewed canonical change after gates; obtain independent review of PR #243 stack; after owner enables Billing Read and account no-charge eligibility is verified, prepare a preview-only Worker deployment contract.
 
+
+
+## CURRENT VERIFIED SNAPSHOT — Pass 243 (2026-12-08)
+
+- Corrected controller location: `.github/workflows/gemini-batch-dispatch-controller.yml` is present on MediaHub OS `main`, not on Cloud Pool canonical. Cloud Pool canonical `Основной` still contains only five workflows and no Gemini controller. MediaHub `main` SHA `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; controller blob SHA `7799f0fc713c5bd772ce6820df40a926a83445c8`.
+- Controller contract read: owner-only Issue #301 `/next` path or explicit confirmed workflow_dispatch; `MEDIAHUB_GEMINI_BATCH_ENABLED` admission flag; runtime-required `MEDIAHUB_GITHUB_TOKEN` and `MEDIAHUB_DISPATCH_HMAC_KEY`; three fixed child roles; signed payload verification; unique dispatch correlation; exact child job and artifact digest reconciliation. No secret values were read.
+- MediaHub active main ruleset #26108066 requires PR, required contexts, resolved threads, no bypass actors; it has 0 required approvals. Branch protection endpoint separately returns 403, so branch-protection detail NOT VERIFIED. PR #760's proposed fourth agent is OPEN/DRAFT/unreviewed and was not merged or dispatched; use only the three roles in current main controller.
+- Current Pass 243 owner trigger: Issue #301 comment [7522078061](https://github.com/VlDMlNSh/mediahub-os/issues/301#issuecomment-7522078061), body `/next`. Controller run [48096004622](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096004622), run number 372. Readiness gate job `147582164119` SUCCESS; dispatch/monitor job `147582218975` RUNNING at last read.
+- Child Agent 1 run [48096042820](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096042820): HMAC verification job `147582315721` SUCCESS; task job `147582378899` RUNNING.
+- Child Agent 2 run [48096048764](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096048764): HMAC verification job `147582335979` SUCCESS; task job `147582413828` RUNNING.
+- Child Agent 3 run [48096053070](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096053070): HMAC verification job `147582349481` had inconsistent API snapshots (SUCCESS then RUNNING); latest observation treated RUNNING / NOT VERIFIED. Task job `147582453405` RUNNING.
+- Prior successful batch (historical, not current): controller run `46719681985`; three child runs `46719728262`, `46719733441`, `46719738523` all SUCCESS with artifact digests recorded in [Pass 243 report](../reports/2026-12-08-pass243-gemini-controller-dispatch.md).
+- Cloud Pool canonical SHA unchanged `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. PR #243 OPEN/DRAFT, exact-head CI SUCCESS, reviews 0. PR #244 OPEN/DRAFT, head now being advanced by Pass 243 report; exact-head CI NOT VERIFIED.
+- Cloudflare inventory remains Worker Scripts 0, Durable Object namespaces 0, D1 preview DB 1; subscription/billing usage return 403; account plan/usage NOT VERIFIED.
+- Contour A readiness baseline remains **25/100**, no change claimed. Live hosted Worker/DO runtime remains 0 deployed/qualified. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Pass 243 report: [approved Gemini controller dispatch](../reports/2026-12-08-pass243-gemini-controller-dispatch.md). No source code changed in Cloud Pool; no local tests; no secret values read; no Cloudflare mutation, deployment, merge or production change.
+- Next: monitor controller run `48096004622` and all three children to terminal; verify artifact digests and inspect agent outputs/PRs; append final evidence. Continue Worker/Auth qualification only after independent review and account no-charge eligibility evidence.
+
