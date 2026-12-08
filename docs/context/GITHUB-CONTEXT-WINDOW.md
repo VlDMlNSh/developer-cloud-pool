@@ -2613,3 +2613,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Report: [Pass 235](../reports/2026-12-08-pass235-jarvis-worker-http-integration.md).
 - Checkpoint: [Pass 235](../checkpoints/2026-12-08-pass235-jarvis-worker-http-integration.md).
 - Next: obtain independent review of the exact PR #241 stack, then browser E2E against built assets and separately gated hosted OAuth/Worker/DO qualification. No merge/deploy.
+
+
+---
+
+## Pass 236 — Jarvis auth/session static security review (2026-12-08)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, unchanged.
+- PR #236 remains OPEN/DRAFT/UNMERGED at `c58131a5816cda78bb49a8f8dad090f8394464c8`; PR #240 remains OPEN/DRAFT/UNMERGED at `7522ca20745d35d406827ea600e16083ed96ab68`; PR #241 remains OPEN/DRAFT/UNMERGED at `bc5b79274234cb9e7ff495cb5149519f9a617f5c`.
+- Rechecked exact PR #241 workflow: run `48004811736`, job `147268369891`, SUCCESS on the exact HEAD. This is prior CI evidence; no tests were re-executed in Pass 236.
+- Performed an author-side static read of server/auth policy/security headers/runtime tests/config. This is **NOT INDEPENDENT**; PR #241 still has 0 formal review records and the independent final-SHA gate remains NOT RUN.
+- F-01 MEDIUM / OPEN: global OAuth-start event cap 50 and OAuth-state cap 50 do not stop distributed lockout. Five client IPs can each use the 10-attempt allowance and fill the global 10-minute budget; a legitimate owner from another IP is then blocked until expiry. This leaves the original Issue #239 availability risk materially unresolved despite per-client throttling. Requires edge abuse challenge/control plus deterministic multi-identity saturation/recovery tests.
+- F-02 deployment gate / NOT VERIFIED: the app trusts only `CF-Connecting-IP`; Cloudflare documents it as an edge-added header. This is safe only while every public ingress is Cloudflare-controlled and no alternate origin/internal path allows an untrusted caller to inject it. Actual Jarvis hosted ingress is not qualified.
+- F-03 functionality/test gate / NOT VERIFIED: tests reject cross-origin Agent requests but do not validate a positive same-origin authenticated Agent route, WebSocket lifecycle, live session revocation, or browser behavior on built assets.
+- Positive code controls observed: single fixed GitHub issuer; transaction-specific PKCE S256; HttpOnly/Secure/SameSite=Lax state cookie; state cookie/query binding and one-time DO state consumption; fixed HTTPS redirect; read:user scope and owner-ID allowlist; opaque hashed session token; expiry/revocation; exact-Origin logout and Agent guard; CSP/HSTS and related response headers. Static observations are not deployed qualification.
+- No code changes and no new tests in Pass 236. No secrets read, provider calls, dispatch, deployment, merge or production mutation. Gemini/Claude NOT RUN. Actual elapsed engineering time NOT MEASURED.
+- Keep PRs #236/#240/#241 Draft and Issue #239 OPEN. Next: mitigate F-01 with a bounded edge anti-abuse control, add deterministic multi-identity and rolling-window recovery tests, run exact-head CI, then obtain independent final-SHA security review. No merge/deploy.
+- Report: [Pass 236](../reports/2026-12-08-pass236-jarvis-security-static-review.md). Checkpoint: [Pass 236](../checkpoints/2026-12-08-pass236-jarvis-security-static-review.md).
+- **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
