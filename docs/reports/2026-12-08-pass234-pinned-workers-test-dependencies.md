@@ -59,7 +59,7 @@ The lockfile is generated using npm's legacy peer dependency resolution to prese
 - Worker HTTP request-level coverage for routes, auth, Origin policy, headers, redirects and WebSocket pass-through remains outstanding; five current tests exercise AuthStore Durable Object behavior only.
 - Browser/mobile UI E2E, hosted Cloudflare deployment/DO persistence, task admission/scheduler/leases/recovery, executor routing, quota/isolation enforcement, state/audit end-to-end are not established by this pass.
 - SentinelX: 0 connected hosts; one enrolled Mac mini offline; two hosts disabled. No confirmed online server 3; Claude Code NOT RUN.
-- Gemini Agents 1–4 NOT RUN; no controller dispatch. Qualified executors: 0.
+- Gemini Agents 1–4 NOT RUN; the expected `.github/workflows/gemini-batch-dispatch-controller.yml` was not found at canonical ref `Основной` (`8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, GitHub returned 404), so no dispatch occurred. Qualified executors: 0.
 - No secrets read, provider/model requests, merge, deployment, production mutation or physical host action.
 
 **Contour A: NOT ACCEPTED. Contour B: BLOCKED.** Keep PRs Draft. This runtime-test dependency result is a verified testing foundation, not evidence that the full Cloud Development Pool is operational or accepted.
