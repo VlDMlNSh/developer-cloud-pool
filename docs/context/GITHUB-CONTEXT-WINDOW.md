@@ -1,3 +1,24 @@
+## CURRENT VERIFIED SNAPSHOT — Pass 245 (2026-12-08)
+
+- Cloud Pool canonical default branch `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code change, merge or deployment in this pass.
+- Cloudflare connection identity confirmed via `whoami`; GET `/accounts` returned one account, ID `c3bdc38d5b8dd4a3525add3674f4536a`. The identity and account are accessible to the connected integration.
+- Fresh read-only inventory on that exact account: Worker Scripts 0; Durable Object namespaces 0; D1 databases 1 (`developer-cloud-pool-preview`). API calls succeeded for all three inventories.
+- Fresh GET `/accounts/{account_id}/subscriptions` returned HTTP 403 Authentication error; connector explicitly reports missing accepted scope `billing:read` (Billing Read) or `billing:write`. Fresh GET `/accounts/{account_id}/billing/usage` returned HTTP 403; accepted read scope is `billing:read`. No billing write scope requested or used. Plan, subscription and usage remain NOT VERIFIED; do not infer free-tier entitlement from public pricing.
+- PR #244 remains OPEN/DRAFT/UNMERGED, base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, current head `4f60192b83ba492d4e55839f74c2fbe6b415f6f1`. Exact-head pull_request workflow query returned zero runs; reviews 0; review threads 0. Documentation PR CI and independent review NOT VERIFIED.
+- PR #243 remains OPEN/DRAFT/UNMERGED at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`; exact-head Jarvis Cloud Core run `48069928064` SUCCESS. Reviews 0 and review threads 0. CI is not deployment or independent security qualification.
+- PR #241 remains OPEN/DRAFT/UNMERGED at `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; its reported exact-head Worker HTTP suite includes 15/15 Workers tests and 33/33 Node tests, with workflow evidence `48004811736` SUCCESS. PR #240 is the parent runtime test branch at `7522ca20745d35d406827ea600e16083ed96ab68`; exact-head CI `48002508009` SUCCESS. These are candidate stacked branches, not canonical code.
+- PR #236's only recorded review remains an author-side preliminary COMMENT on older SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519`, explicitly not independent qualification. Issue #239 remains OPEN. Its distributed OAuth-start availability, trusted ingress and full browser/runtime qualification gates are not accepted as closed.
+- Reuse decision: retain existing Hono + Cloudflare Workers + SQLite Durable Objects + Workers AI design candidate and first-party Cloudflare Vitest/workerd test stack. No new OSS dependency adopted. No resource created, no configuration/binding changed, no live OAuth/Turnstile/provider request.
+- No Gemini/Claude dispatch, secret read, paid fallback, billing mutation, deployment, merge, production action or Contour B work in Pass 245.
+- Progress: carry forward 25/100 engineering estimate only; no recalculation and no day-over-day delta. Hosted Worker/DO deployment and qualification remain 0 on fresh inventory.
+- Pass 245 action: revalidated Cloudflare account identity and read-only resource inventory; identified precise missing Billing Read scope; rechecked PR #244/#243/#241/#240 and Issue #239 exact-head/review evidence. No source code changed. Local tests NOT RUN.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+- Pass 245 report: [2026-12-08 Pass 245 Cloudflare entitlement and runtime gate](../reports/2026-12-08-pass245-cloudflare-entitlement-runtime-gate.md).
+- Pass 245 checkpoint: [2026-12-08 Pass 245 checkpoint](../checkpoints/2026-12-08-pass245-cloudflare-entitlement-runtime-gate.md).
+- Next: reconnect the Cloudflare integration with Billing Read only (not Billing Write) and repeat GET-only subscription/usage checks; independently review final immutable #236/#240/#241/#243 stack; complete Issue #239's deterministic security/runtime tests; do not deploy until no-charge entitlement and all governance gates are verified.
+
+---
+
 ## CURRENT VERIFIED SNAPSHOT — Pass 244 (2026-12-08)
 
 - Canonical Cloud Pool default branch `Основной` remains at `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; repository default branch confirmed by repository metadata. No canonical code changes in this pass.
