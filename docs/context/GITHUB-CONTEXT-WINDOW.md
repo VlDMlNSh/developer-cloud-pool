@@ -1,3 +1,21 @@
+## CURRENT VERIFIED SNAPSHOT — Pass 244 (2026-12-08)
+
+- Canonical Cloud Pool default branch `Основной` remains at `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; repository default branch confirmed by repository metadata. No canonical code changes in this pass.
+- Documentation PR #244 is OPEN/DRAFT/UNMERGED, base canonical SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, current head at start of Pass 244 `84cbc0c965dcffdbe3c6b1e7e822cfbd5fd69893`. Formal reviews: 0; review threads: 0; exact-head pull_request workflow runs: 0; combined commit statuses: 0. Documentation CI and review are NOT VERIFIED.
+- PR #243 is OPEN/DRAFT/UNMERGED at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`; exact-head run `48069928064` (Jarvis Cloud Core, job `147489734190`) SUCCESS. Formal reviews: 0; review threads: 0. This is CI evidence for candidate code only, not a deployment or independent qualification.
+- PR #236 remains OPEN/DRAFT/UNMERGED. Its sole recorded review is an owner-authored preliminary COMMENT on older code SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519`, explicitly not an independent qualification. Issue #239 remains OPEN and tracks residual OAuth-start abuse, response-header and runtime integration qualification.
+- Canonical Cloud Pool workflow inventory and the Gemini controller distinction remain as recorded in Pass 243: the controller is not in Cloud Pool canonical workflows; it exists in MediaHub OS main. No Cloud Pool Gemini/Claude agent dispatch was performed or claimed in this pass.
+- Cloudflare account-specific plan/subscription and billing usage remain NOT VERIFIED: previous account API reads returned HTTP 403. Last verified inventory carried forward from Pass 242/243: Worker Scripts 0, Durable Object namespaces 0, D1 preview database 1. No deployment, resource creation/deletion, billing change, secret read, provider call or production mutation in Pass 244.
+- Architecture reuse decision unchanged: retain the existing Hono + Cloudflare Workers + SQLite-backed Durable Objects + Workers AI candidate; do not provision a Worker/DO or bind D1 until free entitlement/no-charge eligibility, runtime configuration, ingress and security gates are verified. No new OSS dependency adopted.
+- Progress scoring: carry forward the documented engineering estimate 25/100 without recalculation; it is not a measured KPI. Observed hosted Worker/DO deployment and qualification remain 0 on the last verified inventory. No day-over-day percentage delta is claimed.
+- Pass 244 action: refreshed primary GitHub state, checked PR #244/#243/#236 review and exact-head evidence, and re-read current Cloud Pool and MediaHub context sources. No source code or runtime configuration changed. Local tests NOT RUN; PR #243 exact-head CI is the only positive test evidence in this pass.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+- Pass 244 report: [2026-12-08 Pass 244 Cloud Pool state reconciliation](../reports/2026-12-08-pass244-cloud-pool-state-reconciliation.md).
+- Pass 244 checkpoint: [2026-12-08 Pass 244 checkpoint](../checkpoints/2026-12-08-pass244-cloud-pool-state-reconciliation.md).
+- Next: resolve the account entitlement gate through a read-only Billing Read authorization path or authoritative account-plan evidence; independently review the complete PR #236/#241/#243 stack at final immutable heads; close Issue #239 with deterministic runtime/security tests; only then prepare a protected preview deployment contract. Do not merge, deploy, dispatch, or start Contour B before gates pass.
+
+---
+
 ## CURRENT VERIFIED SNAPSHOT — Pass 243 (2026-12-08)
 
 - Cloud Pool canonical branch `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code changes or merges in this pass.
