@@ -55,3 +55,15 @@ Exact-head PR CI at code SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519` (run `47
 3. Build and deploy only to a protected preview after CI and explicit preview authorization.
 4. Test phone/desktop, reconnect and persisted conversation behavior with evidence.
 5. Keep privileged task execution outside this chat runtime.
+
+
+## Turnstile owner-login gate (implementation in draft PR; runtime NOT configured)
+
+- Unauthenticated root requests receive a minimal owner sign-in form containing the managed Turnstile widget. OAuth initiation is POST-only; the previous GET start route is rejected.
+- The Worker validates each submitted token through the fixed Cloudflare Siteverify endpoint before allocating OAuth state or consuming the OAuth-start admission budget. It fails closed on missing configuration/token, non-2xx/network/JSON failure, unsuccessful validation, hostname mismatch, or action mismatch.
+- Siteverify uses the exact hostname from `PUBLIC_ORIGIN` and the fixed action `oauth_start`. The visitor IP is not sent to Siteverify; the existing HMAC-pseudonymous per-client/global admission limiter runs only after successful challenge verification.
+- AuthStore stores only a SHA-256 fingerprint of each successfully validated Turnstile token, with a five-minute expiry and a 50-row bound. This local atomic redemption check closes the near-simultaneous duplicate-validation window that Cloudflare documents for globally convergent token reuse detection.
+- CSP explicitly allows only `https://challenges.cloudflare.com` for the widget's script, frame and network requests; application scripts/styles and form actions remain same-origin.
+- Required additional configuration: `TURNSTILE_SITE_KEY` (public binding) and `TURNSTILE_SECRET_KEY` (Worker secret). No widget, key or secret was created/read/bound in this pass. A configured hostname/widget and protected preview are still configuration gates.
+- CI tests use a synthetic sitekey/secret and mocked Siteverify responses only. No live Siteverify call, hosted Worker, deployment, or production mutation is claimed.
+- Cloudflare documents tokens as maximum 2,048 characters and valid for 300 seconds; server-side Siteverify is mandatory. Token reuse detection is eventually consistent for closely spaced requests, hence the additional local hashed-token ledger. Source: https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
