@@ -2657,3 +2657,24 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - This pass was read-only for application code: 0 code changes, 0 tests run in-session, existing CI evidence re-read only. Independent review NOT RUN; hosted Worker/DO and browser E2E NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: verify hostname/ingress and authorized Turnstile configuration path; implement Siteverify before OAuth state allocation with deterministic multi-identity saturation/expiry tests; add positive same-origin Agent/WebSocket and built-asset browser E2E. Keep PRs Draft and no deploy until gates pass.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## Pass 238 — Turnstile pre-admission gate implementation (2026-12-08)
+
+- Report: ../reports/2026-12-08-pass238-turnstile-oauth-gate.md; checkpoint: ../checkpoints/2026-12-08-pass238-turnstile-oauth-gate.md.
+- Canonical Cloud Pool Основной remains 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd; no canonical branch changes.
+- Implementation branch: feat/pass238-turnstile-oauth-gate-2026-12-08; base is PR #241 head bc5b79274234cb9e7ff495cb5149519f9a617f5c; final branch HEAD: a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd.
+- Draft PR #243 is OPEN/DRAFT/UNMERGED, base feat/pass235-worker-http-integration. Exactly 11 files changed.
+- Code adds a managed Turnstile form, POST-only /auth/github/start, bounded token-body parsing, mandatory Siteverify with exact PUBLIC_ORIGIN hostname and oauth_start action, 5-second timeout, fail-closed behavior, CSP directives for the Turnstile widget, and a Durable Object SHA-256 token-fingerprint replay ledger with five-minute expiry and a 50-entry cap. Existing HMAC-pseudonymous per-client/global OAuth limiter remains after successful challenge verification. No visitor IP is sent to Siteverify.
+- Exact-head Jarvis CI run 48069928064, job 147489734190, on SHA a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd: COMPLETED/SUCCESS. Workers runtime suite: 2 files passed; Node test suite: 41 passed; production and complete runtime dependency audits: 0 vulnerabilities; Wrangler types, contract tests, lint/typecheck and production Worker/client build succeeded. One Node DEP0169 deprecation warning for transitive url.parse() use remains non-blocking.
+- PR #243 formal reviews: 0; review threads: 0. Independent security review NOT RUN. PR #243 remains Draft; do not merge on CI alone.
+- Issue #239 remains OPEN. This mitigates automated OAuth-start budget exhaustion but does not prove resistance to distributed human-assisted challenges or volumetric denial of service; hosted ingress and live owner OAuth/Agent/WebSocket E2E remain NOT VERIFIED.
+- Cloudflare read-only inventory at pass time: one existing Pages project/preview; one preview EU D1 database with zero tables; standalone Worker scripts 0; Durable Object namespaces 0; zones 0. No hosted Jarvis Worker/AuthStore runtime was found. Workers AI inference NOT RUN.
+- Required future runtime config: TURNSTILE_SITE_KEY public binding and TURNSTILE_SECRET_KEY Worker secret, plus valid GitHub OAuth bindings. No key/secret values read, created or configured; no widget created; no deployment or infrastructure mutation.
+- Reuse First: ADAPT first-party Cloudflare Turnstile/Siteverify; no new runtime package. Retain the existing Durable Object rate limiter; no custom challenge service.
+- Gemini/Claude dispatch: NOT RUN. The MediaHub controller remains repository-scoped and the Cloud Pool repository has no approved Gemini dispatch controller. No secret access, provider/model request, paid fallback, merge, production action or Contour B work.
+- Fact time: NOT MEASURED. Throughput, queue latency, uptime, recovery time and quota utilization: NOT MEASURED. No completion percentage claimed.
+- Disposition: code implementation SUCCEEDED; exact-head CI VERIFIED; independent security review and hosted runtime qualification NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: independent security review of PR #243 exact HEAD; validate the widget configuration and hostname; only after those checks, seek owner-authorized protected preview and live browser verification. Do not close Issue #239 until the full acceptance criteria pass.
