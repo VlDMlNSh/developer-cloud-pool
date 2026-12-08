@@ -2571,3 +2571,27 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Report: [Pass 233](../reports/2026-12-07-pass233-workers-runtime-ci-success.md).
 - Checkpoint: [Pass 233](../checkpoints/2026-12-07-pass233-workers-runtime-ci-success.md).
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 234 — pinned Workers test dependencies verified (2026-12-08)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; unchanged.
+- PR #236 remains OPEN/DRAFT/UNMERGED at `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- PR #240 final Pass 234 HEAD: `7522ca20745d35d406827ea600e16083ed96ab68`, OPEN/DRAFT/UNMERGED, stacked on PR #236 exact SHA `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- PR #238 remains OPEN/DRAFT/UNMERGED; this documentation branch advances with Pass 234 report/checkpoint and Context Window.
+- Exact PR #240 Actions [run #48002508009](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48002508009): SUCCESS on SHA `7522ca20745d35d406827ea600e16083ed96ab68`.
+- Committed `package.json` and lockfile v3 pin Vitest `4.1.12`, `@cloudflare/vitest-plugin` `1.10.3`, `@modelcontextprotocol/client` `2.4.0`, `@babel/core` `8.1.5`; npm script `test:runtime` is committed. Lockfile has 323 package entries.
+- CI uses only committed dependency files and `npm ci --legacy-peer-deps`. No `--no-save`, `--package-lock=false`, temporary lock generation, auto-commit job or elevated contents permissions remain.
+- Audit: production dependencies 0 vulnerabilities; full test/build dependency tree 0 vulnerabilities. Vitest 4.1.0 advisories resolved by pinning 4.1.12.
+- Exact final CI: Workers runtime 5/5, Node 33/33, Wrangler types, Oxlint 0 warnings/errors, TypeScript, Vite 8.4.1 Worker/client production builds all PASS. No deploy.
+- Trial plain `npm ci` without `--legacy-peer-deps` failed because the lockfile was produced using legacy peer resolution. Final workflow retains `npm ci --legacy-peer-deps`; final exact-head run passed.
+- PR #240 reviews: none. Independent security/provenance review remains NOT RUN / NOT VERIFIED. Worker HTTP route/auth/Origin/headers/redirect/WebSocket integration, external API mocks and browser/mobile E2E remain outstanding.
+- Issue #239 remains OPEN. Pass 234 evidence comment will be linked in the report update.
+- Ruleset `26550182` active on `Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, no bypass actor; required approval count 0. Project's independent security review remains a separate DoD gate.
+- SentinelX: 0 connected hosts; one enrolled Mac mini offline; two hosts disabled. Claude Code NOT RUN. Gemini Agents 1–4 NOT RUN; no controller dispatch. Qualified executors 0; throughput/queue/recovery/quota measurements NOT MEASURED.
+- No secrets read, provider/model requests, merge, deployment, production mutation or physical host action.
+- **Status:** committed dependency graph VERIFIED; test/build CI VERIFIED; security qualification incomplete; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- **Next:** add Worker request-level integration coverage for OAuth routes, trusted edge IP, Origin policy, headers, redirects and WebSocket pass-through with external GitHub/Workers AI mocked; then independent exact-final-SHA security/provenance review.
+- Report: [Pass 234](../reports/2026-12-08-pass234-pinned-workers-test-dependencies.md).
+- Checkpoint: [Pass 234](../checkpoints/2026-12-08-pass234-pinned-workers-test-dependencies.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
