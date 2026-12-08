@@ -2323,3 +2323,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Pass 243 report: [approved Gemini controller dispatch](../reports/2026-12-08-pass243-gemini-controller-dispatch.md). No source code changed in Cloud Pool; no local tests; no secret values read; no Cloudflare mutation, deployment, merge or production change.
 - Next: monitor controller run `48096004622` and all three children to terminal; verify artifact digests and inspect agent outputs/PRs; append final evidence. Continue Worker/Auth qualification only after independent review and account no-charge eligibility evidence.
 
+
+
+## CURRENT VERIFIED SNAPSHOT — Pass 243 terminal reconciliation (2026-12-08)
+
+This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
+
+- Controller location correction retained: approved Gemini controller is in MediaHub OS `main`, not Cloud Pool canonical. MediaHub target SHA `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; controller workflow blob `7799f0fc713c5bd772ce6820df40a926a83445c8`.
+- Owner comment [7522078061](https://github.com/VlDMlNSh/mediahub-os/issues/301#issuecomment-7522078061) triggered controller run [48096004622](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096004622). Admission job `147582164119` SUCCESS; controller dispatch/monitor job `147582218975` FAILURE because one of three children failed.
+- Agent 1 run [48096042820](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096042820): HMAC preflight SUCCESS; task FAILED. Logs show Gemini Free Tier input token/minute quota exceeded (250,000), unavailable `update_topic` tool, repeated GitHub MCP get-file errors; no PR/artifact. Branch `agent-1-contour-a-6ce87e43-81ed-4ded-b400-98c5dd8b0388` exists at unchanged target SHA with no commit. Provenance validator failed because exactly one PR was absent.
+- Agent 2 run [48096048764](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096048764): HMAC SUCCESS, task SUCCESS, provenance validation SUCCESS. Draft [PR #765](https://github.com/VlDMlNSh/mediahub-os/pull/765), head `33d62d3736f0c0417f01fc9d538da0a4c2993028`, report `evidence/agent-2-contract-verification-20261208.md`, artifact `16183439746`, digest `sha256:ced793f607c79e664e197d061e698d31a5460a1d2332288be4a331f1eb2afcba`.
+- Agent 3 run [48096053070](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096053070): HMAC SUCCESS, task SUCCESS, provenance validation SUCCESS. Draft [PR #764](https://github.com/VlDMlNSh/mediahub-os/pull/764), head `be4ebc7aa2b1c3337df97d47d146083898b08a89`, report `docs/security/agent-3-security-audit-report-20261208.md`, artifact `16184296939`, digest `sha256:55117b657dc21f8beee8a465607fe865f3ff7f433f9e30fd332c312d0ca14afd`.
+- PR #764/#765 exact-head check-runs = 0; formal reviews = 0; both OPEN/DRAFT, not qualified. Agent 2/3 performed documentation/evidence tasks only; tests and runtime qualification were NOT RUN. Agent 3 report's “negative test suite VERIFIED” claim is unsupported by run logs; review note [comment 7522200979](https://github.com/VlDMlNSh/mediahub-os/pull/764#issuecomment-7522200979) requests correction to source inspection / execution NOT RUN.
+- Agent 4 proposal PR #760 remains OPEN/DRAFT/unreviewed; no Agent 4 dispatch.
+- Cloud Pool canonical `Основной` SHA remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. PR #243 remains OPEN/DRAFT, exact-head `verify` SUCCESS, reviews 0. PR #244 remains OPEN/DRAFT at head `a5848b5d7eb635dd1e46d3293d9ade3969796ec8`; exact-head check-runs 0, CI NOT VERIFIED.
+- Cloudflare inventory remains Worker Scripts 0; Durable Object namespaces 0; D1 preview DB 1. Subscription and billing usage return 403; account plan/quota NOT VERIFIED.
+- Readiness baseline remains **25/100**; no score change claimed. Live hosted Worker/DO runtime remains 0 deployed/qualified. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Pass 243 report: [Gemini controller dispatch and terminal outcomes](../reports/2026-12-08-pass243-gemini-controller-dispatch.md). No Cloud Pool source code changed, no local tests, no secret values read, no Cloudflare mutation/deployment, no merge.
+- Next bounded action: inspect Agent 2/3 report quality and exact PR contents, correct unsupported claims, then continue Cloud Pool Worker/Auth independent review and no-charge preview-readiness gates. Do not re-dispatch Gemini immediately: investigate free-tier quota and MCP tool availability first.
+
