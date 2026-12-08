@@ -44,7 +44,7 @@ jobs:
           const pkg = JSON.parse(fs.readFileSync(path, "utf8"));
           pkg.devDependencies ??= {};
           Object.assign(pkg.devDependencies, {
-            "vitest": "4.1.0",
+            "vitest": "4.1.12",
             "@cloudflare/vitest-plugin": "1.10.3",
             "@modelcontextprotocol/client": "2.4.0",
             "@babel/core": "8.1.5"
@@ -82,7 +82,8 @@ jobs:
               fixAvailable: vulnerability.fixAvailable
             }));
           }
-          if ((audit.metadata?.vulnerabilities?.high ?? 0) > 0 || (audit.metadata?.vulnerabilities?.critical ?? 0) > 0) {
+          if ((audit.metadata?.vulnerabilities?.total ?? 0) > 0) {
+            console.error("Dependency security gate failed: the complete dependency tree has advisories.");
             process.exitCode = 1;
           }
           NODE
