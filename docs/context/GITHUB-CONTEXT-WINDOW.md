@@ -2290,3 +2290,18 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Pass 241 was read-only reconciliation plus documentation. No local tests were run; no source code changed. Secrets read 0, provider calls 0, Gemini dispatch 0, production mutations 0.
 - Next: owner grants Billing Read scope only and reconnects; independently review the stacked Worker/auth PR chain; then prepare a preview-only deployment contract after no-charge eligibility is verified.
 
+
+
+## CURRENT VERIFIED SNAPSHOT — Pass 242 (2026-12-08)
+
+- Correction to Pass 241 readiness estimate: the 20/100 value was retracted because the scoring method changed without a preserved baseline. Carry forward the previously reported 25/100; no project regression is evidenced. Pass 242 claims 0 percentage-point day-over-day change. The 25/100 is an engineering estimate, not a measured KPI; component recalibration requires a fixed, versioned rubric.
+- Operational evidence remains unchanged: Cloudflare Worker Scripts 0; Durable Object namespaces 0; D1 preview DB 1 (`developer-cloud-pool-preview`). Fresh read-only Cloudflare API calls confirmed these values. Subscription and billing-usage GET both still return HTTP 403; account plan/remaining quota NOT VERIFIED.
+- Cloud Pool canonical branch `Основной` remains SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical changes.
+- PR #243 remains OPEN/DRAFT at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, based on `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; exact-head check `verify` SUCCESS; formal reviews 0.
+- PR #244 remains OPEN/DRAFT at `b7adf9e08744df9dd2d6bb835bbf8e2c875f599a`; no exact-head check-runs; status pending/empty; formal reviews 0. The Pass 241 report was corrected to retract 20/100 and carry forward 25/100. PR remains unmerged.
+- Canonical workflows remain five and lack the approved Gemini controller; Gemini dispatch NOT RUN / BLOCKED.
+- Active ruleset #26550182 remains active on `refs/heads/Основной`, but requires zero approvals; independent review is still a separate necessary acceptance gate.
+- MediaHub `main` SHA remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; Contour B remains BLOCKED.
+- Pass 242 work: corrected readiness reporting and revalidated live Cloudflare inventory + PR #243 exact-head CI/governance. No code changes, no tests run, no secret reads, no resource mutations, no provider calls, no deployment, no Gemini dispatch.
+- Next: restore/qualify approved Gemini controller only through reviewed canonical change after gates; obtain independent review of PR #243 stack; after owner enables Billing Read and account no-charge eligibility is verified, prepare a preview-only Worker deployment contract.
+
