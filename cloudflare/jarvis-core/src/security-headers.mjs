@@ -4,11 +4,11 @@ const SECURITY_POLICY = [
   "object-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self'",
-  "script-src 'self'",
+  "script-src 'self' https://challenges.cloudflare.com",
   "style-src 'self'",
   "img-src 'self' data:",
   "font-src 'self' data:",
-  "frame-src 'none'",
+  "frame-src https://challenges.cloudflare.com",
   "worker-src 'self' blob:"
 ];
 
@@ -28,7 +28,11 @@ export function applySecurityHeaders(response, configuredOrigin) {
     // Invalid/missing origin is handled by the authentication gate. Do not infer a host.
   }
 
-  const connectSources = ["'self'", ...(websocketOrigin ? [websocketOrigin] : [])];
+  const connectSources = [
+    "'self'",
+    "https://challenges.cloudflare.com",
+    ...(websocketOrigin ? [websocketOrigin] : [])
+  ];
   const contentSecurityPolicy = [
     ...SECURITY_POLICY,
     `connect-src ${connectSources.join(" ")}`
