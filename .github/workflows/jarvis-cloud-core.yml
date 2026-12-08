@@ -36,24 +36,60 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: cloudflare/jarvis-core/package-lock.json
-      - name: Install locked dependencies
-        run: npm ci
+      - name: Generate pinned Workers runtime dependency manifest
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const path = "package.json";
+          const pkg = JSON.parse(fs.readFileSync(path, "utf8"));
+          pkg.devDependencies ??= {};
+          Object.assign(pkg.devDependencies, {
+            "vitest": "4.1.0",
+            "@cloudflare/vitest-plugin": "1.10.3",
+            "@modelcontextprotocol/client": "2.4.0",
+            "@babel/core": "8.1.5"
+          });
+          fs.writeFileSync(path, JSON.stringify(pkg, null, 2) + "\\n");
+          NODE
+      - name: Generate reproducible npm lockfile
+        run: npm install --package-lock-only --ignore-scripts --legacy-peer-deps --no-audit --fund=false
+      - name: Preserve generated manifest and lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-runtime-test-dependency-lock
+          path: |
+            package.json
+            package-lock.json
+          if-no-files-found: error
+      - name: Clean install from generated lockfile
+        run: npm ci --legacy-peer-deps
       - name: Audit production dependency tree
         run: npm audit --omit=dev --audit-level=high
-      - name: Summarize complete dependency audit
-        run: |
-          npm audit --json > npm-audit.json || true
-          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("npm-audit.json","utf8")); console.log("Dependency audit:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name,v] of Object.entries(a.vulnerabilities ?? {})) console.log(name, v.severity, "direct="+v.isDirect, "fix="+JSON.stringify(v.fixAvailable));'
-      - name: Generate Cloudflare binding types
-        run: npm run types
-      - name: Install pinned Workers runtime test tooling
-        run: npm install --no-save --package-lock=false --legacy-peer-deps vitest@4.1.0 @cloudflare/vitest-plugin@1.10.3 @modelcontextprotocol/client@2.4.0 @babel/core@8.1.5
-      - name: Workers runtime integration tests
-        run: npx --no-install vitest run --config vitest.runtime.config.ts
-      - name: Audit runtime test dependency tree
+      - name: Audit complete runtime-test dependency tree
         run: |
           npm audit --json > runtime-test-audit.json || true
-          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("runtime-test-audit.json","utf8")); console.log("Runtime test dependency audit:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name,v] of Object.entries(a.vulnerabilities ?? {})) console.log(name, v.severity, "direct="+v.isDirect, "fix="+JSON.stringify(v.fixAvailable));'
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const audit = JSON.parse(fs.readFileSync("runtime-test-audit.json", "utf8"));
+          console.log("Complete dependency audit:", JSON.stringify(audit.metadata?.vulnerabilities ?? {}));
+          for (const [name, vulnerability] of Object.entries(audit.vulnerabilities ?? {})) {
+            console.log(JSON.stringify({
+              name,
+              severity: vulnerability.severity,
+              direct: vulnerability.isDirect,
+              via: (vulnerability.via ?? []).map(item => typeof item === "string" ? item : item.name),
+              range: vulnerability.range,
+              fixAvailable: vulnerability.fixAvailable
+            }));
+          }
+          if ((audit.metadata?.vulnerabilities?.high ?? 0) > 0 || (audit.metadata?.vulnerabilities?.critical ?? 0) > 0) {
+            process.exitCode = 1;
+          }
+          NODE
+      - name: Generate Cloudflare binding types
+        run: npm run types
+      - name: Workers runtime integration tests
+        run: npx --no-install vitest run --config vitest.runtime.config.ts
       - name: Contract tests
         run: npm test
       - name: Lint and typecheck
