@@ -2595,3 +2595,24 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Report: [Pass 234](../reports/2026-12-08-pass234-pinned-workers-test-dependencies.md).
 - Checkpoint: [Pass 234](../checkpoints/2026-12-08-pass234-pinned-workers-test-dependencies.md).
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 234 — committed Workers test dependencies and exact-head CI verified (2026-12-08)
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (unchanged).
+- PR #236: OPEN/DRAFT/UNMERGED, HEAD `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- PR #240: OPEN/DRAFT/UNMERGED, HEAD `7522ca20745d35d406827ea600e16083ed96ab68`, base PR #236 exact head `c58131a5816cda78bb49a8f8dad090f8394464c8`.
+- PR #240 files now include committed `package.json` and npm lockfile v3. Exact pins: Vitest 4.1.12, `@cloudflare/vitest-plugin` 1.10.3, `@modelcontextprotocol/client` 2.4.0, `@babel/core` 8.1.5. Added `test:runtime` script.
+- Final CI workflow is read-only and uses committed dependency files: `npm ci --legacy-peer-deps`, full production and complete dependency audits, Worker runtime tests, Node tests, typegen, lint/typecheck and build. Temporary installs, artifact uploads and workflow write permissions have been removed.
+- Exact-head CI [#48002508009](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48002508009), check-run `147260791909`, SUCCESS on PR #240 HEAD `7522ca20745d35d406827ea600e16083ed96ab68`.
+- Evidence from logs: npm ci installed 230 packages (231 audited); production audit 0 vulnerabilities; full dependency audit 0 advisories; Workers runtime 5/5; Node 33/33; contract tests passed; Wrangler types passed; Oxlint 0 warnings/errors; TypeScript passed; Vite 8.4.1 Worker/client production builds passed. No deploy step.
+- Earlier Vitest 4.1.0 produced 2 moderate advisories; moving to 4.1.12 removed them. Plain `npm ci` without peer-resolution flag was also tested and rejected optional Rolldown peer nodes; final pipeline explicitly uses `npm ci --legacy-peer-deps`, matching the committed lock-generation mode.
+- Worker HTTP route/auth/origin/security-header/redirect/WebSocket integration, built-asset CSP verification, phone/desktop browser E2E, hosted Cloudflare Worker/DO persistence/recovery, actual Workers AI quota, full scheduler/lease/recovery, independent security review remain NOT RUN / NOT VERIFIED.
+- PR #240 has no independent review records. Issue #239 remains OPEN. Active ruleset #26550182 on canonical requires PR + review thread resolution; configured approvals=0, but independent exact-final-SHA review remains a project acceptance requirement.
+- SentinelX: 0 online hosts; one Mac mini offline; two hosts disabled. Claude Code NOT RUN. Gemini Agents 1–4 NOT RUN; controller not dispatched. Qualified executors 0; throughput/queue/recovery/quota metrics not measured.
+- No secrets read, provider/model request, deployment, merge or production mutation.
+- **Status:** committed dependency graph VERIFIED and exact-head CI SUCCESS; overall Contour A NOT ACCEPTED; Contour B BLOCKED.
+- **Next:** add Worker HTTP route/security integration tests with synthetic/no-network external bindings, then independent exact-final-SHA security review and protected phone/desktop browser E2E. No merge/deploy before all acceptance gates.
+- Report: [Pass 234](../reports/2026-12-08-pass234-workers-dependency-lockfile-integration.md).
+- Checkpoint: [Pass 234](../checkpoints/2026-12-08-pass234-workers-dependency-lockfile-integration.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
