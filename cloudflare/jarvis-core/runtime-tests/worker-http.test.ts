@@ -251,6 +251,22 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
     expectSecurityHeaders(response);
   });
 
+  it("routes an authenticated same-origin Agent WebSocket upgrade and preserves the upgrade response", async () => {
+    const response = await dispatch("/agents/chat/pass248-owner-session", {
+      headers: {
+        Cookie: ownerCookie(),
+        Origin: ORIGIN,
+        Upgrade: "websocket",
+        "Sec-WebSocket-Version": "13",
+        "Sec-WebSocket-Key": "dGhlIHNhbXBsZSBub25jZQ=="
+      }
+    });
+
+    expect(response.status).toBe(101);
+    expect(response.webSocket).toBeDefined();
+    expect(response.headers.get("Content-Security-Policy")).toBeNull();
+  });
+
   it("rejects cross-origin Agent requests before entering the Agent router", async () => {
     const response = await dispatch("/agents/chat", {
       headers: {

@@ -32,7 +32,8 @@ export default defineConfig({
           }
         },
         durableObjects: {
-          AUTH_STORE: { className: "AuthStore", useSQLite: true }
+          AUTH_STORE: { className: "AuthStore", useSQLite: true },
+          ChatAgent: { className: "ChatAgent", useSQLite: true }
         }
       }
     })
