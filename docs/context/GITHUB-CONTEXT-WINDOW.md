@@ -2274,3 +2274,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## CURRENT VERIFIED SNAPSHOT — Pass 241 (2026-12-08)
+
+- Reconciled against canonical Cloud Pool `Основной` SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; canonical code remains unchanged.
+- PR #241 remains OPEN and stacked on PR #240; its recorded exact-head evidence: 15/15 Workers-runtime HTTP tests and 33/33 Node tests, audits/type/contract/build checks PASS. No live OAuth or deployment.
+- PR #243 remains OPEN/DRAFT at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, based on #241 SHA `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; exact-head CI run #48069928064 SUCCESS; formal reviews 0. OAuth/Turnstile implementation remains candidate code only.
+- PR #244 remains OPEN/DRAFT at `ebc3115522e699d3ee61907cc900338d90f526e0`; base canonical SHA above; reviews 0; exact-head check-runs 0 and combined status pending/empty. Report [Pass 241](../reports/2026-12-08-pass241-contour-a-readiness-delta.md) was added on this documentation branch. No merge.
+- Active ruleset #26550182 is read in detail: targets `refs/heads/Основной`, PR required, 0 approvals, stale approvals dismissed, review-thread resolution required, deletion/non-fast-forward blocked, no bypass actors. Do not equate this with independent security review.
+- Canonical workflow inventory still has five workflows and lacks `.github/workflows/gemini-batch-dispatch-controller.yml`; Gemini dispatch NOT RUN / BLOCKED. Scheduled run #48086977939 is “Pool Supervisor (retired heartbeat)” and is not task-execution evidence.
+- Cloudflare read-only inventory: one visible account, Pages project `developer-cloud-pool`, Worker Scripts 0, Durable Object namespaces 0, D1 database 1 (`developer-cloud-pool-preview`). Subscription and billing-usage APIs both return 403; plan/usage NOT VERIFIED. No resources created/deployed.
+- MediaHub `main` SHA `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; Bootstrap, canonical map, continuation checkpoint and master roadmap re-read from `docs/mediahub-chat-tree-map-20261012`. Contour B remains gated.
+- Estimated Contour A end-to-end acceptance readiness: approximately 20/100 using the weighted criteria in the Pass 241 report. This is an engineering estimate, not a measured KPI. Live hosted runtime deployment/qualification remains 0% on observed inventory. A numeric day-over-day delta is NOT VERIFIED because yesterday's same-weight score was not recorded; only code/test evidence increased, not operational readiness.
+- Pass 241 was read-only reconciliation plus documentation. No local tests were run; no source code changed. Secrets read 0, provider calls 0, Gemini dispatch 0, production mutations 0.
+- Next: owner grants Billing Read scope only and reconnects; independently review the stacked Worker/auth PR chain; then prepare a preview-only deployment contract after no-charge eligibility is verified.
+
