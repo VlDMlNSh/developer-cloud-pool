@@ -252,7 +252,7 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
   });
 
   it("routes an authenticated same-origin Agent WebSocket upgrade and preserves the upgrade response", async () => {
-    const response = await dispatch("/agents/chat/pass248-owner-session", {
+    const response = await dispatch("/agents/chat-agent/pass248-owner-session", {
       headers: {
         Cookie: ownerCookie(),
         Origin: ORIGIN,
