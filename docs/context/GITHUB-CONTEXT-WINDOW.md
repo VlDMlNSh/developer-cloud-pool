@@ -2342,3 +2342,13 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Pass 243 report: [Gemini controller dispatch and terminal outcomes](../reports/2026-12-08-pass243-gemini-controller-dispatch.md). No Cloud Pool source code changed, no local tests, no secret values read, no Cloudflare mutation/deployment, no merge.
 - Next bounded action: inspect Agent 2/3 report quality and exact PR contents, correct unsupported claims, then continue Cloud Pool Worker/Auth independent review and no-charge preview-readiness gates. Do not re-dispatch Gemini immediately: investigate free-tier quota and MCP tool availability first.
 
+
+
+### Pass 243 repository-scope clarification
+
+- The discovered and exercised controller is MediaHub OS-specific: its trusted `github.repository`, child workflows, GitHub MCP allowlist and immutable target are all scoped to `VlDMlNSh/mediahub-os`. It is **not** an executor for Cloud Pool.
+- Thus Pass 243's two successful child PRs (#764/#765) are MediaHub evidence/documentation PRs only; they do not modify or qualify Cloud Pool. The one failed child was blocked by Gemini free-tier quota and MCP tool errors.
+- Cloud Pool canonical still lacks a Cloud Pool-specific approved Gemini controller and child workflow contract. No alternate route was used. Do not dispatch Cloud Pool work through the MediaHub controller.
+- Next Cloud Pool orchestration step: perform Reuse First and security/contract review to adapt the proven controller pattern to `developer-cloud-pool` with repo-scoped least privilege, separate secret/variable names, fixed role scopes, HMAC, idempotency, exact-branch provenance and artifact digest monitoring. This must be a reviewed canonical PR before any Cloud Pool Gemini dispatch.
+- Latest Pass 243 report includes terminal child outcomes and this repository-scope boundary: [Pass 243 report](../reports/2026-12-08-pass243-gemini-controller-dispatch.md). Cloud Pool documentation PR #244 latest head after report/context writes is expected to be read back before claiming the final head; exact-head CI remains NOT VERIFIED.
+
