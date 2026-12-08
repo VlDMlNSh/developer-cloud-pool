@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { env } from "cloudflare:workers";
 import { runInDurableObject } from "cloudflare:test";
 import worker, { AuthStore } from "../src/server.ts";
@@ -10,6 +10,47 @@ const runtimeEnv = env as unknown as Parameters<typeof worker.fetch>[1];
 const authStoreNamespace = runtimeEnv.AUTH_STORE as DurableObjectNamespace<AuthStore>;
 
 let ownerSessionToken: string;
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+function stubTurnstile(
+  result: { success?: boolean; hostname?: string; action?: string } = {}
+) {
+  const validation = {
+    success: true,
+    hostname: "jarvis.example.test",
+    action: "oauth_start",
+    ...result
+  };
+  const fetchMock = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+    expect(String(input)).toBe("https://challenges.cloudflare.com/turnstile/v0/siteverify");
+    expect(init?.method).toBe("POST");
+    const body = init?.body instanceof URLSearchParams
+      ? init.body
+      : new URLSearchParams(String(init?.body ?? ""));
+    expect(body.get("secret")).toBe("synthetic-turnstile-not-a-credential");
+    expect(body.get("response")).toBeTruthy();
+    return new Response(JSON.stringify(validation), {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    });
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+function oauthStartRequest(token: string, headers: Record<string, string> = {}): RequestInit {
+  return {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      ...headers
+    },
+    body: new URLSearchParams({ "cf-turnstile-response": token }).toString()
+  };
+}
 
 async function sha256Hex(value: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -44,7 +85,9 @@ async function dispatch(path: string, init: RequestInit = {}): Promise<Response>
 function expectSecurityHeaders(response: Response): void {
   const policy = response.headers.get("Content-Security-Policy") ?? "";
   expect(policy).toContain("frame-ancestors 'none'");
-  expect(policy).toContain("connect-src 'self' wss://jarvis.example.test");
+  expect(policy).toContain("script-src 'self' https://challenges.cloudflare.com");
+  expect(policy).toContain("frame-src https://challenges.cloudflare.com");
+  expect(policy).toContain("connect-src 'self' https://challenges.cloudflare.com wss://jarvis.example.test");
   expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
   expect(response.headers.get("X-Frame-Options")).toBe("DENY");
   expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
@@ -61,27 +104,41 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
     ownerSessionToken = await seedOwnerSession();
   });
 
-  it("redirects unauthenticated browser requests to the owner OAuth flow", async () => {
+  it("serves an owner login form with a configured Turnstile widget", async () => {
     const response = await dispatch("/");
-    expect(response.status).toBe(302);
-    expect(response.headers.get("Location")).toBe(`${ORIGIN}/auth/github/start`);
+    const html = await response.text();
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Type")).toContain("text/html");
+    expect(html).toContain('script src="https://challenges.cloudflare.com/turnstile/v0/api.js"');
+    expect(html).toContain('data-sitekey="synthetic-turnstile-sitekey"');
+    expect(html).toContain('data-action="oauth_start"');
+    expect(html).toContain('action="/auth/github/start"');
     expectSecurityHeaders(response);
   });
 
   it("does not trust caller-controlled forwarding headers for OAuth initiation", async () => {
-    const response = await dispatch("/auth/github/start", {
-      headers: { "X-Forwarded-For": "198.51.100.9" }
-    });
+    const fetchMock = stubTurnstile();
+    const response = await dispatch(
+      "/auth/github/start",
+      oauthStartRequest("synthetic-turnstile-token-xff", {
+        "X-Forwarded-For": "198.51.100.9"
+      })
+    );
 
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: "CLIENT_IDENTITY_UNAVAILABLE" });
+    expect(fetchMock).not.toHaveBeenCalled();
     expectSecurityHeaders(response);
   });
 
-  it("starts OAuth only from a trusted edge IP and sets a host-only PKCE state cookie", async () => {
-    const response = await dispatch("/auth/github/start", {
-      headers: { "CF-Connecting-IP": "198.51.100.21" }
-    });
+  it("starts OAuth only after trusted edge identity and valid Siteverify result", async () => {
+    stubTurnstile();
+    const response = await dispatch(
+      "/auth/github/start",
+      oauthStartRequest("synthetic-turnstile-token-owner", {
+        "CF-Connecting-IP": "198.51.100.21"
+      })
+    );
 
     expect(response.status).toBe(302);
     const destination = new URL(response.headers.get("Location") ?? "");
@@ -105,12 +162,49 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
     expectSecurityHeaders(response);
   });
 
-  it("enforces the per-client OAuth start limit through the real Worker route", async () => {
+  it("rejects a failed Siteverify result before consuming any OAuth admission state", async () => {
+    const fetchMock = stubTurnstile({ success: false });
+    const response = await dispatch(
+      "/auth/github/start",
+      oauthStartRequest("synthetic-invalid-turnstile-token", {
+        "CF-Connecting-IP": "198.51.100.20"
+      })
+    );
+
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "TURNSTILE_REJECTED" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expectSecurityHeaders(response);
+  });
+
+  it("rejects a Turnstile token replay even when Siteverify races return success", async () => {
+    stubTurnstile();
+    const token = "synthetic-turnstile-replay-token";
+    const first = await dispatch(
+      "/auth/github/start",
+      oauthStartRequest(token, { "CF-Connecting-IP": "198.51.100.31" })
+    );
+    const replay = await dispatch(
+      "/auth/github/start",
+      oauthStartRequest(token, { "CF-Connecting-IP": "198.51.100.32" })
+    );
+
+    expect(first.status).toBe(302);
+    expect(replay.status).toBe(403);
+    expect(await replay.json()).toEqual({ error: "TURNSTILE_TOKEN_REPLAYED" });
+    expectSecurityHeaders(replay);
+  });
+
+  it("enforces the per-client OAuth start limit after valid Turnstile verification", async () => {
+    stubTurnstile();
     const headers = { "CF-Connecting-IP": "198.51.100.22" };
     const responses: Response[] = [];
 
     for (let attempt = 0; attempt < 11; attempt += 1) {
-      responses.push(await dispatch("/auth/github/start", { headers }));
+      responses.push(await dispatch(
+        "/auth/github/start",
+        oauthStartRequest(`synthetic-turnstile-token-${attempt}`, headers)
+      ));
     }
 
     expect(responses.slice(0, 10).every((response) => response.status === 302)).toBe(true);
@@ -119,6 +213,23 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
     expect(await limited.json()).toEqual({ error: "OAUTH_START_RATE_LIMITED" });
     expect(Number(limited.headers.get("Retry-After"))).toBeGreaterThan(0);
     expectSecurityHeaders(limited);
+  });
+
+  it("rejects GET and malformed OAuth-start requests without invoking Siteverify", async () => {
+    const fetchMock = stubTurnstile();
+    const getResponse = await dispatch("/auth/github/start");
+    const malformedPost = await dispatch("/auth/github/start", {
+      method: "POST",
+      headers: { "CF-Connecting-IP": "198.51.100.40", "Content-Type": "application/json" },
+      body: JSON.stringify({ "cf-turnstile-response": "token" })
+    });
+
+    expect(getResponse.status).toBe(405);
+    expect(malformedPost.status).toBe(400);
+    expect(await malformedPost.json()).toEqual({ error: "TURNSTILE_TOKEN_REQUIRED" });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expectSecurityHeaders(getResponse);
+    expectSecurityHeaders(malformedPost);
   });
 
   it("serves the local asset binding only after the persisted owner session is validated", async () => {
