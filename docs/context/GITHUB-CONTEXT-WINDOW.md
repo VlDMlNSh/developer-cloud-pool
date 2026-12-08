@@ -1,3 +1,20 @@
+## CURRENT VERIFIED SNAPSHOT — Pass 243 (2026-12-08)
+
+- Cloud Pool canonical branch `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code changes or merges in this pass.
+- PR #241 remains OPEN/DRAFT at head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`, base `7522ca20745d35d406827ea600e16083ed96ab68`; zero formal reviews. Exact-head `verify` run `48004811736` / job `147268369891`: SUCCESS.
+- PR #243 remains OPEN/DRAFT at head `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, based on PR #241 head; zero formal reviews. Exact-head `verify` run `48069928064` / job `147489734190`: SUCCESS.
+- PR #244 remains OPEN/DRAFT, base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, current head `822e1db7e263be2e7744d93256869aac0c98c692`; zero formal reviews. Exact-head pull_request workflow-run query returned no runs: CI NOT RUN / NOT VERIFIED for this head. Documentation remains unmerged on `docs/pass239-cloudflare-hosted-readiness-2026-12-08`.
+- Active Cloud Pool ruleset `26550182` requires PR, zero approvals, stale-review dismissal and thread resolution; blocks deletion/non-fast-forward and has no bypass actors. It does not require independent approval.
+- Important cross-repository correction: the Gemini controller is NOT in the Cloud Pool repository workflow directory, but it IS present and ACTIVE in MediaHub OS `main` at HEAD `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. Workflow `.github/workflows/gemini-batch-dispatch-controller.yml`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8`, workflow ID `390327502`. Do not interpret the Cloud Pool-only absence as project-wide absence.
+- Controller source review confirms owner-only non-launching `/probe`, manual dispatch and owner `/next` on MediaHub Issue #301; batch dispatch requires `MEDIAHUB_GEMINI_BATCH_ENABLED=true`, trusted main ref, confirmation for manual mode, controller secrets, signed HMAC child inputs and child-side authorization. Contract validator and HMAC/trigger-path tests exist; inspected only, not run in Pass 243.
+- Actions variable/secret name presence and scope cannot be read through the available GitHub connector endpoints in this session. `MEDIAHUB_GEMINI_BATCH_ENABLED`, `MEDIAHUB_GITHUB_TOKEN`, `MEDIAHUB_DISPATCH_HMAC_KEY`, and child Gemini key availability remain NOT VERIFIED. No dispatch, comment trigger, secret read, provider call or child run occurred. The MediaHub main commit's Astra Verify SUCCESS is not evidence of Gemini controller execution.
+- Cloudflare inventory and billing status remain as last verified in Pass 242: Worker Scripts 0, Durable Object namespaces 0, one D1 preview DB; billing/subscription APIs returned 403, so account plan/usage NOT VERIFIED. No deployment or resource mutation.
+- Overall engineering-readiness estimate remains 25/100 (carry-forward; no recalculation). Hosted runtime deployment/qualification remains 0% from last live inventory. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Pass 243 report: [2026-12-08 Pass 243 Gemini controller readiness](../reports/2026-12-08-pass243-gemini-controller-readiness.md).
+- Next: verify Actions variable/secret names and scopes without reading values; run trusted non-launching controller probe only after the gate is verified; revalidate PR #244 exact-head CI and independent review. No merge or deployment until governance and qualification gates close.
+
+---
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 ## CURRENT VERIFIED SNAPSHOT — Pass 240 (2026-12-08)
