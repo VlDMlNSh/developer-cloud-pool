@@ -118,8 +118,9 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: jarvis-runtime-test-dependency-lock
-          path: cloudflare/jarvis-core
+          path: .
       - name: Commit the verified dependency graph to the PR branch
+        id: persist
         env:
           GH_TOKEN: ${{ github.token }}
           PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
@@ -128,13 +129,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add cloudflare/jarvis-core/package.json cloudflare/jarvis-core/package-lock.json
           if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Generated dependency graph already matches the PR branch."
             exit 0
           fi
           git commit -m "build(jarvis): pin and lock Workers runtime test dependencies"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           auth_header="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c "http.extraheader=AUTHORIZATION: basic $auth_header" push origin "HEAD:$PR_HEAD_REF"
       - name: Dispatch exact-head verification on the committed dependency graph
+        if: steps.persist.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
