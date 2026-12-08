@@ -33,13 +33,13 @@ No application source or security policy changed.
 
 - First exact-head run [48102509188](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102509188) FAILED in Workers runtime tests. The new test initially used `/agents/chat/{name}`, which resolved to a nonexistent binding. Logs explicitly reported namespace `chat` did not match a Durable Object binding; the observed response was HTTP 400 instead of 101. This was a test route/binding-name mismatch, not evidence of an authentication bypass.
 - Corrected route to `/agents/chat-agent/{name}` using the Cloudflare documented binding-name mapping.
-- Second exact-head run [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) is `in_progress` at the last query (job still at Checkout). Terminal result NOT VERIFIED. Do not infer success.
+- Second exact-head run [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) completed `success` on exact HEAD `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`. Logs confirm Workers runtime: 2 files passed / 23 tests passed; Node contract suite: 41 passed / 0 failed; npm dependency audits: 0 vulnerabilities; oxlint: 0 warnings / 0 errors; TypeScript check passed; Worker and client production builds passed (no deploy).
 - Existing prior PASS 247 CI run [48101285899](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48101285899) was green on the previous code SHA, but does not validate this pass's test additions.
 - Local test execution: NOT RUN. GitHub Actions is the only executed test environment in this pass.
 
 ## Validation and governance
 
-- Exact source read-back at `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`: VERIFIED for changed test and runtime config files.
+- Exact source read-back at `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`: VERIFIED for changed test and runtime config files. Exact-head CI run 48102720733: VERIFIED SUCCESS.
 - PR #243 remains OPEN/DRAFT/UNMERGED at exact HEAD `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`.
 - Formal reviews: 0; review threads: 0; independent security review NOT RUN.
 - Issue #239 remains OPEN. Positive WebSocket handshake is not yet verified until exact-head CI passes. Browser CSP is already constructed with a host-scoped `wss://` connect source and existing unit tests cover WebSocket passthrough; this pass adds the missing positive route integration case.
@@ -60,7 +60,7 @@ No application source or security policy changed.
 ## Disposition
 
 - Code pass: SUCCEEDED (commits pushed to existing PR branch).
-- Exact-head CI: RUNNING / NOT VERIFIED at final observation.
+- Exact-head CI: VERIFIED SUCCESS on run 48102720733.
 - Independent security review: NOT RUN.
 - Issue #239: OPEN.
 - Contour A: BLOCKED / NOT ACCEPTED.
