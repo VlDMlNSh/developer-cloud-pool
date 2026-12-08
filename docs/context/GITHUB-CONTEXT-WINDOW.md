@@ -1,3 +1,23 @@
+## CURRENT VERIFIED SNAPSHOT — Pass 249 (2026-12-08)
+
+- Canonical default `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical writes, merge or deployment.
+- PR #243 remains OPEN/DRAFT/UNMERGED at code HEAD `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, stacked on PR #241 @ `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. Exact-head run [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) COMPLETED/SUCCESS; formal reviews 0; combined commit statuses 0; independent security review NOT RUN.
+- PR #244 remains OPEN/DRAFT/UNMERGED. Its pre-Pass-249 head was `3cb7764997b964750e3e1a0c9a7b206c4f30cd30`; Pass 249 adds report and checkpoint commits, then this Context Window refresh. Exact-head PR CI is NOT VERIFIED; formal reviews 0.
+- PR #237 remains OPEN/DRAFT/UNMERGED at `c66f49786f238ad7e5fc71881580367bda2f4469`. Exact-head run [47708527128](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47708527128) passed workflow YAML/security-contract validation only. Hosted agent-browser installation, doctor, browser navigation and artifact capture are NOT RUN.
+- Static review of `src/security-headers.mjs`, `index.html`, `server.ts` and the Jarvis CI workflow at PR #243 HEAD: CSP allowlists Turnstile and configured WSS, adds security headers and deliberately leaves 101 WebSocket responses untouched; the Vite build is CI-only and no deploy step exists. This is static/workerd evidence, not browser E2E.
+- PR #243 exact-head Workerd tests include authenticated same-origin Agent WebSocket upgrade; browser CSP/build-artifact/reconnect/mobile/desktop/hosted ingress remain NOT VERIFIED. Issue #239 remains OPEN.
+- Active ruleset #26550182 applies to canonical `Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, approving-review count 0, no bypass actors. It does not enforce independent approval or required CI checks.
+- Reuse: existing Cloudflare Agents SDK + ChatAgent + Vitest/workerd; existing agent-browser implementation proposal in PR #237. No new dependency.
+- Cloudflare hosted runtime and account-specific free-tier/billing entitlement remain NOT VERIFIED (last read-only inventory: Worker Scripts 0, DO namespaces 0; Billing Read unavailable). No Cloudflare writes.
+- No secrets read, provider/model calls, Gemini/Claude dispatch, billing/resource writes, deployment, merge, production change or Contour B work. Local tests NOT RUN.
+- Readiness estimate carried forward 25/100; this is an engineering estimate, not a measured KPI. No day-over-day delta.
+- Pass 249 report: [Browser/CSP qualification reconciliation](../reports/2026-12-08-pass249-browser-csp-qualification-reconciliation.md).
+- Pass 249 checkpoint: [Browser/CSP qualification checkpoint](../checkpoints/2026-12-08-pass249-browser-csp-qualification-reconciliation.md).
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Next: qualify PR #237's ephemeral browser runner, then target controlled built Jarvis artifacts without credentials; obtain independent review on immutable PR #243 stack; resolve Billing Read authorization before preview provisioning.
+
+---
+
 ## CURRENT VERIFIED SNAPSHOT — Pass 248 (2026-12-08)
 
 - Canonical default `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical writes, merge or deployment.
