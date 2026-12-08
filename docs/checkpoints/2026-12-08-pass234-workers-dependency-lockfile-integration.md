@@ -35,7 +35,7 @@ Status: **Dependency manifest/lockfile VERIFIED; exact-head CI SUCCESS; Contour 
 - PR #240 has no independent review; exact-final-SHA security review not yet performed.
 - Worker HTTP route/auth/origin/security-header/redirect/WebSocket integration, phone/desktop browser E2E, hosted Worker/DO validation remain NOT RUN / NOT VERIFIED.
 - Full Cloud Pool admission/scheduling/leases/recovery/qualified executor/model routing/quota/audit acceptance remains outstanding.
-- SentinelX: 0 online hosts; Mac mini offline; two hosts disabled. Claude Code NOT RUN. Gemini Agents 1–4 NOT RUN.
+- SentinelX: 0 online hosts; Mac mini offline; two hosts disabled. Claude Code NOT RUN. Gemini Agents 1–4 NOT RUN; expected controller workflow not found at canonical `Основной` SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (404), no dispatch.
 - No secrets read, provider/model calls, deployments, merges or production changes.
 - Contour A: NOT ACCEPTED. Contour B: BLOCKED.
 
