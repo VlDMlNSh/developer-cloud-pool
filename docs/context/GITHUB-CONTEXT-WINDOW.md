@@ -1,3 +1,22 @@
+## CURRENT VERIFIED SNAPSHOT — Pass 247 (2026-12-08)
+
+- Canonical default ref independently read: `Основной` @ `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #243 remains OPEN/DRAFT/UNMERGED; base PR #241 @ `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. Pass 247 added commit `90d80678088f59f302948d7dadff7876374a18c8` (parent `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`) to branch `feat/pass238-turnstile-oauth-gate-2026-12-08`.
+- Pass 247 code changes: optional deterministic timestamp on `AuthStore.consumeOAuthStartAttempt`; three Workers DO runtime tests for five-client global OAuth budget saturation and owner denial/window recovery, Turnstile fingerprint expiry boundary, and 50-entry replay-ledger capacity/recovery. Files: `cloudflare/jarvis-core/src/server.ts`; `cloudflare/jarvis-core/runtime-tests/auth-store.test.ts`.
+- Exact-head run [48101285899](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48101285899) was IN_PROGRESS at final query; terminal CI NOT VERIFIED. Local tests NOT RUN.
+- PR #243 formal reviews 0, review threads 0; independent security review NOT RUN. Issue #239 remains OPEN.
+- PR #244 remains OPEN/DRAFT at `b1b88c94a692fd2267af2368fd66e5d0beb73f2f`; exact-head pull_request runs 0; reviews 0; threads 0.
+- Active ruleset #26550182 applies to canonical `Основной`: PR required, deletion and non-fast-forward prohibited, review-thread resolution required, approving-review count 0, no bypass actors.
+- Cloudflare GET-only inventory: Worker Scripts 0; DO namespaces 0; D1 preview DB 1. Subscription and billing usage GET 403; Billing Read missing. No Billing Write or resource mutation.
+- Reuse: existing Durable Objects SQLite + Vitest/workerd; no dependency added.
+- No secrets read, provider calls, Gemini/Claude dispatch, billing/resource writes, deployment, merge, production change or Contour B work.
+- Pass 247 report: [OAuth and Turnstile expiry qualification](../reports/2026-12-08-pass247-oauth-turnstile-expiry-qualification.md).
+- Pass 247 checkpoint: [OAuth and Turnstile expiry checkpoint](../checkpoints/2026-12-08-pass247-oauth-turnstile-expiry-qualification.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: inspect exact-head run 48101285899; fix any failure and rerun; obtain independent security review; proceed to protected preview only after CI/security/account gates.
+
+---
+
 ## CURRENT VERIFIED SNAPSHOT — Pass 246 (2026-12-08)
 
 - Canonical Cloud Pool default branch `Основной` remains the PR base SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code changes, merge or deployment.
