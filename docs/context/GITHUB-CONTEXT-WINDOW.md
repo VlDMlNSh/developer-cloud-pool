@@ -4,9 +4,9 @@
 - PR #243 remains OPEN/DRAFT/UNMERGED. Current code HEAD `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, parent `8998ec1721e3d2487e47c923b6ab088035e94bc4`, branch `feat/pass238-turnstile-oauth-gate-2026-12-08`.
 - Pass 248 adds positive authenticated same-origin Agent WebSocket route integration coverage and the existing `ChatAgent` Durable Object binding to Vitest/workerd config. Changed files: `cloudflare/jarvis-core/runtime-tests/worker-http.test.ts`, `cloudflare/jarvis-core/vitest.runtime.config.ts`.
 - First run [48102509188](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102509188) failed because test used `/agents/chat/{name}` rather than binding route `/agents/chat-agent/{name}`; corrected according to Cloudflare Agents routing docs.
-- Second exact-head run [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) was IN_PROGRESS at final observation; terminal CI NOT VERIFIED. Local tests NOT RUN.
+- Second exact-head run [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) completed SUCCESS on exact SHA. Logs confirm Workers runtime 23/23, Node 41/41, dependency audit 0 vulnerabilities, oxlint 0 warnings/errors, TypeScript check and Worker/client production builds passed. Local tests NOT RUN.
 - PR #243 formal reviews 0, review threads 0; independent security review NOT RUN. Issue #239 OPEN.
-- PR #244 remains OPEN/DRAFT; latest previous docs head `00a166e7922c663327e3573329938bc8fdd257d0`; docs CI/review NOT VERIFIED.
+- PR #244 remains OPEN/DRAFT at docs head `aec796d7108ee288219bb9b738e6e0a921fca00e`; exact-head pull_request CI: 0 runs; formal reviews 0; review threads 0. Docs CI/review NOT VERIFIED.
 - Reuse: existing Cloudflare Agents SDK, ChatAgent Durable Object, Vitest/workerd; no new dependency.
 - No secrets, provider calls, agent dispatch, Cloudflare writes, deployment, merge, production change or Contour B work.
 - Pass 248 report: [Authenticated Agent WebSocket route qualification](../reports/2026-12-08-pass248-agent-websocket-route-qualification.md).
