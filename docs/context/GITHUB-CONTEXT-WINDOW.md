@@ -2655,3 +2655,9 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Report: [Pass 237](../reports/2026-12-08-pass237-oauth-abuse-control-design.md). Checkpoint: [Pass 237](../checkpoints/2026-12-08-pass237-oauth-abuse-control-design.md).
 - Next: obtain an authorized Turnstile widget + Worker secret configuration path for the real Jarvis hostname, then implement the POST flow and offline Siteverify contract tests. No deployment until exact-host browser and ingress qualification.
 - **Contour A: NOT ACCEPTED. Contour B: BLOCKED.**
+
+
+### Pass 237 publication record
+- Documentation PR [#242](https://github.com/VlDMlNSh/developer-cloud-pool/pull/242) is OPEN / DRAFT and targets the Pass 236 documentation branch `docs/next-2026-12-07-cloud-runtime-reconciliation`, not canonical.
+- Before this publication update, PR #242 diff was verified as exactly 3 files: Pass 237 report, checkpoint and Context Window (124 additions, 0 deletions). The branch head advanced when this publication record was added; re-read PR head and exact-head CI before claiming final status.
+- PR #242 reviews: 0. PR #242 exact-head CI: NOT VERIFIED (no runs found for the initial head). No merge requested or performed.
