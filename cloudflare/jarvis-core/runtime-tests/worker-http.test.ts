@@ -1,0 +1,196 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { env } from "cloudflare:workers";
+import { runInDurableObject } from "cloudflare:test";
+import worker, { AuthStore } from "../src/server.ts";
+
+const ORIGIN = "https://jarvis.example.test";
+const OWNER_ID = "12345";
+const SESSION_COOKIE_NAME = "__Host-jarvis_session";
+const runtimeEnv = env as unknown as Parameters<typeof worker.fetch>[1];
+const authStoreNamespace = runtimeEnv.AUTH_STORE as DurableObjectNamespace<AuthStore>;
+
+let ownerSessionToken: string;
+
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function seedOwnerSession(): Promise<string> {
+  // Synthetic opaque token: it is never accepted by a deployed environment.
+  const token = "A".repeat(43);
+  const tokenHash = await sha256Hex(token);
+  const now = Date.now();
+  const stub = authStoreNamespace.get(
+    authStoreNamespace.idFromName("jarvis-owner-auth-v1")
+  );
+  const created = await runInDurableObject(stub, (instance) =>
+    instance.createSession(
+      tokenHash,
+      OWNER_ID,
+      "jarvis-owner-test",
+      now,
+      now + 60 * 60 * 1000
+    )
+  );
+  if (!created) throw new Error("TEST_OWNER_SESSION_SEED_FAILED");
+  return token;
+}
+
+async function dispatch(path: string, init: RequestInit = {}): Promise<Response> {
+  return worker.fetch(new Request(new URL(path, ORIGIN), init), runtimeEnv);
+}
+
+function expectSecurityHeaders(response: Response): void {
+  const policy = response.headers.get("Content-Security-Policy") ?? "";
+  expect(policy).toContain("frame-ancestors 'none'");
+  expect(policy).toContain("connect-src 'self' wss://jarvis.example.test");
+  expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
+  expect(response.headers.get("X-Frame-Options")).toBe("DENY");
+  expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+  expect(response.headers.get("Permissions-Policy")).toContain("camera=()");
+  expect(response.headers.get("Strict-Transport-Security")).toBe("max-age=31536000");
+}
+
+function ownerCookie(): string {
+  return `${SESSION_COOKIE_NAME}=${ownerSessionToken}`;
+}
+
+describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
+  beforeAll(async () => {
+    ownerSessionToken = await seedOwnerSession();
+  });
+
+  it("redirects unauthenticated browser requests to the owner OAuth flow", async () => {
+    const response = await dispatch("/");
+    expect(response.status).toBe(302);
+    expect(response.headers.get("Location")).toBe(`${ORIGIN}/auth/github/start`);
+    expectSecurityHeaders(response);
+  });
+
+  it("does not trust caller-controlled forwarding headers for OAuth initiation", async () => {
+    const response = await dispatch("/auth/github/start", {
+      headers: { "X-Forwarded-For": "198.51.100.9" }
+    });
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "CLIENT_IDENTITY_UNAVAILABLE" });
+    expectSecurityHeaders(response);
+  });
+
+  it("starts OAuth only from a trusted edge IP and sets a host-only PKCE state cookie", async () => {
+    const response = await dispatch("/auth/github/start", {
+      headers: { "CF-Connecting-IP": "198.51.100.21" }
+    });
+
+    expect(response.status).toBe(302);
+    const destination = new URL(response.headers.get("Location") ?? "");
+    expect(destination.origin).toBe("https://github.com");
+    expect(destination.pathname).toBe("/login/oauth/authorize");
+    expect(destination.searchParams.get("client_id")).toBe("synthetic-oauth-client");
+    expect(destination.searchParams.get("redirect_uri")).toBe(
+      `${ORIGIN}/auth/github/callback`
+    );
+    expect(destination.searchParams.get("scope")).toBe("read:user");
+    expect(destination.searchParams.get("response_type")).toBe("code");
+    expect(destination.searchParams.get("code_challenge_method")).toBe("S256");
+    expect(destination.searchParams.get("code_challenge")).toMatch(/^[A-Za-z0-9_-]{43}$/);
+
+    const cookie = response.headers.get("Set-Cookie") ?? "";
+    expect(cookie).toMatch(/^__Host-jarvis_oauth_state=[A-Za-z0-9_-]{43};/);
+    expect(cookie).toContain("Path=/");
+    expect(cookie).toContain("Secure");
+    expect(cookie).toContain("HttpOnly");
+    expect(cookie).toContain("SameSite=Lax");
+    expectSecurityHeaders(response);
+  });
+
+  it("enforces the per-client OAuth start limit through the real Worker route", async () => {
+    const headers = { "CF-Connecting-IP": "198.51.100.22" };
+    const responses: Response[] = [];
+
+    for (let attempt = 0; attempt < 11; attempt += 1) {
+      responses.push(await dispatch("/auth/github/start", { headers }));
+    }
+
+    expect(responses.slice(0, 10).every((response) => response.status === 302)).toBe(true);
+    const limited = responses[10];
+    expect(limited.status).toBe(429);
+    expect(await limited.json()).toEqual({ error: "OAUTH_START_RATE_LIMITED" });
+    expect(Number(limited.headers.get("Retry-After"))).toBeGreaterThan(0);
+    expectSecurityHeaders(limited);
+  });
+
+  it("serves the local asset binding only after the persisted owner session is validated", async () => {
+    const response = await dispatch("/", {
+      headers: { Cookie: ownerCookie() }
+    });
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Type")).toContain("text/html");
+    expect(await response.text()).toContain("Jarvis Worker test asset");
+    expectSecurityHeaders(response);
+  });
+
+  it("rejects unauthenticated API paths without consulting the asset binding", async () => {
+    const response = await dispatch("/api/private-status");
+
+    expect(response.status).toBe(401);
+    expect(await response.json()).toEqual({ error: "AUTHENTICATION_REQUIRED" });
+    expectSecurityHeaders(response);
+  });
+
+  it("rejects cross-origin Agent requests before entering the Agent router", async () => {
+    const response = await dispatch("/agents/chat", {
+      headers: {
+        Cookie: ownerCookie(),
+        Origin: "https://attacker.example"
+      }
+    });
+
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "AGENT_ORIGIN_REJECTED" });
+    expectSecurityHeaders(response);
+  });
+
+  it("rejects cross-origin logout and expires the host-only session cookie", async () => {
+    const response = await dispatch("/auth/logout", {
+      method: "POST",
+      headers: {
+        Cookie: ownerCookie(),
+        Origin: "https://attacker.example"
+      }
+    });
+
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "CSRF_ORIGIN_REJECTED" });
+    const cookie = response.headers.get("Set-Cookie") ?? "";
+    expect(cookie).toContain("__Host-jarvis_session=;");
+    expect(cookie).toContain("Max-Age=0");
+    expect(cookie).toContain("Secure");
+    expect(cookie).toContain("HttpOnly");
+    expectSecurityHeaders(response);
+  });
+
+  it("rejects unsupported methods on authenticated assets and auth endpoints", async () => {
+    const assetMutation = await dispatch("/dashboard", {
+      method: "POST",
+      headers: { Cookie: ownerCookie() }
+    });
+    expect(assetMutation.status).toBe(405);
+    expect(await assetMutation.json()).toEqual({ error: "METHOD_NOT_ALLOWED" });
+    expectSecurityHeaders(assetMutation);
+
+    const logoutGet = await dispatch("/auth/logout");
+    expect(logoutGet.status).toBe(405);
+    expect(await logoutGet.json()).toEqual({ error: "METHOD_NOT_ALLOWED" });
+    expectSecurityHeaders(logoutGet);
+  });
+
+  it("rejects OAuth callbacks without the matching state cookie before any token exchange", async () => {
+    const response = await dispatch("/auth/github/callback?state=invalid");
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: "OAUTH_CALLBACK_INVALID" });
+    expectSecurityHeaders(response);
+  });
+});
