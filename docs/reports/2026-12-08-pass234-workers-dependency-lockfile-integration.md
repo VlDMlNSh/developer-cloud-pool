@@ -65,11 +65,11 @@ The runtime suite is still AuthStore-focused. The following remain NOT RUN / NOT
 ## Governance and executors
 - PR #236: OPEN / DRAFT / UNMERGED, HEAD `c58131a5816cda78bb49a8f8dad090f8394464c8`.
 - PR #240: OPEN / DRAFT / UNMERGED, HEAD `7522ca20745d35d406827ea600e16083ed96ab68`, base `c58131a5816cda78bb49a8f8dad090f8394464c8`.
-- PR #238: OPEN / DRAFT / UNMERGED, docs HEAD `7b9bf5f16c12b2b9c84a02b5901ecb624bab9157`.
+- PR #238: OPEN / DRAFT / UNMERGED, docs HEAD `05549e7329008cdeb5c1fa2a7ce994a6397aadde`.
 - Issue #239: OPEN.
 - PR #240 independent reviews: none. Exact-final-SHA security review remains outstanding.
 - Ruleset #26550182 remains active on `Основной`; PR and review-thread resolution required, configured approval count is zero. Project-level independent review requirement still applies.
-- SentinelX: 0 online hosts; one enrolled Mac mini offline; two hosts disabled. Claude Code NOT RUN. Gemini Agents 1–4 NOT RUN; controller not dispatched. Qualified executors 0.
+- SentinelX: 0 online hosts; one enrolled Mac mini offline; two hosts disabled. Claude Code NOT RUN. Gemini Agents 1–4 NOT RUN; the expected `.github/workflows/gemini-batch-dispatch-controller.yml` was not found at canonical `Основной` SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (404), so no dispatch occurred. Qualified executors 0.
 
 No secrets read; no model/provider call; no deployment; no merge; no production mutation.
 
