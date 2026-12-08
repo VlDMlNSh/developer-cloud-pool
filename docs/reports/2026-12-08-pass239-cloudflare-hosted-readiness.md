@@ -18,7 +18,7 @@ Reconcile the current GitHub security/OAuth work with the actual Cloudflare acco
 - Exact-head run [48069928064](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48069928064) and job [147489734190](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48069928064/job/147489734190) are SUCCESS on the exact PR #243 SHA. Verified steps: dependency audits, Cloudflare type generation, Workers runtime integration tests, contract tests, lint/typecheck, and production build without deployment.
 - PR #241 run [48004811736](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48004811736) is SUCCESS on its exact head SHA.
 - Default branch workflow directory contains five workflows: DSH runtime evaluation, pool contract validation, pool supervisor, pool worker, runner resource probe. The required `gemini-batch-dispatch-controller.yml` is absent. Gemini dispatch is NOT RUN / BLOCKED.
-- Ruleset collection reports active ID `26550182`; detailed effective rule conditions and required contexts remain NOT VERIFIED in this pass.
+- Active ruleset ID `26550182` targets `refs/heads/Основной`: PR required; 0 approvals; stale approvals dismissed on push; review-thread resolution required; deletion and non-fast-forward blocked; no bypass actors; merge/squash/rebase allowed. No required named status-check list is configured in this ruleset.
 
 ## Cloudflare read-only inventory
 
@@ -59,6 +59,11 @@ The Pages preview is a static preview deployment and is not evidence of a live J
 - Gemini dispatches in this pass: 0 (BLOCKED; controller workflow absent from default branch).
 - Code changes: 0. Documentation changes only.
 - Factually measured engineering time: not captured; no hours estimated.
+
+## Documentation PR validation
+
+- Documentation-only PR #244 is OPEN/DRAFT, base SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, head SHA `ba5f5a3905c262572356caf09ace4ff88a158f6e`, mergeable=true at read-back.
+- Exact-head Actions query returned zero runs. Documentation PR CI is NOT RUN / NOT VERIFIED; no merge was attempted.
 
 ## Next mission
 
