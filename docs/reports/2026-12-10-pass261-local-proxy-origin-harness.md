@@ -40,16 +40,13 @@ Decision: correct the isolated E2E harness boundary, not production authorizatio
 
 Exact-head run: [48404768357](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357), SHA `8d7af37b72147c3aab13f95d76d7261f0eb5d86d`.
 
-At report creation:
-- Dependency installation: PASS.
-- Cloudflare type generation: PASS.
-- Static checks / TypeScript: PASS.
-- Workers runtime tests: PASS.
-- Node contract tests: PASS (includes Pass 261 harness boundary assertion).
-- Production build: PASS.
-- Pinned Agent Browser install: RUNNING.
-- Isolated HTTPS browser E2E: NOT RUN yet.
-- Overall CI: RUNNING; do not infer success until run and browser assertions complete.
+Final exact-head result:
+- Run [48404768357](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357) completed SUCCESS on SHA `8d7af37b72147c3aab13f95d76d7261f0eb5d86d`.
+- All steps PASS: dependency install, type generation, static/typecheck, Workers runtime tests, Node contract tests, production build, Agent Browser install/doctor, local HTTPS runtime setup, browser E2E, and evidence upload.
+- Browser E2E step PASS verifies synthetic owner session, authenticated React shell, Agent transport reaches Connected before and after reload, mobile viewport 390x844 and desktop 1440x900, no horizontal overflow, and no live OAuth/Turnstile/model provider calls.
+- Artifact [16335526212](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357/artifacts/16335526212), digest `sha256:0d39749dd666063a09c789384ea6af5eafcabe3ca2f5b5a6c8fc8fa2ffc702cc`, 66,585 bytes, expires 2026-12-16.
+- Commit comparison from target baseline confirms exactly 3 files changed: E2E workflow, test-only browser harness, and source contract test; 3 commits, 41 additions / 2 deletions. No production runtime files changed.
+- This is local synthetic browser qualification only; it does not prove hosted deployment, live OAuth/Turnstile, production Agent transport, persistent hosted service, or Cloudflare account plan.
 
 ## Security and governance
 
