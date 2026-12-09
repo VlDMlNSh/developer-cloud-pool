@@ -182,10 +182,11 @@ jobs:
           grep -Fq "Continue with GitHub" browser-evidence/login-mobile.snapshot.txt
 
           # Inject a one-run seed capability into browser JS without printing its value.
-          seed_script="$(node --input-type=module -e 'const key = JSON.stringify(process.env.E2E_HARNESS_KEY); process.stdout.write(`(async () => { const headers = {"X-Pass252-Seed": ${key}}; const seeded = await fetch("/__e2e/seed-session", {method:"POST", credentials:"same-origin", headers}); if (seeded.status !== 204) throw new Error("Synthetic owner-session seed rejected: " + seeded.status); const checked = await fetch("/__e2e/session-check", {method:"POST", credentials:"same-origin", headers}); if (checked.status !== 204) throw new Error("Synthetic owner cookie not accepted by Worker: " + checked.status); return checked.status; })()`)')"
+          seed_script="$(node --input-type=module -e 'const key = JSON.stringify(process.env.E2E_HARNESS_KEY); process.stdout.write(`(async () => { const headers = {"X-Pass252-Seed": ${key}}; const seeded = await fetch("/__e2e/seed-session", {method:"POST", credentials:"same-origin", headers}); if (seeded.status !== 204) throw new Error("Synthetic owner-session seed rejected: " + seeded.status); const checked = await fetch("/__e2e/session-check", {method:"POST", credentials:"same-origin", headers}); if (checked.status !== 204) throw new Error("Synthetic owner cookie not accepted by Worker: " + checked.status); const initial = await fetch("/agents/chat-agent/default/get-messages", {credentials:"same-origin"}); const body = await initial.text(); let errorCode = ""; try { errorCode = JSON.parse(body).error ?? ""; } catch {} return JSON.stringify({seedStatus:seeded.status, sessionCheckStatus:checked.status, initialMessagesStatus:initial.status, initialMessagesError:errorCode}); })()`)')"
           seed_script_b64="$(printf '%s' "$seed_script" | base64 -w 0)"
           seed_status="$(agent-browser eval -b "$seed_script_b64")"
-          if ! printf '%s' "$seed_status" | grep -Eq '(^|[^0-9])204([^0-9]|$)'; then
+          printf '%s\n' "$seed_status" > browser-evidence/agent-initial-messages-probe.json
+          if ! printf '%s' "$seed_status" | grep -Eq '"sessionCheckStatus"[^0-9]*204'; then
             echo "Synthetic owner-session seed/session-check did not return HTTP 204."
             exit 1
           fi
