@@ -110,6 +110,29 @@ export default {
       });
     }
 
-    return worker.fetch(request, env as Parameters<typeof worker.fetch>[1]);
+    const response = await worker.fetch(
+      request,
+      env as Parameters<typeof worker.fetch>[1]
+    );
+    if (url.pathname.startsWith("/agents/")) {
+      let errorCode = "";
+      if (response.status >= 400) {
+        try {
+          const body = await response.clone().json() as { error?: unknown };
+          if (typeof body.error === "string") errorCode = body.error;
+        } catch {
+          // Do not log arbitrary response bodies from the agent runtime.
+        }
+      }
+      console.log("PASS252_AGENT_HTTP " + JSON.stringify({
+        method: request.method,
+        path: url.pathname,
+        origin: request.headers.has("Origin") ? "present" : "absent",
+        secFetchSite: request.headers.get("Sec-Fetch-Site") ?? "absent",
+        status: response.status,
+        errorCode
+      }));
+    }
+    return response;
   }
 };
