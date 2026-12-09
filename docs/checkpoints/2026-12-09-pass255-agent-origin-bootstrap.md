@@ -34,3 +34,13 @@
 - Browser evidence confirms manual authenticated same-origin history GET is now HTTP 200, but React chat still blank; `useAgentChat` throws `TypeError: Failed to fetch`, and no SDK GET is visible after page reload. Root cause not fully resolved.
 - Sanitized Agent HTTP address diagnostic added in `9dfab9e20ade6b3e60e5b40933e956de6dbdebd8` (protocol/host/path only).
 - Latest run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) on `b93e54e...` was PENDING at last read. No qualification claim.
+ 
+
+## Pass 256 — test fixture route alignment (2026-12-09)
+
+- Run [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) on `656ece640805daf80945b12b981bba54f06e81e1` FAILED: 27/28 Workers runtime tests passed; positive missing-Origin test got 403 because fixture path had six segments, not the actual SDK five-segment route.
+- Actual browser request observed: `/agents/chat-agent/default/get-messages`. The predicate intentionally accepts only GET + exact `/agents/{agent}/{name}/get-messages` path + `Sec-Fetch-Site: same-origin`.
+- Intermediate fixture alignment commit `5f595b9189dc908e7785a82016bea1af400242aa`; its run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) was IN_PROGRESS at last check.
+- Final fixture correction commit `b93e54e22493495aa885bde49a2359593bce041a` now uses exact observed SDK path in positive and negative tests. Exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) was PENDING/queued at last check.
+- No widening of trust logic, no secrets/provider calls, no merge/deploy. Browser E2E remains NOT VERIFIED.
+- Next: finish both workflows in order, inspect browser artifacts, then independent security review. Report: [Pass 255/256](../reports/2026-12-09-pass255-agent-origin-bootstrap-fix.md).
