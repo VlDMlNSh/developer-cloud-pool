@@ -1,0 +1,217 @@
+name: Jarvis Browser E2E — local HTTPS
+
+on:
+  push:
+    branches:
+      - "validation/pass251-jarvis-browser-e2e-2026-12-09"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jarvis-browser-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: cloudflare/jarvis-core
+    steps:
+      - name: Checkout without persisting credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          package-manager-cache: false
+
+      - name: Install committed dependency lockfile
+        run: npm ci --legacy-peer-deps
+
+      - name: Static checks and typecheck
+        run: npm run check
+
+      - name: Workers runtime integration tests
+        run: npm run test:runtime
+
+      - name: Node contract tests
+        run: npm test
+
+      - name: Production build (no deploy)
+        run: npm run build
+
+      - name: Install pinned Agent Browser
+        run: |
+          set -euo pipefail
+          npm install --global agent-browser@0.45.0
+          agent-browser install --with-deps
+          agent-browser --version
+          agent-browser doctor
+
+      - name: Prepare isolated local-only HTTPS runtime
+        shell: bash
+        env:
+          TLS_DIR: ${{ runner.temp }}/jarvis-browser-e2e-tls
+        run: |
+          set -euo pipefail
+          mkdir -p "$TLS_DIR" browser-evidence
+          openssl req -x509 -newkey rsa:2048 -nodes \
+            -keyout "$TLS_DIR/key.pem" \
+            -out "$TLS_DIR/cert.pem" \
+            -days 1 \
+            -subj "/CN=127.0.0.1" \
+            -addext "subjectAltName=IP:127.0.0.1"
+
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const config = JSON.parse(fs.readFileSync("wrangler.jsonc", "utf8"));
+          // AI has no local simulator. Remove the binding instead of enabling a remote resource.
+          delete config.ai;
+          config.vars = {
+            ...(config.vars ?? {}),
+            PUBLIC_ORIGIN: "https://127.0.0.1:4173",
+            GITHUB_OAUTH_CLIENT_ID: "e2e-client-not-a-credential",
+            GITHUB_OAUTH_CLIENT_SECRET: "e2e-secret-not-a-credential",
+            GITHUB_ALLOWED_USER_ID: "12345",
+            TURNSTILE_SITE_KEY: "e2e-site-key-not-a-credential",
+            TURNSTILE_SECRET_KEY: "e2e-turnstile-secret-not-a-credential"
+          };
+          fs.writeFileSync("wrangler.browser-e2e.jsonc", JSON.stringify(config, null, 2) + "\n");
+          if (Object.hasOwn(config, "ai")) throw new Error("Remote AI binding must not exist in browser E2E config");
+          NODE
+
+          cat > vite.browser-e2e.config.mts <<'VITE'
+          import fs from "node:fs";
+          import { defineConfig } from "vite";
+          import react from "@vitejs/plugin-react";
+          import agents from "agents/vite";
+          import { cloudflare } from "@cloudflare/vite-plugin";
+
+          export default defineConfig({
+            plugins: [
+              agents(),
+              react(),
+              cloudflare({
+                configPath: "./wrangler.browser-e2e.jsonc",
+                remoteBindings: false,
+                inspectorPort: false
+              })
+            ],
+            server: {
+              host: "127.0.0.1",
+              port: 4173,
+              strictPort: true,
+              https: {
+                key: fs.readFileSync(process.env.E2E_TLS_KEY ?? ""),
+                cert: fs.readFileSync(process.env.E2E_TLS_CERT ?? "")
+              }
+            }
+          });
+          VITE
+
+      - name: Run local Worker and browser qualification
+        shell: bash
+        env:
+          BASE_URL: https://127.0.0.1:4173
+          E2E_TLS_KEY: ${{ runner.temp }}/jarvis-browser-e2e-tls/key.pem
+          E2E_TLS_CERT: ${{ runner.temp }}/jarvis-browser-e2e-tls/cert.pem
+        run: |
+          set -euo pipefail
+          mkdir -p browser-evidence
+          setsid npm run dev -- --config vite.browser-e2e.config.mts > "${{ runner.temp }}/jarvis-vite.log" 2>&1 &
+          server_pid=$!
+          trap 'kill -- -"$server_pid" 2>/dev/null || true' EXIT
+
+          ready=0
+          for attempt in $(seq 1 60); do
+            status="$(curl --insecure --silent --show-error --output browser-evidence/login-page.html --write-out '%{http_code}' "$BASE_URL/" 2>/dev/null || true)"
+            if [ "$status" = "200" ]; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" != "1" ]; then
+            cat "${{ runner.temp }}/jarvis-vite.log"
+            echo "Local Worker did not serve the owner sign-in page."
+            exit 1
+          fi
+
+          curl --insecure --silent --show-error --dump-header browser-evidence/login-headers.txt \
+            --output browser-evidence/login-page.html "$BASE_URL/"
+          grep -Fq "<h1>Jarvis</h1>" browser-evidence/login-page.html
+          grep -Fq 'action="/auth/github/start"' browser-evidence/login-page.html
+          grep -Fqi "default-src 'self'" browser-evidence/login-headers.txt
+          grep -Fqi "frame-ancestors 'none'" browser-evidence/login-headers.txt
+          grep -Fqi "script-src 'self' https://challenges.cloudflare.com" browser-evidence/login-headers.txt
+          grep -Fqi "X-Content-Type-Options: nosniff" browser-evidence/login-headers.txt
+          grep -Fqi "X-Frame-Options: DENY" browser-evidence/login-headers.txt
+          grep -Fqi "Referrer-Policy: no-referrer" browser-evidence/login-headers.txt
+          grep -Fqi "Strict-Transport-Security: max-age=31536000" browser-evidence/login-headers.txt
+
+          protected_status="$(curl --insecure --silent --show-error --dump-header browser-evidence/unauthenticated-agent-headers.txt \
+            --output browser-evidence/unauthenticated-agent-response.txt --write-out '%{http_code}' \
+            "$BASE_URL/agents/chat-agent/pass251-browser-e2e")"
+          test "$protected_status" = "401"
+          grep -Fqi "Content-Security-Policy:" browser-evidence/unauthenticated-agent-headers.txt
+
+          # Do not contact the Turnstile service from this credential-free test.
+          agent-browser --ignore-https-errors open
+          agent-browser network route "https://challenges.cloudflare.com/turnstile/v0/api.js" --abort
+          agent-browser set viewport 390 844
+          agent-browser navigate "$BASE_URL/"
+          agent-browser wait --load domcontentloaded
+          agent-browser get title > browser-evidence/browser-title.txt
+          agent-browser get url > browser-evidence/browser-url.txt
+          agent-browser snapshot > browser-evidence/login-mobile.snapshot.txt
+          agent-browser screenshot browser-evidence/login-mobile.png
+          agent-browser eval "document.documentElement.scrollWidth <= window.innerWidth" > browser-evidence/mobile-no-horizontal-overflow.txt
+          grep -Fq "Jarvis" browser-evidence/login-mobile.snapshot.txt
+          grep -Fq "Continue with GitHub" browser-evidence/login-mobile.snapshot.txt
+          grep -Fq "true" browser-evidence/mobile-no-horizontal-overflow.txt
+
+          agent-browser set viewport 1440 900
+          agent-browser screenshot browser-evidence/login-desktop.png
+          agent-browser eval "document.documentElement.scrollWidth <= window.innerWidth" > browser-evidence/desktop-no-horizontal-overflow.txt
+          grep -Fq "true" browser-evidence/desktop-no-horizontal-overflow.txt
+          agent-browser network requests > browser-evidence/browser-network.txt
+          agent-browser console > browser-evidence/browser-console.txt
+          agent-browser errors > browser-evidence/browser-errors.txt
+          if grep -Eiq "Content Security Policy|violates the following directive" browser-evidence/browser-console.txt; then
+            echo "Unexpected browser CSP violation detected."
+            exit 1
+          fi
+          agent-browser close
+
+          {
+            echo "## Jarvis local browser E2E"
+            echo
+            echo "- Tested code SHA: ${{ github.sha }}"
+            echo "- Runtime: local Cloudflare Vite/Workers simulator; remote bindings disabled"
+            echo "- UI scope: unauthenticated owner sign-in gate only"
+            echo "- CSP/security headers: verified on HTML and unauthenticated agent-route response"
+            echo "- Browser viewports: 390x844 and 1440x900; no horizontal overflow"
+            echo "- Turnstile network request: locally aborted; no external Turnstile call"
+            echo "- OAuth/provider/model calls, secrets, Cloudflare writes and deployment: none"
+            echo "- Authenticated chat UI and successful authenticated WebSocket: not covered by this unauthenticated pass"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Capture local runtime log
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "${{ runner.temp }}/jarvis-vite.log" ]; then
+            cp "${{ runner.temp }}/jarvis-vite.log" browser-evidence/local-worker.log
+          fi
+
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jarvis-browser-e2e-pass251-${{ github.sha }}
+          path: cloudflare/jarvis-core/browser-evidence/
+          if-no-files-found: warn
+          retention-days: 7
