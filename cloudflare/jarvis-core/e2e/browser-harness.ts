@@ -18,8 +18,11 @@ function constantTimeEqual(actual: string, expected: string): boolean {
 }
 
 function randomOpaqueToken(): string {
+  // Match the production OPAQUE_TOKEN contract: 32 random bytes encoded as 43 base64url chars.
   const bytes = crypto.getRandomValues(new Uint8Array(32));
-  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
 }
 
 async function sha256Hex(value: string): Promise<string> {
