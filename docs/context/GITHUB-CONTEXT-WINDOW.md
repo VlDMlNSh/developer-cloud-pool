@@ -2529,3 +2529,17 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
 - Pass 251 report: `docs/reports/2026-12-08-pass251-cloud-pool-daily-audit.md`; checkpoint: `docs/checkpoints/2026-12-08-pass251-cloud-pool-daily-audit.md`.
 - Next bounded step: independent security review of PR #243 immutable SHA, then verify no-charge entitlement; no deployment before review, exact-head CI, protections and governance gates.
+
+
+## Pass 252 — PR #243 Turnstile bounded security review (2026-12-09)
+
+- Target PR #243 exact head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; parent PR #241 `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; canonical `Основной` base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Exact-head Actions run `48102720733`, job `147606075621`, COMPLETED/SUCCESS: committed lockfile install, dependency audits, Workers runtime integration tests, contracts, types, lint/typecheck and production build (no deploy).
+- PR #243 remains OPEN/DRAFT/UNMERGED with 0 formal reviews. Combined status contexts empty. Independent security review NOT RUN.
+- Bounded author-side source review covered all 11 changed paths. Positive controls include fixed Siteverify endpoint, POST-only bounded form, exact hostname/action, fail-closed errors, no visitor IP sent to Siteverify, DO-backed hashed-token replay ledger, CSP updates and synthetic runtime tests. No P0/P1 source defect established in this pass; this is not independent approval.
+- Residual: Turnstile keys/hostname not configured; live ingress/account entitlement NOT VERIFIED; hosted Worker/DO not deployed; browser/mobile E2E NOT RUN; distributed challenge exhaustion remains an availability risk. Executor, model routing, quota and durable pool qualification remain NOT QUALIFIED.
+- PR #244 docs head at audit start `90f5a4abe3c8be1933124d123540bb5c67f5780f`; exact-head pull_request runs 0; docs CI NOT VERIFIED. PR #244 has 0 formal reviews.
+- Active ruleset #26550182 selects canonical `refs/heads/Основной`; PR required, deletion/non-fast-forward restricted, review-thread resolution required; required approving reviews=0, CODEOWNERS review=false, bypass actors empty.
+- No source/runtime code changed; no local tests, secret reads, provider calls, agent dispatch, Cloudflare mutation, deployment, merge or production action.
+- Report: [Pass 252](../reports/2026-12-09-pass252-pr243-turnstile-bounded-review.md); checkpoint: [Pass 252](../checkpoints/2026-12-09-pass252-pr243-turnstile-bounded-review.md).
+- Contour A NOT ACCEPTED; Contour B BLOCKED. Next: independent exact-SHA security review of PR #243, then no-charge entitlement and protected preview/browser verification.
