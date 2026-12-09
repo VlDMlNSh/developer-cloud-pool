@@ -90,3 +90,29 @@ Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
 - Workflow commit `9d4cb11649bdcbc3136b14b2a2e2c561fef11a14` adds a browser regression assertion that the Agent history URL protocol is HTTPS when the page is HTTPS.
 - Run [48399098588](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399098588) for implementation SHA `de4dd3e...` was IN_PROGRESS at last read-back. Exact-head CI/browser qualification NOT VERIFIED.
 - Next: complete latest workflow on combined branch head, confirm secure Agent URL and connected state across reload; inspect artifact/network evidence. No merge/deploy.
+
+
+## Pass 258 — Browser bootstrap response-shape diagnostics (2026-12-09)
+
+### Target and scope
+- Working branch: `validation/pass252-authenticated-agent-browser-2026-12-09`.
+- Target before this pass: `9d4cb11649bdcbc3136b14b2a2e2c561fef11a14`.
+- One-file scope: `.github/workflows/jarvis-browser-e2e.yml`; test-only diagnostics. No Worker trust logic, application behavior, production configuration or credentials changed.
+
+### Evidence and diagnosis
+- Exact-head run [48399113929](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399113929) failed browser qualification. Its artifact [16331652763](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399113929/artifacts/16331652763), SHA-256 `e7b7590bb6235244c47b0b8006172f5620918f8f5a2f827e4f58e3802c730a39`, confirms:
+  - HTTPS browser page and Agent HTTP URL both resolve to `https://127.0.0.1:4173/agents/chat-agent/default` after explicit protocol mapping.
+  - Synthetic owner session seed and cookie check return 204.
+  - Direct authenticated `GET /agents/chat-agent/default/get-messages` returns 200, no JSON error.
+  - Browser document loads JS/CSS assets, but the React app body remains empty; chat shell is not rendered. Thus the earlier mixed-content hypothesis is no longer supported as the remaining blocker.
+- Official Cloudflare Agents docs for `@cloudflare/ai-chat` describe `useAgentChat` as WebSocket transport and support `getInitialMessages: null` to skip the initial HTTP fetch; package `@cloudflare/ai-chat@0.12.4` requires `agents >=0.35.0`, matching the pinned `agents@0.35.0`. This is research evidence, not yet a selected code change.
+- Remaining likely fault domain: the initial history response contract or client-side hook/bootstrap lifecycle; response body was deliberately not captured in the previous artifact.
+
+### Change
+- Commit `68e8e4a890b7defcd16890d8b2cfddb32a7a00fc` extends the synthetic browser probe to record only response metadata: content type, byte length, JSON top-level shape/keys, message count, HTTP status and error code. It does not record message content, cookies, tokens or other personal data.
+- Exact-head run [48399990966](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399990966) on that SHA was IN_PROGRESS at last read; no result claimed.
+
+### Gates and next
+- Worker integration/unit checks passed on earlier candidate SHA `b93e54e...`; exact-head browser gate remains NOT VERIFIED.
+- No merge, deploy, Cloudflare writes, provider calls, secret reads or Gemini/Claude dispatch.
+- Next: inspect run 48399990966 and the new response-shape evidence. If payload shape is invalid, compare it with pinned SDK contract and fix at the narrowest boundary. If valid, isolate `useAgentChat` bootstrap with the documented null/custom loader option and verify WebSocket separately. Do not relax Origin or CSP policy.
