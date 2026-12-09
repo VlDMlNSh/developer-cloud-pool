@@ -2812,3 +2812,25 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - No secret reads, Gemini/Claude dispatch, provider invocation, Cloudflare write, deploy, production mutation, or merge. Agent runs NOT RUN. Browser E2E NOT VERIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: inspect run 48399990966 and response-shape artifact. If response JSON shape is incompatible, fix only the loader contract. If valid, isolate `useAgentChat` initial loader from WebSocket connection using documented SDK option, then prove browser shell and connection on exact SHA.
 - Detailed report: [Pass 255–258 Jarvis Agent bootstrap investigation](../reports/2026-12-09-pass255-agent-origin-bootstrap-fix.md). Checkpoint: [Pass 255–258 checkpoint](../checkpoints/2026-12-09-pass255-agent-origin-bootstrap.md).
+
+
+## Pass 266 — Free public web browsing profile — 2026-12-10
+
+- Report: `docs/reports/2026-12-10-pass266-free-public-web-browsing.md`; checkpoint: `docs/checkpoints/2026-12-10-pass266-free-public-web-browsing.md`.
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. Pass 266 implementation/config SHA: `17091ae302eda13dbf02ca2c8a07ea1b27a07f6c`.
+- PR #246 OPEN / DRAFT / UNMERGED; base `Основной`; no formal reviews or inline threads.
+- Added `.agent-browser/free-web-surfing.json`, `.agent-browser/public-read-only-policy.json`, and `.github/workflows/agent-browser-public-web.yml`.
+- Reuse Vercel Labs Agent Browser Apache-2.0, CLI `0.45.0`, Chrome for Testing `160.0.8195.19`; no custom browser runtime.
+- Public browsing profile: HTTPS only; curated domain allowlist (example.com, github.com, wikipedia.org, developer.mozilla.org, cloudflare.com, agent-browser.dev, stackoverflow.com and selected subdomains); 30,000-char output cap; content boundaries; 10-minute idle timeout; no credentials/cookies/auth state, form fill, eval, upload/download, or persistent state. Link clicks allowed, so this is read-focused rather than a hard read-only guarantee. Search engines intentionally excluded.
+- Workflow validates HTTPS, port 443, no URL credentials, no IP literals or local/internal hostnames, allowlisted hostname, and DNS answers are global. Agent Browser domain allowlist additionally contains navigation/subresource scope. DNS check is point-in-time and not an OS egress firewall.
+- Exact config SHA `17091ae302eda13dbf02ca2c8a07ea1b27a07f6c`: public browse run `48412354007` SUCCESS / job `148691502780`; real public page `https://example.com/` opened and 1,284-character snapshot captured after DNS/allowlist checks.
+- Runner smoke push `48412354087` SUCCESS / job `148691615387`; PR `48412367445` SUCCESS / job `148691348786`; Pool Contract Validation `48412366835` SUCCESS / job `148691195236`.
+- Agent Browser doctor 8 PASS / 1 optional FFmpeg WARN / 0 FAIL. The first public browse attempt `48411872410` failed because the action policy denied a separate `get title` command; corrected to derive the label from the allowed snapshot. Final run passed.
+- GitHub standard-hosted runner use is free for public repositories (official billing docs: https://docs.github.com/en/actions/concepts/billing-and-usage). Repo is public. No larger runners used.
+- Manual `workflow_dispatch` with an owner-selected URL: NOT RUN. Persistent browser: NOT IMPLEMENTED. GitHub-hosted runner is ephemeral.
+- No secrets, credentials, cookies, provider/model calls, task dispatch, deployment, billing/resource mutation, or SentinelX change.
+- SentinelX remains Free with 0 connected hosts; Mac mini OFFLINE; mh-dev-01/mh-dev-02 DISABLED; no slot consumed.
+- Ruleset #26550182 active for `refs/heads/Основной`; PR required, zero approvals required, review-thread resolution required, no bypass actors. PR #246 has no reviews/threads and remains draft.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: independent review of PR #246 and manual dispatch against an approved public URL; expand domain allowlist only through reviewed changes.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
