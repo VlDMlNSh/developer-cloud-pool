@@ -73,3 +73,14 @@ Final exact-head result:
 ## Next
 
 Read run 48404768357 to terminal state and inspect the artifact. If the Agent WebSocket reaches Connected before/after reload and mobile/desktop checks pass, record the evidence and still require independent review. If it fails, diagnose from safe harness metadata only. Do not merge or deploy.
+
+
+## Final exact-head qualification addendum (2026-12-10)
+
+- Run [48404768357](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357) completed `SUCCESS` on `8d7af37b72147c3aab13f95d76d7261f0eb5d86d`.
+- Every job step passed, including pinned Agent Browser installation, isolated HTTPS setup, browser E2E, and evidence upload.
+- Browser assertions passed for the synthetic authenticated React shell; Agent transport reached `Connected` before and after reload; mobile viewport 390x844 and desktop 1440x900 had no horizontal overflow; no live OAuth, Turnstile Siteverify, or model-provider calls were made.
+- Artifact [16335526212](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357/artifacts/16335526212), 66,585 bytes, digest `sha256:0d39749dd666063a09c789384ea6af5eafcabe3ca2f5b5a6c8fc8fa2ffc702cc`.
+- Compare baseline `5075988a953571e449c7e65a80b77f900579ae3f` to final head confirms 3 commits and exactly 3 changed files: E2E workflow, test-only browser harness, and contract test. No production runtime source changed.
+- Qualification is `VERIFIED` for the isolated local synthetic browser harness only. Hosted deployment, real OAuth/Turnstile, production Agent transport, persistent service, independent security review, and account-specific free-tier status remain `NOT VERIFIED`.
+- Contour A remains `BLOCKED / NOT ACCEPTED`; Contour B remains `BLOCKED`. No merge or deployment.
