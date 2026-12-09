@@ -2626,3 +2626,12 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Report: `docs/reports/2026-12-09-pass255-agent-history-bootstrap-guard-correction.md`; checkpoint: `docs/checkpoints/2026-12-09-pass255-agent-history-bootstrap-guard.md`.
 - Documentation report and checkpoint committed on existing docs branch; runtime validation branch is separate. No secrets, provider calls, Gemini/Claude dispatch, Cloudflare writes, deployment, merge, or production mutation.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED. Next: inspect run 48397700441 through completion and review all test/browser evidence.
+
+
+### Pass 255 validation correction (latest read-back)
+
+- The first run at `327615a50597f00274878f245deb932bb81f1402` failed oxlint because the route matcher regex was over-escaped. Corrected in `ec64064b8b92a29676cd3c48752c8647693f9565` using explicit path-segment checks.
+- Run [48397700441](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397700441) on `ec64064...`: static checks/typecheck, Workers runtime integration tests, Node contract tests and production build all SUCCESS at last step read-back; browser phase was still running.
+- Final security-scope tightening commit `656ece640805daf80945b12b981bba54f06e81e1` now routes all Agent requests through `isTrustedAgentRequest`; absent-Origin exception is restricted to exact history GET route `/agents/{agent}/{name}/get-messages`, no Upgrade, with `Sec-Fetch-Site: same-origin`.
+- Exact-head workflow [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) for `656ece...` was PENDING at last read-back. Final exact-head CI and browser E2E NOT VERIFIED.
+- No production PR, deployment or merge. Validation remains isolated.
