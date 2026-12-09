@@ -24,3 +24,13 @@
 - Run [48397700441](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397700441): static/typecheck, Workers runtime tests, Node contract tests and production build all SUCCESS at the time read; browser E2E still in progress.
 - Final guard tightened in `656ece640805daf80945b12b981bba54f06e81e1` to call the exact path/method/FMetadata helper.
 - Final exact-head run [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) was PENDING at last read. Final CI/browser qualification NOT VERIFIED.
+
+
+## Follow-up browser and test diagnosis
+
+- Route fixture corrected to exact `/agents/chat-agent/default/get-messages` in `b93e54e22493495aa885bde49a2359593bce041a`.
+- Run [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782): static checks passed; Workers runtime 27/28, one failed due to fixture's extra path segment.
+- Run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590): static/typecheck, Workers runtime, Node contract and build steps SUCCESS at last read; browser stage still in progress.
+- Browser evidence confirms manual authenticated same-origin history GET is now HTTP 200, but React chat still blank; `useAgentChat` throws `TypeError: Failed to fetch`, and no SDK GET is visible after page reload. Root cause not fully resolved.
+- Sanitized Agent HTTP address diagnostic added in `9dfab9e20ade6b3e60e5b40933e956de6dbdebd8` (protocol/host/path only).
+- Latest run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) on `b93e54e...` was PENDING at last read. No qualification claim.
