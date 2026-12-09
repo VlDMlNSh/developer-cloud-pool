@@ -2568,3 +2568,17 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - No source/runtime code changed; no local tests, secret reads, provider calls, agent dispatch, Cloudflare mutation, deployment, merge or production action.
 - Report: [Pass 252](../reports/2026-12-09-pass252-pr243-turnstile-bounded-review.md); checkpoint: [Pass 252](../checkpoints/2026-12-09-pass252-pr243-turnstile-bounded-review.md).
 - Contour A NOT ACCEPTED; Contour B BLOCKED. Next: independent exact-SHA security review of PR #243, then no-charge entitlement and protected preview/browser verification.
+
+
+## Pass 253 — authenticated chat bootstrap diagnosis (2026-12-09)
+
+- Canonical default `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; PR #243 runtime target remains `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23` (OPEN/DRAFT/UNMERGED; reviews 0).
+- Isolated validation branch `validation/pass252-authenticated-agent-browser-2026-12-09` head `8907dad6e01fb9eb1dc92006f08d040f2f5c3c36`; latest run [48355045180](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48355045180), job `148485814844`, FAILURE.
+- Job logs: synthetic owner-session seed and Worker session-check both returned HTTP 204; React app then crashed in `@cloudflare/ai-chat/react` `defaultGetInitialMessagesFetch` during `useAgentChat` initialization with `TypeError: Failed to fetch`; authenticated DOM empty.
+- Exact failed fetch URL/status was not captured. WebSocket failure, production auth failure, or a root-cause route mismatch are NOT established.
+- Previous bounded local sign-in/browser run [48337102748](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48337102748) SUCCESS, but did not cover authenticated chat rendering or Agent connection.
+- Pass 253 is documentation-only: no runtime source change; local tests NOT RUN; no secrets/provider calls/agent dispatch/resource writes/deployment/merge.
+- Reuse existing Agents SDK, `@cloudflare/ai-chat`, Vitest/workerd and Agent Browser; no new dependency.
+- Next: instrument only the isolated harness to capture failed fetch method/URL/status/exception and redacted response metadata; compare against SDK contract, then add a deterministic regression test.
+- Report: `docs/reports/2026-12-09-pass253-authenticated-chat-bootstrap-diagnosis.md`; checkpoint: `docs/checkpoints/2026-12-09-pass253-authenticated-chat-bootstrap.md`.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
