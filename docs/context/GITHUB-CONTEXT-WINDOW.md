@@ -1,3 +1,19 @@
+## CURRENT WORKING SNAPSHOT — Pass 263 Google free compute assessment (2026-12-10)
+
+- Documentation branch: `docs/pass239-cloudflare-hosted-readiness-2026-12-08`; Pass 262 snapshot retained below.
+- Product decisions: Kaggle Notebooks = optional ephemeral batch compute; Google Colab Free = interactive/user-driven notebook compute only; Google Cloud Compute Engine Free Tier = one small actual `e2-micro` VM/month, conditional on eligible billing account and supported US region.
+- Kaggle official notebook docs currently describe Docker-backed sessions, 20GB saved output and CPU/GPU/TPU examples; docs differ on GPU/session time (9h vs 12h). Treat actual caps and hardware as dynamic/account-specific.
+- Colab Free FAQ says limits are dynamic/unpublished, runtime up to 12h depending on usage, and managed runtime is not intended as hosted web UI/content-generation service. No daemon, tunnel, keepalive, web hosting, or policy bypass.
+- GCE Free Tier official limits: one non-preemptible e2-micro per month across us-west1/us-central1/us-east1, 30 GB-month standard disk, 1GB/month qualifying outbound transfer. Billing account required; overages on paid billing account billable; GPUs not included. $300/90-day trial differs from Always Free and trial VM resources stop when trial ends unless upgraded.
+- No accounts accessed, no billing changes, no VM/notebook created, no credentials, no cloud resource or runtime code/workflow changes. No resource usage/cost incurred. Kaggle/Colab/GCE account eligibility NOT VERIFIED.
+- Pass 263 report: [Google free compute assessment](../reports/2026-12-10-pass263-google-free-compute-assessment.md); checkpoint: [Pass 263 checkpoint](../checkpoints/2026-12-10-pass263-google-free-compute.md).
+- Documentation commits: report `c5a0723b199714d1ac31edbdea9f19fc024303fb`; checkpoint `a9c2156f443e13ff24c602241fb6cdac55e0f247`. Context update follows.
+- CI for documentation commits: NOT RUN / no matching push run checked for this exact final SHA yet.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: synthetic Kaggle CPU PoC after owner-authorized Kaggle access. No GCE provisioning or billing activation; only assess existing Free Tier eligibility. Keep all notebook resources off critical path.
+
+---
+
 ## CURRENT WORKING SNAPSHOT — Pass 262 Kaggle batch-provider assessment (2026-12-10)
 
 - Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (unchanged); MediaHub OS `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe` (unchanged).
