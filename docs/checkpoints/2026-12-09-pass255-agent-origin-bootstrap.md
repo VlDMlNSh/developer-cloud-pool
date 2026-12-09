@@ -61,3 +61,14 @@
 - E2E workflow assertion `9d4cb11649bdcbc3136b14b2a2e2c561fef11a14` requires HTTPS history URL on HTTPS page.
 - Run [48399098588](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399098588) for implementation SHA `de4dd3e...` was IN_PROGRESS at last read. Exact-head/browser result NOT VERIFIED.
 - Next: inspect combined-head run after workflow assertion commit, verify HTTPS URL, connected state, reload and artifact digest. No merge/deploy.
+
+
+## Pass 258 — response-shape diagnostic follow-up (2026-12-09)
+
+- Branch `validation/pass252-authenticated-agent-browser-2026-12-09`, target `9d4cb11649bdcbc3136b14b2a2e2c561fef11a14`; test-only workflow commit `68e8e4a890b7defcd16890d8b2cfddb32a7a00fc`.
+- Exact-head run [48399113929](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399113929) FAILED. Artifact [16331652763](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399113929/artifacts/16331652763) digest `e7b7590bb6235244c47b0b8006172f5620918f8f5a2f827e4f58e3802c730a39`: HTTPS page and HTTPS Agent history URL; synthetic owner session and direct history GET succeed (204/200); SPA body remains empty and chat shell not rendered. Mixed-content is no longer the supported remaining hypothesis.
+- Workflow diagnostic commit `68e8e4a...` adds metadata-only initial history response diagnostics (content type, byte length, JSON top-level keys/shape, messages count, error code). It does not log transcript content or credentials.
+- Run [48399990966](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399990966) on exact SHA `68e8e4a...` was IN_PROGRESS at last read. Do not claim pass.
+- Reuse research: official Cloudflare AI Chat docs expose `getInitialMessages: null` to skip HTTP history fetch; package v0.12.4 release (2026-12-04) requires agents >=0.35.0; project pins agents 0.35.0 and ai-chat 0.12.4. This is a candidate isolation technique, not yet implemented.
+- Next: read exact-head run and response-shape probe. Determine whether failure is malformed initial history payload or hook lifecycle; then isolate HTTP loader vs WebSocket path without relaxing origin/CSP controls.
+- Contour A BLOCKED / NOT ACCEPTED. Contour B remains blocked.
