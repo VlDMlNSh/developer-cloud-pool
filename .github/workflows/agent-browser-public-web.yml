@@ -1,0 +1,155 @@
+name: Agent Browser Public Web Browse
+
+on:
+  push:
+    branches:
+      - "ops/agent-browser-runner-setup-2026-12-10"
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "HTTPS URL on the approved public-domain list"
+        required: true
+        type: string
+        default: "https://example.com/"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-browser-public-web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  browse-public-page:
+    name: Read one approved public web page
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout only browser policy files
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .agent-browser/free-web-surfing.json
+            .agent-browser/public-read-only-policy.json
+          sparse-checkout-cone-mode: false
+
+      - name: Set up pinned Node.js 22
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          check-latest: false
+          package-manager-cache: false
+
+      - name: Install pinned Agent Browser and Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global --no-audit --no-fund agent-browser@0.45.0
+          agent-browser install --with-deps
+          agent-browser skills get core > "$RUNNER_TEMP/agent-browser-core-skill.md"
+          test -s "$RUNNER_TEMP/agent-browser-core-skill.md"
+          agent-browser doctor 2>&1 | tee "$RUNNER_TEMP/agent-browser-doctor.txt"
+
+      - name: Validate public HTTPS target and domain policy
+        env:
+          TARGET_URL: ${{ inputs.target_url || 'https://example.com/' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import ipaddress
+          import json
+          import os
+          import socket
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          raw = os.environ["TARGET_URL"]
+          if not raw or len(raw) > 2048 or any(ord(ch) < 32 for ch in raw) or "\\" in raw:
+              raise SystemExit("Rejected: malformed or oversized URL")
+          parsed = urlsplit(raw)
+          if parsed.scheme != "https" or not parsed.hostname:
+              raise SystemExit("Rejected: only absolute HTTPS URLs are allowed")
+          if parsed.username or parsed.password or parsed.port not in (None, 443):
+              raise SystemExit("Rejected: credentials and non-standard ports are forbidden")
+
+          host = parsed.hostname.rstrip(".").encode("idna").decode("ascii").lower()
+          if host in {"localhost"} or host.endswith((".local", ".internal", ".localhost", ".test")):
+              raise SystemExit("Rejected: local/internal hostnames are forbidden")
+          try:
+              ip = ipaddress.ip_address(host)
+          except ValueError:
+              ip = None
+          if ip is not None:
+              raise SystemExit("Rejected: IP-literal targets are not allowed")
+
+          config = json.loads(Path(".agent-browser/free-web-surfing.json").read_text())
+          patterns = config["allowedDomains"]
+          def allowed(hostname, pattern):
+              pattern = pattern.lower()
+              if pattern.startswith("*."):
+                  root = pattern[2:]
+                  return hostname == root or hostname.endswith("." + root)
+              return hostname == pattern
+
+          if not any(allowed(host, pattern) for pattern in patterns):
+              raise SystemExit("Rejected: hostname is not in the curated public-domain allowlist")
+
+          try:
+              records = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+          except OSError as exc:
+              raise SystemExit(f"Rejected: DNS resolution failed: {exc}")
+          addresses = {ipaddress.ip_address(record[4][0]) for record in records}
+          if not addresses or any(not address.is_global for address in addresses):
+              raise SystemExit("Rejected: DNS returned a non-public or non-global address")
+
+          print(f"Target accepted: https://{host}/ (public DNS check passed)")
+          PY
+
+      - name: Browse and extract a bounded public-page snapshot
+        env:
+          TARGET_URL: ${{ inputs.target_url || 'https://example.com/' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cleanup() {
+            agent-browser close >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          agent-browser --config .agent-browser/free-web-surfing.json open "$TARGET_URL"
+          agent-browser --config .agent-browser/free-web-surfing.json snapshot > "$RUNNER_TEMP/public-page.snapshot"
+          agent-browser --config .agent-browser/free-web-surfing.json get title > "$RUNNER_TEMP/public-page.title"
+          test -s "$RUNNER_TEMP/public-page.snapshot"
+
+          python3 - <<'PY'
+          import html
+          import os
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          title = Path(os.environ["RUNNER_TEMP"], "public-page.title").read_text(errors="replace").strip()
+          snapshot = Path(os.environ["RUNNER_TEMP"], "public-page.snapshot").read_text(errors="replace")
+          host = urlsplit(os.environ["TARGET_URL"]).hostname or "approved host"
+          excerpt = snapshot[:3000]
+          summary = [
+              "## Public web browse — completed",
+              "",
+              f"- Host: `{host}`",
+              f"- Page title: {html.escape(title[:200])}",
+              f"- Snapshot characters: {len(snapshot)}",
+              "- Browser policy: curated domain allowlist; read-only action categories",
+              "- Credentials, cookies, saved state, downloads and uploads: not used",
+              "- Runner: ephemeral GitHub-hosted `ubuntu-24.04`",
+              "",
+              "<details><summary>Public page snapshot excerpt (untrusted page content)</summary>",
+              "",
+              "<pre>",
+              html.escape(excerpt),
+              "</pre>",
+              "</details>",
+          ]
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(summary) + "\n")
+          print(f"Page read completed for {host}; snapshot={len(snapshot)} characters.")
+          PY
