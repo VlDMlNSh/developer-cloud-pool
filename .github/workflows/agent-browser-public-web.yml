@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 12
     steps:
       - name: Checkout only browser policy files
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -147,7 +147,7 @@ jobs:
               f"- Host: `{host}`",
               f"- Page title: {html.escape(title[:200])}",
               f"- Snapshot characters: {len(snapshot)}",
-              "- Browser policy: curated domain allowlist; read-only action categories",
+              "- Browser policy: curated domain allowlist; read-focused navigation; no form-fill, upload, download, eval or state persistence",
               "- Credentials, cookies, saved state, downloads and uploads: not used",
               "- Runner: ephemeral GitHub-hosted `ubuntu-24.04`",
               "",
