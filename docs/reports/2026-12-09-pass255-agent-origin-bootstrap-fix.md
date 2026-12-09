@@ -73,3 +73,10 @@ Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
 - Current status: root cause and guard scope VERIFIED by source/log inspection; test correction committed; exact-head CI for `b93e54e...` NOT VERIFIED pending run completion. Browser E2E and actual chat UI remain NOT VERIFIED.
 - No merge, deploy, production mutation, secret read, provider call or Gemini/Claude dispatch.
 - Next: let run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) finish, then verify queued exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) including browser artifact; if test fails, inspect the exact route and fixture, do not widen the trust predicate.
+
+
+### Pass 256 CI evidence update
+
+- Intermediate run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) on `5f595b9189dc908e7785a82016bea1af400242aa` failed during browser qualification. Crucial local Worker log captured the real request `GET /agents/chat-agent/default/get-messages`, no Origin, `Sec-Fetch-Site: same-origin`, status 200. The React `useAgentChat` bootstrap still raised `TypeError: Failed to fetch`; therefore the browser-level issue is not yet resolved by the Worker HTTP guard alone. Artifact ID `16332732598`, SHA-256 `fd698cde6c9242ec6b01b425f97a650e05bfedcda69c415a4c3897934a8c0349`.
+- Exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) on `b93e54e22493495aa885bde49a2359593bce041a`: static/typecheck, Workers runtime integration tests, Node contract tests and production build all SUCCESS. Agent Browser installation was IN_PROGRESS at last read-back; browser qualification remains NOT VERIFIED.
+- Next: inspect the b93 browser run logs and artifact. If the same TypeError persists while Worker returns 200, diagnose response payload / SDK transport contract and browser network evidence; do not broaden Origin trust.
