@@ -2,14 +2,14 @@
 
 - Working validation branch: `fix/pass261-e2e-proxy-origin-2026-12-10` HEAD `8d7af37b72147c3aab13f95d76d7261f0eb5d86d`; this is not canonical and has no PR yet.
 - Pass 261 changes only test harness `cloudflare/jarvis-core/e2e/browser-harness.ts`, contract test `cloudflare/jarvis-core/tests/auth-runtime-contract.test.mjs`, and workflow branch filter. It restores HTTPS URL only in isolated E2E harness when configured HTTPS origin, Origin, URL host and Host match exactly. Production Worker and security policy unchanged.
-- Exact-head run [48404768357](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357): npm install, type generation, static/typecheck, Workers runtime tests, Node contract tests and production build PASS; Agent Browser installation RUNNING at last read; browser E2E NOT RUN. Overall RUNNING.
+- Exact-head run [48404768357](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357) completed SUCCESS on `8d7af37b72147c3aab13f95d76d7261f0eb5d86d`. All workflow steps PASS, including Agent Browser install, local HTTPS setup, browser E2E and evidence upload. Browser verifies synthetic authenticated shell, Agent Connected before/after reload, mobile 390x844 + desktop 1440x900, no horizontal overflow, no live provider calls. Artifact [16335526212](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357/artifacts/16335526212), SHA-256 `0d39749dd666063a09c789384ea6af5eafcabe3ca2f5b5a6c8fc8fa2ffc702cc`.
 - Reuse existing Vite/Cloudflare Workers harness and Agent Browser 0.45.0; no dependency additions.
 - No secrets read, provider calls, Gemini/Claude dispatch, Cloudflare mutations, deploy, merge, or production write.
 - Canonical Cloud Pool `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
 - PR #243/#244 open drafts; Issue #239 open; ruleset #26550182 active. Branch protection endpoint remains NOT VERIFIED.
 - Pass 261 report: [report](../reports/2026-12-10-pass261-local-proxy-origin-harness.md); checkpoint: [checkpoint](../checkpoints/2026-12-10-pass261-local-proxy-origin-harness.md).
-- Pass 261 implementation SUCCEEDED; exact-head browser qualification RUNNING; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
-- Next: poll run 48404768357 and update evidence with terminal browser result; then independent review. No merge/deploy.
+- Pass 261 implementation and local synthetic browser qualification VERIFIED on exact head; hosted/production qualification remains NOT VERIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: perform independent security review of the harness boundary and separately qualify the actual hosted runtime/authentication. No merge/deploy.
 
 ---
 
