@@ -199,6 +199,11 @@ jobs:
           agent-browser network requests > browser-evidence/authenticated-network-diagnostic.txt
           agent-browser console > browser-evidence/authenticated-console-diagnostic.txt
           agent-browser errors > browser-evidence/authenticated-errors-diagnostic.txt
+          if ! grep -Fq '"protocol":"https:"' browser-evidence/authenticated-console-diagnostic.txt; then
+            echo "Agent HTTP history URL must use HTTPS when the browser page is HTTPS."
+            cat browser-evidence/authenticated-console-diagnostic.txt
+            exit 1
+          fi
           if ! grep -Fq "Message Jarvis" browser-evidence/authenticated-chat-mobile.snapshot.txt; then
             echo "Worker accepted the synthetic owner cookie, but the browser did not render the authenticated chat shell."
             cat browser-evidence/authenticated-chat-mobile.snapshot.txt
