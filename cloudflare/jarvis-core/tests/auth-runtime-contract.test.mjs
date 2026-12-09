@@ -71,3 +71,15 @@ test("owner OAuth start requires server-side Turnstile verification before durab
   assert.ok(server.includes('data-action="${TURNSTILE_EXPECTED_ACTION}"'));
   assert.ok(headers.includes("https://challenges.cloudflare.com"));
 });
+
+
+test("isolated browser harness restores the exact public HTTPS origin after local TLS termination", async () => {
+  const harness = await read("../e2e/browser-harness.ts");
+  assert.match(harness, /url\.pathname\.startsWith\("\/agents\/"\) && url\.protocol === "http:"/);
+  assert.match(harness, /configured\.protocol === "https:"/);
+  assert.match(harness, /request\.headers\.get\("Origin"\) === configured\.origin/);
+  assert.match(harness, /url\.host === configured\.host/);
+  assert.match(harness, /request\.headers\.get\("Host"\) === configured\.host/);
+  assert.match(harness, /new URL\(url\.pathname \+ url\.search, configured\)/);
+  assert.match(harness, /Production Worker code and its strict origin policy remain unchanged/);
+});
