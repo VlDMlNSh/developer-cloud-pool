@@ -1,0 +1,42 @@
+# Pass 255 — Agent initial-message origin rejection diagnosis and isolated fix
+
+Date: 2026-12-09. Scope: bounded runtime guard + regression tests on isolated browser-validation branch; no production deployment or merge.
+
+## Target and source evidence
+
+- Canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (unchanged).
+- PR #243 remains OPEN/DRAFT/UNMERGED; head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; PR #244 remains OPEN/DRAFT/UNMERGED.
+- Validation branch: `validation/pass252-authenticated-agent-browser-2026-12-09`.
+- Isolated source patch commit: `7d2e7ee1cca9265b726eccfe48938b8c80015347`.
+- Isolated regression test commit: `f3759f19216517986db191206779faa49355cba4`.
+- Validation workflow concurrency update commit: `327615a50597f00274878f245deb932bb81f1402` (latest observed branch head).
+- Failing run [48357053058](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48357053058), job `148493059016`, produced decisive request evidence:
+  - `GET /agents/chat-agent/default/get-messages`
+  - `Sec-Fetch-Site: same-origin`
+  - `Origin` header absent
+  - Worker response `403`, error code `AGENT_ORIGIN_REJECTED`
+  - This matches `defaultGetInitialMessagesFetch` → `useAgentChat` → `TypeError: Failed to fetch`.
+- Therefore the immediate root cause is established: Worker requires exact Origin for all Agent requests, while the browser's same-origin, non-navigation initial-message GET omits Origin. This is not a failed WebSocket and is not evidence of auth bypass.
+- Existing guard also protects WebSocket upgrades and mutations. The isolated fix permits the narrow missing-Origin shape only when method is GET, Upgrade is absent, and `Sec-Fetch-Site` is exactly `same-origin`. Requests with explicit Origin still require exact configured HTTPS origin. Missing Origin without Fetch Metadata remains rejected.
+- Regression tests added for the allowed same-origin initial-message GET and rejection when both Origin and same-origin Fetch Metadata are absent. Existing cross-origin rejection and WebSocket exact-Origin tests remain in place.
+- Browser workflow concurrency changed to `cancel-in-progress: false` so rapid validation commits do not cancel the newest bounded run.
+
+## Reuse and security
+
+- REUSE existing `agents@0.35.0`, `@cloudflare/ai-chat@0.12.4`, Vitest/workerd and Agent Browser 0.45.0; no new dependency.
+- No auth/session contract was weakened: owner session validation still precedes Agent routing; WebSocket and mutating requests retain exact-Origin enforcement; only safe GET with browser Fetch Metadata receives the exception.
+- No secrets read, external provider/model calls, Gemini dispatch, Claude Code, Cloudflare account writes, resource provisioning, deployment, merge or production mutation.
+
+## Validation
+
+- Prior run [48357053058](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48357053058) conclusively failed on `403 AGENT_ORIGIN_REJECTED`; it is diagnostic evidence, not a passing test.
+- After source/test changes, intermediate runs were cancelled while commits were pushed in quick succession.
+- Latest observed workflow run [48397493974](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397493974), target SHA `327615a50597f00274878f245deb932bb81f1402`, was PENDING at last read-back. Exact-head test result therefore NOT VERIFIED.
+- Local tests were NOT RUN in this pass; no local repository checkout or shell execution was available.
+- Browser E2E success, mobile/desktop chat rendering, WebSocket reconnect and exact-head integration tests remain NOT VERIFIED until the latest workflow completes.
+
+## Next bounded action
+
+Read exact-head run `48397493974` to completion. If it fails, inspect the exact failing step/log; do not broaden the Origin exception. If it succeeds, verify artifact evidence and then create a separate PR from the isolated validation branch into the correct feature integration branch only after review of diff and branch ancestry. Do not merge PR #243 or deploy.
+
+Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
