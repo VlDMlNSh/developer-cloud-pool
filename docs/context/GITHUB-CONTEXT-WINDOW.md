@@ -2678,3 +2678,16 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Cloud default HEAD unchanged: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; PR #243 and #244 remain OPEN/DRAFT. MediaHub main HEAD `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; no Contour B work performed.
 - No secret reads, Gemini/Claude dispatch, provider calls, Cloudflare writes, deployment or merge. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: exact-head CI/browser evidence, then independent security review before PR integration.
+
+
+## Pass 258 — browser chat bootstrap response-shape diagnosis (2026-12-09)
+
+- Canonical Cloud repository default branch `Основной` HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (unchanged during this pass). MediaHub OS default `main` HEAD: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe` (unchanged; no Contour B work).
+- Isolated Jarvis browser-validation branch: `validation/pass252-authenticated-agent-browser-2026-12-09`; latest test-only workflow commit: `68e8e4a890b7defcd16890d8b2cfddb32a7a00fc`. Documentation branch: `docs/pass239-cloudflare-hosted-readiness-2026-12-08`.
+- Exact-head browser run [48399113929](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399113929) FAILED. Artifact [16331652763](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399113929/artifacts/16331652763), digest `e7b7590bb6235244c47b0b8006172f5620918f8f5a2f827e4f58e3802c730a39`, proves HTTPS browser page and HTTPS Agent history URL, synthetic owner seed/session check 204, authenticated history GET 200, but empty React SPA body and no chat shell. Therefore HTTPS protocol mismatch has been corrected but UI bootstrap remains broken.
+- Commit `68e8e4a890b7defcd16890d8b2cfddb32a7a00fc` adds safe metadata-only response-shape diagnostics to `.github/workflows/jarvis-browser-e2e.yml` (content type, body byte length, JSON keys/shape, message count, error code; no transcript or credential data). Exact-head run [48399990966](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399990966) was IN_PROGRESS at last read; status NOT VERIFIED.
+- Reuse research: official Cloudflare AI Chat docs support `getInitialMessages: null` to isolate/skip initial history HTTP fetch; `@cloudflare/ai-chat@0.12.4` release requires `agents >=0.35.0`, matching project pins. Not yet implemented.
+- PR #243 and #244 remain OPEN/DRAFT; no merge. Open Issues include #239 (security/browser response qualification), #173, #172, #151, #140, #137. Branch protection/governance not requalified this pass.
+- No secret reads, Gemini/Claude dispatch, provider invocation, Cloudflare write, deploy, production mutation, or merge. Agent runs NOT RUN. Browser E2E NOT VERIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: inspect run 48399990966 and response-shape artifact. If response JSON shape is incompatible, fix only the loader contract. If valid, isolate `useAgentChat` initial loader from WebSocket connection using documented SDK option, then prove browser shell and connection on exact SHA.
+- Detailed report: [Pass 255–258 Jarvis Agent bootstrap investigation](../reports/2026-12-09-pass255-agent-origin-bootstrap-fix.md). Checkpoint: [Pass 255–258 checkpoint](../checkpoints/2026-12-09-pass255-agent-origin-bootstrap.md).
