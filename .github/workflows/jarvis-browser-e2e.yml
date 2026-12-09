@@ -107,7 +107,8 @@ jobs:
           export default defineConfig({
             plugins: [
               agents(),
-              react(),
+              // Strict CSP intentionally blocks inline React Refresh preamble; disable Fast Refresh in test harness.
+              react({ fastRefresh: false }),
               cloudflare({
                 configPath: "./wrangler.browser-e2e.jsonc",
                 remoteBindings: false,
