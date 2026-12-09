@@ -51,3 +51,13 @@
 - Run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) failed in browser E2E after Worker log showed real SDK request `GET /agents/chat-agent/default/get-messages`, absent Origin, same-origin Fetch Metadata, HTTP 200. React `useAgentChat` still raised `TypeError: Failed to fetch`; root transport response contract remains under investigation. Artifact 16332732598, SHA-256 `fd698cde6c9242ec6b01b425f97a650e05bfedcda69c415a4c3897934a8c0349`.
 - Final fixture correction `b93e54e22493495aa885bde49a2359593bce041a` now matches the observed SDK URL. Exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406): static/typecheck, Workers runtime, Node contracts and no-deploy production build SUCCESS; Agent Browser installation still IN_PROGRESS. Browser E2E NOT VERIFIED.
 - Next: inspect browser network/response body from run 48398366406. Preserve narrow origin guard; do not merge/deploy.
+
+
+## Pass 257 — explicit secure Agent transport scheme (2026-12-09)
+
+- Run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) failed browser E2E: HTTPS page, but SDK `getHttpUrl()` resolved to HTTP on loopback; Worker history probe itself returned 200. React chat bootstrap failed fetch.
+- Reuse/source finding: PartySocket deliberately defaults loopback hosts to ws/http unless its `protocol` option is explicit; Cloudflare Agents `useAgent` forwards PartySocket options. 
+- Source fix `de4dd3e7917b05d8e9db153546e22585d36f4b99`: pass `protocol: window.location.protocol === "https:" ? "wss" : "ws"` to `useAgent`.
+- E2E workflow assertion `9d4cb11649bdcbc3136b14b2a2e2c561fef11a14` requires HTTPS history URL on HTTPS page.
+- Run [48399098588](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399098588) for implementation SHA `de4dd3e...` was IN_PROGRESS at last read. Exact-head/browser result NOT VERIFIED.
+- Next: inspect combined-head run after workflow assertion commit, verify HTTPS URL, connected state, reload and artifact digest. No merge/deploy.
