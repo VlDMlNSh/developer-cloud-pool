@@ -12,6 +12,10 @@ export default function App() {
 
   const agent = useAgent<ChatAgent>({
     agent: "ChatAgent",
+    // PartySocket treats loopback hosts as insecure by default, even behind
+    // a local HTTPS Vite server. Match the page scheme explicitly so HTTPS
+    // pages use WSS/HTTPS for Agent history and WebSocket traffic.
+    protocol: window.location.protocol === "https:" ? "wss" : "ws",
     onOpen: useCallback(() => setConnected(true), []),
     onClose: useCallback(() => setConnected(false), [])
   });
