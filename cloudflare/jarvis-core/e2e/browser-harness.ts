@@ -6,6 +6,9 @@ interface BrowserHarnessEnv extends Env {
   AUTH_STORE: DurableObjectNamespace<AuthStore>;
   E2E_HARNESS_KEY?: string;
   GITHUB_ALLOWED_USER_ID?: string;
+  PUBLIC_ORIGIN?: string;
+  GITHUB_OAUTH_CLIENT_ID?: string;
+  GITHUB_OAUTH_CLIENT_SECRET?: string;
 }
 
 function constantTimeEqual(actual: string, expected: string): boolean {
@@ -127,7 +130,15 @@ export default {
       console.log("PASS252_AGENT_HTTP " + JSON.stringify({
         method: request.method,
         path: url.pathname,
-        origin: request.headers.has("Origin") ? "present" : "absent",
+        protocol: url.protocol,
+        requestOriginMatchesConfigured: request.headers.get("Origin") === (env.PUBLIC_ORIGIN ?? ""),
+        publicOriginPresent: Boolean(env.PUBLIC_ORIGIN),
+        oauthClientIdPresent: Boolean(env.GITHUB_OAUTH_CLIENT_ID),
+        oauthClientSecretPresent: Boolean(env.GITHUB_OAUTH_CLIENT_SECRET),
+        allowedOwnerIdValid: /^[1-9][0-9]{0,19}$/.test(env.GITHUB_ALLOWED_USER_ID ?? ""),
+        authStoreBound: Boolean(env.AUTH_STORE),
+        assetsBound: Boolean(env.ASSETS),
+        originHeaderPresent: request.headers.has("Origin"),
         secFetchSite: request.headers.get("Sec-Fetch-Site") ?? "absent",
         status: response.status,
         errorCode
