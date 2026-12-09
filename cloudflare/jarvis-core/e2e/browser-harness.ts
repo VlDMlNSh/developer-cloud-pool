@@ -1,0 +1,84 @@
+import worker, { AuthStore, ChatAgent } from "../src/server.ts";
+
+export { AuthStore, ChatAgent };
+
+interface BrowserHarnessEnv extends Env {
+  AUTH_STORE: DurableObjectNamespace<AuthStore>;
+  E2E_HARNESS_KEY?: string;
+  GITHUB_ALLOWED_USER_ID?: string;
+}
+
+function constantTimeEqual(actual: string, expected: string): boolean {
+  if (expected.length !== 64 || actual.length !== expected.length) return false;
+  let difference = 0;
+  for (let index = 0; index < expected.length; index += 1) {
+    difference |= actual.charCodeAt(index) ^ expected.charCodeAt(index);
+  }
+  return difference === 0;
+}
+
+function randomOpaqueToken(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Test-only Worker entrypoint for the isolated GitHub Actions browser harness.
+ * This file is never selected by the production Wrangler config or deployed.
+ * The seed endpoint exists only in this alternate local entrypoint.
+ */
+export default {
+  async fetch(request: Request, env: BrowserHarnessEnv): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.pathname === "/__e2e/seed-session") {
+      if (
+        request.method !== "POST" ||
+        url.hostname !== "127.0.0.1" ||
+        request.headers.get("Host") !== "127.0.0.1:4173" ||
+        !constantTimeEqual(
+          request.headers.get("X-Pass252-Seed") ?? "",
+          env.E2E_HARNESS_KEY ?? ""
+        )
+      ) {
+        return new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });
+      }
+
+      const ownerId = env.GITHUB_ALLOWED_USER_ID ?? "";
+      if (!/^[1-9][0-9]{0,19}$/.test(ownerId)) {
+        return new Response(null, { status: 503, headers: { "Cache-Control": "no-store" } });
+      }
+
+      const token = randomOpaqueToken();
+      const now = Date.now();
+      const sessionStore = env.AUTH_STORE.get(
+        env.AUTH_STORE.idFromName("jarvis-owner-auth-v1")
+      );
+      const created = await sessionStore.createSession(
+        await sha256Hex(token),
+        ownerId,
+        "pass252-synthetic-owner",
+        now,
+        now + 10 * 60 * 1000
+      );
+      if (!created) {
+        return new Response(null, { status: 503, headers: { "Cache-Control": "no-store" } });
+      }
+
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Cache-Control": "no-store",
+          "Pragma": "no-cache",
+          "Set-Cookie": `__Host-jarvis_session=${token}; Max-Age=600; Path=/; Secure; HttpOnly; SameSite=Lax`
+        }
+      });
+    }
+
+    return worker.fetch(request, env as Parameters<typeof worker.fetch>[1]);
+  }
+};
