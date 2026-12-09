@@ -1,3 +1,22 @@
+## CURRENT WORKING SNAPSHOT — Pass 268 Agent Browser security review (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; PR #246 remains OPEN / DRAFT / UNMERGED.
+- Pass 268 code commit: `2b64865561d60858618625db40c2d0be613ba810`; subsequent report commit: `3ef7b43b62dbe3f1e4fa400ea7d0c3d3a8fdc95d`; checkpoint commit / current branch tip at context refresh: `48633019f09b4f6665c3ba714b4e655d1d94a4b6`.
+- PR #246 base: canonical `Основной` @ `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; current branch head after report/checkpoint: `48633019f09b4f6665c3ba714b4e655d1d94a4b6` (re-fetch PR before further action).
+- Security finding addressed in `.github/workflows/agent-browser-public-web.yml`: removed page-controlled title extraction/interpolation into GitHub Actions Markdown Summary; static title statement now used; snapshot excerpt remains HTML-escaped inside `<pre>`.
+- Workflow read-back blob: `6f29a0a74c240366f1ec4d553e0aedbced9ee781`; static title confirmed, old dynamic `title[:200]` interpolation absent, escaped excerpt confirmed.
+- Remaining browser risks: DNS time-of-check/time-of-use between Python DNS validation and Chromium resolution; no OS-level egress firewall; click/navigation allowed (read-focused, not hard read-only); no adversarial E2E.
+- Agent Browser upstream reuse: Vercel Labs Agent Browser, Apache-2.0, pinned 0.45.0. Official security/config docs reviewed: https://agent-browser.dev/security and https://agent-browser.dev/configuration.
+- Previous-head CI runs #48412796671 (Pool Contract Validation) and #48412796961 (Agent Browser Runner Smoke) SUCCESS on prior code head `eb526ed962fd2bfb6d6e73e8d4e9d1f6c345bca5`; not exact-head evidence for Pass 268.
+- Exact-head CI for code commit `2b64865561d60858618625db40c2d0be613ba810`: NOT VERIFIED (run lookup empty; combined status contexts empty). Formal PR reviews: 0; review threads: 0.
+- Pass 268 report: [Agent Browser security review](../reports/2026-12-10-pass268-agent-browser-security-review.md); checkpoint: [Pass 268 checkpoint](../checkpoints/2026-12-10-pass268-agent-browser-security-review.md).
+- No secrets read, provider/model calls, task dispatch, deployment, billing changes, SentinelX mutation or merge. Gemini/independent agents: NOT RUN.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: re-fetch current PR head; obtain exact-head CI and independent security review; verify effective governance before any merge. Do not enable a persistent or general-purpose browser worker until network containment and task authorization are qualified.
+
+---
+
 ## CURRENT WORKING SNAPSHOT — Pass 265 Agent Browser GitHub runner (2026-12-10)
 
 - Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
