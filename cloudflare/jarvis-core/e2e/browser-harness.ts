@@ -79,6 +79,34 @@ export default {
       });
     }
 
+    if (url.pathname === "/__e2e/session-check") {
+      if (
+        request.method !== "POST" ||
+        url.hostname !== "127.0.0.1" ||
+        request.headers.get("Host") !== "127.0.0.1:4173" ||
+        !constantTimeEqual(
+          request.headers.get("X-Pass252-Seed") ?? "",
+          env.E2E_HARNESS_KEY ?? ""
+        )
+      ) {
+        return new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });
+      }
+
+      const headers = new Headers();
+      const cookie = request.headers.get("Cookie");
+      if (cookie) headers.set("Cookie", cookie);
+      const page = await worker.fetch(
+        new Request(new URL("/", url), { headers }),
+        env as Parameters<typeof worker.fetch>[1]
+      );
+      const html = await page.text();
+      const authenticated = page.status === 200 && html.includes('id="root"');
+      return new Response(null, {
+        status: authenticated ? 204 : 401,
+        headers: { "Cache-Control": "no-store" }
+      });
+    }
+
     return worker.fetch(request, env as Parameters<typeof worker.fetch>[1]);
   }
 };
