@@ -2613,3 +2613,16 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Report: `docs/reports/2026-12-09-pass255-agent-origin-bootstrap-fix.md`; checkpoint: `docs/checkpoints/2026-12-09-pass255-agent-origin-bootstrap.md`.
 - Next: read exact-head run to completion and inspect artifacts; if successful, prepare a separate reviewed PR from the validation branch into the correct feature integration branch. Do not merge or deploy.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+
+## Pass 255 — same-origin Agent history bootstrap guard correction (2026-12-09)
+
+- Isolated validation branch `validation/pass252-authenticated-agent-browser-2026-12-09`; corrective source commit `ec64064b8b92a29676cd3c48752c8647693f9565`, parent `327615a50597f00274878f245deb932bb81f1402`.
+- Previous run [48397493974](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397493974) failed at oxlint before tests. Logs identified malformed regular-expression escaping at `cloudflare/jarvis-core/src/server.ts:322`; diagnostics: unexpected flags a/e/n/t. All downstream tests/build/browser steps skipped.
+- Corrected matcher to explicit route path checks for exactly `/agents/{agent}/{name}/get-messages`, GET only, requiring `Sec-Fetch-Site: same-origin` when Origin is omitted. Owner session validation remains mandatory; WebSocket upgrades and mutations still require exact configured Origin.
+- Added/retained Worker test coverage for same-origin history GET, cross-site or missing Fetch Metadata rejection, and existing WebSocket/cross-origin guards. The tests and runtime change remain on the isolated validation branch.
+- Corrective exact-head run [48397700441](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397700441), SHA `ec64064b8b92a29676cd3c48752c8647693f9565`: RUNNING at checkpoint creation; exact-head CI NOT VERIFIED.
+- Browser fetch root cause remains a candidate, not proven: original failing URL/status was not captured. Need successful authenticated browser E2E showing chat UI and Agent connection before declaring remediation effective.
+- Report: `docs/reports/2026-12-09-pass255-agent-history-bootstrap-guard-correction.md`; checkpoint: `docs/checkpoints/2026-12-09-pass255-agent-history-bootstrap-guard.md`.
+- Documentation report and checkpoint committed on existing docs branch; runtime validation branch is separate. No secrets, provider calls, Gemini/Claude dispatch, Cloudflare writes, deployment, merge, or production mutation.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED. Next: inspect run 48397700441 through completion and review all test/browser evidence.
