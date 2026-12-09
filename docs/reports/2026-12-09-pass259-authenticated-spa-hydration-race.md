@@ -48,3 +48,14 @@
 - Exact-head CI: RUNNING at time of report; browser result NOT VERIFIED.
 - Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
 - Next: read run 48401834103 to completion. If browser passes, inspect artifact for authenticated shell, WebSocket Connected, reconnect after reload, 390x844 and 1440x900 viewport checks, CSP/network restrictions, and evidence digest. If it fails, use new evidence to isolate the next specific failure without weakening security gates.
+
+
+## Final exact-head result — run 48401834103
+
+- Run [48401834103](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48401834103) completed FAILED on exact SHA `7a02b70fc68a5f05ffae02375e6d97b2e178b76a`.
+- Static/typecheck, Workers runtime tests, Node contract tests, production build, Agent Browser installation, and isolated HTTPS harness setup all PASS.
+- The new wait succeeds: the authenticated React welcome heading appears. The test proceeds to the Agent connection check, which times out after 20 seconds; UI snapshot remains at `Connecting`.
+- Worker metadata logs show repeated `GET /agents/chat-agent/default` requests with Origin present returning `503 AUTHENTICATION_NOT_CONFIGURED`. History GET remains 200. Browser console/errors contain no captured JS error or CSP violation.
+- Artifact [16332608555](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48401834103/artifacts/16332608555), digest `b6f27f165a4472569315a53dd519fccb922b1addf8fe977a9ff132c1f9e8a350`.
+- Conclusion: the UI hydration race was a real test synchronization defect and is now resolved; it was not the only blocker. Agent WebSocket admission remains FAILED/NOT QUALIFIED. The precise source of `AUTHENTICATION_NOT_CONFIGURED` is not yet proven; the next bounded diagnostic should capture only request URL origin/protocol and non-secret configuration-presence booleans at the local harness boundary, then inspect the exact failing branch. Do not relax Origin/CSP or bypass owner-session validation.
+- Run elapsed approximately 91 seconds (20:48:16Z–20:49:47Z). No local tests or production activity.
