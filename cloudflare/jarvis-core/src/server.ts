@@ -319,7 +319,9 @@ function isTrustedAgentRequest(request: Request, configuredOrigin: string): bool
   // Permit that single route only with browser-generated same-origin fetch metadata.
   const url = new URL(request.url);
   return request.method === "GET" &&
-    /^\\/agents\\/[^/]+\\/[^/]+\\/get-messages$/.test(url.pathname) &&
+    url.pathname.startsWith("/agents/") &&
+    url.pathname.endsWith("/get-messages") &&
+    url.pathname.split("/").length === 5 &&
     request.headers.get("Sec-Fetch-Site") === "same-origin";
 }
 
