@@ -1,3 +1,28 @@
+## CURRENT VERIFIED SNAPSHOT — Pass 251 (2026-12-09)
+
+- Canonical Cloud Pool default `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code write, merge or deployment.
+- PR #243 runtime code target remains OPEN/DRAFT/UNMERGED at `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, base PR #241 @ `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; formal reviews 0. Existing exact-head Jarvis CI [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) SUCCESS; independent security review NOT RUN.
+- Pass 251 isolated validation branch: `validation/pass251-jarvis-browser-e2e-2026-12-09`. Workflow final head `3c52f9d5602ca1aae8ede49682b88b150b1659cc`; readback blob `0e7f5718bb85064a8fbacb1b991a65a2395a4f4a`. No PR created; no runtime product source changed.
+- Initial validation run [48336897896](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48336897896) FAILED because validation YAML omitted `npm run types`; after correction, exact final workflow run [48337102748](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48337102748), job `148421071980`, COMPLETED/SUCCESS.
+- Pass 251 verification: npm ci (230 packages, npm audit 0 vulnerabilities), Cloudflare types, Oxlint 0 warnings/errors, TypeScript pass, Workers runtime tests 23/23, Node tests 41/41, Worker/client production build pass; Agent Browser 0.45.0 + Chrome for Testing 159.0.8154.59 installed and doctor available.
+- Local-only HTTPS Cloudflare Vite/Worker harness with `remoteBindings:false`, no AI binding and synthetic config served Jarvis owner sign-in. CSP/security headers and unauthenticated agent route 401 were asserted. Browser snapshot/screenshots captured at 390x844 and 1440x900; no horizontal overflow; captured console had no CSP-violation match.
+- Artifact [16302077386](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48337102748/artifacts/16302077386): 15 files, 21,413 bytes, SHA-256 `3072b283d49c65b3aed3879939fe1da563447e2d8158d421fa43cbcc6c0b6795`, expires 2026-12-16. Run elapsed approximately 91 seconds (15:30:10Z–15:31:41Z).
+- Qualification boundary: owner sign-in page and unauthenticated denial only. Authenticated chat UI, successful authenticated same-origin WebSocket/reconnect, Turnstile Siteverify, real OAuth, remote AI, hosted Worker/DO and persistent executor remain NOT RUN / NOT VERIFIED. This does not qualify hosted deployment or full Jarvis acceptance.
+- Non-blocking warnings: sourcemap references missing source in `cron-schedule` and vendored oauth4webapi; existing production client chunk-size warning.
+- PR #237 OPEN/DRAFT/UNMERGED at `c66f49786f238ad7e5fc71881580367bda2f4469`, mergeable false, formal reviews 0; existing ephemeral public-site browser smoke remains VERIFIED.
+- PR #244 OPEN/DRAFT/UNMERGED. Its current docs head after Pass 251 report/checkpoint is `8579dde52ed3a8b4320a4cacf775a76b7637a162`, base canonical `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; mergeability currently reported false. Exact-head push and pull_request runs 0; combined statuses 0; formal reviews 0. Docs CI and review NOT VERIFIED.
+- Issue #239 remains OPEN. Active ruleset #26550182 on canonical requires PR, prevents deletion/non-fast-forward and requires review-thread resolution; approving review count 0, no required reviewers/bypass.
+- Cloudflare Billing Read/free-tier entitlement NOT VERIFIED (previous `billing:read` 403); last recorded read-only inventory 0 Worker Scripts, 0 DO namespaces, 1 D1 preview DB.
+- Reuse: existing Agent Browser CLI (Apache-2.0 upstream), Cloudflare Vite plugin, Wrangler, Workerd/Vitest; no added repository runtime dependencies.
+- No secrets read, Gemini/Claude dispatch, AI/provider calls, Cloudflare writes/resource provisioning, deployment, merge, production change or Contour B work.
+- Readiness estimate remains 25/100 (engineering estimate, not measured KPI). Pass 251 does not justify a percentage change.
+- Pass 251 report: [Jarvis local browser E2E](../reports/2026-12-09-pass251-jarvis-local-browser-e2e.md).
+- Pass 251 checkpoint: [Jarvis local browser E2E checkpoint](../checkpoints/2026-12-09-pass251-jarvis-local-browser-e2e.md).
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Next: independently review PR #243, implement deterministic synthetic-owner browser auth/session + authenticated WebSocket/reconnect tests, resolve Billing Read authorization before preview provisioning, and qualify persistent isolated executor/state/quotas/audit. No Contour B until Contour A is ACCEPTED.
+
+---
+
 ## CURRENT VERIFIED SNAPSHOT — Pass 250 (2026-12-08)
 
 - Canonical default `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code write, merge or deployment.
