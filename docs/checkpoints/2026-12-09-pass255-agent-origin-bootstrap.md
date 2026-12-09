@@ -44,3 +44,10 @@
 - Final fixture correction commit `b93e54e22493495aa885bde49a2359593bce041a` now uses exact observed SDK path in positive and negative tests. Exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) was PENDING/queued at last check.
 - No widening of trust logic, no secrets/provider calls, no merge/deploy. Browser E2E remains NOT VERIFIED.
 - Next: finish both workflows in order, inspect browser artifacts, then independent security review. Report: [Pass 255/256](../reports/2026-12-09-pass255-agent-origin-bootstrap-fix.md).
+
+
+### Pass 256 follow-up evidence (2026-12-09)
+
+- Run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) failed in browser E2E after Worker log showed real SDK request `GET /agents/chat-agent/default/get-messages`, absent Origin, same-origin Fetch Metadata, HTTP 200. React `useAgentChat` still raised `TypeError: Failed to fetch`; root transport response contract remains under investigation. Artifact 16332732598, SHA-256 `fd698cde6c9242ec6b01b425f97a650e05bfedcda69c415a4c3897934a8c0349`.
+- Final fixture correction `b93e54e22493495aa885bde49a2359593bce041a` now matches the observed SDK URL. Exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406): static/typecheck, Workers runtime, Node contracts and no-deploy production build SUCCESS; Agent Browser installation still IN_PROGRESS. Browser E2E NOT VERIFIED.
+- Next: inspect browser network/response body from run 48398366406. Preserve narrow origin guard; do not merge/deploy.
