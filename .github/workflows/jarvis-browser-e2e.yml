@@ -3,7 +3,7 @@ name: Jarvis Browser E2E — synthetic owner session
 on:
   push:
     branches:
-      - "validation/pass252-authenticated-agent-browser-2026-12-09"
+      - "fix/pass261-e2e-proxy-origin-2026-12-10"
 
 permissions:
   contents: read
