@@ -1,3 +1,20 @@
+## CURRENT VERIFIED SNAPSHOT — Pass 260 (2026-12-09)
+
+- Validation branch HEAD: `5075988a953571e449c7e65a80b77f900579ae3f`; only test harness `cloudflare/jarvis-core/e2e/browser-harness.ts` changed.
+- Pass 260 adds boolean-only diagnostics for Agent request protocol, exact Origin equality, presence of required non-secret env vars, validity of allowed owner ID, and presence of AUTH_STORE/ASSETS bindings. No values, secrets, cookies, tokens or body data logged.
+- Exact-head run [48402806650](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48402806650) on SHA `5075988...`: dependency install, type generation, static/typecheck, Workers runtime, Node contracts and production build PASS; Agent Browser installation IN_PROGRESS at last observation; browser test and diagnostic result NOT VERIFIED.
+- Previous run [48401834103](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48401834103) showed React shell renders but Agent WebSocket remains Connecting; Worker reported `503 AUTHENTICATION_NOT_CONFIGURED`. Pass 260 seeks to distinguish configuration predicate failure from request-origin mismatch without exposing config values.
+- Reuse existing Cloudflare Workers/Agents harness and Agent Browser 0.45.0; no dependencies added.
+- Canonical Cloud Pool `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. No merge/deploy/production write.
+- Ruleset #26550182 active; PR #243/#244 open drafts; detailed branch protection NOT VERIFIED (403).
+- No secrets read, Gemini/Claude dispatch, provider calls or Cloudflare mutations.
+- Pass 260 report: [Local Agent auth config diagnostics](../reports/2026-12-09-pass260-local-agent-auth-config-diagnostics.md).
+- Pass 260 checkpoint: [Checkpoint](../checkpoints/2026-12-09-pass260-local-agent-auth-config-diagnostics.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: finish run 48402806650; inspect boolean diagnostics and make an evidence-backed test-harness correction only. No security-gate bypass, merge or deploy.
+
+---
+
 ## CURRENT VERIFIED SNAPSHOT — Pass 259 (2026-12-09)
 
 - Canonical Cloud Pool default `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS default `main` was not modified. No canonical code write, merge, deployment, or Contour B work.
