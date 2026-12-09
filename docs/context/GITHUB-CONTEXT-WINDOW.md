@@ -1,3 +1,18 @@
+## CURRENT WORKING SNAPSHOT — Pass 261 (2026-12-10)
+
+- Working validation branch: `fix/pass261-e2e-proxy-origin-2026-12-10` HEAD `8d7af37b72147c3aab13f95d76d7261f0eb5d86d`; this is not canonical and has no PR yet.
+- Pass 261 changes only test harness `cloudflare/jarvis-core/e2e/browser-harness.ts`, contract test `cloudflare/jarvis-core/tests/auth-runtime-contract.test.mjs`, and workflow branch filter. It restores HTTPS URL only in isolated E2E harness when configured HTTPS origin, Origin, URL host and Host match exactly. Production Worker and security policy unchanged.
+- Exact-head run [48404768357](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357): npm install, type generation, static/typecheck, Workers runtime tests, Node contract tests and production build PASS; Agent Browser installation RUNNING at last read; browser E2E NOT RUN. Overall RUNNING.
+- Reuse existing Vite/Cloudflare Workers harness and Agent Browser 0.45.0; no dependency additions.
+- No secrets read, provider calls, Gemini/Claude dispatch, Cloudflare mutations, deploy, merge, or production write.
+- Canonical Cloud Pool `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- PR #243/#244 open drafts; Issue #239 open; ruleset #26550182 active. Branch protection endpoint remains NOT VERIFIED.
+- Pass 261 report: [report](../reports/2026-12-10-pass261-local-proxy-origin-harness.md); checkpoint: [checkpoint](../checkpoints/2026-12-10-pass261-local-proxy-origin-harness.md).
+- Pass 261 implementation SUCCEEDED; exact-head browser qualification RUNNING; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: poll run 48404768357 and update evidence with terminal browser result; then independent review. No merge/deploy.
+
+---
+
 ## CURRENT VERIFIED SNAPSHOT — Pass 260 (2026-12-09)
 
 - Validation branch HEAD: `5075988a953571e449c7e65a80b77f900579ae3f`; only test harness `cloudflare/jarvis-core/e2e/browser-harness.ts` changed.
