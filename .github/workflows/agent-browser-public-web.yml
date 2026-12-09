@@ -133,19 +133,14 @@ jobs:
 
           snapshot = Path(os.environ["RUNNER_TEMP"], "public-page.snapshot").read_text(errors="replace")
           host = urlsplit(os.environ["TARGET_URL"]).hostname or "approved host"
-          visible_lines = [
-              line.strip() for line in snapshot.splitlines()
-              if line.strip()
-              and not line.startswith("--- AGENT_BROWSER_PAGE_CONTENT")
-              and not line.startswith("--- END_AGENT_BROWSER_PAGE_CONTENT")
-          ]
-          title = visible_lines[0] if visible_lines else "No accessible page text"
+          # Page content is untrusted. Do not interpolate page-controlled title/text
+          # into Markdown fields in the Actions summary.
           excerpt = snapshot[:3000]
           summary = [
               "## Public web browse — completed",
               "",
               f"- Host: `{host}`",
-              f"- Page title: {html.escape(title[:200])}",
+              "- Page title: omitted (page-controlled text is untrusted)",
               f"- Snapshot characters: {len(snapshot)}",
               "- Browser policy: curated domain allowlist; read-focused navigation; no form-fill, upload, download, eval or state persistence",
               "- Credentials, cookies, saved state, downloads and uploads: not used",
