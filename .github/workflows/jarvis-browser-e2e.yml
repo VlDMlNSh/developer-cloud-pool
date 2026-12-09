@@ -192,9 +192,22 @@ jobs:
           agent-browser reload
           agent-browser wait --load domcontentloaded
           agent-browser snapshot > browser-evidence/authenticated-chat-mobile.snapshot.txt
+          agent-browser get url > browser-evidence/authenticated-browser-url.txt
+          agent-browser get title > browser-evidence/authenticated-browser-title.txt
+          agent-browser eval "JSON.stringify({readyState:document.readyState,title:document.title,bodyText:document.body?.innerText ?? '',scripts:[...document.scripts].map(script=>script.src),styles:[...document.querySelectorAll('link[rel=stylesheet]')].map(link=>link.href)})" > browser-evidence/authenticated-dom-diagnostic.json
+          agent-browser network requests > browser-evidence/authenticated-network-diagnostic.txt
+          agent-browser console > browser-evidence/authenticated-console-diagnostic.txt
+          agent-browser errors > browser-evidence/authenticated-errors-diagnostic.txt
           if ! grep -Fq "Message Jarvis" browser-evidence/authenticated-chat-mobile.snapshot.txt; then
-            echo "Worker did not render the authenticated chat shell after session-check."
+            echo "Worker accepted the synthetic owner cookie, but the browser did not render the authenticated chat shell."
             cat browser-evidence/authenticated-chat-mobile.snapshot.txt
+            cat browser-evidence/authenticated-browser-url.txt
+            cat browser-evidence/authenticated-browser-title.txt
+            cat browser-evidence/authenticated-dom-diagnostic.json
+            cat browser-evidence/authenticated-network-diagnostic.txt
+            cat browser-evidence/authenticated-console-diagnostic.txt
+            cat browser-evidence/authenticated-errors-diagnostic.txt
+            if [ -f "${{ runner.temp }}/jarvis-vite.log" ]; then cat "${{ runner.temp }}/jarvis-vite.log"; fi
             exit 1
           fi
           grep -Fq "What should we work on?" browser-evidence/authenticated-chat-mobile.snapshot.txt
