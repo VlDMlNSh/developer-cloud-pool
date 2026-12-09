@@ -66,7 +66,7 @@ A GitHub-hosted runner is ephemeral. It cannot be enrolled as a durable Sentinel
 - SentinelX connected runner: NOT RUN / BLOCKED by absence of an online persistent runner VM.
 - Secrets read: 0.
 - Deployments / production mutations: 0.
-- Formal independent review: NOT RUN.
+- PR #245 review submissions: 0; inline review threads: 0. GitHub merge-status endpoint returned 404, confirming the closed PR is NOT MERGED despite a populated merge_commit_sha metadata field. Closure actor/reason: NOT VERIFIED. Formal independent review: NOT RUN.
 - Contour A: BLOCKED / NOT ACCEPTED.
 - Contour B: DEFERRED.
 
