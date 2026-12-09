@@ -2598,3 +2598,18 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Pass 254 scope: read-only audit plus documentation-only update on the existing PR #244 branch. No source/runtime/security-boundary change; no tests run locally. Documentation exact-head CI remains NOT VERIFIED; formal reviews 0.
 - Disposition: Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next bounded step: instrument only the isolated browser harness to capture failed fetch method/URL/status and redacted response metadata (never cookies, auth headers, session values or request bodies), compare with the pinned Agents SDK route contract, then add a deterministic regression test. Keep it isolated; no production code or provider dispatch until root cause and gates are reviewed.
+
+
+## Pass 255 — Agent initial-message Origin guard diagnosis and isolated fix (2026-12-09)
+
+- Canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #243 remains OPEN/DRAFT/UNMERGED at `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; PR #244 remains OPEN/DRAFT/UNMERGED.
+- Isolated validation branch `validation/pass252-authenticated-agent-browser-2026-12-09`: source guard patch `7d2e7ee1cca9265b726eccfe48938b8c80015347`; runtime regression tests `f3759f19216517986db191206779faa49355cba4`; workflow concurrency adjustment `327615a50597f00274878f245deb932bb81f1402`.
+- Root cause established from browser run [48357053058](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48357053058): `GET /agents/chat-agent/default/get-messages` arrived with `Sec-Fetch-Site: same-origin` and no `Origin`; Worker rejected it with `403 AGENT_ORIGIN_REJECTED`, crashing `useAgentChat` bootstrap.
+- Isolated guard now permits only safe GET, no Upgrade, absent Origin, exact `Sec-Fetch-Site: same-origin`. Explicit Origin still exact-match; WebSocket upgrades and mutations retain strict Origin enforcement. Added positive/negative Workers runtime tests.
+- Reuse existing Agents SDK `0.35.0`, `@cloudflare/ai-chat 0.12.4`, Vitest/workerd and Agent Browser `0.45.0`; no new dependencies.
+- Latest workflow run [48397493974](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397493974), target `327615a50597f00274878f245deb932bb81f1402`, was PENDING at last read-back. Exact-head CI NOT VERIFIED; local tests NOT RUN.
+- No secrets read, model/provider calls, Gemini/Claude dispatch, Cloudflare account writes, deployment, merge or production mutation.
+- Report: `docs/reports/2026-12-09-pass255-agent-origin-bootstrap-fix.md`; checkpoint: `docs/checkpoints/2026-12-09-pass255-agent-origin-bootstrap.md`.
+- Next: read exact-head run to completion and inspect artifacts; if successful, prepare a separate reviewed PR from the validation branch into the correct feature integration branch. Do not merge or deploy.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
