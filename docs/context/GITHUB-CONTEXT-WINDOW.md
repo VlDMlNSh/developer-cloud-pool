@@ -2635,3 +2635,14 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Final security-scope tightening commit `656ece640805daf80945b12b981bba54f06e81e1` now routes all Agent requests through `isTrustedAgentRequest`; absent-Origin exception is restricted to exact history GET route `/agents/{agent}/{name}/get-messages`, no Upgrade, with `Sec-Fetch-Site: same-origin`.
 - Exact-head workflow [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) for `656ece...` was PENDING at last read-back. Final exact-head CI and browser E2E NOT VERIFIED.
 - No production PR, deployment or merge. Validation remains isolated.
+
+
+### Pass 255 latest browser follow-up (2026-12-09)
+
+- The narrowed Agent origin helper's route fixture was corrected to exact SDK path `/agents/chat-agent/default/get-messages` in commit `b93e54e22493495aa885bde49a2359593bce041a`.
+- Run [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782): static checks passed; runtime tests 27/28, with the single failure caused by the test fixture's extra path segment (not the guard logic).
+- Run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) on `5f595b9...`: static/typecheck, Workers runtime tests, Node contract tests and production build all SUCCESS at last read-back; browser phase still running.
+- Browser artifact [16331012194](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397700441/artifacts/16331012194) confirms synthetic session seed/check 204 and manual same-origin GET `/agents/chat-agent/default/get-messages` 200. After SPA reload, chat DOM remains empty; `useAgentChat` still throws `TypeError: Failed to fetch`, and no second SDK history GET appears in captured network trace. The 403 Origin defect is fixed in the isolated harness, but the blank chat has an additional unresolved cause.
+- Added sanitized Agent HTTP address diagnostic (protocol/host/path only, no query) in `9dfab9e20ade6b3e60e5b40933e956de6dbdebd8`.
+- Latest exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) on `b93e54e...` was PENDING at last read. No final browser qualification claim.
+- Pass 255 report/checkpoint now contain the complete addenda. No production PR, merge or deployment. Contour A remains BLOCKED / NOT ACCEPTED.
