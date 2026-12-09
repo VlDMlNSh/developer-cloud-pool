@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - "ops/agent-browser-runner-smoke-2026-12-10"
+  pull_request:
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions: {}
