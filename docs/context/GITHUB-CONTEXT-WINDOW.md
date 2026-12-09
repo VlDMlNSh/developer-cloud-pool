@@ -1,3 +1,19 @@
+## CURRENT WORKING SNAPSHOT — Pass 264 OAuth/Turnstile stack requalification (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Reviewed Issue #239 and stacked Contour A security PR chain: #236 `c58131a5816cda78bb49a8f8dad090f8394464c8` → #240 `7522ca20745d35d406827ea600e16083ed96ab68` → #241 `bc5b79274234cb9e7ff495cb5149519f9a617f5c` → #243 `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`. All four remain OPEN/DRAFT; none merged.
+- Exact-head Jarvis Cloud Core CI all SUCCESS: #236 run 47867725627; #240 run 48002508009; #241 run 48004811736; #243 run 48102720733. #236 contract validation run 47867725636 SUCCESS. #243 check-run `verify` is completed SUCCESS. Legacy combined status endpoint has zero contexts; do not conflate with the successful Check Run.
+- Read-only source review: Turnstile fixed Siteverify endpoint, fail-closed hostname/action validation, bounded request parsing, SHA-256 replay ledger, per-client/global quotas, CSP/HSTS/security headers and synthetic authenticated Agent WebSocket tests are present.
+- Remaining gates: no independent formal review on #240/#241/#243; #236 has only owner COMMENTED review. Hosted Cloudflare ingress/DO, live Turnstile/OAuth, browser E2E and durable hosted state NOT VERIFIED. Built Vite output has not been tested against CSP. Five synthetic clients can fill the 50-attempt global quota and deny another identity until expiry; no owner-priority bypass is implemented.
+- Active ruleset #26550182: selector `refs/heads/Основной`, enforcement active, PR required, zero required approvals, thread resolution required, no bypass actors. Branch API still reports protected=false; use only the exact ruleset facts observed.
+- Pass 264 report: [OAuth/Turnstile stack requalification](../reports/2026-12-10-pass264-oauth-turnstile-stack-requalification.md); checkpoint: [Pass 264 checkpoint](../checkpoints/2026-12-10-pass264-oauth-turnstile-stack.md).
+- Report commit `07d738b92fbcc1861f6463aae1287a0f284bbec3`; checkpoint commit `d7bfb9e8c4e3cc960dafa9749fc83d75999b5cbc`. Context refresh follows.
+- No code changes, secret reads, deployments, Cloudflare resource changes, model/provider calls, Gemini dispatch or server-3 activity.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: independent review against immutable #243 stack head; verify built Vite output against CSP; no live credential configuration/deployment until review and hosted-preview gates pass.
+
+---
+
 ## CURRENT WORKING SNAPSHOT — Pass 263 Google free compute assessment (2026-12-10)
 
 - Documentation branch: `docs/pass239-cloudflare-hosted-readiness-2026-12-08`; Pass 262 snapshot retained below.
