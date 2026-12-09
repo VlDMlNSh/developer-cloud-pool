@@ -267,6 +267,33 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
     expect(response.headers.get("Content-Security-Policy")).toBeNull();
   });
 
+  it("allows the browser's same-origin initial-message GET when Origin is omitted", async () => {
+    const response = await dispatch(
+      "/agents/chat-agent/pass253-owner-session/default/get-messages",
+      {
+        headers: {
+          Cookie: ownerCookie(),
+          "Sec-Fetch-Site": "same-origin"
+        }
+      }
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Type")).toContain("application/json");
+    expectSecurityHeaders(response);
+  });
+
+  it("rejects Agent GET requests without Origin or same-origin Fetch Metadata", async () => {
+    const response = await dispatch(
+      "/agents/chat-agent/pass253-owner-session/default/get-messages",
+      { headers: { Cookie: ownerCookie() } }
+    );
+
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "AGENT_ORIGIN_REJECTED" });
+    expectSecurityHeaders(response);
+  });
+
   it("rejects cross-origin Agent requests before entering the Agent router", async () => {
     const response = await dispatch("/agents/chat", {
       headers: {
