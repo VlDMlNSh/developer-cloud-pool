@@ -2657,3 +2657,13 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Intermediate run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) was IN_PROGRESS; exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) was PENDING/queued at last read-back. Exact-head CI NOT VERIFIED; browser E2E NOT VERIFIED.
 - No merge, deploy, production write, secret read, external provider invocation or Gemini/Claude dispatch.
 - Next: verify both runs and artifacts; if successful, prepare independent security review before considering a PR. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+
+## Pass 256 — exact SDK route and remaining chat bootstrap failure (2026-12-09)
+
+- Current Cloud canonical default HEAD remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; isolated validation branch `validation/pass252-authenticated-agent-browser-2026-12-09` latest target `b93e54e22493495aa885bde49a2359593bce041a`. PR #244 is OPEN/DRAFT and points to the documentation branch; PR #243 remains OPEN/DRAFT. No merge.
+- Runtime origin trust predicate remains restricted to same-origin metadata-confirmed GET on exact history route; explicit Origin must exactly match configured HTTPS origin; WebSocket and mutation routes retain strict origin checks.
+- Run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) failed browser E2E despite Worker log proving `GET /agents/chat-agent/default/get-messages` with no Origin + `Sec-Fetch-Site: same-origin` returned HTTP 200. React `useAgentChat` still threw `TypeError: Failed to fetch`; inspect SDK response contract/network trace. Artifact ID 16332732598, SHA-256 `fd698cde6c9242ec6b01b425f97a650e05bfedcda69c415a4c3897934a8c0349`.
+- Exact test fixture correction commit `b93e54e22493495aa885bde49a2359593bce041a`. Run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406): static/typecheck, Workers runtime tests, Node contract tests and production build SUCCESS; Agent Browser installation IN_PROGRESS at last read-back. Exact-head CI and browser qualification NOT VERIFIED.
+- No secret reads, Gemini/Claude dispatch, Cloudflare writes, deployment, merge or production changes. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: complete run 48398366406 and inspect browser evidence; if TypeError persists after HTTP 200, fix the SDK transport response path, not the Origin guard.
