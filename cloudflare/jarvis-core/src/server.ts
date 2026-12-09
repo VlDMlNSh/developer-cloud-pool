@@ -310,6 +310,19 @@ async function sha256Hex(value: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+function isTrustedAgentRequest(request: Request, configuredOrigin: string): boolean {
+  const requestOrigin = request.headers.get("Origin");
+  if (requestOrigin !== null) return isExactHttpsOrigin(requestOrigin, configuredOrigin);
+
+  // The browser Fetch API omits Origin on same-origin GET requests. The chat SDK
+  // uses this read-only endpoint to bootstrap history before opening its socket.
+  // Permit that single route only with browser-generated same-origin fetch metadata.
+  const url = new URL(request.url);
+  return request.method === "GET" &&
+    /^\\/agents\\/[^/]+\\/[^/]+\\/get-messages$/.test(url.pathname) &&
+    request.headers.get("Sec-Fetch-Site") === "same-origin";
+}
+
 function jsonError(status: number, error: string, cookies: string[] = []): Response {
   const headers = new Headers({
     "Content-Type": "application/json; charset=utf-8",
