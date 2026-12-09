@@ -49,3 +49,15 @@ Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
 - Final scope-tightening commit `656ece640805daf80945b12b981bba54f06e81e1` changed the route guard to call `isTrustedAgentRequest`, limiting the missing-Origin exception to the exact `/agents/{agent}/{name}/get-messages` GET shape; explicit Origin still requires exact match.
 - Exact-head workflow [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) for `656ece640805daf80945b12b981bba54f06e81e1` was PENDING at last read-back. Therefore final exact-head CI and browser E2E remain NOT VERIFIED.
 - No production PR or deployment created. Validation remains isolated.
+
+
+## Follow-up test and browser diagnosis
+
+- The narrowed helper correctly rejects the earlier test fixture because it contained an extra path segment. The fixture was corrected to the actual SDK route `/agents/chat-agent/default/get-messages` in commit `b93e54e22493495aa885bde49a2359593bce041a`.
+- Run [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) at `656ece...` verified static checks but failed the runtime suite on that incorrect fixture (expected 200, received 403); 27/28 runtime tests passed.
+- A subsequent run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) on `5f595b9...` reported static/typecheck, Workers runtime tests, Node contract tests and production build SUCCESS; browser stage remained in progress at last read-back.
+- Its browser artifact [16331012194](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397700441/artifacts/16331012194) and logs show the synthetic session checks pass and the manual same-origin GET returns HTTP 200, but after reload the React chat remains blank and `useAgentChat` still throws `TypeError: Failed to fetch`. No second SDK history GET is visible in the browser request trace. Thus the initial HTTP 403 is one confirmed defect, but it is not the only cause of the blank chat.
+- Added a sanitized diagnostic in `src/app.tsx` that records only the resolved Agent HTTP protocol, host and pathname (no query parameters or credentials), commit `9dfab9e20ade6b3e60e5b40933e956de6dbdebd8`.
+- Corrected runtime fixture path to `/agents/chat-agent/default/get-messages`, commit `b93e54e22493495aa885bde49a2359593bce041a`.
+- Latest exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) for `b93e54e...` was PENDING at last read-back. The diagnostic app commit is in its parent history; exact-head run must finish before any qualification claim.
+- No production merge/deploy. Contour A remains BLOCKED / NOT ACCEPTED.
