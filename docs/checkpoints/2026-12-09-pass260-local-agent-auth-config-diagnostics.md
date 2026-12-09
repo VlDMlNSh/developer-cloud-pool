@@ -11,6 +11,6 @@
 - PR #243/#244 open drafts. Ruleset #26550182 active. Detailed branch protection NOT VERIFIED (API 403).
 - Report: [Pass 260](../reports/2026-12-09-pass260-local-agent-auth-config-diagnostics.md).
 - Context Window: [GITHUB-CONTEXT-WINDOW.md](../context/GITHUB-CONTEXT-WINDOW.md).
-- Pass 260 diagnostic instrumentation SUCCEEDED; exact-head run still RUNNING and diagnostic result NOT VERIFIED.
+- Pass 260 diagnostic instrumentation SUCCEEDED; exact-head run FAILED at Agent WebSocket. Diagnosis VERIFIED: all config/binding booleans true and request Origin exactly matches configured HTTPS origin, but local Worker request URL protocol is `http:`. `getOAuthConfiguration` compares request URL origin directly to HTTPS configured origin and rejects the proxied WebSocket request as `AUTHENTICATION_NOT_CONFIGURED`. This is a local Vite/Workers proxy scheme mismatch; no missing credentials or binding was observed.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: inspect run 48402806650 and its artifact; read boolean-only metadata to isolate missing/mismatched prerequisite; make only evidence-backed test-harness fix and rerun complete browser qualification.
