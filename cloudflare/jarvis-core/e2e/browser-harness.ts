@@ -113,8 +113,35 @@ export default {
       });
     }
 
+    // The local HTTPS Vite proxy terminates TLS before forwarding to the
+    // test-only Worker. Cloudflare's local simulator can therefore expose an
+    // internal http:// request URL even though the browser connection is HTTPS.
+    // Reconstruct the public URL only for this isolated E2E entrypoint, and only
+    // when Origin, Host, and URL host all exactly match the configured HTTPS origin.
+    // Production Worker code and its strict origin policy remain unchanged.
+    let workerRequest = request;
+    if (url.pathname.startsWith("/agents/") && url.protocol === "http:") {
+      const configuredOrigin = env.PUBLIC_ORIGIN ?? "";
+      try {
+        const configured = new URL(configuredOrigin);
+        if (
+          configured.protocol === "https:" &&
+          configured.origin === configuredOrigin &&
+          request.headers.get("Origin") === configured.origin &&
+          url.host === configured.host &&
+          request.headers.get("Host") === configured.host
+        ) {
+          workerRequest = new Request(
+            new URL(url.pathname + url.search, configured),
+            request
+          );
+        }
+      } catch {
+        // Invalid test configuration must fail closed using the original request.
+      }
+    }
     const response = await worker.fetch(
-      request,
+      workerRequest,
       env as Parameters<typeof worker.fetch>[1]
     );
     if (url.pathname.startsWith("/agents/")) {
