@@ -33,6 +33,9 @@ jobs:
           set -euo pipefail
           npm install --global --no-audit --no-fund agent-browser@0.45.0
           agent-browser install --with-deps
+          agent-browser skills get core > "$RUNNER_TEMP/agent-browser-core-skill.md"
+          test -s "$RUNNER_TEMP/agent-browser-core-skill.md"
+          echo "Loaded version-matched core skill ($(wc -c < "$RUNNER_TEMP/agent-browser-core-skill.md") bytes)." 
           agent-browser --version | tee "$RUNNER_TEMP/agent-browser-version.txt"
           agent-browser doctor 2>&1 | tee "$RUNNER_TEMP/agent-browser-doctor.txt"
 
