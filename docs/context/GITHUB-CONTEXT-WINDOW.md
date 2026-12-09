@@ -2241,13 +2241,13 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 ## Pass 265 — Agent Browser on ephemeral GitHub runner — 2026-12-10
 
 - Report: `docs/reports/2026-12-10-pass265-agent-browser-runner-smoke.md`; checkpoint: `docs/checkpoints/2026-12-10-pass265-agent-browser-runner.md`.
-- PR #245: https://github.com/VlDMlNSh/developer-cloud-pool/pull/245 — OPEN / DRAFT / UNMERGED; working branch `ops/agent-browser-runner-smoke-2026-12-10`; final head at checkpoint `4992809e423813548e68dab2def3466beda002f8`.
+- PR #245: https://github.com/VlDMlNSh/developer-cloud-pool/pull/245 — CLOSED / UNMERGED (closure reason NOT VERIFIED); working branch `ops/agent-browser-runner-smoke-2026-12-10`; final head at checkpoint `4992809e423813548e68dab2def3466beda002f8`.
 - Reuse First: Vercel Labs `agent-browser`, Apache-2.0; CLI pinned to `0.45.0`.
 - Initial workflow commit `351aec77e38b1e8349b999e9cbf257715f233d78`; Actions run `48408975223`, job `148678999569`: SUCCESS. CLI + Chrome for Testing `160.0.8195.19` installed; doctor 8 pass / 1 optional ffmpeg warning / 0 fail; headless launch and local DOM assertion PASS.
-- Later hardening added `permissions: {}` and PR trigger. Final PR head exact-head CI is NOT VERIFIED; initial run does not qualify the final SHA.
+- Later hardening added `permissions: {}` and PR trigger. Final workflow PR head `4992809e423813548e68dab2def3466beda002f8` exact-head CI VERIFIED / SUCCESS: push run `48409452674`, PR run `48409489029`, Pool Contract run `48409488979`. Subsequent report/checkpoint/context commits are documentation-only and do not change the workflow.
 - SentinelX re-read: Free plan one slot available; 0 connected; Mac mini `host_5f7264034bdf0b51` OFFLINE; `mh-dev-01` and `mh-dev-02` DISABLED. No slot consumed or reassigned.
 - Architectural boundary: GitHub-hosted runners are ephemeral; browser installation is job-scoped and removed with VM. They cannot be persistent SentinelX hosts or remote browser services. No persistent browser service was configured.
 - External navigation, authenticated owner browsing, secrets, provider calls, deploys and production mutations: NOT RUN / none.
 - Formal independent review: NOT RUN. Contour A remains BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: verify final PR SHA via exact-head CI, review governance/diff, and only if persistent execution is still required, identify a stable owner-authorized self-hosted VM before SentinelX enrollment.
+- Next: reconcile PR #245 closure and complete governance/review before considering integration; if persistent execution is required, identify a stable owner-authorized self-hosted VM before SentinelX enrollment.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
