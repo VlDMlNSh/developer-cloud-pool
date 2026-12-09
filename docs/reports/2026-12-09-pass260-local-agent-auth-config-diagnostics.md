@@ -40,3 +40,15 @@
 - Exact-head CI: RUNNING; browser diagnostic: NOT VERIFIED.
 - Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
 - Next: inspect run 48402806650. Read only boolean diagnostic metadata and error code. Identify which prerequisite is false; correct only the test harness configuration if evidence isolates it. Then re-run Agent connection, reload/reconnect, mobile and desktop checks. No merge/deploy.
+
+
+## Final exact-head result — run 48402806650
+
+- Run [48402806650](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48402806650) completed FAILED on exact SHA `5075988a953571e449c7e65a80b77f900579ae3f`.
+- All pre-browser checks PASS: dependency install, type generation, static/typecheck, Workers runtime, Node contracts, production build, Agent Browser install, and isolated HTTPS harness preparation.
+- Browser E2E reached the authenticated shell and Agent connection check; WebSocket still failed.
+- Artifact [16334910494](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48402806650/artifacts/16334910494), SHA-256 `e01fc2cc22ac2df965c8efb6388cd9c648a25691268e58cfa5a35f94071d3574`.
+- Diagnostic evidence is decisive: all required configuration-presence booleans are true; AUTH_STORE and ASSETS bindings are present; browser Origin exactly matches configured HTTPS origin. The failing Agent route arrives at the local Worker with URL protocol `http:`, while the Origin header is `https://127.0.0.1:4173`. This is the only material mismatch observed. Worker `getOAuthConfiguration` currently compares `new URL(request.url).origin` directly to configured HTTPS origin, so it rejects the Vite/Workers local proxy's HTTP-internal request before Agent routing.
+- History GETs arrive with protocol `https:` and return 200; the Agent WebSocket handshake arrives with protocol `http:` and returns 503 `AUTHENTICATION_NOT_CONFIGURED`. This isolates the fault to URL-origin derivation for the local TLS-terminating proxy, not missing secrets, bindings, OAuth config, or owner session.
+- Next bounded fix should derive the trusted external origin from an exact HTTPS Origin header when the internal request URL is HTTP, and require exact host equality with configured origin; retain direct HTTPS URL validation when no Origin header exists. Add unit/contract tests for exact allowed HTTPS Origin + same host, rejected mismatched Origin, rejected mismatched host, and ordinary HTTPS no-Origin history GET. Keep `isTrustedAgentRequest` exact-Origin gate and CSP unchanged. Review carefully before modifying runtime policy.
+- Cloudflare documentation notes that Vite plugin local dev uses Vite server options and local runtime/proxy behavior; see [Workers configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) and [local development](https://developers.cloudflare.com/workers/local-development/).
