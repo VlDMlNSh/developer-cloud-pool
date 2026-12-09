@@ -61,3 +61,15 @@ Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
 - Corrected runtime fixture path to `/agents/chat-agent/default/get-messages`, commit `b93e54e22493495aa885bde49a2359593bce041a`.
 - Latest exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) for `b93e54e...` was PENDING at last read-back. The diagnostic app commit is in its parent history; exact-head run must finish before any qualification claim.
 - No production merge/deploy. Contour A remains BLOCKED / NOT ACCEPTED.
+
+
+## Pass 256 continuation — test fixture route alignment (2026-12-09)
+
+- Re-read exact-head run [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782), target `656ece640805daf80945b12b981bba54f06e81e1`: FAILED in Workers runtime integration test. The new positive test expected 200 but received 403. The run output showed 27/28 runtime tests passed; the negative Origin test and existing cross-origin tests passed.
+- Diagnosis: the positive and negative fixtures used a six-segment synthetic path `/agents/chat-agent/pass253-owner-session/default/get-messages`, while the real SDK request observed in browser evidence is `/agents/chat-agent/default/get-messages`. The trust helper intentionally accepts exactly five slash-separated path segments (leading slash included), so the fixture did not model the real request.
+- An intermediate commit `5f595b9189dc908e7785a82016bea1af400242aa` aligned the fixture to a five-segment path, but the worker run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) was still IN_PROGRESS at last read-back.
+- Follow-up test commit `b93e54e22493495aa885bde49a2359593bce041a` aligns both positive and negative cases with the exact observed SDK URL `/agents/chat-agent/default/get-messages`. Its exact-head workflow [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) was PENDING/queued at last read-back.
+- The runtime implementation was not broadened: missing-Origin remains allowed only for GET on `/agents/{agent}/{name}/get-messages` with `Sec-Fetch-Site: same-origin`; requests with explicit Origin require exact HTTPS origin match.
+- Current status: root cause and guard scope VERIFIED by source/log inspection; test correction committed; exact-head CI for `b93e54e...` NOT VERIFIED pending run completion. Browser E2E and actual chat UI remain NOT VERIFIED.
+- No merge, deploy, production mutation, secret read, provider call or Gemini/Claude dispatch.
+- Next: let run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) finish, then verify queued exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) including browser artifact; if test fails, inspect the exact route and fixture, do not widen the trust predicate.
