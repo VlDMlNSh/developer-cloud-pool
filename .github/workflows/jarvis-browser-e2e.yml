@@ -192,6 +192,8 @@ jobs:
 
           agent-browser reload
           agent-browser wait --load domcontentloaded
+          # React mounts asynchronously after DOMContentLoaded; wait for the authenticated shell before snapshotting.
+          agent-browser wait --text "What should we work on?" --timeout 20000
           agent-browser snapshot > browser-evidence/authenticated-chat-mobile.snapshot.txt
           agent-browser get url > browser-evidence/authenticated-browser-url.txt
           agent-browser get title > browser-evidence/authenticated-browser-title.txt
