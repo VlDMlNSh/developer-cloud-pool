@@ -2667,3 +2667,14 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Exact test fixture correction commit `b93e54e22493495aa885bde49a2359593bce041a`. Run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406): static/typecheck, Workers runtime tests, Node contract tests and production build SUCCESS; Agent Browser installation IN_PROGRESS at last read-back. Exact-head CI and browser qualification NOT VERIFIED.
 - No secret reads, Gemini/Claude dispatch, Cloudflare writes, deployment, merge or production changes. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: complete run 48398366406 and inspect browser evidence; if TypeError persists after HTTP 200, fix the SDK transport response path, not the Origin guard.
+
+
+## Pass 257 — Agent loopback scheme qualification (2026-12-09)
+
+- Run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) established browser page HTTPS but `useAgent().getHttpUrl()` returned HTTP on loopback; the Worker-side GET probe returned 200. Chat bootstrap still failed.
+- Reuse First: existing Cloudflare Agents `useAgent` and PartySocket were suitable; inspected upstream PartySocket URL builder. It intentionally defaults loopback hosts to `ws/http` unless explicit `protocol` is supplied. Official client SDK documents `useAgent` connection options; PartySocket supports `ws|wss` protocol.
+- Code commit `de4dd3e7917b05d8e9db153546e22585d36f4b99` explicitly maps page HTTPS→WSS, HTTP→WS. E2E assertion commit `9d4cb11649bdcbc3136b14b2a2e2c561fef11a14` checks that the Agent HTTP history URL is HTTPS for HTTPS page.
+- Run [48399098588](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399098588) for code SHA `de4dd3e...` was IN_PROGRESS at last read; combined exact-head after workflow assertion still NOT VERIFIED.
+- Cloud default HEAD unchanged: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; PR #243 and #244 remain OPEN/DRAFT. MediaHub main HEAD `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; no Contour B work performed.
+- No secret reads, Gemini/Claude dispatch, provider calls, Cloudflare writes, deployment or merge. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: exact-head CI/browser evidence, then independent security review before PR integration.
