@@ -16,3 +16,11 @@
 - Report: [Pass 255](../reports/2026-12-09-pass255-agent-origin-bootstrap-fix.md).
 - Context: [GITHUB-CONTEXT-WINDOW.md](../context/GITHUB-CONTEXT-WINDOW.md).
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+
+## Validation addendum
+
+- `327615a50597f00274878f245deb932bb81f1402` failed oxlint due over-escaped route regex; corrected in `ec64064b8b92a29676cd3c48752c8647693f9565`.
+- Run [48397700441](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397700441): static/typecheck, Workers runtime tests, Node contract tests and production build all SUCCESS at the time read; browser E2E still in progress.
+- Final guard tightened in `656ece640805daf80945b12b981bba54f06e81e1` to call the exact path/method/FMetadata helper.
+- Final exact-head run [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) was PENDING at last read. Final CI/browser qualification NOT VERIFIED.
