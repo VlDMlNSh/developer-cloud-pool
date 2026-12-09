@@ -702,16 +702,7 @@ export default {
       }
 
       if (url.pathname.startsWith("/agents/")) {
-        const requestOrigin = request.headers.get("Origin");
-        // Browsers omit Origin on same-origin, non-navigation GET fetches.
-        // Permit only that safe read shape when Fetch Metadata confirms same-origin.
-        // Mutations and WebSocket upgrades still require the exact configured Origin.
-        const sameOriginBrowserRead =
-          request.method === "GET" &&
-          !request.headers.has("Upgrade") &&
-          requestOrigin === null &&
-          request.headers.get("Sec-Fetch-Site") === "same-origin";
-        if (!isExactHttpsOrigin(requestOrigin ?? "", config.origin) && !sameOriginBrowserRead) {
+        if (!isTrustedAgentRequest(request, config.origin)) {
           return jsonError(403, "AGENT_ORIGIN_REJECTED");
         }
         return (await routeAgentRequest(request, env)) ?? jsonError(404, "NOT_FOUND");
