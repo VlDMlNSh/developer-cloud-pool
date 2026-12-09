@@ -1,0 +1,70 @@
+name: Agent Browser Runner Smoke
+
+on:
+  push:
+    branches:
+      - "ops/agent-browser-runner-smoke-2026-12-10"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-browser-runner-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  browser-smoke:
+    name: Install and verify Agent Browser on ephemeral GitHub runner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Set up pinned Node.js 22
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          check-latest: false
+          package-manager-cache: false
+
+      - name: Install pinned Agent Browser and Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global --no-audit --no-fund agent-browser@0.45.0
+          agent-browser install --with-deps
+          agent-browser --version | tee "$RUNNER_TEMP/agent-browser-version.txt"
+          agent-browser doctor 2>&1 | tee "$RUNNER_TEMP/agent-browser-doctor.txt"
+
+      - name: Verify local browser control without external network
+        shell: bash
+        run: |
+          set -euo pipefail
+          cleanup() {
+            agent-browser close >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          agent-browser --ignore-https-errors open
+          agent-browser eval "document.title = 'Agent Browser Runner Smoke'; document.body.innerText = 'AGENT_BROWSER_RUNNER_SMOKE_OK';"
+          agent-browser snapshot | tee "$RUNNER_TEMP/agent-browser-smoke.snapshot"
+          grep -Fq "AGENT_BROWSER_RUNNER_SMOKE_OK" "$RUNNER_TEMP/agent-browser-smoke.snapshot"
+
+          {
+            echo "## Agent Browser runner smoke"
+            echo
+            echo "- Runner: ${RUNNER_NAME:-GitHub-hosted runner}"
+            echo "- OS / architecture: $RUNNER_OS / $RUNNER_ARCH"
+            echo "- Node: $(node --version)"
+            echo "- npm: $(npm --version)"
+            echo "- Agent Browser: $(agent-browser --version)"
+            echo "- Browser install and doctor: PASS"
+            echo "- Local Chromium control: PASS"
+            echo "- External website access: not used"
+            echo "- Secrets accessed: none"
+            echo "- Persistent runner installation: no; installation is job-scoped and discarded with the hosted VM"
+            echo
+            echo "### Browser diagnostic"
+            echo '~~~text'
+            cat "$RUNNER_TEMP/agent-browser-doctor.txt"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
