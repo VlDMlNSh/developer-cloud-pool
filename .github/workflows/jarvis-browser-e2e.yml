@@ -180,21 +180,42 @@ jobs:
           grep -Fq "Continue with GitHub" browser-evidence/login-mobile.snapshot.txt
 
           # Inject a one-run seed capability into browser JS without printing its value.
-          seed_script="$(node --input-type=module -e 'const key = JSON.stringify(process.env.E2E_HARNESS_KEY); process.stdout.write(`(async () => { const response = await fetch("/__e2e/seed-session", {method:"POST", credentials:"same-origin", headers: {"X-Pass252-Seed": ${key}}}); if (response.status !== 204) throw new Error("Synthetic owner-session seed rejected"); return response.status; })()`)')"
+          seed_script="$(node --input-type=module -e 'const key = JSON.stringify(process.env.E2E_HARNESS_KEY); process.stdout.write(`(async () => { const headers = {"X-Pass252-Seed": ${key}}; const seeded = await fetch("/__e2e/seed-session", {method:"POST", credentials:"same-origin", headers}); if (seeded.status !== 204) throw new Error("Synthetic owner-session seed rejected: " + seeded.status); const checked = await fetch("/__e2e/session-check", {method:"POST", credentials:"same-origin", headers}); if (checked.status !== 204) throw new Error("Synthetic owner cookie not accepted by Worker: " + checked.status); return checked.status; })()`)')"
           seed_script_b64="$(printf '%s' "$seed_script" | base64 -w 0)"
           seed_status="$(agent-browser eval -b "$seed_script_b64")"
           if ! printf '%s' "$seed_status" | grep -Eq '(^|[^0-9])204([^0-9]|$)'; then
-            echo "Synthetic owner-session seed did not return HTTP 204."
+            echo "Synthetic owner-session seed/session-check did not return HTTP 204."
             exit 1
           fi
           unset seed_script seed_script_b64 seed_status
 
           agent-browser reload
-          agent-browser wait --text "Connected" --timeout 30000
+          agent-browser wait --load domcontentloaded
           agent-browser snapshot > browser-evidence/authenticated-chat-mobile.snapshot.txt
+          if ! grep -Fq "Message Jarvis" browser-evidence/authenticated-chat-mobile.snapshot.txt; then
+            echo "Worker did not render the authenticated chat shell after session-check."
+            cat browser-evidence/authenticated-chat-mobile.snapshot.txt
+            exit 1
+          fi
           grep -Fq "What should we work on?" browser-evidence/authenticated-chat-mobile.snapshot.txt
-          grep -Fq "Message Jarvis" browser-evidence/authenticated-chat-mobile.snapshot.txt
           grep -Fq "Sign out" browser-evidence/authenticated-chat-mobile.snapshot.txt
+          agent-browser network requests > browser-evidence/browser-network-before-connect.txt
+
+          if ! agent-browser wait --text "Connected" --timeout 20000; then
+            agent-browser snapshot > browser-evidence/agent-connect-failure.snapshot.txt
+            agent-browser network requests > browser-evidence/agent-connect-failure.network.txt
+            agent-browser console > browser-evidence/agent-connect-failure.console.txt
+            agent-browser errors > browser-evidence/agent-connect-failure.errors.txt
+            echo "Agent WebSocket did not reach Connected. Diagnostic evidence follows."
+            cat browser-evidence/agent-connect-failure.snapshot.txt
+            cat browser-evidence/agent-connect-failure.network.txt
+            cat browser-evidence/agent-connect-failure.console.txt
+            cat browser-evidence/agent-connect-failure.errors.txt
+            if [ -f "${{ runner.temp }}/jarvis-vite.log" ]; then cat "${{ runner.temp }}/jarvis-vite.log"; fi
+            exit 1
+          fi
+
+          agent-browser snapshot > browser-evidence/authenticated-chat-mobile.snapshot.txt
           grep -Fq "Connected" browser-evidence/authenticated-chat-mobile.snapshot.txt
           agent-browser get title > browser-evidence/authenticated-browser-title.txt
           agent-browser get url > browser-evidence/authenticated-browser-url.txt
@@ -204,7 +225,18 @@ jobs:
 
           # Reloading the authenticated SPA must establish a new same-origin Agent WebSocket.
           agent-browser reload
-          agent-browser wait --text "Connected" --timeout 30000
+          if ! agent-browser wait --text "Connected" --timeout 20000; then
+            agent-browser snapshot > browser-evidence/agent-reload-failure.snapshot.txt
+            agent-browser network requests > browser-evidence/agent-reload-failure.network.txt
+            agent-browser console > browser-evidence/agent-reload-failure.console.txt
+            agent-browser errors > browser-evidence/agent-reload-failure.errors.txt
+            cat browser-evidence/agent-reload-failure.snapshot.txt
+            cat browser-evidence/agent-reload-failure.network.txt
+            cat browser-evidence/agent-reload-failure.console.txt
+            cat browser-evidence/agent-reload-failure.errors.txt
+            if [ -f "${{ runner.temp }}/jarvis-vite.log" ]; then cat "${{ runner.temp }}/jarvis-vite.log"; fi
+            exit 1
+          fi
           agent-browser snapshot > browser-evidence/authenticated-chat-after-reload.snapshot.txt
           grep -Fq "Connected" browser-evidence/authenticated-chat-after-reload.snapshot.txt
 
