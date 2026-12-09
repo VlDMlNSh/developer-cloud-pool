@@ -40,3 +40,12 @@ Date: 2026-12-09. Scope: bounded runtime guard + regression tests on isolated br
 Read exact-head run `48397493974` to completion. If it fails, inspect the exact failing step/log; do not broaden the Origin exception. If it succeeds, verify artifact evidence and then create a separate PR from the isolated validation branch into the correct feature integration branch only after review of diff and branch ancestry. Do not merge PR #243 or deploy.
 
 Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+
+
+## Validation addendum — follow-up commits
+
+- First exact-head check at `327615a50597f00274878f245deb932bb81f1402` failed static analysis: an over-escaped regex in the route matcher caused oxlint parse errors. This was caught before runtime/browser tests.
+- Corrective commit `ec64064b8b92a29676cd3c48752c8647693f9565` replaced the matcher with explicit path-segment checks. On run [48397700441](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397700441), exact-head static checks/typecheck, Workers runtime integration tests, Node contract tests and production build (no deploy) all reported SUCCESS. Browser qualification remained IN PROGRESS at last read-back.
+- Final scope-tightening commit `656ece640805daf80945b12b981bba54f06e81e1` changed the route guard to call `isTrustedAgentRequest`, limiting the missing-Origin exception to the exact `/agents/{agent}/{name}/get-messages` GET shape; explicit Origin still requires exact match.
+- Exact-head workflow [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) for `656ece640805daf80945b12b981bba54f06e81e1` was PENDING at last read-back. Therefore final exact-head CI and browser E2E remain NOT VERIFIED.
+- No production PR or deployment created. Validation remains isolated.
