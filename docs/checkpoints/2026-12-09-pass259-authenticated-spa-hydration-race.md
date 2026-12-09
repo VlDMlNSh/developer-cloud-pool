@@ -15,6 +15,6 @@
 - Active canonical ruleset #26550182: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, no bypass actor. Branch protection API returned 403; detailed branch protection NOT VERIFIED.
 - Report: [Pass 259](../reports/2026-12-09-pass259-authenticated-spa-hydration-race.md).
 - Context Window: [GITHUB-CONTEXT-WINDOW.md](../context/GITHUB-CONTEXT-WINDOW.md).
-- Pass 259 code/test change SUCCEEDED; exact-head CI still RUNNING at checkpoint creation.
+- Pass 259 workflow synchronization change SUCCEEDED; exact-head CI FAILED at Agent WebSocket qualification. Authenticated React shell now VERIFIED in the local harness; WebSocket connection NOT VERIFIED.
 - Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
 - Next: inspect exact-head run 48401834103 to completion and review browser artifact; do not merge/deploy.
