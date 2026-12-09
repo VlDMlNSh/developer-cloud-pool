@@ -8,8 +8,8 @@
 - Repository: `VlDMlNSh/developer-cloud-pool`
 - Base: `Основной` at `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (observed before branch creation)
 - Working branch: `ops/agent-browser-runner-smoke-2026-12-10`
-- PR: [#245](https://github.com/VlDMlNSh/developer-cloud-pool/pull/245), OPEN / DRAFT / UNMERGED
-- Final PR head at report time: `4992809e423813548e68dab2def3466beda002f8`
+- PR: [#245](https://github.com/VlDMlNSh/developer-cloud-pool/pull/245), CLOSED / UNMERGED (no merge commit; closure reason not established)
+- Final workflow PR head: `4992809e423813548e68dab2def3466beda002f8`; documentation continuation commits were added to the working branch after the PR was closed.
 - Scope: dedicated GitHub-hosted Actions job, pinned Agent Browser CLI and managed Chromium, harmless local browser-control smoke only.
 - Prohibited: persistent VM enrollment, SentinelX host reassignment, arbitrary site navigation, secrets, provider API calls, deployment, merge, enabling agent dispatch.
 
@@ -59,7 +59,7 @@ A GitHub-hosted runner is ephemeral. It cannot be enrolled as a durable Sentinel
 
 - Runtime implementation: one bounded CI workflow.
 - Verified: initial workflow install + local browser-control smoke.
-- Exact-head CI for final PR SHA: NOT VERIFIED.
+- Exact-head CI for final workflow PR SHA: VERIFIED / SUCCESS (runs `48409452674`, `48409489029`; Pool Contract `48409488979`).
 - External/public navigation: NOT RUN.
 - Authenticated owner browsing: NOT RUN.
 - Persistent browser session/UI: NOT IMPLEMENTED.
@@ -72,7 +72,7 @@ A GitHub-hosted runner is ephemeral. It cannot be enrolled as a durable Sentinel
 
 ## Next
 
-1. Obtain exact-head CI for the final hardened workflow SHA, then review the PR diff and governance.
+1. Reconcile why PR #245 is closed, and perform the required governance/review checks before considering any integration. Do not merge automatically.
 2. If persistent SentinelX browser execution is required, owner must provide/identify a stable self-hosted Linux VM. Do not enroll a GitHub-hosted ephemeral runner.
 3. Keep browser jobs isolated from untrusted PR code and do not grant them secrets or write permissions.
 4. Continue Contour A acceptance work only; Contour B remains prohibited.
