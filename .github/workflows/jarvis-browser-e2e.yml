@@ -107,8 +107,7 @@ jobs:
           export default defineConfig({
             plugins: [
               agents(),
-              // Strict CSP intentionally blocks inline React Refresh preamble; disable Fast Refresh in test harness.
-              react({ fastRefresh: false }),
+              react(),
               cloudflare({
                 configPath: "./wrangler.browser-e2e.jsonc",
                 remoteBindings: false,
@@ -119,6 +118,8 @@ jobs:
               host: "127.0.0.1",
               port: 4173,
               strictPort: true,
+              // Disable Vite HMR so @vitejs/plugin-react omits its inline Refresh preamble under strict CSP.
+              hmr: false,
               https: {
                 key: fs.readFileSync(process.env.E2E_TLS_KEY ?? ""),
                 cert: fs.readFileSync(process.env.E2E_TLS_CERT ?? "")
