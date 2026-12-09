@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: jarvis-browser-e2e-${{ github.ref }}
-  cancel-in-progress: true
+  # Preserve the newest complete qualification run; do not cancel it on follow-up commits.
+  cancel-in-progress: false
 
 jobs:
   browser-e2e:
