@@ -2646,3 +2646,14 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Added sanitized Agent HTTP address diagnostic (protocol/host/path only, no query) in `9dfab9e20ade6b3e60e5b40933e956de6dbdebd8`.
 - Latest exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) on `b93e54e...` was PENDING at last read. No final browser qualification claim.
 - Pass 255 report/checkpoint now contain the complete addenda. No production PR, merge or deployment. Contour A remains BLOCKED / NOT ACCEPTED.
+
+
+## Pass 256 — Jarvis Agent history GET test fixture alignment (2026-12-09)
+
+- Isolated validation branch: `validation/pass252-authenticated-agent-browser-2026-12-09`; latest test correction commit `b93e54e22493495aa885bde49a2359593bce041a`.
+- Runtime guard remains scoped to same-origin metadata-confirmed GET for exact `/agents/{agent}/{name}/get-messages` path. Explicit Origin still requires exact HTTPS origin; mutation and WebSocket paths remain strict.
+- Run [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) failed 27/28 runtime tests because the new fixture used an extra path segment; this was a test-shape mismatch, not a reason to relax the guard.
+- Actual SDK path from browser evidence: `/agents/chat-agent/default/get-messages`. Commit `b93e54e...` aligns positive/negative test fixtures with that path.
+- Intermediate run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) was IN_PROGRESS; exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) was PENDING/queued at last read-back. Exact-head CI NOT VERIFIED; browser E2E NOT VERIFIED.
+- No merge, deploy, production write, secret read, external provider invocation or Gemini/Claude dispatch.
+- Next: verify both runs and artifacts; if successful, prepare independent security review before considering a PR. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
