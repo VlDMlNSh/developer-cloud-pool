@@ -305,7 +305,7 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
 
   it("allows the browser's same-origin initial-message GET when Origin is omitted", async () => {
     const response = await dispatch(
-      "/agents/chat-agent/pass253-owner-session/default/get-messages",
+      "/agents/chat-agent/pass253-owner-session/get-messages",
       {
         headers: {
           Cookie: ownerCookie(),
@@ -321,7 +321,7 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
 
   it("rejects Agent GET requests without Origin or same-origin Fetch Metadata", async () => {
     const response = await dispatch(
-      "/agents/chat-agent/pass253-owner-session/default/get-messages",
+      "/agents/chat-agent/pass253-owner-session/get-messages",
       { headers: { Cookie: ownerCookie() } }
     );
 
