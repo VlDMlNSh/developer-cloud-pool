@@ -251,6 +251,42 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
     expectSecurityHeaders(response);
   });
 
+  it("allows the chat history bootstrap GET when Origin is omitted but Fetch Metadata is same-origin", async () => {
+    const response = await dispatch("/agents/chat-agent/default/get-messages", {
+      headers: {
+        Cookie: ownerCookie(),
+        "Sec-Fetch-Site": "same-origin"
+      }
+    });
+
+    expect(response.status).not.toBe(403);
+    expect(response.status).not.toBe(401);
+    expectSecurityHeaders(response);
+  });
+
+  it("rejects the chat history bootstrap GET when Origin is omitted and Fetch Metadata is cross-site", async () => {
+    const response = await dispatch("/agents/chat-agent/default/get-messages", {
+      headers: {
+        Cookie: ownerCookie(),
+        "Sec-Fetch-Site": "cross-site"
+      }
+    });
+
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "AGENT_ORIGIN_REJECTED" });
+    expectSecurityHeaders(response);
+  });
+
+  it("rejects the chat history bootstrap GET when both Origin and Fetch Metadata are absent", async () => {
+    const response = await dispatch("/agents/chat-agent/default/get-messages", {
+      headers: { Cookie: ownerCookie() }
+    });
+
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "AGENT_ORIGIN_REJECTED" });
+    expectSecurityHeaders(response);
+  });
+
   it("routes an authenticated same-origin Agent WebSocket upgrade and preserves the upgrade response", async () => {
     const response = await dispatch("/agents/chat-agent/pass248-owner-session", {
       headers: {
