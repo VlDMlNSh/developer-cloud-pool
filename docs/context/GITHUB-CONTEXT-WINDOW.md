@@ -1,3 +1,20 @@
+## CURRENT WORKING SNAPSHOT — Pass 262 Kaggle batch-provider assessment (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (unchanged); MediaHub OS `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe` (unchanged).
+- Current docs/continuation branch: `docs/pass239-cloudflare-hosted-readiness-2026-12-08`; PR #244 remains OPEN/DRAFT, base `Основной`. Pass 262 adds only a Kaggle provider assessment and checkpoint; no runtime code or workflow changes.
+- Kaggle decision: ADAPT Kaggle Notebooks only as optional, finite ephemeral batch compute; REJECT as persistent VM, always-on Agent, web host, Control Plane, scheduler, or durable storage. Do not make it a critical-path dependency.
+- REUSE official `Kaggle/kaggle-cli` (Apache-2.0); inspected latest commit `b1c259cf950700943f3b2f9c399e8092bdb7761d` dated 2026-12-03. CLI supports notebook push/status/logs/output retrieval. Actual account accelerator eligibility and quotas remain NOT VERIFIED.
+- Official Kaggle docs describe up to 12h CPU/GPU session, 9h TPU session, 20GB saved output, and GPU weekly quota around 30h (may vary); actual resource availability is dynamic/account-specific. No VM-like durability or always-on guarantee.
+- Safe proposed contract: isolated submitter, task-bound versioned notebook, no credentials in notebook, bounded status polling, pinned-version output download, SHA-256/provenance validation, untrusted artifact ingestion, per-account quota ledger.
+- Network behavior for API-pushed notebooks is NOT VERIFIED; first PoC must work without outbound callback and test Internet only explicitly with synthetic data.
+- No Kaggle credential accessed, account authenticated, notebook/dataset created, job submitted, or Kaggle quota consumed. Kaggle PoC NOT RUN. No new dependencies, secrets, Cloudflare resources, deployments, merges, or production writes.
+- Pass 262 report: [Kaggle batch provider assessment](../reports/2026-12-10-pass262-kaggle-batch-provider-assessment.md); checkpoint: [Pass 262 checkpoint](../checkpoints/2026-12-10-pass262-kaggle-batch-provider.md).
+- Prior Pass 261 local synthetic browser E2E remains VERIFIED only for its test harness; hosted/production qualification remains NOT VERIFIED. Run [48404768357](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357), artifact [16335526212](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357/artifacts/16335526212).
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: only after an owner-authorized Kaggle account is available, run a synthetic CPU notebook PoC, verify exact-version output + digest + quota delta; optional GPU PoC only if account actually grants it. Do not add Kaggle as always-on or critical-path runtime.
+
+---
+
 ## CURRENT WORKING SNAPSHOT — Pass 261 (2026-12-10)
 
 - Working validation branch: `fix/pass261-e2e-proxy-origin-2026-12-10` HEAD `8d7af37b72147c3aab13f95d76d7261f0eb5d86d`; this is not canonical and has no PR yet.
