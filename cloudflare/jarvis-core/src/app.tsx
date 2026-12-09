@@ -16,6 +16,18 @@ export default function App() {
     onClose: useCallback(() => setConnected(false), [])
   });
 
+  // Test-safe diagnostic: expose only the resolved HTTP origin/path, never query parameters.
+  const resolvedAgentHttpUrl = agent.getHttpUrl();
+  console.info(
+    "JARVIS_AGENT_HTTP_ADDRESS",
+    resolvedAgentHttpUrl
+      ? (() => {
+          const parsed = new URL(resolvedAgentHttpUrl);
+          return JSON.stringify({ protocol: parsed.protocol, host: parsed.host, pathname: parsed.pathname });
+        })()
+      : "unresolved"
+  );
+
   const { messages, sendMessage, status, stop, clearHistory } = useAgentChat({
     agent,
     experimental_throttle: 80
