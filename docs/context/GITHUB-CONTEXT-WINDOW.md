@@ -1,3 +1,21 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 280 (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch `ops/agent-browser-runner-setup-2026-12-10`; target SHA `59ba87e2979bf34dd4f4a20342dc9c1bba6ece9c`.
+- Agent Browser smoke [48508843872](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48508843872), job [149021583511](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48508843872/job/149021583511): SUCCESS on exact SHA. This is diagnostic workflow success only.
+- Log evidence: ordinary local browser control PASS; separate-UID Chromium UNAVAILABLE due `No usable sandbox!`; loopback-only network namespace verified but Chromium launch there UNAVAILABLE; unprivileged user namespaces unavailable; bubblewrap absent; cgroup v2 root/subtree delegation unavailable.
+- The workflow records isolation capability failures without failing the job. Green CI must not be used as browser sandbox acceptance.
+- Docker/seccomp proof NOT RUN. A full, immutable, license/provenance-checked seccomp profile is required before implementation. Do not use unconfined profiles, privileged mode, SYS_ADMIN, host network/IPC, `--no-sandbox`, or unreviewed setuid helper activation.
+- Microsoft Playwright docs: non-root + seccomp recommended for untrusted sites, but prebuilt image explicitly not recommended for visiting untrusted sites. Keep as reference pattern only, not production base.
+- PR #246 OPEN/DRAFT/UNMERGED; head `59ba87e2979bf34dd4f4a20342dc9c1bba6ece9c`; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 71 commits / 31 files; mergeable=false; 0 reviews.
+- PR #247 OPEN/UNMERGED; head `72addb0c12806b60f48e39920d627696cb7e563f`; base canonical; 2 commits / 2 files; mergeable=true; 0 reviews.
+- Ruleset 26550182 active. Issues #1 and #5 remain OPEN. Gemini roles NOT RUN; canonical controller absent. Claude server 3 NOT VERIFIED.
+- Pass 280 report: [Docker/seccomp proof gate review](../reports/2026-12-10-pass280-docker-seccomp-proof-gate.md); checkpoint: [Pass 280](../checkpoints/2026-12-10-pass280-docker-seccomp-proof-gate.md).
+- No runtime/workflow changes; actual time NOT MEASURED; no completion percentage. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: pin and review the complete seccomp profile, then execute an offline fail-closed Docker proof for user namespaces and Chromium sandbox activation.
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 279 (2026-12-10)
 
 - Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
