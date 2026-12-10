@@ -18,3 +18,9 @@
 - Report: ../reports/2026-12-10-pass272-agent-browser-runner-egress-reuse-first.md
 - Context Window: ../context/GITHUB-CONTEXT-WINDOW.md
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Post-run correction — dispatch gate
+
+- Exact-head Pool Contract Validation run [48491384576](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48491384576), job `148962894740`, read the Actions environment and reported `POOL_DISPATCH_ENABLED: false` at 2026-12-10 06:56 UTC; result SUCCESS.
+- `POOL_DISPATCH_ENABLED`: **VERIFIED FALSE (timestamped)**. Re-read immediately before any future dispatch; this does not authorize dispatch.
