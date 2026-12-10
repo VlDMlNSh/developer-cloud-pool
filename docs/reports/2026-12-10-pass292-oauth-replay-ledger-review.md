@@ -4,6 +4,8 @@ Date: 2026-12-10
 
 ## Status
 
+- Reconciliation correction: the Pass 291 working branch does exist. Direct branch-path lookup returned 404 because the slash-containing ref was not URL-encoded; paginated branch listing confirms `ops/agent-browser-runner-setup-2026-12-10` at `f95e34bd2839e455209f26122a18bf65fb8d5192`. This was a lookup-path issue, not branch deletion.
+
 - Static source review: **VERIFIED** for the exact PR #243 head.
 - Security finding: **OPEN — HIGH availability / denial-of-service risk**.
 - Remediation: **NOT IMPLEMENTED** in this pass.
