@@ -117,3 +117,8 @@ Pass 273: add a read-only capability probe on a fresh standard `ubuntu-24.04` Gi
 ## Canonical reference
 
 MediaHub OS map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Post-run governance read-back correction (2026-12-10 06:56 UTC)
+
+The exact-head Pool Contract Validation run [48491384576](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48491384576), job `148962894740`, completed SUCCESS on `89b66b0bacd438e2c758c610ee8bd5e992a6d9e9`. Its raw job log explicitly exposed the environment value `POOL_DISPATCH_ENABLED: false` while the contract gate passed. Therefore the variable is **VERIFIED FALSE at the timestamp of this job**; this is a time-bounded read-back, not a permanent invariant. Re-read it before any future dispatch attempt. The workflow's contract output was `POOL_CONTRACT_VALIDATION=PASS`.
