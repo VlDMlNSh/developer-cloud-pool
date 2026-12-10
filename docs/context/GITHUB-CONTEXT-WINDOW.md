@@ -3227,3 +3227,24 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Working branch immediately before this context update: `c5fc0a51107729e4acbc784902424b88c3b08aad`; PR #246 head matched, OPEN/DRAFT/UNMERGED, 99 commits / 50 files, mergeable=false, formal reviews 0.
 - No push or pull_request workflow runs were returned for SHA `c5fc0a51107729e4acbc784902424b88c3b08aad`; combined commit status empty. Exact final-HEAD CI NOT VERIFIED.
 - The earlier run `48566140272` succeeded only on pre-doc target `ec1cca3f6173304ce4e5665321a8e3a3178f6292`; it is not current-head evidence.
+
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 287 (2026-12-10)
+
+- Canonical Cloud Pool branch Основной HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch `ops/agent-browser-runner-setup-2026-12-10`; target before docs-only pass `0b74856365d253ed629f0b9ff08434e8b874b97b`.
+- Cloudflare identity and one connected account discovered; no account IDs or personal identity details copied to report.
+- Read-only Workers account settings GET SUCCESS (`default_usage_model=standard`, not a plan indicator), Workers subdomain GET SUCCESS, Browser Run active sessions GET SUCCESS with empty array (0 active sessions).
+- Account subscriptions GET 403; OpenAPI accepts Billing Read or Billing Write. Billing Read is the minimum. Token verification GET `/user/tokens/verify` returned 401 Invalid API Token. No token values read. Precise scopes and token validity NOT VERIFIED.
+- Official Workers Free limits: 10 browser minutes/day, 3 concurrent browsers, 1 new browser every 20s, 60s default timeout; Quick Actions 1 request/10s; crawl 5 jobs/day / 100 pages per job. Actual account plan and remaining usage NOT VERIFIED. Dashboard is authoritative usage-check path.
+- No browser session, Quick Action, Crawl, Worker deployment, billing change, secret read, or paid fallback. Browser minutes consumed by Pass 287: 0.
+- GitHub canonical HEAD remains `c0ab6a2e610901e3f070c59e895897416416c9a1`; working head before docs pass `0b74856365d253ed629f0b9ff08434e8b874b97b`.
+- PR #246 OPEN/DRAFT/UNMERGED; 100 commits / 50 files; mergeable=false; formal reviews 0. PR #247 OPEN/UNMERGED. Ruleset #26550182 active, 0 required approvals, thread resolution required, no bypass; classic protection API 403 / NOT VERIFIED.
+- Issue #239 OPEN. Exact-head push smoke run `48574356625` on `0b74856365d253ed629f0b9ff08434e8b874b97b` SUCCESS; exact PR runs absent; combined status empty; full CI NOT VERIFIED. Gemini controller not found by code search; agents NOT RUN.
+- Pass 287 made documentation-only changes. No tests, code/runtime/workflow changes, deployment, merge, or production actions. Actual time NOT MEASURED; completion % NOT REPORTED.
+- Pass 287 report: [Cloudflare Browser Run entitlement and permissions](../reports/2026-12-10-pass287-cloudflare-entitlement.md); checkpoint: [Pass 287](../checkpoints/2026-12-10-pass287-cloudflare-entitlement.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: Pass 288, review owner-provided Workers plan and Browser Run usage evidence; only if Workers Free and sufficient daily quota are confirmed, prepare one-session quota-capped no-secret CDP test with immediate close. No session before plan/usage confirmation.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
