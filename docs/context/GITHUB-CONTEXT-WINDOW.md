@@ -1,3 +1,24 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 281 (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; target SHA: `ef06ebd2fdd14d4d3bb46fc90115b7b35d503bcf`; previous Context Window Pass 280 entry was stale at `59ba87e2979bf34dd4f4a20342dc9c1bba6ece9c`.
+- Exact-head CI on `ef06ebd2fdd14d4d3bb46fc90115b7b35d503bcf`: Public Web Browse run [48509917620](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48509917620), job [149025268118](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48509917620/job/149025268118) SUCCESS; Runner Smoke run [48509917634](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48509917634), job [149025268092](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48509917634/job/149025268092) SUCCESS.
+- Public browse log: allowlist and public-DNS preflight passed for `https://example.com/`; click/fill/eval and off-list `iana.org` navigation denial checks passed; bounded 1,284-character snapshot produced. No credentials, state, downloads or uploads used.
+- Smoke log: Agent Browser 0.45.0/Chromium installed; ordinary local browser control PASS. Separate-UID and loopback-only network-namespace Chromium launches UNAVAILABLE with fatal `No usable sandbox!`; user namespaces unavailable; bubblewrap absent; cgroup v2 delegation unavailable. Workflow SUCCESS means diagnostics completed, not sandbox qualification.
+- Reuse First: keep Vercel Labs Agent Browser Apache-2.0 pinned 0.45.0. Pin current Moby seccomp baseline: `moby/profiles/seccomp/default.json`, commit `9ee3204f0d0cfa19ca2c6a7b0fcf5a2b353954ae` (2026-11-10), signed commit verification valid; blob SHA `9c0fcd1c2ab524e1044af172b003b8b5563388f5`, size 18,182 bytes, SHA-256 `3320527d4568265ac97a077609b1bfd4cfd0d789eeb9239b7e094b1526675406`. Moby LICENSE at same ref is Apache-2.0 (blob `d645695673349e3947e8e5ae42332d0ac3164cd7`).
+- Security interpretation: pinned Moby baseline defaults to `SCMP_ACT_ERRNO` and has 62 syscall rules. Its `setns`/`unshare` allowances are conditional on `CAP_SYS_ADMIN`; `clone` has constrained rules. The old Playwright profile source is only traced to a 2021 commit and carries unconditional `clone`/`setns`/`unshare` allowance. Do not copy that exception block without a separate syscall/capability review. No Docker proof or seccomp policy change was run.
+- PR #246 OPEN/DRAFT/UNMERGED; head `ef06ebd2fdd14d4d3bb46fc90115b7b35d503bcf`; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 73 commits / 33 files; mergeable=false; 0 formal reviews / 0 review threads.
+- PR #247 OPEN/UNMERGED; head `72addb0c12806b60f48e39920d627696cb7e563f`; base canonical `c0ab6a2e610901e3f070c59e895897416416c9a1`; 2 commits / 2 files; mergeable=true; 0 formal reviews / 0 review threads.
+- Active ruleset 26550182 requires PR and resolved review threads, 0 required approvals, no bypass actors. Legacy branch API remains `protected=false`; keep governance discrepancy visible. Issues #1 and #5 OPEN.
+- Gemini controller absent from canonical `.github/workflows`; Gemini roles NOT RUN. Claude Code server 3 NOT VERIFIED. No dispatch attempted.
+- Changes this pass: documentation only (report, checkpoint, Context Window); no runtime/workflow/seccomp policy changes, merge, deployment or production action.
+- Actual engineering time NOT MEASURED; no completion percentage. Browser sandbox NOT QUALIFIED; Worker NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Pass 281 report: [Moby seccomp pin and Docker proof gate](../reports/2026-12-10-pass281-moby-seccomp-provenance.md); checkpoint: [Pass 281](../checkpoints/2026-12-10-pass281-moby-seccomp-provenance.md).
+- Next: review a minimal namespace-syscall extension against the pinned Moby baseline, then run a fail-closed offline Docker proof with `--network none`, non-root UID, `--cap-drop ALL`, `no-new-privileges`, read-only root filesystem and bounded tmpfs/PIDs. First prove user namespaces; then Chromium sandbox on local synthetic content. If host AppArmor/kernel policy blocks it, stop; do not use unconfined policy, privileged mode, SYS_ADMIN, host networking/IPC, `--no-sandbox`, or unreviewed helper activation.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 280 (2026-12-10)
 
 - Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
