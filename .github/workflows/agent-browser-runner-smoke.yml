@@ -45,8 +45,8 @@ jobs:
           set -euo pipefail
           summary="$GITHUB_STEP_SUMMARY"
           record() {
-            printf '%s: %s\\n' "$1" "$2"
-            printf -- '- %s: `%s`\\n' "$1" "$2" >> "$summary"
+            echo "$1: $2"
+            echo "- $1: $2" >> "$summary"
           }
           has_command() {
             if command -v "$1" >/dev/null 2>&1; then record "command_$1" "AVAILABLE"; else record "command_$1" "UNAVAILABLE"; fi
@@ -112,10 +112,6 @@ jobs:
               timeout 20s "${nobody_env[@]}" agent-browser snapshot > "$RUNNER_TEMP/agent-browser-nobody.snapshot" 2> "$RUNNER_TEMP/agent-browser-nobody-snapshot.log" || browser_snapshot_status=$?
             fi
             timeout 10s "${nobody_env[@]}" agent-browser close >/dev/null 2>&1 || true
-            if [[ "$browser_open_status" -eq 0 ]]; then
-              timeout 20s run_nobody agent-browser snapshot > "$RUNNER_TEMP/agent-browser-nobody.snapshot" 2> "$RUNNER_TEMP/agent-browser-nobody-snapshot.log" || browser_snapshot_status=$?
-            fi
-            timeout 10s run_nobody agent-browser close >/dev/null 2>&1 || true
             if [[ "$browser_open_status" -eq 0 && "$browser_snapshot_status" -eq 0 && -s "$RUNNER_TEMP/agent-browser-nobody.snapshot" ]]; then
               record "agent_browser_separate_uid_about_blank_and_snapshot" "PASS"
             else
