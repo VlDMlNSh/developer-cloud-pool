@@ -1,3 +1,20 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 272 (2026-12-10)
+
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; Pass 272 started from `cf172007dbde55c39a4ffc4b555297902ffd8fce`. Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #246 remains OPEN / DRAFT / UNMERGED; current base is canonical; 0 formal reviews and 0 review threads.
+- Exact-head CI on `cf172007dbde55c39a4ffc4b555297902ffd8fce`: Agent Browser Runner Smoke push [48490627411](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490627411) SUCCESS; Pool Contract Validation PR [48490633127](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490633127) SUCCESS; Agent Browser Runner Smoke PR [48490633219](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490633219) SUCCESS.
+- Active ruleset #26550182 still requires PR and review-thread resolution but has 0 required approvals and no bypass actors. Classic branch protection remains NOT VERIFIED. Issue #1 remains open; current `POOL_DISPATCH_ENABLED` value was not read in this pass and remains NOT VERIFIED.
+- Pass 272 Reuse First outcome: keep Agent Browser 0.45.0; prototype Squid as local HTTPS CONNECT proxy; assess Bubblewrap as additional filesystem/process isolation; reject Envoy DFP for the narrow profile because it still requires a lower network firewall boundary and adds complexity. GitHub standard hosted runners retain public egress by default; paid Azure VNET/larger-runner controls are not the free baseline.
+- Proposed next architecture: isolate the browser identity/process tree; default-deny its IPv4/IPv6 direct egress; allow only a local Squid proxy and the tested Agent Browser CLI/CDP local path; restrict proxy to approved hostnames, CONNECT/443 and public destination IPs at both proxy and kernel layers; DNS resolution belongs to the proxy. Do not apply a global OUTPUT DROP or alter the runner's default route.
+- NOT VERIFIED: standard runner root/sudo, UID/cgroup filtering, nftables/iptables v4/v6, user namespaces/Bubblewrap availability, Squid install/version, CDP behavior under separate identity, DNS rebinding, redirects/subresources/WebSocket/WebRTC egress controls. No network rules were changed.
+- Pass 272 docs-only report: [runner egress Reuse First assessment](../reports/2026-12-10-pass272-agent-browser-runner-egress-reuse-first.md); checkpoint: [Pass 272 checkpoint](../checkpoints/2026-12-10-pass272-agent-browser-runner-egress-reuse-first.md).
+- No secrets read, provider/model calls, Gemini/Claude dispatch, SentinelX/Cloudflare mutation, merge, deployment, production access, billing changes or Contour B work.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: Pass 273 read-only capability probe on a fresh standard `ubuntu-24.04` GitHub-hosted runner. Do not mutate firewall/network state until capabilities and runner control-plane preservation are demonstrated.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 ## CURRENT WORKING SNAPSHOT — Pass 268 Agent Browser security review (2026-12-10)
 
 - Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
