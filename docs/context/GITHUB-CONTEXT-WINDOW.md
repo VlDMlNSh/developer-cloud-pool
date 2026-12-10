@@ -1,3 +1,21 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 275 (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; implementation SHA at Pass 275 checkpoint: `62cbd354af3db63bc09fcb082d8041d9f0821c03`.
+- PR #246 remains OPEN / DRAFT / UNMERGED; independent review remains outstanding.
+- Pass 275 adds an ephemeral-runner, no-install comparison of Google's official signed Chrome stable Debian package. Official signing primary fingerprint is pinned and matched: `EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796`.
+- Run [48503704884](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503704884) successfully fetched and APT-signature-verified the Google package index, then downloaded `google-chrome-stable 159.0.8154.58-1` (amd64, 152 MB); it failed at archive-list filtering because an early-exit pipeline caused SIGPIPE under pipefail. Earlier attempt [48503572355](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503572355) failed because the GPG home directory was absent. Both harness defects have been corrected in current source.
+- Latest exact-head SHA `62cbd354af3db63bc09fcb082d8041d9f0821c03`: Pool Contract Validation PR [48503872028](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503872028) SUCCESS; Agent Browser Runner Smoke PR [48503872083](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503872083) RUNNING; push run [48503865664](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503865664) PENDING at checkpoint.
+- Package archive `chrome-sandbox` path/owner/mode/hash/mount metadata: NOT VERIFIED pending current run. Package installation, helper execution/activation and browser launch using that package: NOT RUN.
+- Existing Agent Browser-managed Chromium isolation remains BLOCKED from Pass 273/274; no `--no-sandbox` workaround.
+- No secrets read, model/provider calls, Gemini/Claude dispatch, merge, deployment, production, SentinelX/Cloudflare, billing, firewall, route, sysctl, cgroup, or persistent state changes.
+- Pass 275 report: [official Chrome package inspection](../reports/2026-12-10-pass275-google-chrome-package-inspection.md); checkpoint: [Pass 275 checkpoint](../checkpoints/2026-12-10-pass275-google-chrome-package-inspection.md).
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: complete exact-head smoke validation, inspect package archive metadata, then security-review before considering any runtime experiment.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 274 (2026-12-10)
 
 - Pass 274 code HEAD: `25014bfecce516e45794cf94766a901550772364`; branch: `ops/agent-browser-runner-setup-2026-12-10`; canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
