@@ -1,7 +1,7 @@
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 292 (2026-12-10)
 
-- Canonical default branch: `Основной` (default branch name confirmed from repository metadata; exact current HEAD not yet re-read because the branch API path lookup for this non-ASCII ref returned 404).
-- Prior Pass 291 working branch `ops/agent-browser-runner-setup-2026-12-10`: NOT FOUND (GitHub branch API 404). Do not use its former HEAD as current target.
+- Canonical default branch: `Основной`; current HEAD VERIFIED by paginated branch listing: `c0ab6a2e610901e3f070c59e895897416416c9a1` (unprotected field reports false; effective ruleset details still require direct inspection).
+- Prior Pass 291 working branch `ops/agent-browser-runner-setup-2026-12-10`: VERIFIED in paginated branch listing at `f95e34bd2839e455209f26122a18bf65fb8d5192`. A direct lookup returned 404 because slash in the ref path was not URL-encoded; this was a lookup-path error, not branch deletion. This branch is separate from the current PR #243 code target.
 - Current code review target: PR #243 head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, base PR #241 head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; PR #243 OPEN/DRAFT/UNMERGED, 11 files / 14 commits, mergeable=true.
 - Exact PR-head CI: Jarvis Cloud Core run 48102720733, job 147606075621 — SUCCESS. Steps include committed lockfile install, dependency audits, binding types, Workers runtime integration tests, contract tests, lint/typecheck and production build.
 - PR #243 formal reviews: 0; review threads: 0. CI does not qualify the admission composition defect.
