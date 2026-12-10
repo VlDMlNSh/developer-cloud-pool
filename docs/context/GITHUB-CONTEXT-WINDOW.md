@@ -3182,3 +3182,24 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: Pass 286, inspect Obscura v0.2.9 release provenance/security notes and define a no-secret browser qualification matrix. Do not build/run until OS isolation and restricted egress are proven.
 - Canonical MediaHub OS map (reference only): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 286 (2026-12-10)
+
+- Canonical Cloud Pool branch Основной HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch `ops/agent-browser-runner-setup-2026-12-10`; target before docs-only pass `ec1cca3f6173304ce4e5665321a8e3a3178f6292`.
+- Obscura v0.2.9 read-only review: target commit `96b49561f5682443c560bd602829360d81b7b25f` has GitHub-verified commit signature; annotated tag object `8672589f0e34324ee82082978c8ba3c04275f1e8` is unsigned; release metadata `immutable=false`. Asset digests available, but no local re-hash or signed attestation verification. No artifact downloaded or executed.
+- Upstream Security Policy: untrusted JS executes in-process through V8; requires OS-level isolation and restricted networking for adversarial input. Pass 283 runner sandbox blocker remains; Obscura does not qualify as an isolation substitute.
+- v0.2.9 adds saved browser identities, persistent JS fingerprint seeds and stealth OS selection; these features are explicitly excluded. Obscura remains POC CANDIDATE ONLY / NOT QUALIFIED / NOT INTEGRATED.
+- Cloudflare Browser Run published Workers Free limits: 10 minutes/day, 3 concurrent browser sessions, one new instance every 20 seconds, 60-second timeout. Connected account plan/entitlement/remaining quota/token scope NOT VERIFIED.
+- Pass 286 had no code/runtime/workflow changes, no binary installation/build/execution, no browser session, no secrets read, no agent dispatch, no tests.
+- Exact-head push smoke run `48566140272` SUCCESS; PR-event runs absent; combined commit status empty; full CI NOT VERIFIED.
+- PR #246 OPEN/DRAFT/UNMERGED; head `ec1cca3f6173304ce4e5665321a8e3a3178f6292`; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 92 commits / 48 files; mergeable=false; formal reviews 0. PR #247 OPEN/UNMERGED. Issue #239 OPEN.
+- Gemini controller workflow not found by code search; all four roles NOT RUN. No alternate dispatch route.
+- Actual time NOT MEASURED; completion % NOT REPORTED; no new code defects known.
+- Pass 286 report: [Obscura provenance and isolation](../reports/2026-12-10-pass286-obscura-provenance-isolation.md); checkpoint: [Pass 286](../checkpoints/2026-12-10-pass286-obscura-provenance-isolation.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: Pass 287, read-only verify Cloudflare Workers plan, Browser Run entitlement/usage visibility and token scope; no browser session creation until verified.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
