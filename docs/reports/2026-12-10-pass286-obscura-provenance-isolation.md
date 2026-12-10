@@ -63,8 +63,8 @@ The first future test must use synthetic pages and no credentials. It must prove
 ## Cloud Pool state / governance
 
 - Working branch HEAD before documentation: `ec1cca3f6173304ce4e5665321a8e3a3178f6292`.
-- PR #246: OPEN / DRAFT / UNMERGED; head `ec1cca3f6173304ce4e5665321a8e3a3178f6292`; base SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 92 commits / 48 files; `mergeable=false`; formal reviews 0.
-- Exact-head push Agent Browser Runner Smoke: run `48566140272` SUCCESS. Exact-head pull_request runs: none returned; PR-event CI NOT VERIFIED. Combined commit status has no status checks.
+- PR #246: OPEN / DRAFT / UNMERGED; after docs commits head `669360ed9865a00c8d2e947ea14789a78523a5fe`; base SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 95 commits / 50 files; `mergeable=false`; formal reviews 0.
+- Before the docs-only pass, pre-doc target `ec1cca3f6173304ce4e5665321a8e3a3178f6292` had push Agent Browser Runner Smoke run `48566140272` SUCCESS. After the Pass 286 documentation commits, the final docs HEAD has no exact-head push or pull_request runs returned; combined commit status is empty. Final-HEAD CI NOT VERIFIED.
 - PR #247 remains OPEN / UNMERGED; it removes two accidental Pass 275 documents from canonical branch.
 - Issue #239 remains OPEN; OAuth-start abuse/rate-limit, browser response-header and Worker/AuthStore integration-test acceptance criteria remain unresolved.
 - Canonical Gemini controller workflow was not found by repository code search; all four agent dispatches remain NOT RUN. No alternate dispatch path used.
