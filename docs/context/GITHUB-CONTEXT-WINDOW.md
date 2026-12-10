@@ -1,3 +1,10 @@
+## Pass 272 correction — dispatch gate read-back (2026-12-10 06:56 UTC)
+
+- Pool Contract Validation run [48491384576](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48491384576), job `148962894740`, ran on exact document HEAD `89b66b0bacd438e2c758c610ee8bd5e992a6d9e9`; job log explicitly reports `POOL_DISPATCH_ENABLED: false`. Contract validator returned `POOL_CONTRACT_VALIDATION=PASS` and workflow YAML parse passed for all 7 workflow files.
+- Dispatch gate: **VERIFIED FALSE at 2026-12-10 06:56 UTC** only. Re-read before any future dispatch. No dispatch was attempted or authorized.
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 272 (2026-12-10)
 
 - Working branch: `ops/agent-browser-runner-setup-2026-12-10`; Pass 272 started from `cf172007dbde55c39a4ffc4b555297902ffd8fce`. Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
