@@ -60,3 +60,13 @@ No new dependency or browser runtime was introduced. Continue with pinned Agent 
 3. Continue PR #246 review, exact-head CI and Issue #239 remediation. No merge until all governance and independent-review gates pass.
 
 Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 290 verification addendum — 2026-12-10
+
+- The final Pass 289 context SHA `a45341db692eb39c3addf42fcc5cd411c61203bf` has exact-head Agent Browser Runner Smoke run [48595336311](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48595336311): **SUCCESS**. Job and all reported steps succeeded: Node.js 22, pinned Agent Browser/Chromium install, read-only Chrome and sandbox-helper metadata checks, read-only runner isolation probe, local browser control without external network.
+- This remains a runner smoke only. It does not establish full CI, OS isolation qualification, or independent security review; the detailed capability matrix was not extracted.
+- Current PR #246 head was `a45341db692eb39c3addf42fcc5cd411c61203bf`, OPEN/DRAFT/UNMERGED, mergeable=false, 105 commits / 56 files, formal reviews 0. PR-event runs absent. Issue #239 remains OPEN. Ruleset #26550182 remains active with PR + thread-resolution requirements, 0 required approvals and no bypass actors.
+- Cloudflare permission check confirms the connection still has no Billing Read or Billing Write scopes. Browser Rendering read scope is present. GET account billing usage and subscriptions remain blocked by missing Billing Read. Workers plan, Browser Run consumption and remaining quota remain NOT VERIFIED.
+- No reauthorization/consent-window action is exposed by the available Plugin Management or Cloudflare connector tools in this session. The assistant cannot open a provider OAuth window through the available tool surface; this is a connection-control limitation, not a missing user-provided secret. Do not grant Billing Write or share tokens.
+- Browser session inventory call did not return a normalized result; do not infer session count or usage from it. No Browser Run session, Quick Action, Crawl, deployment, billing mutation or paid fallback was used.
