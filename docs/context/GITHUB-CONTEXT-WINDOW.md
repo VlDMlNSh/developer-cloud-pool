@@ -2871,3 +2871,27 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
 - Next: independent security review; run the public browse workflow on the current reviewed head; resolve DNS/egress and click-policy gaps before browser executor qualification.
 - Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Current qualification snapshot — Pass 270 (2026-12-10)
+
+- Starting working HEAD: `d4352e18a0e7516c9b8f504a53ae2c7a1115d923`; Pass 270 code head: `3b7a2735df130525f25e7ae9d992b43f5f5b2044`; canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Agent Browser v0.45.0 policy source uses exact protocol action-name matching; newer upstream main introduced category matching after the pinned release. Keep the tagged pin and use only exact protocol actions; do not pin untagged main.
+- Changed `.agent-browser/public-read-only-policy.json` to `default: deny`, allow only `navigate` and `snapshot`.
+- Updated `.github/workflows/agent-browser-public-web.yml` with runtime deny assertions for `click`, `fill`, and `eval`.
+- Exact-head public browse run [48486155570](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486155570), job 148945596490: SUCCESS. Logs prove all three denial assertions, HTTPS/allowlist/public-DNS validation, successful `https://example.com/` navigation and 1,284-character snapshot.
+- Exact-head push runner smoke [48486155651](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486155651), job 148945627110: SUCCESS.
+- Exact-head PR runner smoke [48486158163](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486158163), job 148945434018: SUCCESS.
+- Exact-head Pool Contract Validation [48486158258](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486158258), job 148945434434: SUCCESS.
+- Runtime: Agent Browser 0.45.0; doctor 8 PASS / 1 optional FFmpeg WARN / 0 FAIL; local Chromium control PASS.
+- Policy blob `bf8d412fc422e175b11b96d43dd7b073611e4f1a`; workflow blob `4a5653e8488a42f00dfa0fae09fb31fd535a2069`.
+- Policy commit `d01f4a3cb0b02e17214c6de0278c602e3b3708c8`; workflow/test commit `3b7a2735df130525f25e7ae9d992b43f5f5b2044`.
+- PR #246 remains OPEN / DRAFT / UNMERGED; reviews 0, review threads 0 at pass verification. Active ruleset #26550182 requires PR and resolved review threads, but configured approval count remains 0. Legacy branch protection endpoint remains NOT VERIFIED (403).
+- Still NOT VERIFIED / NOT RUN: independent security review, OS/network egress enforcement, DNS rebinding resistance, adversarial browser E2E, manual owner-selected target.
+- Page JavaScript still executes; no claim that this is an OS sandbox or hard network read-only boundary. Browser allowlist remains browser-level, not OS firewall.
+- No secrets read, model/provider calls, Gemini/Claude dispatch, merge, deploy, Cloudflare/SentinelX mutation, production access or billing/resource changes.
+- Pass 270 report: [2026-12-10-pass270-agent-browser-action-policy-hardening.md](../reports/2026-12-10-pass270-agent-browser-action-policy-hardening.md). Checkpoint: [2026-12-10-pass270-agent-browser-action-policy-hardening.md](../checkpoints/2026-12-10-pass270-agent-browser-action-policy-hardening.md).
+- Report commit `c5b1927a2a99feb84a37db2156bab3d5ede85af9`; checkpoint commit `81edafdafd02e5d1a266b8cddbb60e4f05a5b4bb`.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+- Next: independent security review plus network-egress/DNS-boundary qualification; keep PR Draft; no merge before all acceptance gates.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
