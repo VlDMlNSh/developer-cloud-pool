@@ -1,0 +1,35 @@
+name: Docker User Namespace Proof
+
+on:
+  push:
+    branches:
+      - "ops/agent-browser-runner-setup-2026-12-10"
+    paths:
+      - ".github/workflows/docker-userns-seccomp-proof.yml"
+      - "scripts/docker-userns-seccomp-proof.py"
+  workflow_dispatch:
+
+# Do not add pull_request: the hosted Docker daemon is host-root-equivalent.
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-userns-seccomp-proof-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  userns-proof:
+    name: Prove non-root userns with pinned seccomp and no network
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted working branch without persisting credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Run offline Docker user namespace proof
+        shell: bash
+        run: python3 scripts/docker-userns-seccomp-proof.py
