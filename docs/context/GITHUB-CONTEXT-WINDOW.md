@@ -2895,3 +2895,23 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
 - Next: independent security review plus network-egress/DNS-boundary qualification; keep PR Draft; no merge before all acceptance gates.
 - Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Current qualification snapshot — Pass 271 (2026-12-10)
+
+- Starting working HEAD `84dd7f88c1cc19027944d4183037785025b4ba7e`; Pass 271 code HEAD `c09f55a53df543706239c743bf10e80260345745`; canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Added runtime assertion to `.github/workflows/agent-browser-public-web.yml`: Agent Browser under curated allowedDomains must reject `open https://iana.org/` with its explicit “not in the allowed domains list” denial, then successfully open approved `https://example.com/` and snapshot.
+- Exact-head public browse [48490400535](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490400535), job 148959609099: SUCCESS. Job log confirms `Domain allowlist denial verified: iana.org`, approved page opened, snapshot length 1,284; prior click/fill/eval denials still passed.
+- Exact-head push runner smoke [48490400513](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490400513), job 148959608749: SUCCESS.
+- Exact-head PR runner smoke [48490405309](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490405309), job 148959624795: SUCCESS.
+- Exact-head Pool Contract Validation [48490405322](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490405322), job 148959625057: SUCCESS.
+- Agent Browser 0.45.0 / Apache-2.0 remains reused. Exact tag source/docs inspected: domain allowlist blocks off-list navigation and supported subresources, but is not an OS firewall; upstream recommends host/container/network egress controls where a lower boundary is required.
+- Pass 271 code commit `c09f55a53df543706239c743bf10e80260345745`; workflow blob `bf5b5fb7ba4add967428f054aeba335351e3219d`.
+- PR #246 remains OPEN / DRAFT / UNMERGED. Formal reviews 0; review threads 0. Active ruleset #26550182 on canonical branch; approval count configured as 0, bypass actors none. Classic branch protection endpoint still 403 / NOT VERIFIED.
+- Direct off-list navigation denial is verified. Full redirect-chain E2E, adversarial subresource/WebSocket/EventSource/worker checks, DNS rebinding and OS/network egress firewall remain NOT VERIFIED / NOT RUN. Independent external security review remains NOT RUN.
+- No secrets, provider calls, Gemini/Claude dispatch, merge, deployment, Cloudflare/SentinelX mutation, production access or billing change. No Contour B work.
+- Pass 271 report: [2026-12-10-pass271-agent-browser-domain-allowlist-qualification.md](../reports/2026-12-10-pass271-agent-browser-domain-allowlist-qualification.md). Checkpoint: [2026-12-10-pass271-agent-browser-domain-allowlist-qualification.md](../checkpoints/2026-12-10-pass271-agent-browser-domain-allowlist-qualification.md).
+- Report commit `c4507a9cb60f303681c05dde6158aa5751c0eac2`; checkpoint commit `43901a988d6da0243f6a70541ac744984e442f1b`.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+- Next: Reuse First evaluation of runner/container egress controls, including preserving GitHub Actions control-plane traffic and closing DNS exfiltration; no dispatch or merge until gates pass.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
