@@ -53,40 +53,45 @@ jobs:
 
           chrome_bin="$(find "$browser_root" -type f -name chrome -perm -0100 -print -quit 2>/dev/null || true)"
           if [[ -z "$chrome_bin" ]]; then
-            echo "- chrome_binary: NOT FOUND" | tee -a "$summary"
-            echo "- chrome_sandbox_helper: NOT FOUND (no browser binary)" | tee -a "$summary"
+            printf '%s\n' '- chrome_binary: NOT FOUND' '- chrome_sandbox_helper: NOT FOUND (no browser binary)' | tee -a "$summary"
             exit 0
           fi
           helper="$(dirname "$chrome_bin")/chrome-sandbox"
-          echo "- chrome_binary: `$chrome_bin`" | tee -a "$summary"
-          echo "- chrome_version: `$("$chrome_bin" --version 2>&1 | head -n 1)`" | tee -a "$summary"
+          chrome_version="$("$chrome_bin" --version 2>&1 | head -n 1)"
+          printf '%s\n' "- chrome_binary: $chrome_bin" "- chrome_version: $chrome_version" | tee -a "$summary"
+
           if [[ ! -e "$helper" ]]; then
-            echo "- chrome_sandbox_helper: ABSENT" | tee -a "$summary"
-            echo "- sandbox_helper_assessment: NOT AVAILABLE IN THIS CHROME PACKAGE" | tee -a "$summary"
-            exit 0
+            printf '%s\n' '- chrome_sandbox_helper: ABSENT beside Chrome binary' | tee -a "$summary"
+          else
+            printf '%s\n' "- chrome_sandbox_helper: $helper" | tee -a "$summary"
+            stat -c '- helper_stat: owner=%U uid=%u group=%G gid=%g mode=%a (%A) size=%s bytes' "$helper" | tee -a "$summary"
+            if command -v getcap >/dev/null 2>&1; then
+              caps="$(getcap -n "$helper" 2>/dev/null || true)"
+              if [[ -n "$caps" ]]; then printf '%s\n' "- helper_file_capabilities: $caps" | tee -a "$summary"; else echo '- helper_file_capabilities: none' | tee -a "$summary"; fi
+            else
+              echo '- helper_file_capabilities: getcap unavailable' | tee -a "$summary"
+            fi
+            sha256sum "$helper" | sed 's/^/- helper_sha256: /' | tee -a "$summary"
+            if command -v file >/dev/null 2>&1; then file "$helper" | sed 's/^/- helper_file_type: /' | tee -a "$summary"; fi
+            if command -v findmnt >/dev/null 2>&1; then findmnt -T "$helper" -no TARGET,FSTYPE,OPTIONS | sed 's/^/- helper_mount: /' | tee -a "$summary"; fi
+            if [[ -u "$helper" && "$(stat -c %u "$helper")" == "0" ]]; then
+              echo '- helper_metadata_gate: ROOT_OWNED_SETUID_PRESENT (not yet approved for use)' | tee -a "$summary"
+            else
+              echo '- helper_metadata_gate: ROOT_OWNED_SETUID_NOT_PRESENT' | tee -a "$summary"
+            fi
           fi
 
-          echo "- chrome_sandbox_helper: `$helper`" | tee -a "$summary"
-          stat -c '- helper_stat: owner=%U uid=%u group=%G gid=%g mode=%a (%A) size=%s bytes' "$helper" | tee -a "$summary"
-          if command -v getcap >/dev/null 2>&1; then
-            caps="$(getcap -n "$helper" 2>/dev/null || true)"
-            if [[ -n "$caps" ]]; then echo "- helper_file_capabilities: `$caps`" | tee -a "$summary"; else echo "- helper_file_capabilities: none" | tee -a "$summary"; fi
+          other_helpers="$(find "$browser_root" -type f -name chrome-sandbox -print 2>/dev/null || true)"
+          if [[ -n "$other_helpers" ]]; then
+            printf '%s\n' "$other_helpers" | while IFS= read -r candidate; do
+              stat -c '- discovered_helper: %n owner=%U uid=%u mode=%a (%A)' "$candidate"
+              sha256sum "$candidate"
+            done | tee -a "$summary"
           else
-            echo "- helper_file_capabilities: getcap unavailable" | tee -a "$summary"
+            echo '- discovered_chrome_sandbox_helpers: NONE IN AGENT-BROWSER BROWSER CACHE' | tee -a "$summary"
           fi
-          sha256sum "$helper" | sed 's/^/- helper_sha256: /' | tee -a "$summary"
-          if command -v file >/dev/null 2>&1; then
-            file "$helper" | sed 's/^/- helper_file_type: /' | tee -a "$summary"
-          fi
-          if command -v findmnt >/dev/null 2>&1; then
-            findmnt -T "$helper" -no TARGET,FSTYPE,OPTIONS | sed 's/^/- helper_mount: /' | tee -a "$summary"
-          fi
-          if [[ -u "$helper" && "$(stat -c %u "$helper")" == "0" ]]; then
-            echo "- helper_metadata_gate: ROOT_OWNED_SETUID_PRESENT (not yet approved for use)" | tee -a "$summary"
-          else
-            echo "- helper_metadata_gate: ROOT_OWNED_SETUID_NOT_PRESENT" | tee -a "$summary"
-          fi
-          echo "- helper_mutation: NONE" | tee -a "$summary"
+          sha256sum "$chrome_bin" | sed 's/^/- chrome_binary_sha256: /' | tee -a "$summary"
+          echo '- helper_mutation: NONE' | tee -a "$summary"
 
       - name: Probe runner isolation capabilities (read-only)
         shell: bash
