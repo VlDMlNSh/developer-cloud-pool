@@ -39,6 +39,104 @@ jobs:
           agent-browser --version | tee "$RUNNER_TEMP/agent-browser-version.txt"
           agent-browser doctor 2>&1 | tee "$RUNNER_TEMP/agent-browser-doctor.txt"
 
+      - name: Probe runner isolation capabilities (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          summary="$GITHUB_STEP_SUMMARY"
+          record() {
+            printf '%s: %s\\n' "$1" "$2"
+            printf -- '- %s: `%s`\\n' "$1" "$2" >> "$summary"
+          }
+          has_command() {
+            if command -v "$1" >/dev/null 2>&1; then record "command_$1" "AVAILABLE"; else record "command_$1" "UNAVAILABLE"; fi
+          }
+
+          {
+            echo "## Read-only runner isolation capability probe"
+            echo
+            echo "No firewall, route, namespace configuration, package or persistent runner state is changed by this probe."
+          } >> "$summary"
+
+          record "runner_uid" "$(id -u)"
+          record "runner_user" "$(id -un)"
+          for tool in sudo unshare setpriv iptables ip6tables nft bwrap capsh timeout; do has_command "$tool"; done
+
+          if command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1; then
+            record "passwordless_sudo" "AVAILABLE"
+            if sudo -n unshare --net true >/dev/null 2>&1; then record "root_network_namespace" "AVAILABLE"; else record "root_network_namespace" "UNAVAILABLE"; fi
+            if sudo -n iptables -S >/dev/null 2>&1; then record "iptables_ipv4_read" "AVAILABLE"; else record "iptables_ipv4_read" "UNAVAILABLE"; fi
+            if sudo -n ip6tables -S >/dev/null 2>&1; then record "ip6tables_ipv6_read" "AVAILABLE"; else record "ip6tables_ipv6_read" "UNAVAILABLE"; fi
+            if sudo -n nft list ruleset >/dev/null 2>&1; then record "nft_ruleset_read" "AVAILABLE"; else record "nft_ruleset_read" "UNAVAILABLE"; fi
+            cap_line="$(sudo -n awk '/^CapEff:/ {print $2}' /proc/self/status 2>/dev/null || true)"
+            if [[ -n "$cap_line" ]]; then
+              python3 - "$cap_line" >> "$summary" <<'PY'
+          import sys
+          caps = int(sys.argv[1], 16)
+          print(f"- root_cap_net_admin: `{'YES' if caps & (1 << 12) else 'NO'}`")
+          print(f"- root_cap_sys_admin: `{'YES' if caps & (1 << 21) else 'NO'}`")
+          PY
+            else
+              record "root_capability_read" "UNAVAILABLE"
+            fi
+            if sudo -n -u nobody -- id -u >/dev/null 2>&1; then record "drop_to_nobody" "AVAILABLE"; else record "drop_to_nobody" "UNAVAILABLE"; fi
+          else
+            record "passwordless_sudo" "UNAVAILABLE"
+            for key in root_network_namespace iptables_ipv4_read ip6tables_ipv6_read nft_ruleset_read drop_to_nobody; do record "$key" "NOT RUN (sudo unavailable)"; done
+          fi
+
+          if command -v unshare >/dev/null 2>&1 && unshare --user --map-root-user true >/dev/null 2>&1; then record "unprivileged_user_namespace" "AVAILABLE"; else record "unprivileged_user_namespace" "UNAVAILABLE"; fi
+          if [[ "$(stat -fc %T /sys/fs/cgroup 2>/dev/null || true)" == "cgroup2fs" ]]; then
+            record "cgroup_version" "v2"
+            if [[ -r /sys/fs/cgroup/cgroup.controllers ]]; then record "cgroup_controllers" "$(tr '\\n' ' ' < /sys/fs/cgroup/cgroup.controllers | xargs)"; else record "cgroup_controllers" "UNAVAILABLE"; fi
+            if [[ -w /sys/fs/cgroup ]]; then record "runner_cgroup_root_writable" "YES"; else record "runner_cgroup_root_writable" "NO"; fi
+          else
+            record "cgroup_version" "NOT V2 OR UNAVAILABLE"
+          fi
+
+          if command -v bwrap >/dev/null 2>&1; then
+            if bwrap --die-with-parent --unshare-net --ro-bind / / true >/dev/null 2>&1; then record "bubblewrap_network_namespace" "AVAILABLE"; else record "bubblewrap_network_namespace" "UNAVAILABLE"; fi
+          else
+            record "bubblewrap_network_namespace" "NOT RUN (bwrap absent)"
+          fi
+
+          if command -v sudo >/dev/null 2>&1 && sudo -n -u nobody -- id -u >/dev/null 2>&1; then
+            browser_home="$(mktemp -d /tmp/agent-browser-nobody.XXXXXX)"
+            sudo -n chown nobody:nogroup "$browser_home"
+            sudo -n -u nobody -- mkdir -p "$browser_home/.config" "$browser_home/.cache" "$browser_home/.local/share" "$browser_home/tmp"
+            run_nobody() {
+              sudo -n -u nobody -- env \\
+                HOME="$browser_home" \\
+                XDG_CONFIG_HOME="$browser_home/.config" \\
+                XDG_CACHE_HOME="$browser_home/.cache" \\
+                XDG_DATA_HOME="$browser_home/.local/share" \\
+                TMPDIR="$browser_home/tmp" \\
+                "$@"
+            }
+            browser_open_status=0
+            timeout 45s run_nobody agent-browser --ignore-https-errors open about:blank > "$RUNNER_TEMP/agent-browser-nobody-open.log" 2>&1 || browser_open_status=$?
+            browser_snapshot_status=1
+            if [[ "$browser_open_status" -eq 0 ]]; then
+              timeout 20s run_nobody agent-browser snapshot > "$RUNNER_TEMP/agent-browser-nobody.snapshot" 2> "$RUNNER_TEMP/agent-browser-nobody-snapshot.log" || browser_snapshot_status=$?
+            fi
+            timeout 10s run_nobody agent-browser close >/dev/null 2>&1 || true
+            if [[ "$browser_open_status" -eq 0 && "$browser_snapshot_status" -eq 0 && -s "$RUNNER_TEMP/agent-browser-nobody.snapshot" ]]; then
+              record "agent_browser_separate_uid_about_blank_and_snapshot" "PASS"
+            else
+              record "agent_browser_separate_uid_about_blank_and_snapshot" "UNAVAILABLE (open_exit=$browser_open_status snapshot_exit=$browser_snapshot_status)"
+              cat "$RUNNER_TEMP/agent-browser-nobody-open.log" >> "$summary" || true
+              cat "$RUNNER_TEMP/agent-browser-nobody-snapshot.log" >> "$summary" 2>/dev/null || true
+            fi
+            sudo -n rm -rf -- "$browser_home"
+          else
+            record "agent_browser_separate_uid_about_blank_and_snapshot" "NOT RUN (cannot drop to nobody)"
+          fi
+
+          {
+            echo
+            echo "Interpretation: AVAILABLE means the operation was observed on this ephemeral runner only. It does not prove policy enforcement, delegated cgroup ownership, or safe GitHub control-plane continuity. No network control was activated."
+          } >> "$summary"
+
       - name: Verify local browser control without external network
         shell: bash
         run: |
