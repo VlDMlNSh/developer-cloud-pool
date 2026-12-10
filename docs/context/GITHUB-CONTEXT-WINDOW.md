@@ -1,3 +1,21 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 292 (2026-12-10)
+
+- Canonical default branch: `Основной` (default branch name confirmed from repository metadata; exact current HEAD not yet re-read because the branch API path lookup for this non-ASCII ref returned 404).
+- Prior Pass 291 working branch `ops/agent-browser-runner-setup-2026-12-10`: NOT FOUND (GitHub branch API 404). Do not use its former HEAD as current target.
+- Current code review target: PR #243 head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, base PR #241 head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; PR #243 OPEN/DRAFT/UNMERGED, 11 files / 14 commits, mergeable=true.
+- Exact PR-head CI: Jarvis Cloud Core run 48102720733, job 147606075621 — SUCCESS. Steps include committed lockfile install, dependency audits, binding types, Workers runtime integration tests, contract tests, lint/typecheck and production build.
+- PR #243 formal reviews: 0; review threads: 0. CI does not qualify the admission composition defect.
+- **Pass 292 HIGH finding:** `startGitHubOAuth()` redeems/inserts the Turnstile fingerprint before calling the per-client/global OAuth rate limiter. One source can submit 50 distinct valid challenges; first 10 pass per-client admission, next 40 are rate-limited but still consume replay-ledger rows. This fills the 50-row global replay ledger while OAuth global event budget has only 10 entries, denying the legitimate owner for up to five minutes. Static source-path finding; no live exploit or deployment claimed.
+- Existing runtime tests separately cover per-client/global rate limiting and replay-ledger capacity, but not their combined ordering or owner recovery. Remediation is NOT IMPLEMENTED.
+- Reuse: existing Turnstile + AuthStore DO SQLite + Workers Vitest/workerd. No new OSS dependency.
+- Gemini Agents 1–4 NOT RUN; Claude Code server 3 NOT VERIFIED; independent review NOT RUN.
+- No code changes, test execution, secret reads, live provider calls, deployment, merge or production mutation. Actual time NOT MEASURED.
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Pass 292 report: [OAuth replay-ledger admission review](../reports/2026-12-10-pass292-oauth-replay-ledger-review.md).
+- Next: implement atomic combined replay + OAuth rate-limit admission on a branch stacked from `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, add composition regression tests, verify transaction semantics, run exact-head CI and request independent review.
+
+---
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
