@@ -74,7 +74,8 @@ jobs:
           deb="$(find "$tmp" -maxdepth 1 -type f -name 'google-chrome-stable_*.deb' -print -quit)"
           test -n "$deb"
           dpkg-deb --info "$deb" | sed -n '1,18p'
-          helper_path="$(dpkg-deb --contents "$deb" | awk '$NF ~ /\/chrome-sandbox$/ {print $NF; exit}')"
+          package_contents="$(dpkg-deb --contents "$deb")"
+          helper_path="$(printf '%s\n' "$package_contents" | awk '$NF ~ /\/chrome-sandbox$/ {print $NF; found=1} END {if (!found) exit 0}')"
           {
             echo "## Official Google Chrome stable package comparison (no installation)"
             echo
