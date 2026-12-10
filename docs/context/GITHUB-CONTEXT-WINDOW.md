@@ -2853,3 +2853,21 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: independent review of PR #246 and manual dispatch against an approved public URL; expand domain allowlist only through reviewed changes.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Current qualification snapshot — Pass 269 (2026-12-10)
+
+- Qualification target before documentation-only commits: PR #246 HEAD `e381c6a8d7c296e4cc780786423d7e85f304887d`; canonical `Основной` base/HEAD `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Exact-head push Agent Browser Runner Smoke: run [48413981789](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48413981789), job 148697014225 — SUCCESS.
+- Exact-head PR Agent Browser Runner Smoke: run [48413991404](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48413991404), job 148697053242 — SUCCESS.
+- Exact-head PR Pool Contract Validation: run [48413991525](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48413991525), job 148696968558 — SUCCESS; worker dispatch-disabled assertion, workflow YAML parsing and pool security contracts passed.
+- These runs validate runner bootstrap/contracts only. The public internet browse workflow itself was not requalified on the post-Pass-268 head; manual workflow_dispatch remains NOT RUN. Previous public browse run 48412354007 is historical evidence for its earlier target SHA.
+- Current ruleset #26550182 `Основной — verified` is active for `refs/heads/Основной`: PR required, deletion and non-fast-forward prohibited, review-thread resolution required, no bypass actors; approval count configured as 0. PR #246 formal reviews 0, review threads 0; it remains OPEN / DRAFT / UNMERGED.
+- Direct branch-protection endpoint access: 403 Resource not accessible by integration. The active ruleset was read successfully; traditional branch-protection details remain NOT VERIFIED.
+- Remaining browser security gaps: DNS TOCTOU/rebinding and OS/network egress controls not verified; action policy still permits click, so it is not a strict read-only guarantee; adversarial E2E and independent security review NOT RUN.
+- Pass 269 report: [2026-12-10-pass269-agent-browser-exact-head-qualification.md](../reports/2026-12-10-pass269-agent-browser-exact-head-qualification.md). Checkpoint: [2026-12-10-pass269-agent-browser-exact-head-qualification.md](../checkpoints/2026-12-10-pass269-agent-browser-exact-head-qualification.md).
+- Report commit: `07c504241af920aa8d80bc0946578281ef0581f6`; checkpoint commit: `b631c24535e741bf20e0b9e500c90568ca4148bb`.
+- No code/config changes, secrets access, Gemini/Claude dispatch, provider calls, merge, deployment, Cloudflare/SentinelX mutation or billing/resource change in Pass 269.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+- Next: independent security review; run the public browse workflow on the current reviewed head; resolve DNS/egress and click-policy gaps before browser executor qualification.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
