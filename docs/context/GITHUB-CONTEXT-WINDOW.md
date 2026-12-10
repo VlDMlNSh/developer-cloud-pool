@@ -1,3 +1,20 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 277 (2026-12-10)
+
+- Canonical Cloud Pool `Основной` HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; tested implementation SHA: `98790b64a3b3b8e480dde81bdc03c7eac53c95ec`.
+- Pass 277 Agent Browser Runner Smoke push [48504375916](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48504375916) and job [149006638033](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48504375916/job/149006638033): COMPLETED / SUCCESS. Steps include pinned Node 22, Agent Browser 0.45.0 + Chromium install, official Chrome package metadata/archive inspection without installation, sandbox-helper metadata inspection, read-only isolation probe, and local browser-control snapshot assertion.
+- No external website was accessed. No package/helper installation, helper activation, `--no-sandbox`, or persistent runner setup occurred. Detailed helper ownership/mode/capability and isolation-probe values are not exposed in the retrieved job payload: NOT VERIFIED. Prior Pass 273/274 constrained Chromium attempts reported `No usable sandbox!`; browser isolation remains NOT QUALIFIED.
+- PR #246 OPEN / DRAFT / UNMERGED; head `98790b64a3b3b8e480dde81bdc03c7eac53c95ec`; base `Основной` @ `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 66 commits / 25 changed files; 0 formal reviews / 0 review threads; mergeable=false. Compared with current canonical HEAD it is 66 ahead / 2 behind. Exact-head push smoke SUCCESS; PR-event CI NOT VERIFIED; commit status pending with 0 status contexts.
+- PR #247 OPEN / UNMERGED; head `72addb0c12806b60f48e39920d627696cb7e563f`; base canonical HEAD `c0ab6a2e610901e3f070c59e895897416416c9a1`; removes two accidentally committed documentation files; 0 formal reviews; mergeable=true. No merge performed.
+- Active ruleset [26550182](https://github.com/VlDMlNSh/developer-cloud-pool/rules/26550182): targets `refs/heads/Основной`, requires PR and review-thread resolution, requires 0 approving reviews, no bypass actors. Branch API reports legacy protection disabled. Governance inconsistency/direct-commit history remains an open risk; do not bypass or merge.
+- Canonical workflow directory does not contain `.github/workflows/gemini-batch-dispatch-controller.yml`; Gemini roles 1–3 NOT RUN. Claude Code on server 3 NOT VERIFIED.
+- Reuse: continue upstream Vercel Labs Agent Browser (Apache-2.0), pinned 0.45.0; no new OSS dependency in Pass 277.
+- Pass 277 report: [Agent Browser smoke and governance reconciliation](../reports/2026-12-10-pass277-agent-browser-smoke-governance-reconciliation.md); checkpoint: [Pass 277 checkpoint](../checkpoints/2026-12-10-pass277-agent-browser-smoke-governance-reconciliation.md).
+- Actual engineering time NOT MEASURED; no completion percentage inferred. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: reconcile PR #246 with canonical HEAD, obtain exact-head PR-event CI and actual step-summary evidence for sandbox/isolation, then independent security/governance review. No helper activation or `--no-sandbox`.
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 275 (2026-12-10)
 
 - Canonical Cloud Pool `Основной` HEAD after accidental documentation commits: `c0ab6a2e610901e3f070c59e895897416416c9a1`. The two unintended default-branch documentation files are targeted for removal by corrective PR #247; no further direct writes to canonical branch.
