@@ -1,0 +1,22 @@
+# Pass 270 checkpoint — Agent Browser action-policy hardening (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`.
+- Starting head: `d4352e18a0e7516c9b8f504a53ae2c7a1115d923`.
+- Pass 270 code head: `3b7a2735df130525f25e7ae9d992b43f5f5b2044`; PR #246 OPEN / DRAFT / UNMERGED.
+- Reuse: Agent Browser Apache-2.0 pinned `0.45.0`. Exact source review showed the pinned tag compares action names literally; upstream main's category-matching fix is later (commit `95bad4a1944efb5f38824f9a81ab0b4c27825be6`, 2026-12-08). Kept pinned release; did not switch to untagged main.
+- Policy changed to default deny with only `navigate` and `snapshot` allowed. `click`, `fill`, `eval` are runtime-tested denied.
+- Policy blob: `bf8d412fc422e175b11b96d43dd7b073611e4f1a`.
+- Workflow blob: `4a5653e8488a42f00dfa0fae09fb31fd535a2069`.
+- Exact-head push public browse [48486155570](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486155570) / job 148945596490: SUCCESS; example.com opened, 1,284-char snapshot; click/fill/eval denial assertions passed.
+- Exact-head push smoke [48486155651](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486155651) / job 148945627110: SUCCESS.
+- Exact-head PR smoke [48486158163](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486158163) / job 148945434018: SUCCESS.
+- Exact-head Pool Contract Validation [48486158258](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486158258) / job 148945434434: SUCCESS.
+- Runner doctor: 8 PASS / 1 optional FFmpeg WARN / 0 FAIL. Local Chromium control PASS.
+- Remaining gaps: independent security review NOT RUN; DNS TOCTOU/rebinding NOT VERIFIED; no OS/network egress firewall evidence; adversarial E2E NOT RUN; owner-selected manual dispatch NOT RUN.
+- Ruleset #26550182 active on canonical branch; PR reviews=0, review threads=0, approval count configured 0. Legacy branch protection endpoint access 403 / NOT VERIFIED.
+- No secrets, task dispatch, provider calls, merge, deployment, Cloudflare/SentinelX mutation or billing changes.
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Report: [Pass 270](../reports/2026-12-10-pass270-agent-browser-action-policy-hardening.md).
+- Next: independent security review and network-egress/DNS-boundary qualification; keep PR Draft; no merge until gates pass.
+- Canonical MediaHub map (reference only): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
