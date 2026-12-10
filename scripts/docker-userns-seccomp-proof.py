@@ -193,9 +193,16 @@ unshare --user --map-root-user --fork /bin/sh -eu -c '
                 "non_root_user": config.get("User") == "65532:65532",
                 "private_pid_namespace": host.get("PidMode") in (None, ""),
                 "no_privileged_mode": host.get("Privileged") is False,
-                "no_host_bind_mounts": len(obj.get("Mounts", [])) == 1 and obj["Mounts"][0].get("Destination") == "/tmp"
+                "no_host_bind_mounts": not any(
+                    mount.get("Type") in ("bind", "volume")
+                    for mount in obj.get("Mounts", [])
+                )
             }
             report["container_config_checks"] = checks
+            report["docker_inspect_mounts"] = [
+                {"type": mount.get("Type"), "destination": mount.get("Destination")}
+                for mount in obj.get("Mounts", [])
+            ]
             if not all(checks.values()):
                 raise RuntimeError("one or more Docker container configuration assertions failed")
 
