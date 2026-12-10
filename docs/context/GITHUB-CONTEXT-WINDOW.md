@@ -3266,3 +3266,22 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: Pass 289, obtain owner-confirmed plan and Browser Run usage from dashboard. Do not create a CDP session until Workers Free and remaining quota are evidenced. Continue PR #246 review/CI and Issue #239 blockers.
 - Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 289 (2026-12-10)
+
+- Canonical `Основной` HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch `ops/agent-browser-runner-setup-2026-12-10`; target before Pass 289 documentation: `8251d396aa30770180b2e79f3396734a479e9fce`.
+- Exact-head Agent Browser Runner Smoke run [48594194882](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48594194882) SUCCESS on that SHA. Job and all reported steps SUCCESS. This is runner smoke only; full CI and independent qualification NOT VERIFIED.
+- PR #246 OPEN/DRAFT/UNMERGED, head `8251d396aa30770180b2e79f3396734a479e9fce`, base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, 102 commits / 54 files, mergeable=false, 0 formal reviews. PR-event and workflow_dispatch runs absent. PR #247 OPEN/UNMERGED; Issue #239 OPEN.
+- Ruleset #26550182 active on `Основной`: PR required, thread resolution required, 0 approvals configured, no bypass actors. Classic branch protection NOT VERIFIED.
+- Cloudflare connector authenticated; one account visible. Recorded scopes do not include Billing Read. GET `/accounts/{account_id}/billing/usage` 403 requests `billing:read`; GET `/accounts/{account_id}/subscriptions` 403 accepts Billing Read or Billing Write. Do not grant Billing Write. GET `/user/tokens/verify` 401 Invalid API Token; no token value read.
+- Workers account settings GET SUCCESS (`default_usage_model=standard`, not a plan indicator); Workers subdomain GET SUCCESS. Browser session inventory response not normalized and not relied upon. No Browser Run session created.
+- Workers Free/Paid plan, actual Browser Run consumption and remaining quota: NOT VERIFIED. No billing/production mutation, no secret read, no paid fallback.
+- Pass 289 documentation/evidence only; no runtime changes. Exact-head runner smoke SUCCESS; runtime tests NOT RUN; full CI NOT VERIFIED. Actual time NOT MEASURED; completion % NOT REPORTED.
+- Pass 289 report: [Cloudflare Billing Read gate](../reports/2026-12-10-pass289-cloudflare-billing-read-gate.md); checkpoint: [Pass 289](../checkpoints/2026-12-10-pass289-cloudflare-billing-read-gate.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: reconnect Cloudflare with Billing Read only, then recheck plan and usage. No Browser Run session until Workers Free entitlement and sufficient remaining quota are proven. Continue PR #246 independent review/CI and Issue #239 security work.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
