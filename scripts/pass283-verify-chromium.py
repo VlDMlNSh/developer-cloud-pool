@@ -33,6 +33,46 @@ def main():
  digest=hashlib.sha256(Path(CHROME).read_bytes()).hexdigest()
  if version!=VERSION or digest!=SHA: raise RuntimeError("Chrome pin mismatch: "+version+" "+digest)
  if Path("/opt/chrome/chrome-linux64/chrome-sandbox").exists(): raise RuntimeError("unexpected SUID helper")
+ # Probe each user-namespace primitive independently, inside the same exact container policy.
+ clone_code = (
+  "import ctypes,os,signal\n"
+  "libc=ctypes.CDLL(None,use_errno=True)\n"
+  "pid=libc.syscall(ctypes.c_long(56),ctypes.c_ulong(0x10000000|signal.SIGCHLD),ctypes.c_void_p(0),ctypes.c_void_p(0),ctypes.c_void_p(0),ctypes.c_ulong(0))\n"
+  "if pid < 0: print('CLONE_USERNS_FAIL errno='+str(ctypes.get_errno())); raise SystemExit(1)\n"
+  "if pid == 0: os._exit(0)\n"
+  "_,status=os.waitpid(pid,0)\n"
+  "print('CLONE_USERNS_PASS child_status='+str(status))\n"
+ )
+ unshare_code = (
+  "import ctypes\n"
+  "libc=ctypes.CDLL(None,use_errno=True)\n"
+  "result=libc.unshare(ctypes.c_int(0x10000000))\n"
+  "if result != 0: print('UNSHARE_USERNS_FAIL errno='+str(ctypes.get_errno())); raise SystemExit(1)\n"
+  "print('UNSHARE_USERNS_PASS')\n"
+ )
+ clone_probe=subprocess.run(["python3","-c",clone_code],text=True,capture_output=True,timeout=10,check=False)
+ unshare_probe=subprocess.run(["python3","-c",unshare_code],text=True,capture_output=True,timeout=10,check=False)
+ indicators={}
+ for key,path in {
+  "apparmor_current":"/proc/self/attr/current",
+  "apparmor_restrict_unprivileged_userns":"/proc/sys/kernel/apparmor_restrict_unprivileged_userns",
+  "unprivileged_userns_clone":"/proc/sys/kernel/unprivileged_userns_clone",
+  "max_user_namespaces":"/proc/sys/user/max_user_namespaces",
+  "apparmor_enabled":"/sys/module/apparmor/parameters/enabled"
+ }.items():
+  try: indicators[key]=Path(path).read_text().strip()[:500]
+  except OSError as error: indicators[key]="UNAVAILABLE: "+str(error)
+ namespace_diagnostics={
+  "clone_userns_exit":clone_probe.returncode,
+  "clone_userns_stdout":clone_probe.stdout.strip(),
+  "clone_userns_stderr":clone_probe.stderr[-1200:],
+  "unshare_userns_exit":unshare_probe.returncode,
+  "unshare_userns_stdout":unshare_probe.stdout.strip(),
+  "unshare_userns_stderr":unshare_probe.stderr[-1200:],
+  "kernel_security_indicators":indicators
+ }
+ if clone_probe.returncode != 0 or unshare_probe.returncode != 0:
+  raise RuntimeError("user-namespace preflight blocked under current host/container policy: "+json.dumps(namespace_diagnostics,sort_keys=True))
  FIX.write_text("<!doctype html><title>PASS283</title><body>PASS283_LOCAL_FIXTURE<script>setInterval(()=>document.body.dataset.t=Date.now(),500)</script></body>",encoding="utf-8")
  args=[CHROME,"--headless=new","--disable-gpu","--disable-dev-shm-usage","--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-component-update"]
  if any("no-sandbox" in a.lower() for a in args): raise RuntimeError("sandbox bypass flag present")
