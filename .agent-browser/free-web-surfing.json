@@ -1,0 +1,21 @@
+{
+  "contentBoundaries": true,
+  "maxOutput": 30000,
+  "allowedDomains": [
+    "example.com",
+    "*.example.com",
+    "github.com",
+    "*.github.com",
+    "wikipedia.org",
+    "*.wikipedia.org",
+    "developer.mozilla.org",
+    "cloudflare.com",
+    "*.cloudflare.com",
+    "agent-browser.dev",
+    "*.agent-browser.dev",
+    "stackoverflow.com",
+    "*.stackoverflow.com"
+  ],
+  "actionPolicy": ".agent-browser/public-read-only-policy.json",
+  "idleTimeout": "10m"
+}
