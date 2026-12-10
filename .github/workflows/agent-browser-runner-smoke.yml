@@ -105,7 +105,7 @@ jobs:
           if command -v sudo >/dev/null 2>&1 && sudo -n -u nobody -- id -u >/dev/null 2>&1; then
             browser_home="$(mktemp -d /tmp/agent-browser-nobody.XXXXXX)"
             sudo -n chown nobody:nogroup "$browser_home"
-            sudo -n -u nobody -- mkdir -p "$browser_home/.config" "$browser_home/.cache" "$browser_home/.local/share" "$browser_home/tmp" "$browser_home/sockets"
+            sudo -n -u nobody -- mkdir -p "$browser_home/.config" "$browser_home/.cache" "$browser_home/.local/share" "$browser_home/tmp" "$browser_home/sockets" "$browser_home/chrome-browsers"
             browser_bin="$(command -v agent-browser)"
             chrome_bin="$(find "$HOME/.agent-browser/browsers" -type f -name chrome -perm -0100 -print -quit 2>/dev/null || true)"
             record "agent_browser_binary" "$browser_bin"
