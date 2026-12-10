@@ -1,3 +1,22 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 279 (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Tested implementation SHA: `fa2db0674c3cd60789f9e397589ae87a99a767eb`; working branch: `ops/agent-browser-runner-setup-2026-12-10`.
+- Agent Browser Runner Smoke [48508346513](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48508346513), job [149019906761](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48508346513/job/149019906761): SUCCESS on push. Diagnostic workflow success only; no positive Chromium sandbox qualification.
+- PR-event run on tested SHA: none returned; PR CI NOT VERIFIED.
+- PR #246 OPEN / DRAFT / UNMERGED; head `fa2db0674c3cd60789f9e397589ae87a99a767eb`; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 70 commits / 29 files; mergeable=false; 0 reviews.
+- PR #247 OPEN / UNMERGED; head `72addb0c12806b60f48e39920d627696cb7e563f`; base canonical `c0ab6a2e610901e3f070c59e895897416416c9a1`; 2 commits / 2 files; mergeable=true; 0 reviews.
+- Ruleset 26550182 active; PR required; review-thread resolution required; 0 required approvals; no bypass actors. Issue #1 and #5 remain OPEN.
+- Reuse First: retain Agent Browser Apache-2.0 pinned 0.45.0. First sandbox candidate is Docker container per ephemeral hosted VM, non-root user + narrow seccomp profile, fail-closed offline synthetic-page test. This candidate is PLANNED / NOT TESTED; host-level user namespace capability was unavailable, so container-level behavior must be proven.
+- Microsoft Playwright Docker image rejected as production browser base because its own docs state it is not recommended for untrusted websites; reuse only documented non-root + seccomp pattern. gVisor deferred pending hosted-runner compatibility. Vercel Sandbox rejected as primary because included active CPU allocation is limited and excess is metered, violating no-paid-fallback requirement.
+- No runtime/workflow changes, no helper activation, no `--no-sandbox`, no privileged container, no SYS_ADMIN, no host networking/IPC, no external egress, no secrets accessed.
+- Gemini controller absent from canonical workflow listing; Gemini roles NOT RUN. Claude server 3 NOT VERIFIED.
+- Pass 279 report: [Reuse First sandbox runtime evaluation](../reports/2026-12-10-pass279-reuse-first-sandbox-runtime.md); checkpoint: [Pass 279](../checkpoints/2026-12-10-pass279-reuse-first-sandbox-runtime.md).
+- Actual time NOT MEASURED; no completion percentage inferred. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: implement only the offline Docker/seccomp sandbox proof on ephemeral hosted runner; evaluate egress proxy separately only after positive sandbox proof.
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 278 (2026-12-10)
 
 - Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
