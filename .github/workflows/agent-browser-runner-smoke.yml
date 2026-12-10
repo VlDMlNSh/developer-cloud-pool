@@ -39,6 +39,78 @@ jobs:
           agent-browser --version | tee "$RUNNER_TEMP/agent-browser-version.txt"
           agent-browser doctor 2>&1 | tee "$RUNNER_TEMP/agent-browser-doctor.txt"
 
+      - name: Compare official Google Chrome stable package metadata (no install)
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d "$RUNNER_TEMP/google-chrome-package.XXXXXX")"
+          trap 'rm -rf "$tmp"' EXIT
+          mkdir -p "$tmp/lists/partial" "$tmp/cache/archives/partial" "$tmp/extracted"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+            https://dl.google.com/linux/linux_signing_key.pub -o "$tmp/google-signing-key.asc"
+          gpg --batch --yes --dearmor --output "$tmp/google-signing-key.gpg" "$tmp/google-signing-key.asc"
+          fingerprint="$(gpg --batch --no-options --no-default-keyring --keyring "$tmp/google-signing-key.gpg" --with-colons --fingerprint --list-keys | awk -F: '$1 == "fpr" { print toupper($10); exit }')"
+          expected="EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
+          test "$fingerprint" = "$expected"
+          printf 'deb [arch=amd64 signed-by=%s] https://dl.google.com/linux/chrome/deb/ stable main\n' "$tmp/google-signing-key.gpg" > "$tmp/google.list"
+          apt-get update \
+            -o "Dir::Etc::sourcelist=$tmp/google.list" \
+            -o 'Dir::Etc::sourceparts=-' \
+            -o "Dir::State::lists=$tmp/lists" \
+            -o "Dir::Cache=$tmp/cache" \
+            -o 'APT::Get::List-Cleanup=0' \
+            -o 'Acquire::Languages=none'
+          (
+            cd "$tmp"
+            apt-get download \
+              -o "Dir::Etc::sourcelist=$tmp/google.list" \
+              -o 'Dir::Etc::sourceparts=-' \
+              -o "Dir::State::lists=$tmp/lists" \
+              -o "Dir::Cache=$tmp/cache" \
+              google-chrome-stable
+          )
+          deb="$(find "$tmp" -maxdepth 1 -type f -name 'google-chrome-stable_*.deb' -print -quit)"
+          test -n "$deb"
+          dpkg-deb --info "$deb" | sed -n '1,18p'
+          helper_path="$(dpkg-deb --contents "$deb" | awk '$NF ~ /\/chrome-sandbox$/ {print $NF; exit}')"
+          {
+            echo "## Official Google Chrome stable package comparison (no installation)"
+            echo
+            echo "- Signing key primary fingerprint: `$fingerprint` (matched pinned Google fingerprint)"
+            echo "- APT metadata: signature-verified by APT using an isolated, repository-scoped keyring"
+            echo "- Package: `$(dpkg-deb --field "$deb" Package)`"
+            echo "- Version: `$(dpkg-deb --field "$deb" Version)`"
+            echo "- Architecture: `$(dpkg-deb --field "$deb" Architecture)`"
+            echo "- Package SHA-256: `$(sha256sum "$deb" | awk '{print $1}')`"
+            echo "- Package installed: NO (download and archive inspection only)"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ -z "$helper_path" ]]; then
+            echo "- chrome-sandbox: ABSENT from package archive" >> "$GITHUB_STEP_SUMMARY"
+          else
+            dpkg-deb --contents "$deb" | awk '$NF ~ /\/chrome-sandbox$/ {print "- archive_entry: " $0}' >> "$GITHUB_STEP_SUMMARY"
+            dpkg-deb -x "$deb" "$tmp/extracted"
+            helper="$tmp/extracted$helper_path"
+            test -f "$helper"
+            {
+              echo "- helper_archive_path: `$helper_path`"
+              echo "- extracted_file_type: `$(file -b "$helper")`"
+              echo "- extracted_helper_sha256: `$(sha256sum "$helper" | awk '{print $1}')`"
+              echo "- extracted_helper_stat: `$(stat -c 'uid=%u gid=%g mode=%a (%A)' "$helper")`"
+              if command -v getcap >/dev/null 2>&1; then
+                caps="$(getcap -n "$helper" 2>/dev/null || true)"
+                echo "- extracted_helper_capabilities: `${caps:-none}` (non-root extraction; not authoritative for package xattrs)"
+              else
+                echo "- extracted_helper_capabilities: NOT AVAILABLE"
+              fi
+              echo "- candidate_install_mount (/opt): `$(findmnt -T /opt -no TARGET,FSTYPE,OPTIONS)`"
+              echo "- helper_execution: NOT RUN"
+              echo "- setuid_or_capability_activation: NOT RUN"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "- package_archive_owner_and_mode: see dpkg-deb archive entry above; no package installation or ownership mutation occurred" >> "$GITHUB_STEP_SUMMARY"
+          echo "- apt_source_and_keyring: isolated under runner temp; removed at job exit" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Inspect Chromium sandbox helper metadata (read-only)
         shell: bash
         run: |
