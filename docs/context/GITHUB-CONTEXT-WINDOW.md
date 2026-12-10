@@ -3203,3 +3203,11 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: Pass 287, read-only verify Cloudflare Workers plan, Browser Run entitlement/usage visibility and token scope; no browser session creation until verified.
 - Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 286 verification addendum
+
+- Report/checkpoint wording corrected after final verification: run `48566140272` was exact-head only for the pre-doc target `ec1cca3f6173304ce4e5665321a8e3a3178f6292`.
+- The Pass 286 docs-only commit chain advanced the working branch; current head at this addendum: `669360ed9865a00c8d2e947ea14789a78523a5fe`.
+- No exact-head push or pull_request workflow runs were returned for `669360ed9865a00c8d2e947ea14789a78523a5fe`; combined status empty. Final-HEAD CI NOT VERIFIED.
+- PR #246 is OPEN/DRAFT/UNMERGED, final head `669360ed9865a00c8d2e947ea14789a78523a5fe`, 95 commits / 50 files, mergeable=false, formal reviews 0.
