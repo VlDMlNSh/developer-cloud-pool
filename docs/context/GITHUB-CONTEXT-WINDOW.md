@@ -3248,3 +3248,21 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: Pass 288, review owner-provided Workers plan and Browser Run usage evidence; only if Workers Free and sufficient daily quota are confirmed, prepare one-session quota-capped no-secret CDP test with immediate close. No session before plan/usage confirmation.
 - Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 288 (2026-12-10)
+
+- Canonical `Основной` HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch before docs-only Pass 288: `4bac18b4ed51a620243e1e73bb7e07e10b4d4cf2`; exact-head smoke run `48591942012` on that SHA completed SUCCESS (job `149313990445`). Steps installed pinned Agent Browser/Chromium, inspected official Chrome package/sandbox metadata read-only, ran read-only runner isolation probe, and verified local browser control without external network. This does not establish full CI or prove every isolation primitive is present; capability matrix not extracted.
+- Exact-head PR-event runs absent; combined status empty; full CI NOT VERIFIED.
+- Cloudflare read-only Workers settings GET SUCCESS (`default_usage_model=standard`, not a plan indicator); Browser Run active session inventory GET SUCCESS (0 active). Billing usage GET 403, explicitly missing `billing:read` / Billing Read. Workers Free/Paid plan and remaining Browser Run quota remain NOT VERIFIED. No sessions/Quick Actions/Crawl used.
+- Official Browser Run docs say aggregate Quick Actions request count and browser hours can be viewed in dashboard Compute → Browser Run. Workers plan is on Workers & Pages → Plans. Public Free and Paid limits are documented but do not prove this connected account's entitlement.
+- PR #246 OPEN/DRAFT/UNMERGED; 101 commits / 52 files; mergeable=false; formal reviews 0. PR #247 OPEN/UNMERGED. Issue #239 OPEN. Active ruleset #26550182, 0 required approvals, thread-resolution rule, no bypass actors; classic protection endpoint 403 / NOT VERIFIED.
+- Direct controller workflow file lookup 404 on working branch, code search no match; agents remain NOT RUN.
+- Pass 288 docs-only: no code/runtime/workflow mutations, no Browser Run usage, no secret reads, no deployment/merge. Actual engineering time NOT MEASURED; completion percentage NOT REPORTED.
+- Pass 288 report: [Browser Run usage evidence gate](../reports/2026-12-10-pass288-browser-run-usage-gate.md); checkpoint: [Pass 288](../checkpoints/2026-12-10-pass288-browser-run-usage-gate.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: Pass 289, obtain owner-confirmed plan and Browser Run usage from dashboard. Do not create a CDP session until Workers Free and remaining quota are evidenced. Continue PR #246 review/CI and Issue #239 blockers.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
