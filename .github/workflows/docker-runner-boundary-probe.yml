@@ -1,0 +1,31 @@
+name: Docker Runner Boundary Probe
+
+on:
+  pull_request:
+    branches: ["Основной"]
+    paths:
+      - ".github/workflows/docker-runner-boundary-probe.yml"
+      - "scripts/docker-runner-boundary-probe.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-runner-boundary-probe-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  docker-boundary-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact PR merge result
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify Docker daemon and constrained synthetic container
+        shell: bash
+        run: python3 scripts/docker-runner-boundary-probe.py
