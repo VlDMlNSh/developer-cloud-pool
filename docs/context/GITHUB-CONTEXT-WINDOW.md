@@ -1,3 +1,19 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 274 (2026-12-10)
+
+- Pass 274 code HEAD: `25014bfecce516e45794cf94766a901550772364`; branch: `ops/agent-browser-runner-setup-2026-12-10`; canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #246 OPEN / DRAFT / UNMERGED; 52 commits / 21 changed files; 0 formal reviews / 0 review threads.
+- Exact-head CI 3/3 SUCCESS: Pool Contract Validation PR [48498457087](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48498457087); Agent Browser Runner Smoke PR [48498457118](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48498457118); Agent Browser Runner Smoke push [48498450013](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48498450013).
+- Pass 274 inspected pinned Agent Browser 0.45.0 / Chrome for Testing 160.0.8195.19 at `~/.agent-browser/browsers/chrome-160.0.8195.19/chrome`. Binary SHA-256 `eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9`. No adjacent `chrome-sandbox`; no helper in the Agent Browser browser cache. Thus there is no helper metadata to qualify for a legacy SUID sandbox path.
+- Chromium in restricted separate-UID/network namespace still reports `No usable sandbox!`; no `--no-sandbox` bypass. Browser isolation remains BLOCKED.
+- A first metadata-step revision had shell backtick quoting that caused a spurious command-not-found line; corrected to printf before final exact-head CI. Final step passed and emitted the correct binary/version/helper metadata.
+- No package/helper mutation, firewall/route/sysctl/cgroup change, secrets access, provider calls, Gemini/Claude dispatch, merge, deployment, production action, Cloudflare/SentinelX change or billing action.
+- Next Pass 275: evaluate official signed Google Chrome stable Debian package on disposable runner; inspect package provenance and helper ownership/mode/capabilities/hash/mount flags. No helper install/activation until security review; do not use `--no-sandbox`.
+- Pass 274 report: [Chromium sandbox helper inspection](../reports/2026-12-10-pass274-chromium-sandbox-helper-inspection.md); checkpoint: [Pass 274 checkpoint](../checkpoints/2026-12-10-pass274-chromium-sandbox-helper-inspection.md).
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 273 (2026-12-10)
 
 - Working branch: `ops/agent-browser-runner-setup-2026-12-10`; Pass 273 target HEAD `1f3c69f0031c33a71372d3dc46763b202815ad76`. Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
