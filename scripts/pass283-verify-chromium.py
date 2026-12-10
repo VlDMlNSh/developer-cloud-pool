@@ -36,12 +36,17 @@ def main():
  FIX.write_text("<!doctype html><title>PASS283</title><body>PASS283_LOCAL_FIXTURE<script>setInterval(()=>document.body.dataset.t=Date.now(),500)</script></body>",encoding="utf-8")
  args=[CHROME,"--headless=new","--disable-gpu","--disable-dev-shm-usage","--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-component-update"]
  if any("no-sandbox" in a.lower() for a in args): raise RuntimeError("sandbox bypass flag present")
+ # Test ordinary local fixture first; capture both beginning and end of diagnostics.
+ dump=subprocess.run(args+["--user-data-dir=/tmp/pass283-dump","--dump-dom",FIX.as_uri()],text=True,capture_output=True,timeout=45,check=False,env={**os.environ,"HOME":"/tmp"})
+ diagnostics={"chrome_version":version,"chrome_sha256":digest,"fixture_exit":dump.returncode,"fixture_stdout_head":dump.stdout[:1600],"fixture_stderr_head":dump.stderr[:4500],"fixture_stderr_tail":dump.stderr[-2500:],"chrome_sandbox_helper_present":False}
+ if dump.returncode!=0 or "PASS283_LOCAL_FIXTURE" not in dump.stdout:
+  raise RuntimeError("local fixture render failed: "+json.dumps(diagnostics,sort_keys=True))
+ # Then ask Chromium for its own sandbox status page.
  page=subprocess.run(args+["--user-data-dir=/tmp/pass283-status","--virtual-time-budget=3000","--dump-dom","chrome://sandbox"],text=True,capture_output=True,timeout=45,check=False,env={**os.environ,"HOME":"/tmp"})
  parser=Text(); parser.feed(page.stdout); pagetext=" ".join(parser.parts); lower=pagetext.lower()
+ diagnostics.update({"sandbox_page_exit":page.returncode,"sandbox_page_stdout_head":page.stdout[:3000],"sandbox_page_text":pagetext[:3000],"sandbox_page_stderr_head":page.stderr[:4500],"sandbox_page_stderr_tail":page.stderr[-2500:]})
  if page.returncode!=0 or "sandbox" not in lower or "user namespace" not in lower or "seccomp" not in lower:
-  raise RuntimeError("chrome://sandbox omitted expected status: "+pagetext[:1800]+" stderr="+page.stderr[-900:])
- dump=subprocess.run(args+["--user-data-dir=/tmp/pass283-dump","--dump-dom",FIX.as_uri()],text=True,capture_output=True,timeout=45,check=False,env={**os.environ,"HOME":"/tmp"})
- if dump.returncode!=0 or "PASS283_LOCAL_FIXTURE" not in dump.stdout: raise RuntimeError("local fixture did not render: "+dump.stderr[-1000:])
+  raise RuntimeError("chrome://sandbox omitted expected status: "+json.dumps(diagnostics,sort_keys=True))
  PROFILE.mkdir(mode=0o700,parents=True,exist_ok=True)
  with open("/tmp/pass283-browser.log","w") as log:
   browser=subprocess.Popen(args+["--remote-debugging-address=127.0.0.1","--remote-debugging-port=0",f"--user-data-dir={PROFILE}",FIX.as_uri()],stdout=log,stderr=subprocess.STDOUT,env={**os.environ,"HOME":"/tmp"})
