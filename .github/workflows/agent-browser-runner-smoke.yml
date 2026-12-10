@@ -70,7 +70,7 @@ jobs:
             if sudo -n nft list ruleset >/dev/null 2>&1; then record "nft_ruleset_read" "AVAILABLE"; else record "nft_ruleset_read" "UNAVAILABLE"; fi
             cap_line="$(sudo -n awk '/^CapEff:/ {print $2}' /proc/self/status 2>/dev/null || true)"
             if [[ -n "$cap_line" ]]; then
-              python3 - "$cap_line" >> "$summary" <<'PY'
+              python3 - "$cap_line" <<'PY' | tee -a "$summary"
           import sys
           caps = int(sys.argv[1], 16)
           print(f"- root_cap_net_admin: `{'YES' if caps & (1 << 12) else 'NO'}`")
@@ -105,19 +105,23 @@ jobs:
             browser_home="$(mktemp -d /tmp/agent-browser-nobody.XXXXXX)"
             sudo -n chown nobody:nogroup "$browser_home"
             sudo -n -u nobody -- mkdir -p "$browser_home/.config" "$browser_home/.cache" "$browser_home/.local/share" "$browser_home/tmp"
-            nobody_env=(sudo -n -u nobody -- env "HOME=$browser_home" "XDG_CONFIG_HOME=$browser_home/.config" "XDG_CACHE_HOME=$browser_home/.cache" "XDG_DATA_HOME=$browser_home/.local/share" "TMPDIR=$browser_home/tmp")
+            browser_bin="$(command -v agent-browser)"
+            record "agent_browser_binary" "$browser_bin"
+            nobody_env=(sudo -n -u nobody -- env "PATH=$PATH" "HOME=$browser_home" "XDG_CONFIG_HOME=$browser_home/.config" "XDG_CACHE_HOME=$browser_home/.cache" "XDG_DATA_HOME=$browser_home/.local/share" "TMPDIR=$browser_home/tmp")
             browser_open_status=0
-            timeout 45s "${nobody_env[@]}" agent-browser --ignore-https-errors open about:blank > "$RUNNER_TEMP/agent-browser-nobody-open.log" 2>&1 || browser_open_status=$?
+            timeout 45s "${nobody_env[@]}" "$browser_bin" --ignore-https-errors open about:blank > "$RUNNER_TEMP/agent-browser-nobody-open.log" 2>&1 || browser_open_status=$?
             browser_snapshot_status=1
             if [[ "$browser_open_status" -eq 0 ]]; then
-              timeout 20s "${nobody_env[@]}" agent-browser snapshot > "$RUNNER_TEMP/agent-browser-nobody.snapshot" 2> "$RUNNER_TEMP/agent-browser-nobody-snapshot.log" || browser_snapshot_status=$?
+              timeout 20s "${nobody_env[@]}" "$browser_bin" snapshot > "$RUNNER_TEMP/agent-browser-nobody.snapshot" 2> "$RUNNER_TEMP/agent-browser-nobody-snapshot.log" || browser_snapshot_status=$?
             fi
-            timeout 10s "${nobody_env[@]}" agent-browser close >/dev/null 2>&1 || true
+            timeout 10s "${nobody_env[@]}" "$browser_bin" close >/dev/null 2>&1 || true
             if [[ "$browser_open_status" -eq 0 && "$browser_snapshot_status" -eq 0 && -s "$RUNNER_TEMP/agent-browser-nobody.snapshot" ]]; then
               record "agent_browser_separate_uid_about_blank_and_snapshot" "PASS"
             else
               record "agent_browser_separate_uid_about_blank_and_snapshot" "UNAVAILABLE (open_exit=$browser_open_status snapshot_exit=$browser_snapshot_status)"
+              cat "$RUNNER_TEMP/agent-browser-nobody-open.log" || true
               cat "$RUNNER_TEMP/agent-browser-nobody-open.log" >> "$summary" || true
+              cat "$RUNNER_TEMP/agent-browser-nobody-snapshot.log" 2>/dev/null || true
               cat "$RUNNER_TEMP/agent-browser-nobody-snapshot.log" >> "$summary" 2>/dev/null || true
             fi
             sudo -n rm -rf -- "$browser_home"
