@@ -3219,3 +3219,11 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Exact-head push Agent Browser Runner Smoke run `48574221922` was created for SHA `415668511d032508316c468971b42594ed4b5e88`; status PENDING at the time of this snapshot. Exact-head pull_request run absent; combined status empty.
 - The prior run `48566140272` was for pre-doc target `ec1cca3f6173304ce4e5665321a8e3a3178f6292` only and is not evidence for later documentation SHAs.
 - Pass 286 remains documentation/research-only; no runtime tests or binary execution.
+
+
+### Pass 286 CI terminal-state correction
+
+- The previously pending push run `48574221922` for pre-context SHA `415668511d032508316c468971b42594ed4b5e88` is now **CANCELLED**; do not count it as a pass.
+- Working branch immediately before this context update: `c5fc0a51107729e4acbc784902424b88c3b08aad`; PR #246 head matched, OPEN/DRAFT/UNMERGED, 99 commits / 50 files, mergeable=false, formal reviews 0.
+- No push or pull_request workflow runs were returned for SHA `c5fc0a51107729e4acbc784902424b88c3b08aad`; combined commit status empty. Exact final-HEAD CI NOT VERIFIED.
+- The earlier run `48566140272` succeeded only on pre-doc target `ec1cca3f6173304ce4e5665321a8e3a3178f6292`; it is not current-head evidence.
