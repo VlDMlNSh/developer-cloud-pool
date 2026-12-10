@@ -1,4 +1,518 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 280 (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch `ops/agent-browser-runner-setup-2026-12-10`; target SHA `59ba87e2979bf34dd4f4a20342dc9c1bba6ece9c`.
+- Agent Browser smoke [48508843872](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48508843872), job [149021583511](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48508843872/job/149021583511): SUCCESS on exact SHA. This is diagnostic workflow success only.
+- Log evidence: ordinary local browser control PASS; separate-UID Chromium UNAVAILABLE due `No usable sandbox!`; loopback-only network namespace verified but Chromium launch there UNAVAILABLE; unprivileged user namespaces unavailable; bubblewrap absent; cgroup v2 root/subtree delegation unavailable.
+- The workflow records isolation capability failures without failing the job. Green CI must not be used as browser sandbox acceptance.
+- Docker/seccomp proof NOT RUN. A full, immutable, license/provenance-checked seccomp profile is required before implementation. Do not use unconfined profiles, privileged mode, SYS_ADMIN, host network/IPC, `--no-sandbox`, or unreviewed setuid helper activation.
+- Microsoft Playwright docs: non-root + seccomp recommended for untrusted sites, but prebuilt image explicitly not recommended for visiting untrusted sites. Keep as reference pattern only, not production base.
+- PR #246 OPEN/DRAFT/UNMERGED; head `59ba87e2979bf34dd4f4a20342dc9c1bba6ece9c`; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 71 commits / 31 files; mergeable=false; 0 reviews.
+- PR #247 OPEN/UNMERGED; head `72addb0c12806b60f48e39920d627696cb7e563f`; base canonical; 2 commits / 2 files; mergeable=true; 0 reviews.
+- Ruleset 26550182 active. Issues #1 and #5 remain OPEN. Gemini roles NOT RUN; canonical controller absent. Claude server 3 NOT VERIFIED.
+- Pass 280 report: [Docker/seccomp proof gate review](../reports/2026-12-10-pass280-docker-seccomp-proof-gate.md); checkpoint: [Pass 280](../checkpoints/2026-12-10-pass280-docker-seccomp-proof-gate.md).
+- No runtime/workflow changes; actual time NOT MEASURED; no completion percentage. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: pin and review the complete seccomp profile, then execute an offline fail-closed Docker proof for user namespaces and Chromium sandbox activation.
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 279 (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Tested implementation SHA: `fa2db0674c3cd60789f9e397589ae87a99a767eb`; working branch: `ops/agent-browser-runner-setup-2026-12-10`.
+- Agent Browser Runner Smoke [48508346513](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48508346513), job [149019906761](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48508346513/job/149019906761): SUCCESS on push. Diagnostic workflow success only; no positive Chromium sandbox qualification.
+- PR-event run on tested SHA: none returned; PR CI NOT VERIFIED.
+- PR #246 OPEN / DRAFT / UNMERGED; head `fa2db0674c3cd60789f9e397589ae87a99a767eb`; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 70 commits / 29 files; mergeable=false; 0 reviews.
+- PR #247 OPEN / UNMERGED; head `72addb0c12806b60f48e39920d627696cb7e563f`; base canonical `c0ab6a2e610901e3f070c59e895897416416c9a1`; 2 commits / 2 files; mergeable=true; 0 reviews.
+- Ruleset 26550182 active; PR required; review-thread resolution required; 0 required approvals; no bypass actors. Issue #1 and #5 remain OPEN.
+- Reuse First: retain Agent Browser Apache-2.0 pinned 0.45.0. First sandbox candidate is Docker container per ephemeral hosted VM, non-root user + narrow seccomp profile, fail-closed offline synthetic-page test. This candidate is PLANNED / NOT TESTED; host-level user namespace capability was unavailable, so container-level behavior must be proven.
+- Microsoft Playwright Docker image rejected as production browser base because its own docs state it is not recommended for untrusted websites; reuse only documented non-root + seccomp pattern. gVisor deferred pending hosted-runner compatibility. Vercel Sandbox rejected as primary because included active CPU allocation is limited and excess is metered, violating no-paid-fallback requirement.
+- No runtime/workflow changes, no helper activation, no `--no-sandbox`, no privileged container, no SYS_ADMIN, no host networking/IPC, no external egress, no secrets accessed.
+- Gemini controller absent from canonical workflow listing; Gemini roles NOT RUN. Claude server 3 NOT VERIFIED.
+- Pass 279 report: [Reuse First sandbox runtime evaluation](../reports/2026-12-10-pass279-reuse-first-sandbox-runtime.md); checkpoint: [Pass 279](../checkpoints/2026-12-10-pass279-reuse-first-sandbox-runtime.md).
+- Actual time NOT MEASURED; no completion percentage inferred. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: implement only the offline Docker/seccomp sandbox proof on ephemeral hosted runner; evaluate egress proxy separately only after positive sandbox proof.
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 278 (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Tested implementation SHA: `aff2ad612f02570399a93169ea440eba1ba7c2e6`; working branch: `ops/agent-browser-runner-setup-2026-12-10`.
+- Agent Browser Runner Smoke push [48507617583](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48507617583), job [149017968670](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48507617583/job/149017968670): SUCCESS. All steps completed, including Agent Browser 0.45.0/Chromium install, Google Chrome stable package inspection, helper metadata inspection, read-only isolation probe and local browser control.
+- Standard runner-context local browser-control snapshot passed (`AGENT_BROWSER_RUNNER_SMOKE_OK`). This is not a positive sandbox qualification.
+- Separate-UID browser launch: UNAVAILABLE; Chrome stderr `No usable sandbox!`. Network namespace was verified loopback-only with no default IPv4/IPv6 route, but Chromium launch inside it was UNAVAILABLE with the same fatal sandbox error.
+- Runner capability probe: passwordless sudo, namespace primitives and root network/mount capabilities available; unprivileged user namespaces unavailable; bubblewrap absent; cgroup v2 root and subtree_control not writable. No firewall/routing/cgroup mutation or helper activation performed.
+- Chrome package identified as `google-chrome-stable 159.0.8154.58-1 amd64`, inspection only, not installed. Helper detail from step summary is not exposed by the retrieved API payload: NOT VERIFIED.
+- Agent Browser bundled Chromium observed at `chrome-160.0.8195.19/chrome`; SHA-256 `eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9`.
+- PR #246 OPEN / DRAFT / UNMERGED; head `aff2ad612f02570399a93169ea440eba1ba7c2e6`; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 69 commits / 27 changed files; 0 reviews / 0 threads; mergeable=false. Push smoke SUCCESS; PR-event CI NOT VERIFIED.
+- PR #247 OPEN / UNMERGED; corrective deletion of two unintended docs; 0 reviews; no merge.
+- Ruleset 26550182 active, PR required, thread resolution required, 0 required approvals, no bypass actors. Legacy branch protection endpoint reports disabled; discrepancy remains.
+- Issue #5 browser acceptance remains open; Issue #1 governance gate remains open; dispatch stays fail-closed.
+- Canonical workflows do not include `gemini-batch-dispatch-controller.yml`; Gemini roles NOT RUN; Claude server 3 NOT VERIFIED.
+- Reuse First: retain Vercel Labs Agent Browser (Apache-2.0) pinned 0.45.0; no new dependency.
+- Pass 278 report: [sandbox findings](../reports/2026-12-10-pass278-agent-browser-sandbox-findings.md); checkpoint: [Pass 278](../checkpoints/2026-12-10-pass278-agent-browser-sandbox-findings.md).
+- Actual time NOT MEASURED; no completion percentage inferred. Browser isolation NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: evaluate supported sandboxed runtime for free ephemeral runners; no `--no-sandbox` or unreviewed helper privileges; obtain exact-head PR-event CI and independent security/governance review.
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 277 (2026-12-10)
+
+- Canonical Cloud Pool `Основной` HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; tested implementation SHA: `98790b64a3b3b8e480dde81bdc03c7eac53c95ec`.
+- Pass 277 Agent Browser Runner Smoke push [48504375916](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48504375916) and job [149006638033](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48504375916/job/149006638033): COMPLETED / SUCCESS. Steps include pinned Node 22, Agent Browser 0.45.0 + Chromium install, official Chrome package metadata/archive inspection without installation, sandbox-helper metadata inspection, read-only isolation probe, and local browser-control snapshot assertion.
+- No external website was accessed. No package/helper installation, helper activation, `--no-sandbox`, or persistent runner setup occurred. Detailed helper ownership/mode/capability and isolation-probe values are not exposed in the retrieved job payload: NOT VERIFIED. Prior Pass 273/274 constrained Chromium attempts reported `No usable sandbox!`; browser isolation remains NOT QUALIFIED.
+- PR #246 OPEN / DRAFT / UNMERGED; head `98790b64a3b3b8e480dde81bdc03c7eac53c95ec`; base `Основной` @ `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 66 commits / 25 changed files; 0 formal reviews / 0 review threads; mergeable=false. Compared with current canonical HEAD it is 66 ahead / 2 behind. Exact-head push smoke SUCCESS; PR-event CI NOT VERIFIED; commit status pending with 0 status contexts.
+- PR #247 OPEN / UNMERGED; head `72addb0c12806b60f48e39920d627696cb7e563f`; base canonical HEAD `c0ab6a2e610901e3f070c59e895897416416c9a1`; removes two accidentally committed documentation files; 0 formal reviews; mergeable=true. No merge performed.
+- Active ruleset [26550182](https://github.com/VlDMlNSh/developer-cloud-pool/rules/26550182): targets `refs/heads/Основной`, requires PR and review-thread resolution, requires 0 approving reviews, no bypass actors. Branch API reports legacy protection disabled. Governance inconsistency/direct-commit history remains an open risk; do not bypass or merge.
+- Canonical workflow directory does not contain `.github/workflows/gemini-batch-dispatch-controller.yml`; Gemini roles 1–3 NOT RUN. Claude Code on server 3 NOT VERIFIED.
+- Reuse: continue upstream Vercel Labs Agent Browser (Apache-2.0), pinned 0.45.0; no new OSS dependency in Pass 277.
+- Pass 277 report: [Agent Browser smoke and governance reconciliation](../reports/2026-12-10-pass277-agent-browser-smoke-governance-reconciliation.md); checkpoint: [Pass 277 checkpoint](../checkpoints/2026-12-10-pass277-agent-browser-smoke-governance-reconciliation.md).
+- Actual engineering time NOT MEASURED; no completion percentage inferred. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: reconcile PR #246 with canonical HEAD, obtain exact-head PR-event CI and actual step-summary evidence for sandbox/isolation, then independent security/governance review. No helper activation or `--no-sandbox`.
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 275 (2026-12-10)
+
+- Canonical Cloud Pool `Основной` HEAD after accidental documentation commits: `c0ab6a2e610901e3f070c59e895897416416c9a1`. The two unintended default-branch documentation files are targeted for removal by corrective PR #247; no further direct writes to canonical branch.
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; latest code SHA: `5ff3780cbb5176f07c01640f4516e6ca147edcf7`.
+- PR #246 OPEN / DRAFT / UNMERGED; current formal review count remains 0.
+- Pass 275 compares Google's official signed Chrome stable Debian package without installing it. Official signing primary fingerprint matched: `EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796`.
+- APT signature verification and package download succeeded in earlier runs; downloaded `google-chrome-stable 159.0.8154.58-1` (amd64, 152 MB). Archive inspection then failed at path validation. The latest source normalizes the archive's `./` prefix before inspecting the extracted file; this correction is not yet verified.
+- Earlier defects: absent isolated GPG home; early-exit archive listing pipeline causing SIGPIPE; shell backtick command substitution; archive path prefix mismatch. Source fixes committed.
+- Exact-head CI on SHA `62cbd354af3db63bc09fcb082d8041d9f0821c03`: Pool Contract Validation PR [48503872028](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503872028) SUCCESS; Agent Browser Runner Smoke PR [48503872083](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503872083) FAILED after package extraction/path validation.
+- Latest code SHA `5ff3780cbb5176f07c01640f4516e6ca147edcf7`: Agent Browser Runner Smoke push [48504253810](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48504253810) PENDING at last read; exact-head PR run not yet verified.
+- Corrective PR #247: https://github.com/VlDMlNSh/developer-cloud-pool/pull/247 — OPEN / UNMERGED, base `Основной` @ `c0ab6a2e610901e3f070c59e895897416416c9a1`, head `chore/revert-pass275-docs-from-canonical-v2-2026-12-10` @ `72addb0c12806b60f48e39920d627696cb7e563f`, removes two accidentally created docs files. Formal reviews 0. Do not merge without governance gates.
+- Package archive helper path/owner/mode/hash/mount metadata: NOT VERIFIED. Package installation, helper execution/activation, and browser launch with candidate package: NOT RUN.
+- Existing Agent Browser-managed Chromium sandbox remains BLOCKED; no `--no-sandbox` workaround.
+- No secrets read, provider/model calls, Gemini/Claude dispatch, merge, deployment, production, SentinelX/Cloudflare, billing, firewall, route, sysctl, cgroup, or persistent state changes.
+- Pass 275 report: [official Chrome package inspection](../reports/2026-12-10-pass275-google-chrome-package-inspection.md); checkpoint: [Pass 275 checkpoint](../checkpoints/2026-12-10-pass275-google-chrome-package-inspection.md).
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: verify exact-head smoke on latest SHA, inspect the package archive only if that passes, and complete review of corrective PR #247. No Contour B work.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 274 (2026-12-10)
+
+- Pass 274 code HEAD: `25014bfecce516e45794cf94766a901550772364`; branch: `ops/agent-browser-runner-setup-2026-12-10`; canonical `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #246 OPEN / DRAFT / UNMERGED; 52 commits / 21 changed files; 0 formal reviews / 0 review threads.
+- Exact-head CI 3/3 SUCCESS: Pool Contract Validation PR [48498457087](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48498457087); Agent Browser Runner Smoke PR [48498457118](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48498457118); Agent Browser Runner Smoke push [48498450013](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48498450013).
+- Pass 274 inspected pinned Agent Browser 0.45.0 / Chrome for Testing 160.0.8195.19 at `~/.agent-browser/browsers/chrome-160.0.8195.19/chrome`. Binary SHA-256 `eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9`. No adjacent `chrome-sandbox`; no helper in the Agent Browser browser cache. Thus there is no helper metadata to qualify for a legacy SUID sandbox path.
+- Chromium in restricted separate-UID/network namespace still reports `No usable sandbox!`; no `--no-sandbox` bypass. Browser isolation remains BLOCKED.
+- A first metadata-step revision had shell backtick quoting that caused a spurious command-not-found line; corrected to printf before final exact-head CI. Final step passed and emitted the correct binary/version/helper metadata.
+- No package/helper mutation, firewall/route/sysctl/cgroup change, secrets access, provider calls, Gemini/Claude dispatch, merge, deployment, production action, Cloudflare/SentinelX change or billing action.
+- Next Pass 275: evaluate official signed Google Chrome stable Debian package on disposable runner; inspect package provenance and helper ownership/mode/capabilities/hash/mount flags. No helper install/activation until security review; do not use `--no-sandbox`.
+- Pass 274 report: [Chromium sandbox helper inspection](../reports/2026-12-10-pass274-chromium-sandbox-helper-inspection.md); checkpoint: [Pass 274 checkpoint](../checkpoints/2026-12-10-pass274-chromium-sandbox-helper-inspection.md).
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 273 (2026-12-10)
+
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; Pass 273 target HEAD `1f3c69f0031c33a71372d3dc46763b202815ad76`. Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #246 remains OPEN / DRAFT / UNMERGED (47 commits / 19 changed files); 0 formal reviews, 0 review threads.
+- Exact-head CI on `1f3c69f0031c33a71372d3dc46763b202815ad76`: Agent Browser Runner Smoke push [48493373391](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48493373391) SUCCESS; Agent Browser Runner Smoke PR [48493378976](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48493378976) SUCCESS; Pool Contract Validation PR [48493378890](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48493378890) SUCCESS.
+- Contract Validation log parsed 7 workflow YAML files, emitted `POOL_CONTRACT_VALIDATION=PASS`, and observed `POOL_DISPATCH_ENABLED=false` at 2026-12-10 07:11 UTC. This is timestamped evidence only; re-read before any dispatch.
+- Pass 273 read-only runner results: UID 1001; passwordless sudo; `CAP_NET_ADMIN` and `CAP_SYS_ADMIN`; `unshare`, `setpriv`, iptables/ip6tables/nft available; root network and private mount namespaces available; drop to nobody available. cgroup v2 controllers visible, but cgroup root and `cgroup.subtree_control` not writable. Unprivileged user namespaces unavailable. Bubblewrap absent.
+- A fresh network namespace showed only loopback and no IPv4/IPv6 default route. Agent Browser/Chromium launch inside that namespace failed with Chromium `No usable sandbox`. Separate-UID browser launch also failed with the same error. No `--no-sandbox` bypass used.
+- No firewall rules, routes, sysctls, persistent runner state, secrets or provider credentials changed/accessed. No provider/model calls, Gemini/Claude dispatch, merge, deploy, production access, Cloudflare/SentinelX mutation or billing changes.
+- Pass 273 first autonomous-cycle estimate: **55–85 engineering hours** base; **70–110 hours** risk-adjusted. Scope: one CODE profile, separate independent reviewer identity, separate merge/promoter authority, one qualified free provider route, responsive status UI, durable admission/lease/audit, artifact integrity, preview/staging deployment and rollback. Excludes optional Gemini waves, 20-way scale, extra providers, server-3 persistent workspace, Contour B and unattended production deployment. Actual labor time NOT MEASURED; external authorization/provider/identity waiting excluded.
+- Open launch blockers: current-base D1 admission/lease/provenance chain (#96/#140; PR #170 remains old-base Draft); Claude Code + ECC/FCC executor and zero-loss lifecycle (#172); qualified free route/account quota isolation (#26/#70); secure console/auth/mobile E2E (#22/#239; PR #236/#240/#241/#243 remain Draft); browser sandbox/egr​​ess qualification (#5/#246); independent review identity and merge promotion governance; immutable artifact bytes/digest (#133). Production continues to require explicit owner authorization.
+- Pass 273 report: [runner isolation capability probe and launch estimate](../reports/2026-12-10-pass273-runner-isolation-capability-probe-and-launch-estimate.md); checkpoint: [Pass 273 checkpoint](../checkpoints/2026-12-10-pass273-runner-isolation-capability-probe.md).
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: Pass 274 inspect exact downloaded Chromium `chrome-sandbox` helper metadata and verify whether a safe supported sandboxed launch is possible; do not use `--no-sandbox`.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## Pass 272 correction — dispatch gate read-back (2026-12-10 06:56 UTC)
+
+- Pool Contract Validation run [48491384576](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48491384576), job `148962894740`, ran on exact document HEAD `89b66b0bacd438e2c758c610ee8bd5e992a6d9e9`; job log explicitly reports `POOL_DISPATCH_ENABLED: false`. Contract validator returned `POOL_CONTRACT_VALIDATION=PASS` and workflow YAML parse passed for all 7 workflow files.
+- Dispatch gate: **VERIFIED FALSE at 2026-12-10 06:56 UTC** only. Re-read before any future dispatch. No dispatch was attempted or authorized.
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 272 (2026-12-10)
+
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; Pass 272 started from `cf172007dbde55c39a4ffc4b555297902ffd8fce`. Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #246 remains OPEN / DRAFT / UNMERGED; current base is canonical; 0 formal reviews and 0 review threads.
+- Exact-head CI on `cf172007dbde55c39a4ffc4b555297902ffd8fce`: Agent Browser Runner Smoke push [48490627411](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490627411) SUCCESS; Pool Contract Validation PR [48490633127](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490633127) SUCCESS; Agent Browser Runner Smoke PR [48490633219](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490633219) SUCCESS.
+- Active ruleset #26550182 still requires PR and review-thread resolution but has 0 required approvals and no bypass actors. Classic branch protection remains NOT VERIFIED. Issue #1 remains open; current `POOL_DISPATCH_ENABLED` value was not read in this pass and remains NOT VERIFIED.
+- Pass 272 Reuse First outcome: keep Agent Browser 0.45.0; prototype Squid as local HTTPS CONNECT proxy; assess Bubblewrap as additional filesystem/process isolation; reject Envoy DFP for the narrow profile because it still requires a lower network firewall boundary and adds complexity. GitHub standard hosted runners retain public egress by default; paid Azure VNET/larger-runner controls are not the free baseline.
+- Proposed next architecture: isolate the browser identity/process tree; default-deny its IPv4/IPv6 direct egress; allow only a local Squid proxy and the tested Agent Browser CLI/CDP local path; restrict proxy to approved hostnames, CONNECT/443 and public destination IPs at both proxy and kernel layers; DNS resolution belongs to the proxy. Do not apply a global OUTPUT DROP or alter the runner's default route.
+- NOT VERIFIED: standard runner root/sudo, UID/cgroup filtering, nftables/iptables v4/v6, user namespaces/Bubblewrap availability, Squid install/version, CDP behavior under separate identity, DNS rebinding, redirects/subresources/WebSocket/WebRTC egress controls. No network rules were changed.
+- Pass 272 docs-only report: [runner egress Reuse First assessment](../reports/2026-12-10-pass272-agent-browser-runner-egress-reuse-first.md); checkpoint: [Pass 272 checkpoint](../checkpoints/2026-12-10-pass272-agent-browser-runner-egress-reuse-first.md).
+- No secrets read, provider/model calls, Gemini/Claude dispatch, SentinelX/Cloudflare mutation, merge, deployment, production access, billing changes or Contour B work.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: Pass 273 read-only capability probe on a fresh standard `ubuntu-24.04` GitHub-hosted runner. Do not mutate firewall/network state until capabilities and runner control-plane preservation are demonstrated.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## CURRENT WORKING SNAPSHOT — Pass 268 Agent Browser security review (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; PR #246 remains OPEN / DRAFT / UNMERGED.
+- Pass 268 code commit: `2b64865561d60858618625db40c2d0be613ba810`; subsequent report commit: `3ef7b43b62dbe3f1e4fa400ea7d0c3d3a8fdc95d`; checkpoint commit / current branch tip at context refresh: `48633019f09b4f6665c3ba714b4e655d1d94a4b6`.
+- PR #246 base: canonical `Основной` @ `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; current branch head after report/checkpoint: `48633019f09b4f6665c3ba714b4e655d1d94a4b6` (re-fetch PR before further action).
+- Security finding addressed in `.github/workflows/agent-browser-public-web.yml`: removed page-controlled title extraction/interpolation into GitHub Actions Markdown Summary; static title statement now used; snapshot excerpt remains HTML-escaped inside `<pre>`.
+- Workflow read-back blob: `6f29a0a74c240366f1ec4d553e0aedbced9ee781`; static title confirmed, old dynamic `title[:200]` interpolation absent, escaped excerpt confirmed.
+- Remaining browser risks: DNS time-of-check/time-of-use between Python DNS validation and Chromium resolution; no OS-level egress firewall; click/navigation allowed (read-focused, not hard read-only); no adversarial E2E.
+- Agent Browser upstream reuse: Vercel Labs Agent Browser, Apache-2.0, pinned 0.45.0. Official security/config docs reviewed: https://agent-browser.dev/security and https://agent-browser.dev/configuration.
+- Previous-head CI runs #48412796671 (Pool Contract Validation) and #48412796961 (Agent Browser Runner Smoke) SUCCESS on prior code head `eb526ed962fd2bfb6d6e73e8d4e9d1f6c345bca5`; not exact-head evidence for Pass 268.
+- Exact-head CI for code commit `2b64865561d60858618625db40c2d0be613ba810`: NOT VERIFIED (run lookup empty; combined status contexts empty). Formal PR reviews: 0; review threads: 0.
+- Pass 268 report: [Agent Browser security review](../reports/2026-12-10-pass268-agent-browser-security-review.md); checkpoint: [Pass 268 checkpoint](../checkpoints/2026-12-10-pass268-agent-browser-security-review.md).
+- No secrets read, provider/model calls, task dispatch, deployment, billing changes, SentinelX mutation or merge. Gemini/independent agents: NOT RUN.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: re-fetch current PR head; obtain exact-head CI and independent security review; verify effective governance before any merge. Do not enable a persistent or general-purpose browser worker until network containment and task authorization are qualified.
+
+---
+
+## CURRENT WORKING SNAPSHOT — Pass 265 Agent Browser GitHub runner (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Pass 265 branch: `ops/agent-browser-runner-setup-2026-12-10`; exact workflow SHA `f2746035e7bec11355ad37069446f08aec512bab`.
+- PR #246 OPEN/DRAFT, base canonical; PR #245 CLOSED/UNMERGED as superseded.
+- New workflow `.github/workflows/agent-browser-runner-smoke.yml`: GitHub-hosted `ubuntu-24.04`, Node 22 pinned action, `permissions: {}`, no checkout, Agent Browser `0.45.0`, managed Chromium, version-matched `skills get core`, doctor, local-only DOM smoke, cleanup.
+- Exact-head run #48409827627 / job #148682057271 SUCCESS on exact SHA. Chrome for Testing `160.0.8195.19`; doctor 8 PASS / 1 optional FFmpeg WARN / 0 FAIL; headless launch and local DOM assertion PASS. Run timestamps show 50 seconds wall time.
+- This is job-scoped setup on ephemeral GitHub-hosted runners. It does not provide a persistent browser desktop, durable browser state, or a SentinelX host.
+- SentinelX inventory: Free plan, one active slot, zero connected/active hosts; `Voktors-Mac-mini.local` enrolled OFFLINE; `mh-dev-01` and `mh-dev-02` DISABLED by user; default host points to offline Mac mini. No SentinelX state changed.
+- Reuse: Vercel Labs `agent-browser`, Apache-2.0; upstream active and latest commit inspected 2026-12-08. No custom browser stack or new project runtime dependency.
+- No secrets read, external navigation, provider calls, model calls, task dispatch, deployment, billing/resource mutation, or merge.
+- Active ruleset #26550182 on `refs/heads/Основной`; PR required, zero required approvals, stale reviews dismissed, review threads resolved, no bypass actors. PR #246 currently has no reviews/threads.
+- PRs #236/#240/#241/#243 OPEN/DRAFT; Issue #239 OPEN; PR #244 OPEN/DRAFT.
+- Pass 265 report: [Agent Browser GitHub runner](../reports/2026-12-10-pass265-agent-browser-github-runner.md); checkpoint: [Pass 265 checkpoint](../checkpoints/2026-12-10-pass265-agent-browser-github-runner.md).
+- Agent Browser on ephemeral runner: VERIFIED. Persistent browser service: NOT IMPLEMENTED. SentinelX persistent host: NOT AVAILABLE / NOT VERIFIED.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: independent review of PR #246 workflow diff and governance; do not merge until review/gates pass. Persistent SentinelX host is a separate workstream requiring a stable owner-authorized VM.
+
+---
+
+## CURRENT WORKING SNAPSHOT — Pass 264 OAuth/Turnstile stack requalification (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Reviewed Issue #239 and stacked Contour A security PR chain: #236 `c58131a5816cda78bb49a8f8dad090f8394464c8` → #240 `7522ca20745d35d406827ea600e16083ed96ab68` → #241 `bc5b79274234cb9e7ff495cb5149519f9a617f5c` → #243 `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`. All four remain OPEN/DRAFT; none merged.
+- Exact-head Jarvis Cloud Core CI all SUCCESS: #236 run 47867725627; #240 run 48002508009; #241 run 48004811736; #243 run 48102720733. #236 contract validation run 47867725636 SUCCESS. #243 check-run `verify` is completed SUCCESS. Legacy combined status endpoint has zero contexts; do not conflate with the successful Check Run.
+- Read-only source review: Turnstile fixed Siteverify endpoint, fail-closed hostname/action validation, bounded request parsing, SHA-256 replay ledger, per-client/global quotas, CSP/HSTS/security headers and synthetic authenticated Agent WebSocket tests are present.
+- Remaining gates: no independent formal review on #240/#241/#243; #236 has only owner COMMENTED review. Hosted Cloudflare ingress/DO, live Turnstile/OAuth, browser E2E and durable hosted state NOT VERIFIED. Built Vite output has not been tested against CSP. Five synthetic clients can fill the 50-attempt global quota and deny another identity until expiry; no owner-priority bypass is implemented.
+- Active ruleset #26550182: selector `refs/heads/Основной`, enforcement active, PR required, zero required approvals, thread resolution required, no bypass actors. Branch API still reports protected=false; use only the exact ruleset facts observed.
+- Pass 264 report: [OAuth/Turnstile stack requalification](../reports/2026-12-10-pass264-oauth-turnstile-stack-requalification.md); checkpoint: [Pass 264 checkpoint](../checkpoints/2026-12-10-pass264-oauth-turnstile-stack.md).
+- Report commit `07d738b92fbcc1861f6463aae1287a0f284bbec3`; checkpoint commit `d7bfb9e8c4e3cc960dafa9749fc83d75999b5cbc`. Context refresh follows.
+- No code changes, secret reads, deployments, Cloudflare resource changes, model/provider calls, Gemini dispatch or server-3 activity.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: independent review against immutable #243 stack head; verify built Vite output against CSP; no live credential configuration/deployment until review and hosted-preview gates pass.
+
+---
+
+## CURRENT WORKING SNAPSHOT — Pass 263 Google free compute assessment (2026-12-10)
+
+- Documentation branch: `docs/pass239-cloudflare-hosted-readiness-2026-12-08`; Pass 262 snapshot retained below.
+- Product decisions: Kaggle Notebooks = optional ephemeral batch compute; Google Colab Free = interactive/user-driven notebook compute only; Google Cloud Compute Engine Free Tier = one small actual `e2-micro` VM/month, conditional on eligible billing account and supported US region.
+- Kaggle official notebook docs currently describe Docker-backed sessions, 20GB saved output and CPU/GPU/TPU examples; docs differ on GPU/session time (9h vs 12h). Treat actual caps and hardware as dynamic/account-specific.
+- Colab Free FAQ says limits are dynamic/unpublished, runtime up to 12h depending on usage, and managed runtime is not intended as hosted web UI/content-generation service. No daemon, tunnel, keepalive, web hosting, or policy bypass.
+- GCE Free Tier official limits: one non-preemptible e2-micro per month across us-west1/us-central1/us-east1, 30 GB-month standard disk, 1GB/month qualifying outbound transfer. Billing account required; overages on paid billing account billable; GPUs not included. $300/90-day trial differs from Always Free and trial VM resources stop when trial ends unless upgraded.
+- No accounts accessed, no billing changes, no VM/notebook created, no credentials, no cloud resource or runtime code/workflow changes. No resource usage/cost incurred. Kaggle/Colab/GCE account eligibility NOT VERIFIED.
+- Pass 263 report: [Google free compute assessment](../reports/2026-12-10-pass263-google-free-compute-assessment.md); checkpoint: [Pass 263 checkpoint](../checkpoints/2026-12-10-pass263-google-free-compute.md).
+- Documentation commits: report `c5a0723b199714d1ac31edbdea9f19fc024303fb`; checkpoint `a9c2156f443e13ff24c602241fb6cdac55e0f247`. Context update follows.
+- CI for documentation commits: NOT RUN / no matching push run checked for this exact final SHA yet.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: synthetic Kaggle CPU PoC after owner-authorized Kaggle access. No GCE provisioning or billing activation; only assess existing Free Tier eligibility. Keep all notebook resources off critical path.
+
+---
+
+## CURRENT WORKING SNAPSHOT — Pass 262 Kaggle batch-provider assessment (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (unchanged); MediaHub OS `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe` (unchanged).
+- Current docs/continuation branch: `docs/pass239-cloudflare-hosted-readiness-2026-12-08`; PR #244 remains OPEN/DRAFT, base `Основной`. Pass 262 adds only a Kaggle provider assessment and checkpoint; no runtime code or workflow changes.
+- Kaggle decision: ADAPT Kaggle Notebooks only as optional, finite ephemeral batch compute; REJECT as persistent VM, always-on Agent, web host, Control Plane, scheduler, or durable storage. Do not make it a critical-path dependency.
+- REUSE official `Kaggle/kaggle-cli` (Apache-2.0); inspected latest commit `b1c259cf950700943f3b2f9c399e8092bdb7761d` dated 2026-12-03. CLI supports notebook push/status/logs/output retrieval. Actual account accelerator eligibility and quotas remain NOT VERIFIED.
+- Official Kaggle docs describe up to 12h CPU/GPU session, 9h TPU session, 20GB saved output, and GPU weekly quota around 30h (may vary); actual resource availability is dynamic/account-specific. No VM-like durability or always-on guarantee.
+- Safe proposed contract: isolated submitter, task-bound versioned notebook, no credentials in notebook, bounded status polling, pinned-version output download, SHA-256/provenance validation, untrusted artifact ingestion, per-account quota ledger.
+- Network behavior for API-pushed notebooks is NOT VERIFIED; first PoC must work without outbound callback and test Internet only explicitly with synthetic data.
+- No Kaggle credential accessed, account authenticated, notebook/dataset created, job submitted, or Kaggle quota consumed. Kaggle PoC NOT RUN. No new dependencies, secrets, Cloudflare resources, deployments, merges, or production writes.
+- Pass 262 report: [Kaggle batch provider assessment](../reports/2026-12-10-pass262-kaggle-batch-provider-assessment.md); checkpoint: [Pass 262 checkpoint](../checkpoints/2026-12-10-pass262-kaggle-batch-provider.md).
+- Prior Pass 261 local synthetic browser E2E remains VERIFIED only for its test harness; hosted/production qualification remains NOT VERIFIED. Run [48404768357](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357), artifact [16335526212](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357/artifacts/16335526212).
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: only after an owner-authorized Kaggle account is available, run a synthetic CPU notebook PoC, verify exact-version output + digest + quota delta; optional GPU PoC only if account actually grants it. Do not add Kaggle as always-on or critical-path runtime.
+
+---
+
+## CURRENT WORKING SNAPSHOT — Pass 261 (2026-12-10)
+
+- Working validation branch: `fix/pass261-e2e-proxy-origin-2026-12-10` HEAD `8d7af37b72147c3aab13f95d76d7261f0eb5d86d`; this is not canonical and has no PR yet.
+- Pass 261 changes only test harness `cloudflare/jarvis-core/e2e/browser-harness.ts`, contract test `cloudflare/jarvis-core/tests/auth-runtime-contract.test.mjs`, and workflow branch filter. It restores HTTPS URL only in isolated E2E harness when configured HTTPS origin, Origin, URL host and Host match exactly. Production Worker and security policy unchanged.
+- Exact-head run [48404768357](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357) completed SUCCESS on `8d7af37b72147c3aab13f95d76d7261f0eb5d86d`. All workflow steps PASS, including Agent Browser install, local HTTPS setup, browser E2E and evidence upload. Browser verifies synthetic authenticated shell, Agent Connected before/after reload, mobile 390x844 + desktop 1440x900, no horizontal overflow, no live provider calls. Artifact [16335526212](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48404768357/artifacts/16335526212), SHA-256 `0d39749dd666063a09c789384ea6af5eafcabe3ca2f5b5a6c8fc8fa2ffc702cc`.
+- Reuse existing Vite/Cloudflare Workers harness and Agent Browser 0.45.0; no dependency additions.
+- No secrets read, provider calls, Gemini/Claude dispatch, Cloudflare mutations, deploy, merge, or production write.
+- Canonical Cloud Pool `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- PR #243/#244 open drafts; Issue #239 open; ruleset #26550182 active. Branch protection endpoint remains NOT VERIFIED.
+- Pass 261 report: [report](../reports/2026-12-10-pass261-local-proxy-origin-harness.md); checkpoint: [checkpoint](../checkpoints/2026-12-10-pass261-local-proxy-origin-harness.md).
+- Pass 261 implementation and local synthetic browser qualification VERIFIED on exact head; hosted/production qualification remains NOT VERIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: perform independent security review of the harness boundary and separately qualify the actual hosted runtime/authentication. No merge/deploy.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 260 (2026-12-09)
+
+- Validation branch HEAD: `5075988a953571e449c7e65a80b77f900579ae3f`; only test harness `cloudflare/jarvis-core/e2e/browser-harness.ts` changed.
+- Pass 260 adds boolean-only diagnostics for Agent request protocol, exact Origin equality, presence of required non-secret env vars, validity of allowed owner ID, and presence of AUTH_STORE/ASSETS bindings. No values, secrets, cookies, tokens or body data logged.
+- Exact-head run [48402806650](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48402806650) completed FAILED at Agent WebSocket. Dependency install, type generation, static/typecheck, Workers runtime, Node contracts, production build, Agent Browser install and HTTPS harness setup PASS. Artifact [16334910494](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48402806650/artifacts/16334910494), digest `e01fc2cc22ac2df965c8efb6388cd9c648a25691268e58cfa5a35f94071d3574`.
+- Previous run [48401834103](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48401834103) showed React shell renders but Agent WebSocket remains Connecting; Worker reported `503 AUTHENTICATION_NOT_CONFIGURED`. Pass 260 seeks to distinguish configuration predicate failure from request-origin mismatch without exposing config values.
+- Reuse existing Cloudflare Workers/Agents harness and Agent Browser 0.45.0; no dependencies added.
+- Canonical Cloud Pool `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. No merge/deploy/production write.
+- Ruleset #26550182 active; PR #243/#244 open drafts; detailed branch protection NOT VERIFIED (403).
+- No secrets read, Gemini/Claude dispatch, provider calls or Cloudflare mutations.
+- Pass 260 diagnosis VERIFIED from boolean-only evidence: all required configuration flags and bindings are present; request Origin exactly matches configured HTTPS origin, but the local Worker receives the Agent WebSocket request URL as `http:`. `getOAuthConfiguration` compares the internal request URL origin directly against configured HTTPS origin, returning `AUTHENTICATION_NOT_CONFIGURED`. This isolates a local Vite/Workers TLS-terminating proxy scheme mismatch, not missing credentials/bindings. The history GET arrives as HTTPS and returns 200.
+- Next runtime fix must preserve strict HTTPS Origin validation and require exact host equality while correctly deriving trusted external origin for HTTP-internal proxied requests. Add positive and negative contract tests; no broad Origin/CSP relaxation.
+- Pass 260 report: [Local Agent auth config diagnostics](../reports/2026-12-09-pass260-local-agent-auth-config-diagnostics.md).
+- Pass 260 checkpoint: [Checkpoint](../checkpoints/2026-12-09-pass260-local-agent-auth-config-diagnostics.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: implement narrowly scoped trusted-origin derivation for TLS-terminated local proxy requests with exact Origin + host checks, add contract tests for valid and rejected cases, rerun exact-head E2E. Keep security gates intact; no merge/deploy.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 259 (2026-12-09)
+
+- Canonical Cloud Pool default `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; MediaHub OS default `main` was not modified. No canonical code write, merge, deployment, or Contour B work.
+- Validation branch `validation/pass252-authenticated-agent-browser-2026-12-09` HEAD: `7a02b70fc68a5f05ffae02375e6d97b2e178b76a`. Pass 259 changed only `.github/workflows/jarvis-browser-e2e.yml`, adding a bounded wait for the authenticated React welcome heading after reload/DOMContentLoaded.
+- Prior exact-head run [48399990966](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399990966) FAILED browser assertion. Artifact [16331803570](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399990966/artifacts/16331803570), digest `f0b40734abecff5d06a3a4300e57e1ab6f8b5d86f6c979b2b34037befd4e736c`: initial history GET 200, application/json, 2-byte array `[]`; first post-reload snapshot empty, later DOM diagnostic in same run contained the full authenticated chat shell. Empty array is expected; malformed history response is not supported as root cause.
+- Pass 259 working hypothesis: test snapshot races asynchronous React mount/hydration. Workflow-only wait change does not alter runtime source, auth, Origin/Fetch Metadata, CSP, or transport.
+- Exact-head run [48401834103](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48401834103) on SHA `7a02b70...` completed FAILED. Static/typecheck, Workers runtime, Node contract, production build, Agent Browser install and HTTPS harness setup PASS. The added wait made the authenticated React shell render, but Agent WebSocket stayed Connecting and timed out after 20 seconds. Worker metadata shows `GET /agents/chat-agent/default` with Origin present -> `503 AUTHENTICATION_NOT_CONFIGURED`. Artifact [16332608555](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48401834103/artifacts/16332608555), digest `b6f27f165a4472569315a53dd519fccb922b1addf8fe977a9ff132c1f9e8a350`.
+- Repo default remains `Основной`; active ruleset #26550182 requires PR, blocks deletion/non-fast-forward and requires review-thread resolution. Direct branch-protection API returned 403; additional protection settings NOT VERIFIED.
+- PR #243 and #244 remain OPEN/DRAFT/UNMERGED; no merge or review action. No Gemini/Claude dispatch, no secrets read, no provider/model calls, no Cloudflare writes/resources, no deployment or production changes.
+- Reuse: existing Agent Browser 0.45.0, Cloudflare Agents SDK, `@cloudflare/ai-chat`; no added dependencies.
+- Pass 259 report: [Authenticated SPA hydration race investigation](../reports/2026-12-09-pass259-authenticated-spa-hydration-race.md).
+- Pass 259 checkpoint: [Authenticated SPA hydration race checkpoint](../checkpoints/2026-12-09-pass259-authenticated-spa-hydration-race.md).
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Pass 259 report: [Authenticated SPA hydration race investigation](../reports/2026-12-09-pass259-authenticated-spa-hydration-race.md); checkpoint: [Pass 259 checkpoint](../checkpoints/2026-12-09-pass259-authenticated-spa-hydration-race.md).
+- Next: instrument only safe local-harness metadata (request URL origin/protocol and booleans for required config presence) to identify which branch emits `AUTHENTICATION_NOT_CONFIGURED`; then fix only the harness/config mismatch if proven. Preserve owner session, Origin and CSP gates. No merge/deploy.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 251 (2026-12-09)
+
+- Canonical Cloud Pool default `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code write, merge or deployment.
+- PR #243 runtime code target remains OPEN/DRAFT/UNMERGED at `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, base PR #241 @ `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; formal reviews 0. Existing exact-head Jarvis CI [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) SUCCESS; independent security review NOT RUN.
+- Pass 251 isolated validation branch: `validation/pass251-jarvis-browser-e2e-2026-12-09`. Workflow final head `3c52f9d5602ca1aae8ede49682b88b150b1659cc`; readback blob `0e7f5718bb85064a8fbacb1b991a65a2395a4f4a`. No PR created; no runtime product source changed.
+- Initial validation run [48336897896](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48336897896) FAILED because validation YAML omitted `npm run types`; after correction, exact final workflow run [48337102748](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48337102748), job `148421071980`, COMPLETED/SUCCESS.
+- Pass 251 verification: npm ci (230 packages, npm audit 0 vulnerabilities), Cloudflare types, Oxlint 0 warnings/errors, TypeScript pass, Workers runtime tests 23/23, Node tests 41/41, Worker/client production build pass; Agent Browser 0.45.0 + Chrome for Testing 159.0.8154.59 installed and doctor available.
+- Local-only HTTPS Cloudflare Vite/Worker harness with `remoteBindings:false`, no AI binding and synthetic config served Jarvis owner sign-in. CSP/security headers and unauthenticated agent route 401 were asserted. Browser snapshot/screenshots captured at 390x844 and 1440x900; no horizontal overflow; captured console had no CSP-violation match.
+- Artifact [16302077386](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48337102748/artifacts/16302077386): 15 files, 21,413 bytes, SHA-256 `3072b283d49c65b3aed3879939fe1da563447e2d8158d421fa43cbcc6c0b6795`, expires 2026-12-16. Run elapsed approximately 91 seconds (15:30:10Z–15:31:41Z).
+- Qualification boundary: owner sign-in page and unauthenticated denial only. Authenticated chat UI, successful authenticated same-origin WebSocket/reconnect, Turnstile Siteverify, real OAuth, remote AI, hosted Worker/DO and persistent executor remain NOT RUN / NOT VERIFIED. This does not qualify hosted deployment or full Jarvis acceptance.
+- Non-blocking warnings: sourcemap references missing source in `cron-schedule` and vendored oauth4webapi; existing production client chunk-size warning.
+- PR #237 OPEN/DRAFT/UNMERGED at `c66f49786f238ad7e5fc71881580367bda2f4469`, mergeable false, formal reviews 0; existing ephemeral public-site browser smoke remains VERIFIED.
+- PR #244 OPEN/DRAFT/UNMERGED, base canonical `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; its docs branch HEAD is advanced by this final Context Window refresh commit. The immediately preceding docs head `8579dde52ed3a8b4320a4cacf775a76b7637a162` had push and pull_request runs 0 and combined statuses 0; formal reviews 0. No exact-head CI/review evidence is established for this self-refresh commit. Docs CI and review NOT VERIFIED.
+- Issue #239 remains OPEN. Active ruleset #26550182 on canonical requires PR, prevents deletion/non-fast-forward and requires review-thread resolution; approving review count 0, no required reviewers/bypass.
+- Cloudflare Billing Read/free-tier entitlement NOT VERIFIED (previous `billing:read` 403); last recorded read-only inventory 0 Worker Scripts, 0 DO namespaces, 1 D1 preview DB.
+- Reuse: existing Agent Browser CLI (Apache-2.0 upstream), Cloudflare Vite plugin, Wrangler, Workerd/Vitest; no added repository runtime dependencies.
+- No secrets read, Gemini/Claude dispatch, AI/provider calls, Cloudflare writes/resource provisioning, deployment, merge, production change or Contour B work.
+- Readiness estimate remains 25/100 (engineering estimate, not measured KPI). Pass 251 does not justify a percentage change.
+- Pass 251 report: [Jarvis local browser E2E](../reports/2026-12-09-pass251-jarvis-local-browser-e2e.md).
+- Pass 251 checkpoint: [Jarvis local browser E2E checkpoint](../checkpoints/2026-12-09-pass251-jarvis-local-browser-e2e.md).
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Next: independently review PR #243, implement deterministic synthetic-owner browser auth/session + authenticated WebSocket/reconnect tests, resolve Billing Read authorization before preview provisioning, and qualify persistent isolated executor/state/quotas/audit. No Contour B until Contour A is ACCEPTED.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 250 (2026-12-08)
+
+- Canonical default `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code write, merge or deployment.
+- PR #237 remains OPEN/DRAFT/UNMERGED at `c66f49786f238ad7e5fc71881580367bda2f4469`. Its hosted browser run [47708527128](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47708527128), job 146268558143, COMPLETED/SUCCESS. Logs verify Agent Browser 0.45.0, Chrome for Testing 158.0.8127.107, `agent-browser doctor`, HTTPS navigation to `https://agent-browser.dev/`, accessibility snapshot and artifact upload. Artifact ID 16012770872; SHA-256 `9e4d09ef3a7cf6b79baa64c22a213e60c85cdbdec755a465095a498029ddb96a`. Runner smoke VERIFIED; this is not Jarvis browser E2E or persistent executor qualification.
+- Correction to Pass 249: its statement that hosted browser execution was NOT RUN was incorrect. Jarvis UI/CSP/built-assets/authenticated same-origin WebSocket/reconnect/mobile-desktop E2E remains NOT RUN / NOT VERIFIED.
+- Browser workflow logs show a non-blocking Node.js 20 deprecation/runtime warning for pinned checkout/setup-node/upload-artifact actions being forced to Node.js 24. Track action compatibility.
+- PR #243 remains OPEN/DRAFT/UNMERGED at `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; exact-head CI run [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) SUCCESS; formal reviews 0; independent security review NOT RUN.
+- PR #244 remains OPEN/DRAFT/UNMERGED. Its latest documentation head is advanced by Pass 249/250 docs commits; exact-head PR CI NOT VERIFIED; formal reviews 0.
+- Issue #239 OPEN. Static CSP and Workerd WebSocket integration evidence exists, but browser validation of Jarvis build artifacts and hosted ingress remains outstanding.
+- Ruleset #26550182 active on canonical branch: PR required, deletion/non-fast-forward blocked, review-thread resolution required, approving review count 0, no bypass actors.
+- Reuse: existing Agent Browser CLI smoke workflow, Cloudflare Agents SDK + ChatAgent + Vitest/workerd. No new dependency.
+- Cloudflare hosted Worker/DO and account free-tier/billing entitlement remain NOT VERIFIED (last read-only inventory Worker Scripts 0, DO namespaces 0; Billing Read unavailable).
+- No secrets read, provider/model calls, Gemini/Claude dispatch, Cloudflare writes, deployment, merge, production changes, or Contour B work. Local tests NOT RUN.
+- Readiness estimate remains 25/100 (engineering estimate, not measured KPI); no day-over-day delta.
+- Pass 249 report with Pass 250 correction: [Browser/CSP qualification reconciliation](../reports/2026-12-08-pass249-browser-csp-qualification-reconciliation.md).
+- Pass 249 checkpoint with Pass 250 correction: [Browser/CSP qualification checkpoint](../checkpoints/2026-12-08-pass249-browser-csp-qualification-reconciliation.md).
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Next: use the existing browser runner to test controlled Jarvis-built assets and a non-secret local/preview harness; capture response headers, CSP console violations and same-origin Agent WebSocket behavior. Do not provision Cloudflare resources until account entitlement/permissions are verified.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 249 (2026-12-08)
+
+- Canonical default `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical writes, merge or deployment.
+- PR #243 remains OPEN/DRAFT/UNMERGED at code HEAD `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, stacked on PR #241 @ `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. Exact-head run [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) COMPLETED/SUCCESS; formal reviews 0; combined commit statuses 0; independent security review NOT RUN.
+- PR #244 remains OPEN/DRAFT/UNMERGED. Its pre-Pass-249 head was `3cb7764997b964750e3e1a0c9a7b206c4f30cd30`; Pass 249 adds report and checkpoint commits, then this Context Window refresh. Exact-head PR CI is NOT VERIFIED; formal reviews 0.
+- PR #237 remains OPEN/DRAFT/UNMERGED at `c66f49786f238ad7e5fc71881580367bda2f4469`. Exact-head run [47708527128](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/47708527128) passed workflow YAML/security-contract validation only. Hosted agent-browser installation, doctor, browser navigation and artifact capture are NOT RUN.
+- Static review of `src/security-headers.mjs`, `index.html`, `server.ts` and the Jarvis CI workflow at PR #243 HEAD: CSP allowlists Turnstile and configured WSS, adds security headers and deliberately leaves 101 WebSocket responses untouched; the Vite build is CI-only and no deploy step exists. This is static/workerd evidence, not browser E2E.
+- PR #243 exact-head Workerd tests include authenticated same-origin Agent WebSocket upgrade; browser CSP/build-artifact/reconnect/mobile/desktop/hosted ingress remain NOT VERIFIED. Issue #239 remains OPEN.
+- Active ruleset #26550182 applies to canonical `Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, approving-review count 0, no bypass actors. It does not enforce independent approval or required CI checks.
+- Reuse: existing Cloudflare Agents SDK + ChatAgent + Vitest/workerd; existing agent-browser implementation proposal in PR #237. No new dependency.
+- Cloudflare hosted runtime and account-specific free-tier/billing entitlement remain NOT VERIFIED (last read-only inventory: Worker Scripts 0, DO namespaces 0; Billing Read unavailable). No Cloudflare writes.
+- No secrets read, provider/model calls, Gemini/Claude dispatch, billing/resource writes, deployment, merge, production change or Contour B work. Local tests NOT RUN.
+- Readiness estimate carried forward 25/100; this is an engineering estimate, not a measured KPI. No day-over-day delta.
+- Pass 249 report: [Browser/CSP qualification reconciliation](../reports/2026-12-08-pass249-browser-csp-qualification-reconciliation.md).
+- Pass 249 checkpoint: [Browser/CSP qualification checkpoint](../checkpoints/2026-12-08-pass249-browser-csp-qualification-reconciliation.md).
+- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
+- Next: qualify PR #237's ephemeral browser runner, then target controlled built Jarvis artifacts without credentials; obtain independent review on immutable PR #243 stack; resolve Billing Read authorization before preview provisioning.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 248 (2026-12-08)
+
+- Canonical default `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical writes, merge or deployment.
+- PR #243 remains OPEN/DRAFT/UNMERGED. Current code HEAD `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, parent `8998ec1721e3d2487e47c923b6ab088035e94bc4`, branch `feat/pass238-turnstile-oauth-gate-2026-12-08`.
+- Pass 248 adds positive authenticated same-origin Agent WebSocket route integration coverage and the existing `ChatAgent` Durable Object binding to Vitest/workerd config. Changed files: `cloudflare/jarvis-core/runtime-tests/worker-http.test.ts`, `cloudflare/jarvis-core/vitest.runtime.config.ts`.
+- First run [48102509188](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102509188) failed because test used `/agents/chat/{name}` rather than binding route `/agents/chat-agent/{name}`; corrected according to Cloudflare Agents routing docs.
+- Second exact-head run [48102720733](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48102720733) completed SUCCESS on exact SHA. Logs confirm Workers runtime 23/23, Node 41/41, dependency audit 0 vulnerabilities, oxlint 0 warnings/errors, TypeScript check and Worker/client production builds passed. Local tests NOT RUN.
+- PR #243 formal reviews 0, review threads 0; independent security review NOT RUN. Issue #239 OPEN.
+- PR #244 remains OPEN/DRAFT at docs head `aec796d7108ee288219bb9b738e6e0a921fca00e`; exact-head pull_request CI: 0 runs; formal reviews 0; review threads 0. Docs CI/review NOT VERIFIED.
+- Reuse: existing Cloudflare Agents SDK, ChatAgent Durable Object, Vitest/workerd; no new dependency.
+- No secrets, provider calls, agent dispatch, Cloudflare writes, deployment, merge, production change or Contour B work.
+- Pass 248 report: [Authenticated Agent WebSocket route qualification](../reports/2026-12-08-pass248-agent-websocket-route-qualification.md).
+- Pass 248 checkpoint: [Agent WebSocket route checkpoint](../checkpoints/2026-12-08-pass248-agent-websocket-route-qualification.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: poll exact-head run 48102720733; verify WebSocket handshake; then browser CSP/build-artifact checks and independent security review.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 247 (2026-12-08)
+
+- Canonical default ref independently read: `Основной` @ `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #243 remains OPEN/DRAFT/UNMERGED; base PR #241 @ `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. Pass 247 added commit `90d80678088f59f302948d7dadff7876374a18c8` (parent `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`) to branch `feat/pass238-turnstile-oauth-gate-2026-12-08`.
+- Pass 247 code changes: optional deterministic timestamp on `AuthStore.consumeOAuthStartAttempt`; three Workers DO runtime tests for five-client global OAuth budget saturation and owner denial/window recovery, Turnstile fingerprint expiry boundary, and 50-entry replay-ledger capacity/recovery. Files: `cloudflare/jarvis-core/src/server.ts`; `cloudflare/jarvis-core/runtime-tests/auth-store.test.ts`.
+- Exact-head run [48101285899](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48101285899) completed SUCCESS on exact SHA. Logs confirm 22/22 Workers runtime tests (AuthStore 9, Worker HTTP 13), 41/41 Node tests, oxlint 0 warnings/errors, TypeScript check and production Vite build passed. Non-blocking sourcemap and >500 kB client chunk warnings remain. Local tests NOT RUN.
+- PR #243 formal reviews 0, review threads 0; independent security review NOT RUN. Issue #239 remains OPEN.
+- PR #244 remains OPEN/DRAFT; latest documentation commit observed before this Context Window refresh: `aca92b5a68a587e77fb8b57a0a31b9b0e5d1e76e`; exact-head pull_request runs 0; reviews 0; threads 0. This Context Window refresh is a follow-on documentation commit.
+- Active ruleset #26550182 applies to canonical `Основной`: PR required, deletion and non-fast-forward prohibited, review-thread resolution required, approving-review count 0, no bypass actors.
+- Cloudflare GET-only inventory: Worker Scripts 0; DO namespaces 0; D1 preview DB 1. Subscription and billing usage GET 403; Billing Read missing. No Billing Write or resource mutation.
+- Reuse: existing Durable Objects SQLite + Vitest/workerd; no dependency added.
+- No secrets read, provider calls, Gemini/Claude dispatch, billing/resource writes, deployment, merge, production change or Contour B work.
+- Pass 247 report: [OAuth and Turnstile expiry qualification](../reports/2026-12-08-pass247-oauth-turnstile-expiry-qualification.md).
+- Pass 247 checkpoint: [OAuth and Turnstile expiry checkpoint](../checkpoints/2026-12-08-pass247-oauth-turnstile-expiry-qualification.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: obtain independent security review on immutable code SHA; complete hosted ingress/browser E2E and account-plan qualification; only then consider protected preview.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 246 (2026-12-08)
+
+- Canonical Cloud Pool default branch `Основной` remains the PR base SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code changes, merge or deployment.
+- Working documentation branch `docs/pass239-cloudflare-hosted-readiness-2026-12-08` exists; PR #244 remains OPEN/DRAFT/UNMERGED at exact HEAD `d4e0e64a17741a81c41cda7e10033bab32162894`.
+- PR #244 exact-head `pull_request` workflow query returned 0 runs; combined commit statuses 0; formal reviews 0; review threads 0. Documentation CI and independent review NOT VERIFIED.
+- PR #243 remains OPEN/DRAFT/UNMERGED at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, stacked on PR #241 head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. Exact-head run `48069928064` Jarvis Cloud Core SUCCESS; formal reviews 0, review threads 0, combined statuses 0. This is existing CI evidence, not independent security qualification or deployment.
+- PR #236 implementation HEAD remains `c58131a5816cda78bb49a8f8dad090f8394464c8`; PR #240 test HEAD `7522ca20745d35d406827ea600e16083ed96ab68`; PR #241 HTTP test HEAD `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. These remain open draft stacked PRs; their prior exact-head CI successes do not establish integrated hosted behavior.
+- Issue #239 remains OPEN. Static read-only review of PR #243 final patch confirms Turnstile pre-admission flow: POST-only OAuth start, bounded URL-encoded body parsing, fixed Siteverify endpoint, exact hostname/action checks, fail-closed errors, SHA-256 token fingerprint replay ledger, then per-client/global OAuth admission. Runtime tests cover valid/invalid challenge, token replay, trusted IP handling and per-client throttling.
+- Remaining test gap for Issue #239: current PR #243 Worker HTTP tests do not demonstrate multi-identity/global-budget saturation followed by legitimate-owner denial and expiry/recovery; AuthStore runtime tests shown on this head cover per-client rate limiting and concurrent Turnstile-token replay but not replay-ledger expiry/capacity recovery. This is a qualification gap, not a claim that an exploitable bypass has been demonstrated. Keep Issue #239 OPEN.
+- Cloudflare official docs confirm Siteverify server validation is mandatory, tokens are max 2,048 chars, expire after 300 seconds and are single-use; duplicate-redemption detection is eventually consistent under close concurrency. Local AuthStore fingerprint redemption is a useful additional guard, but it does not establish distributed anti-abuse or ingress topology. See https://developers.cloudflare.com/turnstile/get-started/server-side-validation/ and https://developers.cloudflare.com/turnstile/get-started/.
+- Fresh read-only Cloudflare inventory for account `c3bdc38d5b8dd4a3525add3674f4536a`: Worker Scripts 0; Durable Object namespaces 0; D1 databases 1 (`developer-cloud-pool-preview`). Subscription GET remains HTTP 403 requiring `billing:read` or `billing:write`; billing usage GET remains HTTP 403 requiring `billing:read`. No Billing Write was requested/used. Account plan, subscription and free-tier eligibility NOT VERIFIED.
+- Reuse decision: REUSE Cloudflare Turnstile (first-party anti-abuse service) and existing Cloudflare Vitest/workerd test infrastructure. No additional dependency or runtime resource created; BUILD only the missing deterministic multi-identity and expiry/capacity regression coverage when source-execution path is available.
+- No source checkout/build/test run in this pass; local tests NOT RUN. No secrets read, provider/model request, Gemini/Claude dispatch, billing mutation, resource mutation, deployment, merge, production change or Contour B work.
+- Progress: carry forward 25/100 engineering estimate without recalculation; it is not a measured KPI. Hosted Worker/DO runtime remains 0 on fresh inventory. No day-over-day delta claimed.
+- Pass 246 action: refreshed GitHub PR/CI/review state; read-only Cloudflare inventory and billing permission diagnosis; reviewed PR #243 patch and runtime test coverage against Issue #239; updated Context Window and Pass 246 report/checkpoint.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+- Pass 246 report: [2026-12-08 Pass 246 Turnstile security qualification gap](../reports/2026-12-08-pass246-turnstile-security-qualification-gap.md).
+- Pass 246 checkpoint: [2026-12-08 Pass 246 checkpoint](../checkpoints/2026-12-08-pass246-turnstile-security-qualification-gap.md).
+- Next: close the test gap with deterministic multi-identity/global-budget saturation, legitimate-owner denial and expiry/recovery tests; add Turnstile replay-ledger expiry/capacity tests; run exact-head CI; obtain independent security review; resolve Billing Read-only authorization; do not deploy until all gates pass.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 245 (2026-12-08)
+
+- Cloud Pool canonical default branch `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code change, merge or deployment in this pass.
+- Cloudflare connection identity confirmed via `whoami`; GET `/accounts` returned one account, ID `c3bdc38d5b8dd4a3525add3674f4536a`. The identity and account are accessible to the connected integration.
+- Fresh read-only inventory on that exact account: Worker Scripts 0; Durable Object namespaces 0; D1 databases 1 (`developer-cloud-pool-preview`). API calls succeeded for all three inventories.
+- Fresh GET `/accounts/{account_id}/subscriptions` returned HTTP 403 Authentication error; connector explicitly reports missing accepted scope `billing:read` (Billing Read) or `billing:write`. Fresh GET `/accounts/{account_id}/billing/usage` returned HTTP 403; accepted read scope is `billing:read`. No billing write scope requested or used. Plan, subscription and usage remain NOT VERIFIED; do not infer free-tier entitlement from public pricing.
+- PR #244 remains OPEN/DRAFT/UNMERGED, base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, current head `4f60192b83ba492d4e55839f74c2fbe6b415f6f1`. Exact-head pull_request workflow query returned zero runs; reviews 0; review threads 0. Documentation PR CI and independent review NOT VERIFIED.
+- PR #243 remains OPEN/DRAFT/UNMERGED at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`; exact-head Jarvis Cloud Core run `48069928064` SUCCESS. Reviews 0 and review threads 0. CI is not deployment or independent security qualification.
+- PR #241 remains OPEN/DRAFT/UNMERGED at `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; its reported exact-head Worker HTTP suite includes 15/15 Workers tests and 33/33 Node tests, with workflow evidence `48004811736` SUCCESS. PR #240 is the parent runtime test branch at `7522ca20745d35d406827ea600e16083ed96ab68`; exact-head CI `48002508009` SUCCESS. These are candidate stacked branches, not canonical code.
+- PR #236's only recorded review remains an author-side preliminary COMMENT on older SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519`, explicitly not independent qualification. Issue #239 remains OPEN. Its distributed OAuth-start availability, trusted ingress and full browser/runtime qualification gates are not accepted as closed.
+- Reuse decision: retain existing Hono + Cloudflare Workers + SQLite Durable Objects + Workers AI design candidate and first-party Cloudflare Vitest/workerd test stack. No new OSS dependency adopted. No resource created, no configuration/binding changed, no live OAuth/Turnstile/provider request.
+- No Gemini/Claude dispatch, secret read, paid fallback, billing mutation, deployment, merge, production action or Contour B work in Pass 245.
+- Progress: carry forward 25/100 engineering estimate only; no recalculation and no day-over-day delta. Hosted Worker/DO deployment and qualification remain 0 on fresh inventory.
+- Pass 245 action: revalidated Cloudflare account identity and read-only resource inventory; identified precise missing Billing Read scope; rechecked PR #244/#243/#241/#240 and Issue #239 exact-head/review evidence. No source code changed. Local tests NOT RUN.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+- Pass 245 report: [2026-12-08 Pass 245 Cloudflare entitlement and runtime gate](../reports/2026-12-08-pass245-cloudflare-entitlement-runtime-gate.md).
+- Pass 245 checkpoint: [2026-12-08 Pass 245 checkpoint](../checkpoints/2026-12-08-pass245-cloudflare-entitlement-runtime-gate.md).
+- Next: reconnect the Cloudflare integration with Billing Read only (not Billing Write) and repeat GET-only subscription/usage checks; independently review final immutable #236/#240/#241/#243 stack; complete Issue #239's deterministic security/runtime tests; do not deploy until no-charge entitlement and all governance gates are verified.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 244 (2026-12-08)
+
+- Canonical Cloud Pool default branch `Основной` remains at `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; repository default branch confirmed by repository metadata. No canonical code changes in this pass.
+- Documentation PR #244 is OPEN/DRAFT/UNMERGED, base canonical SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, current head at start of Pass 244 `84cbc0c965dcffdbe3c6b1e7e822cfbd5fd69893`. Formal reviews: 0; review threads: 0; exact-head pull_request workflow runs: 0; combined commit statuses: 0. Documentation CI and review are NOT VERIFIED.
+- PR #243 is OPEN/DRAFT/UNMERGED at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`; exact-head run `48069928064` (Jarvis Cloud Core, job `147489734190`) SUCCESS. Formal reviews: 0; review threads: 0. This is CI evidence for candidate code only, not a deployment or independent qualification.
+- PR #236 remains OPEN/DRAFT/UNMERGED. Its sole recorded review is an owner-authored preliminary COMMENT on older code SHA `d1486b9195e82a3c66d0099edfd57a8819f5e519`, explicitly not an independent qualification. Issue #239 remains OPEN and tracks residual OAuth-start abuse, response-header and runtime integration qualification.
+- Canonical Cloud Pool workflow inventory and the Gemini controller distinction remain as recorded in Pass 243: the controller is not in Cloud Pool canonical workflows; it exists in MediaHub OS main. No Cloud Pool Gemini/Claude agent dispatch was performed or claimed in this pass.
+- Cloudflare account-specific plan/subscription and billing usage remain NOT VERIFIED: previous account API reads returned HTTP 403. Last verified inventory carried forward from Pass 242/243: Worker Scripts 0, Durable Object namespaces 0, D1 preview database 1. No deployment, resource creation/deletion, billing change, secret read, provider call or production mutation in Pass 244.
+- Architecture reuse decision unchanged: retain the existing Hono + Cloudflare Workers + SQLite-backed Durable Objects + Workers AI candidate; do not provision a Worker/DO or bind D1 until free entitlement/no-charge eligibility, runtime configuration, ingress and security gates are verified. No new OSS dependency adopted.
+- Progress scoring: carry forward the documented engineering estimate 25/100 without recalculation; it is not a measured KPI. Observed hosted Worker/DO deployment and qualification remain 0 on the last verified inventory. No day-over-day percentage delta is claimed.
+- Pass 244 action: refreshed primary GitHub state, checked PR #244/#243/#236 review and exact-head evidence, and re-read current Cloud Pool and MediaHub context sources. No source code or runtime configuration changed. Local tests NOT RUN; PR #243 exact-head CI is the only positive test evidence in this pass.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+- Pass 244 report: [2026-12-08 Pass 244 Cloud Pool state reconciliation](../reports/2026-12-08-pass244-cloud-pool-state-reconciliation.md).
+- Pass 244 checkpoint: [2026-12-08 Pass 244 checkpoint](../checkpoints/2026-12-08-pass244-cloud-pool-state-reconciliation.md).
+- Next: resolve the account entitlement gate through a read-only Billing Read authorization path or authoritative account-plan evidence; independently review the complete PR #236/#241/#243 stack at final immutable heads; close Issue #239 with deterministic runtime/security tests; only then prepare a protected preview deployment contract. Do not merge, deploy, dispatch, or start Contour B before gates pass.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 243 (2026-12-08)
+
+- Cloud Pool canonical branch `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical code changes or merges in this pass.
+- PR #241 remains OPEN/DRAFT at head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`, base `7522ca20745d35d406827ea600e16083ed96ab68`; zero formal reviews. Exact-head `verify` run `48004811736` / job `147268369891`: SUCCESS.
+- PR #243 remains OPEN/DRAFT at head `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, based on PR #241 head; zero formal reviews. Exact-head `verify` run `48069928064` / job `147489734190`: SUCCESS.
+- PR #244 remains OPEN/DRAFT, base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, current head `1bf29166923694e1290aeb99cee0645e630735d1` (Pass 243 context refresh commit); zero formal reviews. Exact-head pull_request workflow-run query returned no runs after Pass 243 documentation commits: CI NOT RUN / NOT VERIFIED for this head. Documentation remains unmerged on `docs/pass239-cloudflare-hosted-readiness-2026-12-08`.
+- Active Cloud Pool ruleset `26550182` requires PR, zero approvals, stale-review dismissal and thread resolution; blocks deletion/non-fast-forward and has no bypass actors. It does not require independent approval.
+- Important cross-repository correction: the Gemini controller is NOT in the Cloud Pool repository workflow directory, but it IS present and ACTIVE in MediaHub OS `main` at HEAD `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. Workflow `.github/workflows/gemini-batch-dispatch-controller.yml`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8`, workflow ID `390327502`. Do not interpret the Cloud Pool-only absence as project-wide absence.
+- Controller source review confirms owner-only non-launching `/probe`, manual dispatch and owner `/next` on MediaHub Issue #301; batch dispatch requires `MEDIAHUB_GEMINI_BATCH_ENABLED=true`, trusted main ref, confirmation for manual mode, controller secrets, signed HMAC child inputs and child-side authorization. Contract validator and HMAC/trigger-path tests exist; inspected only, not run in Pass 243.
+- Actions variable/secret name presence and scope cannot be read through the available GitHub connector endpoints in this session. `MEDIAHUB_GEMINI_BATCH_ENABLED`, `MEDIAHUB_GITHUB_TOKEN`, `MEDIAHUB_DISPATCH_HMAC_KEY`, and child Gemini key availability remain NOT VERIFIED. No dispatch, comment trigger, secret read, provider call or child run occurred. The MediaHub main commit's Astra Verify SUCCESS is not evidence of Gemini controller execution.
+- Cloudflare inventory and billing status remain as last verified in Pass 242: Worker Scripts 0, Durable Object namespaces 0, one D1 preview DB; billing/subscription APIs returned 403, so account plan/usage NOT VERIFIED. No deployment or resource mutation.
+- Overall engineering-readiness estimate remains 25/100 (carry-forward; no recalculation). Hosted runtime deployment/qualification remains 0% from last live inventory. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Pass 243 report: [2026-12-08 Pass 243 Gemini controller readiness](../reports/2026-12-08-pass243-gemini-controller-readiness.md); report commit `13ae6fe546ffdd18858ad8ecf7b204b2877f1970`; context commit `1bf29166923694e1290aeb99cee0645e630735d1`.
+- Next: verify Actions variable/secret names and scopes without reading values; run trusted non-launching controller probe only after the gate is verified; revalidate PR #244 exact-head CI and independent review. No merge or deployment until governance and qualification gates close.
+
+---
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
+
+## CURRENT VERIFIED SNAPSHOT — Pass 240 (2026-12-08)
+
+- Canonical Cloud Pool branch remains `Основной` at `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. No canonical code was changed.
+- PR #244 remains OPEN/DRAFT, base SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, head SHA `879876a978fc044f0b33005e29d3e6b2246ee7a2` at start of Pass 240; no submitted reviews. Its exact-head check-runs query returned zero. Pass 240 documentation updates are being appended to the same PR branch; re-read final head and checks after the update.
+- PR #243 remains OPEN/DRAFT at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`; exact-head CI run `48069928064` remains SUCCESS. PR #241 is the preceding runtime integration-test branch. These are unmerged working branches, not canonical runtime code.
+- Default branch workflow directory still contains only `dsh-runtime-evaluation.yml`, `pool-contract-validation.yml`, `pool-supervisor.yml`, `pool-worker.yml`, and `runner-resource-probe.yml`. `gemini-batch-dispatch-controller.yml` is absent; Gemini dispatch remains NOT RUN / BLOCKED.
+- Cloudflare read-only inventory reconfirmed: one connector-visible account; Pages project `developer-cloud-pool` with latest successful deployment in PREVIEW; Worker Scripts = 0; Durable Object namespaces = 0; D1 databases = 1 (`developer-cloud-pool-preview`). No resource mutations/deployments occurred.
+- Cloudflare `GET /accounts/{id}/subscriptions` and `GET /accounts/{id}/billing/usage` both returned HTTP 403 Authentication error. Account-specific Workers plan and billing/usage status are therefore NOT VERIFIED. Do not infer the connected account's current subscription from public pricing docs.
+- Runtime source inspection on PR #243 branch `feat/pass238-turnstile-oauth-gate-2026-12-08`: `cloudflare/jarvis-core/wrangler.jsonc` declares Worker `jarvis-cloud-core`, `ChatAgent` and `AUTH_STORE` SQLite Durable Object classes, migrations v1/v2, static assets, and remote Workers AI binding. It does NOT declare a D1 binding. The same branch README explicitly states NOT CONFIGURED, NOT LIVE-TESTED, NOT DEPLOYED, NOT QUALIFIED; the model route is `@cf/zai-org/glm-4.7-flash`. This code is not on canonical branch and has not been deployed.
+- Reuse assessment: retain Cloudflare Workers + SQLite-backed Durable Objects + Workers AI pattern already implemented in the feature branch. Durable Objects are the natural authoritative persistence for the existing AuthStore/ChatAgent slice; do not attach the existing D1 preview DB without a defined data contract. D1 may be a later task-ledger candidate only after schema and ownership boundaries are designed. No new OSS dependency introduced.
+- Official Cloudflare docs reviewed 2026-12-08: Workers Free includes 100,000 requests/day and 10 ms CPU/request; Workers AI includes 10,000 Neurons/day at no charge and `@cf/zai-org/glm-4.7-flash` is listed as free-plan-available; SQLite-backed Durable Objects are available on Free with 100,000 requests/day, 13,000 GB-s/day and 5 GB storage; D1 Free includes 5 million row reads/day and 100,000 row writes/day. Exceeding free allocations causes operations to fail or requires a paid plan depending on product. Sources: [Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/), [Durable Objects limits](https://developers.cloudflare.com/durable-objects/platform/limits/), [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/), [D1 limits](https://developers.cloudflare.com/d1/platform/limits/).
+- Because account billing entitlement is not readable through this connector, free-tier eligibility for this specific account remains NOT VERIFIED. No Worker/DO creation or deployment is authorized by this evidence; continue code/test preparation only until account plan and zero-charge conditions are independently confirmed.
+- Pass 240 outcome: architecture and free-tier ceilings clarified; actual account plan remains unknown; hosted runtime remains BLOCKED / NOT VERIFIED. Contour B remains BLOCKED.
+
+---
+
+## CURRENT VERIFIED SNAPSHOT — Pass 239 (2026-12-08)
+
+> This block supersedes stale summary metadata below for current state. Historical pass entries remain historical evidence and must not be interpreted as current runtime state.
+
+- Cloud Pool default branch: `Основной`; observed branch HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (2026-12-06T20:19:40Z). Current docs change is isolated on `docs/pass239-cloudflare-hosted-readiness-2026-12-08`; no canonical code changes or merges in this pass.
+- Context Window before this pass had stale metadata (Last refreshed 2026-11-08; recorded HEAD `197ba98d...`). Current update is proposed by a documentation-only PR; canonical branch remains unchanged until reviewed/merged.
+- Open security tracker: Issue #239 remains OPEN. PR #243 remains OPEN/DRAFT/UNMERGED, head `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, based on PR #241 head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`. PR #243 has no submitted reviews or issue comments at this read-back.
+- Exact-head CI for PR #243: run [48069928064](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48069928064), job [147489734190](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48069928064/job/147489734190), conclusion SUCCESS on exact SHA `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`. Verified steps: production/runtime dependency audits, Cloudflare binding type generation, Workers runtime integration tests, contract tests, lint/typecheck, production build (no deploy). One job; no deployment step. PR #241 exact-head run [48004811736](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48004811736) also reports SUCCESS on `bc5b79274234cb9e7ff495cb5149519f9a617f5c`.
+- GitHub default-branch workflow directory contains only `dsh-runtime-evaluation.yml`, `pool-contract-validation.yml`, `pool-supervisor.yml`, `pool-worker.yml`, and `runner-resource-probe.yml`. The required `.github/workflows/gemini-batch-dispatch-controller.yml` is absent from the default-branch workflow directory. Gemini dispatch is therefore NOT RUN / BLOCKED; do not use alternate dispatch paths.
+- Active ruleset ID `26550182` (`Основной — verified`) was read in detail and targets `refs/heads/Основной`: PR required, zero approvals, stale approvals dismissed on push, review-thread resolution required, deletion/non-fast-forward blocked, no bypass actors, merge/squash/rebase allowed. Branch API reports `protected=false`; the active ruleset is the effective governance evidence. No required named status-check list is configured in this ruleset.
+- Cloudflare connector identity currently exposes one account only. This does not prove that other credentials stored elsewhere are accessible, valid, or authorized; no secret values were read.
+- Cloudflare account read-only inventory: Pages project `developer-cloud-pool`, production branch `Основной`, subdomain `developer-cloud-pool.pages.dev`; no custom domains returned. Latest deployment is PREVIEW, successful, URL `https://7c9a0ba3.developer-cloud-pool.pages.dev`, source branch `preview-pass209`, source SHA `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, created 2026-12-06. Pages deployment is not proof of Jarvis runtime.
+- Cloudflare inventory: Worker Scripts = 0; Durable Object namespaces = 0; D1 databases = 1 (`developer-cloud-pool-preview`). No production Worker runtime or DO namespace was observed. D1 existence alone does not qualify durable task execution.
+- Therefore hosted Jarvis Control Plane, OAuth, Agent/WebSocket transport, scheduler, four Gemini identities, quota enforcement, and recovery remain NOT VERIFIED. Cloud-first runtime qualification is BLOCKED by missing Worker/DO resources and unconfigured OAuth/Turnstile bindings; no production mutation or deployment was performed.
+- MediaHub OS default branch `main` observed HEAD `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. The requested architecture documents were read from `docs/mediahub-chat-tree-map-20261012`; Issue #301 remains OPEN and documents its queue as documentary, not a live scheduler. Contour B remains BLOCKED.
+- Reuse decision for this pass: REUSE existing Cloudflare Pages + D1 preview assets as evidence/starting point only; do not add a new orchestrator. Durable Objects/Workers remain the intended Cloudflare-native fit but are not provisioned/qualified. No external OSS component was introduced.
+- Next critical mission: establish a safe, explicitly authorized preview runtime plan; reconcile required Worker and Durable Object bindings, free-tier constraints, ingress, auth and Turnstile configuration; create/qualify preview-only resources only after confirming exact free-tier and rollback conditions. In parallel, restore the approved Gemini controller workflow on the canonical branch through reviewed PR, then dispatch only after all gates pass.
+- Documentation PR #244: OPEN/DRAFT, base `Основной` SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, head `ba5f5a3905c262572356caf09ace4ff88a158f6e`, mergeable=true at read-back. Exact-head Actions query returned zero runs; documentation PR CI is NOT RUN / NOT VERIFIED. Do not merge until the applicable governance/evidence policy is satisfied.
+- No production deployment, secret read, model inference, provider dispatch, merge, or Contour B work occurred in Pass 239.
+
+---
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
@@ -2236,3 +2750,323 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## CURRENT VERIFIED SNAPSHOT — Pass 241 (2026-12-08)
+
+- Reconciled against canonical Cloud Pool `Основной` SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; canonical code remains unchanged.
+- PR #241 remains OPEN and stacked on PR #240; its recorded exact-head evidence: 15/15 Workers-runtime HTTP tests and 33/33 Node tests, audits/type/contract/build checks PASS. No live OAuth or deployment.
+- PR #243 remains OPEN/DRAFT at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, based on #241 SHA `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; exact-head CI run #48069928064 SUCCESS; formal reviews 0. OAuth/Turnstile implementation remains candidate code only.
+- PR #244 remains OPEN/DRAFT at `ebc3115522e699d3ee61907cc900338d90f526e0`; base canonical SHA above; reviews 0; exact-head check-runs 0 and combined status pending/empty. Report [Pass 241](../reports/2026-12-08-pass241-contour-a-readiness-delta.md) was added on this documentation branch. No merge.
+- Active ruleset #26550182 is read in detail: targets `refs/heads/Основной`, PR required, 0 approvals, stale approvals dismissed, review-thread resolution required, deletion/non-fast-forward blocked, no bypass actors. Do not equate this with independent security review.
+- Canonical workflow inventory still has five workflows and lacks `.github/workflows/gemini-batch-dispatch-controller.yml`; Gemini dispatch NOT RUN / BLOCKED. Scheduled run #48086977939 is “Pool Supervisor (retired heartbeat)” and is not task-execution evidence.
+- Cloudflare read-only inventory: one visible account, Pages project `developer-cloud-pool`, Worker Scripts 0, Durable Object namespaces 0, D1 database 1 (`developer-cloud-pool-preview`). Subscription and billing-usage APIs both return 403; plan/usage NOT VERIFIED. No resources created/deployed.
+- MediaHub `main` SHA `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; Bootstrap, canonical map, continuation checkpoint and master roadmap re-read from `docs/mediahub-chat-tree-map-20261012`. Contour B remains gated.
+- Estimated Contour A end-to-end acceptance readiness: approximately 20/100 using the weighted criteria in the Pass 241 report. This is an engineering estimate, not a measured KPI. Live hosted runtime deployment/qualification remains 0% on observed inventory. A numeric day-over-day delta is NOT VERIFIED because yesterday's same-weight score was not recorded; only code/test evidence increased, not operational readiness.
+- Pass 241 was read-only reconciliation plus documentation. No local tests were run; no source code changed. Secrets read 0, provider calls 0, Gemini dispatch 0, production mutations 0.
+- Next: owner grants Billing Read scope only and reconnects; independently review the stacked Worker/auth PR chain; then prepare a preview-only deployment contract after no-charge eligibility is verified.
+
+
+
+## CURRENT VERIFIED SNAPSHOT — Pass 242 (2026-12-08)
+
+- Correction to Pass 241 readiness estimate: the 20/100 value was retracted because the scoring method changed without a preserved baseline. Carry forward the previously reported 25/100; no project regression is evidenced. Pass 242 claims 0 percentage-point day-over-day change. The 25/100 is an engineering estimate, not a measured KPI; component recalibration requires a fixed, versioned rubric.
+- Operational evidence remains unchanged: Cloudflare Worker Scripts 0; Durable Object namespaces 0; D1 preview DB 1 (`developer-cloud-pool-preview`). Fresh read-only Cloudflare API calls confirmed these values. Subscription and billing-usage GET both still return HTTP 403; account plan/remaining quota NOT VERIFIED.
+- Cloud Pool canonical branch `Основной` remains SHA `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no canonical changes.
+- PR #243 remains OPEN/DRAFT at `a3dfee6c8eeaf334e91780caaf25fbcc6cb782bd`, based on `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; exact-head check `verify` SUCCESS; formal reviews 0.
+- PR #244 remains OPEN/DRAFT at `b7adf9e08744df9dd2d6bb835bbf8e2c875f599a`; no exact-head check-runs; status pending/empty; formal reviews 0. The Pass 241 report was corrected to retract 20/100 and carry forward 25/100. PR remains unmerged.
+- Canonical workflows remain five and lack the approved Gemini controller; Gemini dispatch NOT RUN / BLOCKED.
+- Active ruleset #26550182 remains active on `refs/heads/Основной`, but requires zero approvals; independent review is still a separate necessary acceptance gate.
+- MediaHub `main` SHA remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; Contour B remains BLOCKED.
+- Pass 242 work: corrected readiness reporting and revalidated live Cloudflare inventory + PR #243 exact-head CI/governance. No code changes, no tests run, no secret reads, no resource mutations, no provider calls, no deployment, no Gemini dispatch.
+- Next: restore/qualify approved Gemini controller only through reviewed canonical change after gates; obtain independent review of PR #243 stack; after owner enables Billing Read and account no-charge eligibility is verified, prepare a preview-only Worker deployment contract.
+
+
+
+## CURRENT VERIFIED SNAPSHOT — Pass 243 (2026-12-08)
+
+- Corrected controller location: `.github/workflows/gemini-batch-dispatch-controller.yml` is present on MediaHub OS `main`, not on Cloud Pool canonical. Cloud Pool canonical `Основной` still contains only five workflows and no Gemini controller. MediaHub `main` SHA `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; controller blob SHA `7799f0fc713c5bd772ce6820df40a926a83445c8`.
+- Controller contract read: owner-only Issue #301 `/next` path or explicit confirmed workflow_dispatch; `MEDIAHUB_GEMINI_BATCH_ENABLED` admission flag; runtime-required `MEDIAHUB_GITHUB_TOKEN` and `MEDIAHUB_DISPATCH_HMAC_KEY`; three fixed child roles; signed payload verification; unique dispatch correlation; exact child job and artifact digest reconciliation. No secret values were read.
+- MediaHub active main ruleset #26108066 requires PR, required contexts, resolved threads, no bypass actors; it has 0 required approvals. Branch protection endpoint separately returns 403, so branch-protection detail NOT VERIFIED. PR #760's proposed fourth agent is OPEN/DRAFT/unreviewed and was not merged or dispatched; use only the three roles in current main controller.
+- Current Pass 243 owner trigger: Issue #301 comment [7522078061](https://github.com/VlDMlNSh/mediahub-os/issues/301#issuecomment-7522078061), body `/next`. Controller run [48096004622](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096004622), run number 372. Readiness gate job `147582164119` SUCCESS; dispatch/monitor job `147582218975` RUNNING at last read.
+- Child Agent 1 run [48096042820](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096042820): HMAC verification job `147582315721` SUCCESS; task job `147582378899` RUNNING.
+- Child Agent 2 run [48096048764](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096048764): HMAC verification job `147582335979` SUCCESS; task job `147582413828` RUNNING.
+- Child Agent 3 run [48096053070](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096053070): HMAC verification job `147582349481` had inconsistent API snapshots (SUCCESS then RUNNING); latest observation treated RUNNING / NOT VERIFIED. Task job `147582453405` RUNNING.
+- Prior successful batch (historical, not current): controller run `46719681985`; three child runs `46719728262`, `46719733441`, `46719738523` all SUCCESS with artifact digests recorded in [Pass 243 report](../reports/2026-12-08-pass243-gemini-controller-dispatch.md).
+- Cloud Pool canonical SHA unchanged `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. PR #243 OPEN/DRAFT, exact-head CI SUCCESS, reviews 0. PR #244 OPEN/DRAFT, head now being advanced by Pass 243 report; exact-head CI NOT VERIFIED.
+- Cloudflare inventory remains Worker Scripts 0, Durable Object namespaces 0, D1 preview DB 1; subscription/billing usage return 403; account plan/usage NOT VERIFIED.
+- Contour A readiness baseline remains **25/100**, no change claimed. Live hosted Worker/DO runtime remains 0 deployed/qualified. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Pass 243 report: [approved Gemini controller dispatch](../reports/2026-12-08-pass243-gemini-controller-dispatch.md). No source code changed in Cloud Pool; no local tests; no secret values read; no Cloudflare mutation, deployment, merge or production change.
+- Next: monitor controller run `48096004622` and all three children to terminal; verify artifact digests and inspect agent outputs/PRs; append final evidence. Continue Worker/Auth qualification only after independent review and account no-charge eligibility evidence.
+
+
+
+## CURRENT VERIFIED SNAPSHOT — Pass 243 terminal reconciliation (2026-12-08)
+
+This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
+
+- Controller location correction retained: approved Gemini controller is in MediaHub OS `main`, not Cloud Pool canonical. MediaHub target SHA `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; controller workflow blob `7799f0fc713c5bd772ce6820df40a926a83445c8`.
+- Owner comment [7522078061](https://github.com/VlDMlNSh/mediahub-os/issues/301#issuecomment-7522078061) triggered controller run [48096004622](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096004622). Admission job `147582164119` SUCCESS; controller dispatch/monitor job `147582218975` FAILURE because one of three children failed.
+- Agent 1 run [48096042820](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096042820): HMAC preflight SUCCESS; task FAILED. Logs show Gemini Free Tier input token/minute quota exceeded (250,000), unavailable `update_topic` tool, repeated GitHub MCP get-file errors; no PR/artifact. Branch `agent-1-contour-a-6ce87e43-81ed-4ded-b400-98c5dd8b0388` exists at unchanged target SHA with no commit. Provenance validator failed because exactly one PR was absent.
+- Agent 2 run [48096048764](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096048764): HMAC SUCCESS, task SUCCESS, provenance validation SUCCESS. Draft [PR #765](https://github.com/VlDMlNSh/mediahub-os/pull/765), head `33d62d3736f0c0417f01fc9d538da0a4c2993028`, report `evidence/agent-2-contract-verification-20261208.md`, artifact `16183439746`, digest `sha256:ced793f607c79e664e197d061e698d31a5460a1d2332288be4a331f1eb2afcba`.
+- Agent 3 run [48096053070](https://github.com/VlDMlNSh/mediahub-os/actions/runs/48096053070): HMAC SUCCESS, task SUCCESS, provenance validation SUCCESS. Draft [PR #764](https://github.com/VlDMlNSh/mediahub-os/pull/764), head `be4ebc7aa2b1c3337df97d47d146083898b08a89`, report `docs/security/agent-3-security-audit-report-20261208.md`, artifact `16184296939`, digest `sha256:55117b657dc21f8beee8a465607fe865f3ff7f433f9e30fd332c312d0ca14afd`.
+- PR #764/#765 exact-head check-runs = 0; formal reviews = 0; both OPEN/DRAFT, not qualified. Agent 2/3 performed documentation/evidence tasks only; tests and runtime qualification were NOT RUN. Agent 3 report's “negative test suite VERIFIED” claim is unsupported by run logs; review note [comment 7522200979](https://github.com/VlDMlNSh/mediahub-os/pull/764#issuecomment-7522200979) requests correction to source inspection / execution NOT RUN.
+- Agent 4 proposal PR #760 remains OPEN/DRAFT/unreviewed; no Agent 4 dispatch.
+- Cloud Pool canonical `Основной` SHA remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. PR #243 remains OPEN/DRAFT, exact-head `verify` SUCCESS, reviews 0. PR #244 remains OPEN/DRAFT at head `a5848b5d7eb635dd1e46d3293d9ade3969796ec8`; exact-head check-runs 0, CI NOT VERIFIED.
+- Cloudflare inventory remains Worker Scripts 0; Durable Object namespaces 0; D1 preview DB 1. Subscription and billing usage return 403; account plan/quota NOT VERIFIED.
+- Readiness baseline remains **25/100**; no score change claimed. Live hosted Worker/DO runtime remains 0 deployed/qualified. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Pass 243 report: [Gemini controller dispatch and terminal outcomes](../reports/2026-12-08-pass243-gemini-controller-dispatch.md). No Cloud Pool source code changed, no local tests, no secret values read, no Cloudflare mutation/deployment, no merge.
+- Next bounded action: inspect Agent 2/3 report quality and exact PR contents, correct unsupported claims, then continue Cloud Pool Worker/Auth independent review and no-charge preview-readiness gates. Do not re-dispatch Gemini immediately: investigate free-tier quota and MCP tool availability first.
+
+
+
+### Pass 243 repository-scope clarification
+
+- The discovered and exercised controller is MediaHub OS-specific: its trusted `github.repository`, child workflows, GitHub MCP allowlist and immutable target are all scoped to `VlDMlNSh/mediahub-os`. It is **not** an executor for Cloud Pool.
+- Thus Pass 243's two successful child PRs (#764/#765) are MediaHub evidence/documentation PRs only; they do not modify or qualify Cloud Pool. The one failed child was blocked by Gemini free-tier quota and MCP tool errors.
+- Cloud Pool canonical still lacks a Cloud Pool-specific approved Gemini controller and child workflow contract. No alternate route was used. Do not dispatch Cloud Pool work through the MediaHub controller.
+- Next Cloud Pool orchestration step: perform Reuse First and security/contract review to adapt the proven controller pattern to `developer-cloud-pool` with repo-scoped least privilege, separate secret/variable names, fixed role scopes, HMAC, idempotency, exact-branch provenance and artifact digest monitoring. This must be a reviewed canonical PR before any Cloud Pool Gemini dispatch.
+- Latest Pass 243 report includes terminal child outcomes and this repository-scope boundary: [Pass 243 report](../reports/2026-12-08-pass243-gemini-controller-dispatch.md). Cloud Pool documentation PR #244 latest head after report/context writes is expected to be read back before claiming the final head; exact-head CI remains NOT VERIFIED.
+
+
+
+## CURRENT VERIFIED SNAPSHOT — Pass 251 (2026-12-08 19:37 Europe/Vilnius)
+
+- Canonical default `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; recent commit API confirms this SHA. Direct Cyrillic branch endpoint lookup returned 404; use the commit endpoint and PR base metadata as the evidence source, not a fabricated ref response.
+- Default-branch Context Window remains last refreshed 2026-11-08 and is stale. Working documentation PR #244 branch Context Window was refreshed in this pass.
+- PR #244 OPEN/DRAFT/UNMERGED, head before Pass 251 `a0c5956a8dc1224efb5811fa8a9ea22b2d9efa15`, base canonical; exact-head pull_request runs 0 and formal reviews 0. Documentation CI/review NOT VERIFIED.
+- Latest pre-pass report/checkpoint were Pass 249; Pass 251 report and checkpoint are added in this working branch. Do not call PR #244 merged or canonical.
+- PR #240 head `7522ca20745d35d406827ea600e16083ed96ab68`: exact-head run `48002508009`, job `147260791909`, SUCCESS; reviews 0.
+- PR #241 head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`: exact-head run `48004811736`, job `147268369891`, SUCCESS; reviews 0.
+- PR #243 head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`: exact-head run `48102720733`, job `147606075621`, SUCCESS (14 summarized steps); reviews 0. This verifies its CI only, not hosted OAuth, deployed security headers or independent acceptance.
+- PR #242 head `1f60b04dcf12474fa4e9111a79ae1b90b4a2ec58`: exact-head run collection empty; reviews 0.
+- PRs #24/#25/#30/#31 remain OPEN/DRAFT/UNMERGED on old base SHAs. Their exact current-head CI and independent review were not refreshed in Pass 251; NOT VERIFIED. PR #31 is synthetic read-adapter work and does not establish a current-base path-segment fix.
+- Issues #1, #22, #26, #140 and #239 remain OPEN. #22 protected web console and #26 account-isolated routing/quota remain NOT QUALIFIED. #1 records a historical zero-approval ruleset setting.
+- Direct ruleset #26550182 read confirms active selector `refs/heads/Основной`, PR required, zero required approvals, stale-review dismissal, review-thread resolution, deletion/non-fast-forward restrictions, no bypass actors. This is not independent security acceptance.
+- The historical Pass 243 Gemini controller campaign occurred in MediaHub OS, not Cloud Pool; terminal result was 2/3 child tasks successful and controller campaign FAILURE. It is not Cloud Pool executor evidence and no dispatch occurred in Pass 251.
+- Cloudflare account-specific billing entitlement and live hosted runtime remain NOT VERIFIED; prior Pass 245/249 evidence reported Worker Scripts 0, Durable Object namespaces 0, one preview D1 DB and billing/subscription HTTP 403. Do not treat this historical inventory as a fresh live read.
+- Pass 251 performed GitHub read-only audit plus documentation-only writes. No source/runtime changes, local tests, workflow/agent dispatch, DSH, Resource Probe, secret reads, provider calls, Cloudflare mutations, deployment, merge or production writes.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
+- Pass 251 report: `docs/reports/2026-12-08-pass251-cloud-pool-daily-audit.md`; checkpoint: `docs/checkpoints/2026-12-08-pass251-cloud-pool-daily-audit.md`.
+- Next bounded step: independent security review of PR #243 immutable SHA, then verify no-charge entitlement; no deployment before review, exact-head CI, protections and governance gates.
+
+
+## Pass 252 — PR #243 Turnstile bounded security review (2026-12-09)
+
+- Target PR #243 exact head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; parent PR #241 `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; canonical `Основной` base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Exact-head Actions run `48102720733`, job `147606075621`, COMPLETED/SUCCESS: committed lockfile install, dependency audits, Workers runtime integration tests, contracts, types, lint/typecheck and production build (no deploy).
+- PR #243 remains OPEN/DRAFT/UNMERGED with 0 formal reviews. Combined status contexts empty. Independent security review NOT RUN.
+- Bounded author-side source review covered all 11 changed paths. Positive controls include fixed Siteverify endpoint, POST-only bounded form, exact hostname/action, fail-closed errors, no visitor IP sent to Siteverify, DO-backed hashed-token replay ledger, CSP updates and synthetic runtime tests. No P0/P1 source defect established in this pass; this is not independent approval.
+- Residual: Turnstile keys/hostname not configured; live ingress/account entitlement NOT VERIFIED; hosted Worker/DO not deployed; browser/mobile E2E NOT RUN; distributed challenge exhaustion remains an availability risk. Executor, model routing, quota and durable pool qualification remain NOT QUALIFIED.
+- PR #244 docs head at audit start `90f5a4abe3c8be1933124d123540bb5c67f5780f`; exact-head pull_request runs 0; docs CI NOT VERIFIED. PR #244 has 0 formal reviews.
+- Active ruleset #26550182 selects canonical `refs/heads/Основной`; PR required, deletion/non-fast-forward restricted, review-thread resolution required; required approving reviews=0, CODEOWNERS review=false, bypass actors empty.
+- No source/runtime code changed; no local tests, secret reads, provider calls, agent dispatch, Cloudflare mutation, deployment, merge or production action.
+- Report: [Pass 252](../reports/2026-12-09-pass252-pr243-turnstile-bounded-review.md); checkpoint: [Pass 252](../checkpoints/2026-12-09-pass252-pr243-turnstile-bounded-review.md).
+- Contour A NOT ACCEPTED; Contour B BLOCKED. Next: independent exact-SHA security review of PR #243, then no-charge entitlement and protected preview/browser verification.
+
+
+## Pass 253 — authenticated chat bootstrap diagnosis (2026-12-09)
+
+- Canonical default `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; PR #243 runtime target remains `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23` (OPEN/DRAFT/UNMERGED; reviews 0).
+- Isolated validation branch `validation/pass252-authenticated-agent-browser-2026-12-09` head `8907dad6e01fb9eb1dc92006f08d040f2f5c3c36`; latest run [48355045180](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48355045180), job `148485814844`, FAILURE.
+- Job logs: synthetic owner-session seed and Worker session-check both returned HTTP 204; React app then crashed in `@cloudflare/ai-chat/react` `defaultGetInitialMessagesFetch` during `useAgentChat` initialization with `TypeError: Failed to fetch`; authenticated DOM empty.
+- Exact failed fetch URL/status was not captured. WebSocket failure, production auth failure, or a root-cause route mismatch are NOT established.
+- Previous bounded local sign-in/browser run [48337102748](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48337102748) SUCCESS, but did not cover authenticated chat rendering or Agent connection.
+- Pass 253 is documentation-only: no runtime source change; local tests NOT RUN; no secrets/provider calls/agent dispatch/resource writes/deployment/merge.
+- Reuse existing Agents SDK, `@cloudflare/ai-chat`, Vitest/workerd and Agent Browser; no new dependency.
+- Next: instrument only the isolated harness to capture failed fetch method/URL/status/exception and redacted response metadata; compare against SDK contract, then add a deterministic regression test.
+- Report: `docs/reports/2026-12-09-pass253-authenticated-chat-bootstrap-diagnosis.md`; checkpoint: `docs/checkpoints/2026-12-09-pass253-authenticated-chat-bootstrap.md`.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+
+## Pass 254 — daily Cloud Pool audit (2026-12-09)
+
+- Audit time: 2026-12-09 19:52 Europe/Vilnius. Canonical repository metadata: public, default branch `Основной`. Default HEAD independently read from GitHub commits API: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (commit dated 2026-12-06T20:19:40Z); no newer default-branch commit was returned.
+- Read default-branch `docs/context/GITHUB-CONTEXT-WINDOW.md` first. It is stale (Last refreshed 2026-11-08; observed HEAD in that document `197ba98d...`). Then read working PR #244 context at blob `9be8339413dc3160ea7662bf22a03dfde50017fb`; it contains Pass 251, 252 and 253 entries and correctly identifies the current critical browser failure.
+- Working documentation PR #244: OPEN/DRAFT/UNMERGED, branch `docs/pass239-cloudflare-hosted-readiness-2026-12-08`, head `a7689a8c0ce7658f12fc7a82c354a07862c48afe`, base canonical `8a1cb8e0...`, mergeable=true. Compare API: 62 ahead / 0 behind. Exact-head pull_request workflow runs: 0; reviews: 0. This branch is not canonical.
+- PR #243: OPEN/DRAFT/UNMERGED, code head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, base PR #241 head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`, mergeable=true. Exact-head pull_request run `48102720733` COMPLETED/SUCCESS; formal reviews 0. This is CI evidence only, not independent security acceptance or hosted runtime proof.
+- Isolated authenticated browser validation branch head `8907dad6e01fb9eb1dc92006f08d040f2f5c3c36`; run `48355045180` / job `148485814844` COMPLETED/FAILURE. Existing Pass 253 evidence records synthetic session seed and cookie validation succeeded (HTTP 204), then React chat bootstrap failed in `defaultGetInitialMessagesFetch` / `useAgentChat` with `TypeError: Failed to fetch`; exact failed URL/status was not captured. No root cause inferred. This is a validation failure, not evidence of auth bypass.
+- PR #240/#241 exact historical heads in current working context: #240 `7522ca20745d35d406827ea600e16083ed96ab68`, run `48002508009` SUCCESS; #241 `bc5b79274234cb9e7ff495cb5149519f9a617f5c`, run `48004811736` SUCCESS. #242 exact-head run collection empty. Current heads for #24/#25/#30/#31 and the GitHub read-adapter path-segment branch were not independently resolved in this pass; their current exact-head CI/reviews are NOT VERIFIED. All selected legacy PRs #24/#25/#30/#31 remain OPEN/DRAFT/UNMERGED.
+- Issues #1, #22, #26 and #239 remain OPEN. #22 protected web console and #26 account-isolated routing/quota remain NOT QUALIFIED. Issue #239 remains open for OAuth-start availability, response-header and runtime qualification.
+- Ruleset #26550182 was read directly: ACTIVE, selector `refs/heads/Основной`; PR required; deletion and non-fast-forward restricted; review-thread resolution required; required approvals=0; CODEOWNERS review=false; bypass actors empty. Independent approval is not enforced by this ruleset.
+- No fresh executor/controller runtime or Cloudflare billing entitlement was verified. No secrets read, provider/model calls, dispatch, DSH, Resource Probe, workflow launch, Cloudflare mutation, deployment, merge or production write.
+- Pass 254 scope: read-only audit plus documentation-only update on the existing PR #244 branch. No source/runtime/security-boundary change; no tests run locally. Documentation exact-head CI remains NOT VERIFIED; formal reviews 0.
+- Disposition: Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next bounded step: instrument only the isolated browser harness to capture failed fetch method/URL/status and redacted response metadata (never cookies, auth headers, session values or request bodies), compare with the pinned Agents SDK route contract, then add a deterministic regression test. Keep it isolated; no production code or provider dispatch until root cause and gates are reviewed.
+
+
+## Pass 255 — Agent initial-message Origin guard diagnosis and isolated fix (2026-12-09)
+
+- Canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #243 remains OPEN/DRAFT/UNMERGED at `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; PR #244 remains OPEN/DRAFT/UNMERGED.
+- Isolated validation branch `validation/pass252-authenticated-agent-browser-2026-12-09`: source guard patch `7d2e7ee1cca9265b726eccfe48938b8c80015347`; runtime regression tests `f3759f19216517986db191206779faa49355cba4`; workflow concurrency adjustment `327615a50597f00274878f245deb932bb81f1402`.
+- Root cause established from browser run [48357053058](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48357053058): `GET /agents/chat-agent/default/get-messages` arrived with `Sec-Fetch-Site: same-origin` and no `Origin`; Worker rejected it with `403 AGENT_ORIGIN_REJECTED`, crashing `useAgentChat` bootstrap.
+- Isolated guard now permits only safe GET, no Upgrade, absent Origin, exact `Sec-Fetch-Site: same-origin`. Explicit Origin still exact-match; WebSocket upgrades and mutations retain strict Origin enforcement. Added positive/negative Workers runtime tests.
+- Reuse existing Agents SDK `0.35.0`, `@cloudflare/ai-chat 0.12.4`, Vitest/workerd and Agent Browser `0.45.0`; no new dependencies.
+- Latest workflow run [48397493974](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397493974), target `327615a50597f00274878f245deb932bb81f1402`, was PENDING at last read-back. Exact-head CI NOT VERIFIED; local tests NOT RUN.
+- No secrets read, model/provider calls, Gemini/Claude dispatch, Cloudflare account writes, deployment, merge or production mutation.
+- Report: `docs/reports/2026-12-09-pass255-agent-origin-bootstrap-fix.md`; checkpoint: `docs/checkpoints/2026-12-09-pass255-agent-origin-bootstrap.md`.
+- Next: read exact-head run to completion and inspect artifacts; if successful, prepare a separate reviewed PR from the validation branch into the correct feature integration branch. Do not merge or deploy.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+
+## Pass 255 — same-origin Agent history bootstrap guard correction (2026-12-09)
+
+- Isolated validation branch `validation/pass252-authenticated-agent-browser-2026-12-09`; corrective source commit `ec64064b8b92a29676cd3c48752c8647693f9565`, parent `327615a50597f00274878f245deb932bb81f1402`.
+- Previous run [48397493974](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397493974) failed at oxlint before tests. Logs identified malformed regular-expression escaping at `cloudflare/jarvis-core/src/server.ts:322`; diagnostics: unexpected flags a/e/n/t. All downstream tests/build/browser steps skipped.
+- Corrected matcher to explicit route path checks for exactly `/agents/{agent}/{name}/get-messages`, GET only, requiring `Sec-Fetch-Site: same-origin` when Origin is omitted. Owner session validation remains mandatory; WebSocket upgrades and mutations still require exact configured Origin.
+- Added/retained Worker test coverage for same-origin history GET, cross-site or missing Fetch Metadata rejection, and existing WebSocket/cross-origin guards. The tests and runtime change remain on the isolated validation branch.
+- Corrective exact-head run [48397700441](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397700441), SHA `ec64064b8b92a29676cd3c48752c8647693f9565`: RUNNING at checkpoint creation; exact-head CI NOT VERIFIED.
+- Browser fetch root cause remains a candidate, not proven: original failing URL/status was not captured. Need successful authenticated browser E2E showing chat UI and Agent connection before declaring remediation effective.
+- Report: `docs/reports/2026-12-09-pass255-agent-history-bootstrap-guard-correction.md`; checkpoint: `docs/checkpoints/2026-12-09-pass255-agent-history-bootstrap-guard.md`.
+- Documentation report and checkpoint committed on existing docs branch; runtime validation branch is separate. No secrets, provider calls, Gemini/Claude dispatch, Cloudflare writes, deployment, merge, or production mutation.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED. Next: inspect run 48397700441 through completion and review all test/browser evidence.
+
+
+### Pass 255 validation correction (latest read-back)
+
+- The first run at `327615a50597f00274878f245deb932bb81f1402` failed oxlint because the route matcher regex was over-escaped. Corrected in `ec64064b8b92a29676cd3c48752c8647693f9565` using explicit path-segment checks.
+- Run [48397700441](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397700441) on `ec64064...`: static checks/typecheck, Workers runtime integration tests, Node contract tests and production build all SUCCESS at last step read-back; browser phase was still running.
+- Final security-scope tightening commit `656ece640805daf80945b12b981bba54f06e81e1` now routes all Agent requests through `isTrustedAgentRequest`; absent-Origin exception is restricted to exact history GET route `/agents/{agent}/{name}/get-messages`, no Upgrade, with `Sec-Fetch-Site: same-origin`.
+- Exact-head workflow [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) for `656ece...` was PENDING at last read-back. Final exact-head CI and browser E2E NOT VERIFIED.
+- No production PR, deployment or merge. Validation remains isolated.
+
+
+### Pass 255 latest browser follow-up (2026-12-09)
+
+- The narrowed Agent origin helper's route fixture was corrected to exact SDK path `/agents/chat-agent/default/get-messages` in commit `b93e54e22493495aa885bde49a2359593bce041a`.
+- Run [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782): static checks passed; runtime tests 27/28, with the single failure caused by the test fixture's extra path segment (not the guard logic).
+- Run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) on `5f595b9...`: static/typecheck, Workers runtime tests, Node contract tests and production build all SUCCESS at last read-back; browser phase still running.
+- Browser artifact [16331012194](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397700441/artifacts/16331012194) confirms synthetic session seed/check 204 and manual same-origin GET `/agents/chat-agent/default/get-messages` 200. After SPA reload, chat DOM remains empty; `useAgentChat` still throws `TypeError: Failed to fetch`, and no second SDK history GET appears in captured network trace. The 403 Origin defect is fixed in the isolated harness, but the blank chat has an additional unresolved cause.
+- Added sanitized Agent HTTP address diagnostic (protocol/host/path only, no query) in `9dfab9e20ade6b3e60e5b40933e956de6dbdebd8`.
+- Latest exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) on `b93e54e...` was PENDING at last read. No final browser qualification claim.
+- Pass 255 report/checkpoint now contain the complete addenda. No production PR, merge or deployment. Contour A remains BLOCKED / NOT ACCEPTED.
+
+
+## Pass 256 — Jarvis Agent history GET test fixture alignment (2026-12-09)
+
+- Isolated validation branch: `validation/pass252-authenticated-agent-browser-2026-12-09`; latest test correction commit `b93e54e22493495aa885bde49a2359593bce041a`.
+- Runtime guard remains scoped to same-origin metadata-confirmed GET for exact `/agents/{agent}/{name}/get-messages` path. Explicit Origin still requires exact HTTPS origin; mutation and WebSocket paths remain strict.
+- Run [48397824782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48397824782) failed 27/28 runtime tests because the new fixture used an extra path segment; this was a test-shape mismatch, not a reason to relax the guard.
+- Actual SDK path from browser evidence: `/agents/chat-agent/default/get-messages`. Commit `b93e54e...` aligns positive/negative test fixtures with that path.
+- Intermediate run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) was IN_PROGRESS; exact-head run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) was PENDING/queued at last read-back. Exact-head CI NOT VERIFIED; browser E2E NOT VERIFIED.
+- No merge, deploy, production write, secret read, external provider invocation or Gemini/Claude dispatch.
+- Next: verify both runs and artifacts; if successful, prepare independent security review before considering a PR. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+
+## Pass 256 — exact SDK route and remaining chat bootstrap failure (2026-12-09)
+
+- Current Cloud canonical default HEAD remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; isolated validation branch `validation/pass252-authenticated-agent-browser-2026-12-09` latest target `b93e54e22493495aa885bde49a2359593bce041a`. PR #244 is OPEN/DRAFT and points to the documentation branch; PR #243 remains OPEN/DRAFT. No merge.
+- Runtime origin trust predicate remains restricted to same-origin metadata-confirmed GET on exact history route; explicit Origin must exactly match configured HTTPS origin; WebSocket and mutation routes retain strict origin checks.
+- Run [48398276590](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398276590) failed browser E2E despite Worker log proving `GET /agents/chat-agent/default/get-messages` with no Origin + `Sec-Fetch-Site: same-origin` returned HTTP 200. React `useAgentChat` still threw `TypeError: Failed to fetch`; inspect SDK response contract/network trace. Artifact ID 16332732598, SHA-256 `fd698cde6c9242ec6b01b425f97a650e05bfedcda69c415a4c3897934a8c0349`.
+- Exact test fixture correction commit `b93e54e22493495aa885bde49a2359593bce041a`. Run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406): static/typecheck, Workers runtime tests, Node contract tests and production build SUCCESS; Agent Browser installation IN_PROGRESS at last read-back. Exact-head CI and browser qualification NOT VERIFIED.
+- No secret reads, Gemini/Claude dispatch, Cloudflare writes, deployment, merge or production changes. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: complete run 48398366406 and inspect browser evidence; if TypeError persists after HTTP 200, fix the SDK transport response path, not the Origin guard.
+
+
+## Pass 257 — Agent loopback scheme qualification (2026-12-09)
+
+- Run [48398366406](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48398366406) established browser page HTTPS but `useAgent().getHttpUrl()` returned HTTP on loopback; the Worker-side GET probe returned 200. Chat bootstrap still failed.
+- Reuse First: existing Cloudflare Agents `useAgent` and PartySocket were suitable; inspected upstream PartySocket URL builder. It intentionally defaults loopback hosts to `ws/http` unless explicit `protocol` is supplied. Official client SDK documents `useAgent` connection options; PartySocket supports `ws|wss` protocol.
+- Code commit `de4dd3e7917b05d8e9db153546e22585d36f4b99` explicitly maps page HTTPS→WSS, HTTP→WS. E2E assertion commit `9d4cb11649bdcbc3136b14b2a2e2c561fef11a14` checks that the Agent HTTP history URL is HTTPS for HTTPS page.
+- Run [48399098588](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399098588) for code SHA `de4dd3e...` was IN_PROGRESS at last read; combined exact-head after workflow assertion still NOT VERIFIED.
+- Cloud default HEAD unchanged: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; PR #243 and #244 remain OPEN/DRAFT. MediaHub main HEAD `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; no Contour B work performed.
+- No secret reads, Gemini/Claude dispatch, provider calls, Cloudflare writes, deployment or merge. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: exact-head CI/browser evidence, then independent security review before PR integration.
+
+
+## Pass 258 — browser chat bootstrap response-shape diagnosis (2026-12-09)
+
+- Canonical Cloud repository default branch `Основной` HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (unchanged during this pass). MediaHub OS default `main` HEAD: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe` (unchanged; no Contour B work).
+- Isolated Jarvis browser-validation branch: `validation/pass252-authenticated-agent-browser-2026-12-09`; latest test-only workflow commit: `68e8e4a890b7defcd16890d8b2cfddb32a7a00fc`. Documentation branch: `docs/pass239-cloudflare-hosted-readiness-2026-12-08`.
+- Exact-head browser run [48399113929](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399113929) FAILED. Artifact [16331652763](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399113929/artifacts/16331652763), digest `e7b7590bb6235244c47b0b8006172f5620918f8f5a2f827e4f58e3802c730a39`, proves HTTPS browser page and HTTPS Agent history URL, synthetic owner seed/session check 204, authenticated history GET 200, but empty React SPA body and no chat shell. Therefore HTTPS protocol mismatch has been corrected but UI bootstrap remains broken.
+- Commit `68e8e4a890b7defcd16890d8b2cfddb32a7a00fc` adds safe metadata-only response-shape diagnostics to `.github/workflows/jarvis-browser-e2e.yml` (content type, body byte length, JSON keys/shape, message count, error code; no transcript or credential data). Exact-head run [48399990966](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48399990966) was IN_PROGRESS at last read; status NOT VERIFIED.
+- Reuse research: official Cloudflare AI Chat docs support `getInitialMessages: null` to isolate/skip initial history HTTP fetch; `@cloudflare/ai-chat@0.12.4` release requires `agents >=0.35.0`, matching project pins. Not yet implemented.
+- PR #243 and #244 remain OPEN/DRAFT; no merge. Open Issues include #239 (security/browser response qualification), #173, #172, #151, #140, #137. Branch protection/governance not requalified this pass.
+- No secret reads, Gemini/Claude dispatch, provider invocation, Cloudflare write, deploy, production mutation, or merge. Agent runs NOT RUN. Browser E2E NOT VERIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: inspect run 48399990966 and response-shape artifact. If response JSON shape is incompatible, fix only the loader contract. If valid, isolate `useAgentChat` initial loader from WebSocket connection using documented SDK option, then prove browser shell and connection on exact SHA.
+- Detailed report: [Pass 255–258 Jarvis Agent bootstrap investigation](../reports/2026-12-09-pass255-agent-origin-bootstrap-fix.md). Checkpoint: [Pass 255–258 checkpoint](../checkpoints/2026-12-09-pass255-agent-origin-bootstrap.md).
+
+
+## Pass 266 — Free public web browsing profile — 2026-12-10
+
+- Report: `docs/reports/2026-12-10-pass266-free-public-web-browsing.md`; checkpoint: `docs/checkpoints/2026-12-10-pass266-free-public-web-browsing.md`.
+- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`. Pass 266 implementation/config SHA: `17091ae302eda13dbf02ca2c8a07ea1b27a07f6c`.
+- PR #246 OPEN / DRAFT / UNMERGED; base `Основной`; no formal reviews or inline threads.
+- Added `.agent-browser/free-web-surfing.json`, `.agent-browser/public-read-only-policy.json`, and `.github/workflows/agent-browser-public-web.yml`.
+- Reuse Vercel Labs Agent Browser Apache-2.0, CLI `0.45.0`, Chrome for Testing `160.0.8195.19`; no custom browser runtime.
+- Public browsing profile: HTTPS only; curated domain allowlist (example.com, github.com, wikipedia.org, developer.mozilla.org, cloudflare.com, agent-browser.dev, stackoverflow.com and selected subdomains); 30,000-char output cap; content boundaries; 10-minute idle timeout; no credentials/cookies/auth state, form fill, eval, upload/download, or persistent state. Link clicks allowed, so this is read-focused rather than a hard read-only guarantee. Search engines intentionally excluded.
+- Workflow validates HTTPS, port 443, no URL credentials, no IP literals or local/internal hostnames, allowlisted hostname, and DNS answers are global. Agent Browser domain allowlist additionally contains navigation/subresource scope. DNS check is point-in-time and not an OS egress firewall.
+- Exact config SHA `17091ae302eda13dbf02ca2c8a07ea1b27a07f6c`: public browse run `48412354007` SUCCESS / job `148691502780`; real public page `https://example.com/` opened and 1,284-character snapshot captured after DNS/allowlist checks.
+- Runner smoke push `48412354087` SUCCESS / job `148691615387`; PR `48412367445` SUCCESS / job `148691348786`; Pool Contract Validation `48412366835` SUCCESS / job `148691195236`.
+- Agent Browser doctor 8 PASS / 1 optional FFmpeg WARN / 0 FAIL. The first public browse attempt `48411872410` failed because the action policy denied a separate `get title` command; corrected to derive the label from the allowed snapshot. Final run passed.
+- GitHub standard-hosted runner use is free for public repositories (official billing docs: https://docs.github.com/en/actions/concepts/billing-and-usage). Repo is public. No larger runners used.
+- Manual `workflow_dispatch` with an owner-selected URL: NOT RUN. Persistent browser: NOT IMPLEMENTED. GitHub-hosted runner is ephemeral.
+- No secrets, credentials, cookies, provider/model calls, task dispatch, deployment, billing/resource mutation, or SentinelX change.
+- SentinelX remains Free with 0 connected hosts; Mac mini OFFLINE; mh-dev-01/mh-dev-02 DISABLED; no slot consumed.
+- Ruleset #26550182 active for `refs/heads/Основной`; PR required, zero approvals required, review-thread resolution required, no bypass actors. PR #246 has no reviews/threads and remains draft.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: independent review of PR #246 and manual dispatch against an approved public URL; expand domain allowlist only through reviewed changes.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Current qualification snapshot — Pass 269 (2026-12-10)
+
+- Qualification target before documentation-only commits: PR #246 HEAD `e381c6a8d7c296e4cc780786423d7e85f304887d`; canonical `Основной` base/HEAD `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Exact-head push Agent Browser Runner Smoke: run [48413981789](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48413981789), job 148697014225 — SUCCESS.
+- Exact-head PR Agent Browser Runner Smoke: run [48413991404](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48413991404), job 148697053242 — SUCCESS.
+- Exact-head PR Pool Contract Validation: run [48413991525](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48413991525), job 148696968558 — SUCCESS; worker dispatch-disabled assertion, workflow YAML parsing and pool security contracts passed.
+- These runs validate runner bootstrap/contracts only. The public internet browse workflow itself was not requalified on the post-Pass-268 head; manual workflow_dispatch remains NOT RUN. Previous public browse run 48412354007 is historical evidence for its earlier target SHA.
+- Current ruleset #26550182 `Основной — verified` is active for `refs/heads/Основной`: PR required, deletion and non-fast-forward prohibited, review-thread resolution required, no bypass actors; approval count configured as 0. PR #246 formal reviews 0, review threads 0; it remains OPEN / DRAFT / UNMERGED.
+- Direct branch-protection endpoint access: 403 Resource not accessible by integration. The active ruleset was read successfully; traditional branch-protection details remain NOT VERIFIED.
+- Remaining browser security gaps: DNS TOCTOU/rebinding and OS/network egress controls not verified; action policy still permits click, so it is not a strict read-only guarantee; adversarial E2E and independent security review NOT RUN.
+- Pass 269 report: [2026-12-10-pass269-agent-browser-exact-head-qualification.md](../reports/2026-12-10-pass269-agent-browser-exact-head-qualification.md). Checkpoint: [2026-12-10-pass269-agent-browser-exact-head-qualification.md](../checkpoints/2026-12-10-pass269-agent-browser-exact-head-qualification.md).
+- Report commit: `07c504241af920aa8d80bc0946578281ef0581f6`; checkpoint commit: `b631c24535e741bf20e0b9e500c90568ca4148bb`.
+- No code/config changes, secrets access, Gemini/Claude dispatch, provider calls, merge, deployment, Cloudflare/SentinelX mutation or billing/resource change in Pass 269.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+- Next: independent security review; run the public browse workflow on the current reviewed head; resolve DNS/egress and click-policy gaps before browser executor qualification.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Current qualification snapshot — Pass 270 (2026-12-10)
+
+- Starting working HEAD: `d4352e18a0e7516c9b8f504a53ae2c7a1115d923`; Pass 270 code head: `3b7a2735df130525f25e7ae9d992b43f5f5b2044`; canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Agent Browser v0.45.0 policy source uses exact protocol action-name matching; newer upstream main introduced category matching after the pinned release. Keep the tagged pin and use only exact protocol actions; do not pin untagged main.
+- Changed `.agent-browser/public-read-only-policy.json` to `default: deny`, allow only `navigate` and `snapshot`.
+- Updated `.github/workflows/agent-browser-public-web.yml` with runtime deny assertions for `click`, `fill`, and `eval`.
+- Exact-head public browse run [48486155570](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486155570), job 148945596490: SUCCESS. Logs prove all three denial assertions, HTTPS/allowlist/public-DNS validation, successful `https://example.com/` navigation and 1,284-character snapshot.
+- Exact-head push runner smoke [48486155651](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486155651), job 148945627110: SUCCESS.
+- Exact-head PR runner smoke [48486158163](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486158163), job 148945434018: SUCCESS.
+- Exact-head Pool Contract Validation [48486158258](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48486158258), job 148945434434: SUCCESS.
+- Runtime: Agent Browser 0.45.0; doctor 8 PASS / 1 optional FFmpeg WARN / 0 FAIL; local Chromium control PASS.
+- Policy blob `bf8d412fc422e175b11b96d43dd7b073611e4f1a`; workflow blob `4a5653e8488a42f00dfa0fae09fb31fd535a2069`.
+- Policy commit `d01f4a3cb0b02e17214c6de0278c602e3b3708c8`; workflow/test commit `3b7a2735df130525f25e7ae9d992b43f5f5b2044`.
+- PR #246 remains OPEN / DRAFT / UNMERGED; reviews 0, review threads 0 at pass verification. Active ruleset #26550182 requires PR and resolved review threads, but configured approval count remains 0. Legacy branch protection endpoint remains NOT VERIFIED (403).
+- Still NOT VERIFIED / NOT RUN: independent security review, OS/network egress enforcement, DNS rebinding resistance, adversarial browser E2E, manual owner-selected target.
+- Page JavaScript still executes; no claim that this is an OS sandbox or hard network read-only boundary. Browser allowlist remains browser-level, not OS firewall.
+- No secrets read, model/provider calls, Gemini/Claude dispatch, merge, deploy, Cloudflare/SentinelX mutation, production access or billing/resource changes.
+- Pass 270 report: [2026-12-10-pass270-agent-browser-action-policy-hardening.md](../reports/2026-12-10-pass270-agent-browser-action-policy-hardening.md). Checkpoint: [2026-12-10-pass270-agent-browser-action-policy-hardening.md](../checkpoints/2026-12-10-pass270-agent-browser-action-policy-hardening.md).
+- Report commit `c5b1927a2a99feb84a37db2156bab3d5ede85af9`; checkpoint commit `81edafdafd02e5d1a266b8cddbb60e4f05a5b4bb`.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+- Next: independent security review plus network-egress/DNS-boundary qualification; keep PR Draft; no merge before all acceptance gates.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Current qualification snapshot — Pass 271 (2026-12-10)
+
+- Starting working HEAD `84dd7f88c1cc19027944d4183037785025b4ba7e`; Pass 271 code HEAD `c09f55a53df543706239c743bf10e80260345745`; canonical `Основной` remains `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Added runtime assertion to `.github/workflows/agent-browser-public-web.yml`: Agent Browser under curated allowedDomains must reject `open https://iana.org/` with its explicit “not in the allowed domains list” denial, then successfully open approved `https://example.com/` and snapshot.
+- Exact-head public browse [48490400535](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490400535), job 148959609099: SUCCESS. Job log confirms `Domain allowlist denial verified: iana.org`, approved page opened, snapshot length 1,284; prior click/fill/eval denials still passed.
+- Exact-head push runner smoke [48490400513](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490400513), job 148959608749: SUCCESS.
+- Exact-head PR runner smoke [48490405309](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490405309), job 148959624795: SUCCESS.
+- Exact-head Pool Contract Validation [48490405322](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48490405322), job 148959625057: SUCCESS.
+- Agent Browser 0.45.0 / Apache-2.0 remains reused. Exact tag source/docs inspected: domain allowlist blocks off-list navigation and supported subresources, but is not an OS firewall; upstream recommends host/container/network egress controls where a lower boundary is required.
+- Pass 271 code commit `c09f55a53df543706239c743bf10e80260345745`; workflow blob `bf5b5fb7ba4add967428f054aeba335351e3219d`.
+- PR #246 remains OPEN / DRAFT / UNMERGED. Formal reviews 0; review threads 0. Active ruleset #26550182 on canonical branch; approval count configured as 0, bypass actors none. Classic branch protection endpoint still 403 / NOT VERIFIED.
+- Direct off-list navigation denial is verified. Full redirect-chain E2E, adversarial subresource/WebSocket/EventSource/worker checks, DNS rebinding and OS/network egress firewall remain NOT VERIFIED / NOT RUN. Independent external security review remains NOT RUN.
+- No secrets, provider calls, Gemini/Claude dispatch, merge, deployment, Cloudflare/SentinelX mutation, production access or billing change. No Contour B work.
+- Pass 271 report: [2026-12-10-pass271-agent-browser-domain-allowlist-qualification.md](../reports/2026-12-10-pass271-agent-browser-domain-allowlist-qualification.md). Checkpoint: [2026-12-10-pass271-agent-browser-domain-allowlist-qualification.md](../checkpoints/2026-12-10-pass271-agent-browser-domain-allowlist-qualification.md).
+- Report commit `c4507a9cb60f303681c05dde6158aa5751c0eac2`; checkpoint commit `43901a988d6da0243f6a70541ac744984e442f1b`.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+- Next: Reuse First evaluation of runner/container egress controls, including preserving GitHub Actions control-plane traffic and closing DNS exfiltration; no dispatch or merge until gates pass.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
