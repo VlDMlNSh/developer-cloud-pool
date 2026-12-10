@@ -1,17 +1,20 @@
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 275 (2026-12-10)
 
-- Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
-- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; implementation SHA at Pass 275 checkpoint: `62cbd354af3db63bc09fcb082d8041d9f0821c03`.
-- PR #246 remains OPEN / DRAFT / UNMERGED; independent review remains outstanding.
-- Pass 275 adds an ephemeral-runner, no-install comparison of Google's official signed Chrome stable Debian package. Official signing primary fingerprint is pinned and matched: `EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796`.
-- Run [48503704884](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503704884) successfully fetched and APT-signature-verified the Google package index, then downloaded `google-chrome-stable 159.0.8154.58-1` (amd64, 152 MB); it failed at archive-list filtering because an early-exit pipeline caused SIGPIPE under pipefail. Earlier attempt [48503572355](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503572355) failed because the GPG home directory was absent. Both harness defects have been corrected in current source.
-- Latest exact-head SHA `62cbd354af3db63bc09fcb082d8041d9f0821c03`: Pool Contract Validation PR [48503872028](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503872028) SUCCESS; Agent Browser Runner Smoke PR [48503872083](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503872083) RUNNING; push run [48503865664](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503865664) PENDING at checkpoint.
-- Package archive `chrome-sandbox` path/owner/mode/hash/mount metadata: NOT VERIFIED pending current run. Package installation, helper execution/activation and browser launch using that package: NOT RUN.
-- Existing Agent Browser-managed Chromium isolation remains BLOCKED from Pass 273/274; no `--no-sandbox` workaround.
-- No secrets read, model/provider calls, Gemini/Claude dispatch, merge, deployment, production, SentinelX/Cloudflare, billing, firewall, route, sysctl, cgroup, or persistent state changes.
+- Canonical Cloud Pool `Основной` HEAD after accidental documentation commits: `c0ab6a2e610901e3f070c59e895897416416c9a1`. The two unintended default-branch documentation files are targeted for removal by corrective PR #247; no further direct writes to canonical branch.
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; latest code SHA: `5ff3780cbb5176f07c01640f4516e6ca147edcf7`.
+- PR #246 OPEN / DRAFT / UNMERGED; current formal review count remains 0.
+- Pass 275 compares Google's official signed Chrome stable Debian package without installing it. Official signing primary fingerprint matched: `EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796`.
+- APT signature verification and package download succeeded in earlier runs; downloaded `google-chrome-stable 159.0.8154.58-1` (amd64, 152 MB). Archive inspection then failed at path validation. The latest source normalizes the archive's `./` prefix before inspecting the extracted file; this correction is not yet verified.
+- Earlier defects: absent isolated GPG home; early-exit archive listing pipeline causing SIGPIPE; shell backtick command substitution; archive path prefix mismatch. Source fixes committed.
+- Exact-head CI on SHA `62cbd354af3db63bc09fcb082d8041d9f0821c03`: Pool Contract Validation PR [48503872028](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503872028) SUCCESS; Agent Browser Runner Smoke PR [48503872083](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503872083) FAILED after package extraction/path validation.
+- Latest code SHA `5ff3780cbb5176f07c01640f4516e6ca147edcf7`: Agent Browser Runner Smoke push [48504253810](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48504253810) PENDING at last read; exact-head PR run not yet verified.
+- Corrective PR #247: https://github.com/VlDMlNSh/developer-cloud-pool/pull/247 — OPEN / UNMERGED, base `Основной` @ `c0ab6a2e610901e3f070c59e895897416416c9a1`, head `chore/revert-pass275-docs-from-canonical-v2-2026-12-10` @ `72addb0c12806b60f48e39920d627696cb7e563f`, removes two accidentally created docs files. Formal reviews 0. Do not merge without governance gates.
+- Package archive helper path/owner/mode/hash/mount metadata: NOT VERIFIED. Package installation, helper execution/activation, and browser launch with candidate package: NOT RUN.
+- Existing Agent Browser-managed Chromium sandbox remains BLOCKED; no `--no-sandbox` workaround.
+- No secrets read, provider/model calls, Gemini/Claude dispatch, merge, deployment, production, SentinelX/Cloudflare, billing, firewall, route, sysctl, cgroup, or persistent state changes.
 - Pass 275 report: [official Chrome package inspection](../reports/2026-12-10-pass275-google-chrome-package-inspection.md); checkpoint: [Pass 275 checkpoint](../checkpoints/2026-12-10-pass275-google-chrome-package-inspection.md).
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
-- Next: complete exact-head smoke validation, inspect package archive metadata, then security-review before considering any runtime experiment.
+- Next: verify exact-head smoke on latest SHA, inspect the package archive only if that passes, and complete review of corrective PR #247. No Contour B work.
 - Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 ---
