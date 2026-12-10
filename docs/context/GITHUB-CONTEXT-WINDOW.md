@@ -3160,3 +3160,25 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Pass 284 report: [Remote managed browser Reuse First](../reports/2026-12-10-pass284-remote-managed-browser-reuse-first.md); checkpoint: [Pass 284](../checkpoints/2026-12-10-pass284-remote-managed-browser-reuse-first.md).
 - Next: verify Cloudflare Browser Run free entitlement and usage without reading secret values; then consider a quota-capped, no-secret CDP compatibility PoC. Do not create sessions until free entitlement and permission scope are verified.
 - Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 285 (2026-12-10)
+
+- Canonical Cloud Pool branch Основной HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch `ops/agent-browser-runner-setup-2026-12-10`; target before this docs pass: `3e835b8fab9b363c255c916b368834cabf46e383`.
+- PR #246 OPEN/DRAFT, 89 commits / 46 files, 0 formal reviews, stale base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; PR #247 OPEN, head `72addb0c12806b60f48e39920d627696cb7e563f`, base canonical.
+- Issue #239 remains an open OAuth abuse / browser response-header qualification blocker.
+- ICM Architect MIT: ADOPT methodology for bounded task workspaces, explicit contracts, evidence and cold-start Walk Test. Not a replacement for durable scheduler or multi-agent orchestration. No in-place restructure.
+- Firecrawl main project AGPL-3.0: DEFER. Self-host baseline has API auth disabled and no persistent volumes; requires API/workers, Playwright, Redis, RabbitMQ and PostgreSQL.
+- Decepticon Apache-2.0: RESTRICTED / NOT INTEGRATED; autonomous offensive capabilities and Docker socket sandbox control. No generic worker installation or shared credentials.
+- Basalt MIT v0.7.2: PHASE C ONLY; requires NVIDIA Blackwell and CUDA 13; no cloud-first dependency.
+- Obscura Apache-2.0 v0.2.9: POC CANDIDATE vs Cloudflare Browser Run. V8 executes untrusted page JS; upstream requires OS-level isolation and restricted egress. Keep SSRF deny-by-default; exclude stealth/fingerprint/proxy-evasion features.
+- Proposed roles: Agent 1 ICM/workspace + Firecrawl assessment; Agent 2 contract/Obscura compatibility tests; Agent 3 defensive security/license/SSRF review; Agent 4 independent browser-runtime comparison + Basalt Phase C research. All four NOT DISPATCHED.
+- Required Gemini controller workflow was not found by Cloud Pool repository search; no alternate dispatch path used.
+- No third-party project installed, vendored, built or executed. No code/runtime changes. No secrets read. No tests run. Actual time NOT MEASURED; performance change NOT MEASURED; completion % NOT REPORTED.
+- Pass 285 report: [OSS evaluation](../reports/2026-12-10-pass285-oss-evaluation.md); checkpoint: [Pass 285](../checkpoints/2026-12-10-pass285-oss-evaluation.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: Pass 286, inspect Obscura v0.2.9 release provenance/security notes and define a no-secret browser qualification matrix. Do not build/run until OS isolation and restricted egress are proven.
+- Canonical MediaHub OS map (reference only): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
