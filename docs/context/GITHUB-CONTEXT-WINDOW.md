@@ -1,3 +1,28 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 283 (2026-12-10)
+
+- Canonical Cloud Pool branch Основной: c0ab6a2e610901e3f070c59e895897416416c9a1.
+- Working branch: ops/agent-browser-runner-setup-2026-12-10. Pass 283 target/code SHA: f2c6be6974de761b917fc934b584648668dbf102. Parent: f31906ec617a5eff276c3de07e2cb1ae88194a63.
+- Reuse First: retain Vercel Labs Agent Browser 0.45.0 (Apache-2.0) and Chrome for Testing 160.0.8195.19. Chrome binary SHA-256: eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9. No chrome-sandbox SUID helper was present in the image.
+- Moby seccomp baseline pinned at signed commit 9ee3204f0d0cfa19ca2c6a7b0fcf5a2b353954ae; source SHA-256 3320527d4568265ac97a077609b1bfd4cfd0d789eeb9239b7e094b1526675406; Apache-2.0. Test-only rules permit clone(CLONE_NEWUSER only) and unshare(CLONE_NEWUSER only) via masked namespace flags on x86_64. No setns, SYS_ADMIN, privileged mode, or unconfined seccomp/AppArmor.
+- Added .github/workflows/docker-chromium-sandbox-proof.yml, scripts/docker-chromium-sandbox-proof.py, scripts/pass283-verify-chromium.py. The workflow is push/workflow_dispatch only, no pull_request trigger because access to the hosted Docker daemon is host-root-equivalent; contents:read, checkout credentials not persisted.
+- Exact-head Agent Browser Runner Smoke run 48547276392, job 149154637629: SUCCESS on f2c6be6974de761b917fc934b584648668dbf102. Ordinary local browser control PASS. Host separate-UID and loopback-only netns Chromium remain UNAVAILABLE with No usable sandbox!; host unprivileged user namespaces unavailable; cgroup v2 delegation unavailable.
+- Exact-head Docker Chromium Sandbox Proof run 48547276398, job 149154637515: FAILED closed. Docker config assertions all PASS: network none, read-only rootfs, cap-drop ALL, no-new-privileges, non-root UID 65532, custom seccomp, no host bind/volume mounts, resource limits, no privileged mode. Chromium sandbox did not launch.
+- A prior full Chrome launch attempt run 48546882169, job 149153275275, failed on the synthetic local page before chrome://sandbox; Chromium exited -6 with FATAL "No usable sandbox!". No --no-sandbox flag was used.
+- Direct user-namespace syscall probes in the latest container returned EPERM for both clone(CLONE_NEWUSER|SIGCHLD) and unshare(CLONE_NEWUSER). Indicators: /proc/self/attr/current = docker-default (enforce); AppArmor enabled = Y; kernel.apparmor_restrict_unprivileged_userns = 1; kernel.unprivileged_userns_clone = 1; user.max_user_namespaces = 58121. This is consistent with an AppArmor/host LSM restriction despite the test seccomp rules. Exact denial layer is NOT VERIFIED because no host audit record was available. No host policy change attempted.
+- Pass 282 previously proved non-root userns creation on a different ephemeral GitHub runner instance (run 48541270009). Pass 283 demonstrates the result is not stable across ephemeral runner hosts; do not treat that earlier success as portable qualification.
+- No arbitrary task/model code, provider, secret, credential, or persistent data executed/accessed. The build workflow itself used network to fetch pinned Moby profile, Ubuntu packages, and Chrome archive; only the runtime proof container had NetworkMode=none. This is not workflow-wide egress isolation.
+- Exact-head PR-event runs for f2c6be6974de761b917fc934b584648668dbf102: none returned; PR-event CI NOT VERIFIED.
+- PR #246 OPEN/DRAFT/UNMERGED; head f2c6be6974de761b917fc934b584648668dbf102; base 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd; 85 commits / 42 changed files; mergeable=false; formal reviews 0 / review threads 0.
+- PR #247 OPEN/UNMERGED; head 72addb0c12806b60f48e39920d627696cb7e563f; base canonical c0ab6a2e610901e3f070c59e895897416416c9a1; 2 files; mergeable=true; formal reviews 0 / review threads 0.
+- Ruleset 26550182 active: PR required, review-thread resolution required, approvals configured 0, no bypass actors. Classic branch protection API reports protected=false; governance discrepancy remains. Issues #1 and #5 OPEN.
+- Canonical Gemini dispatch controller absent; Gemini roles NOT RUN. Claude Code server 3 NOT VERIFIED. No dispatch, merge, deployment, production action, or Contour B work.
+- Actual engineering time NOT MEASURED; no completion percentage. Docker userns on one runner host previously VERIFIED, current runner host userns BLOCKED. Chromium sandbox NOT QUALIFIED. Browser Worker NOT QUALIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Pass 283 report: [Docker Chromium sandbox host-policy blocker](../reports/2026-12-10-pass283-chromium-sandbox-host-policy-blocker.md); checkpoint: [Pass 283](../checkpoints/2026-12-10-pass283-chromium-sandbox-host-policy-blocker.md).
+- Next: Reuse First assessment of a free execution boundary that supports Chromium user namespaces without relaxing AppArmor or host policy (e.g. a verified isolated-VM runtime or supported gVisor route). First perform read-only capability/provenance checks; no unconfined profile, privileged container, host networking/IPC, --no-sandbox, SYS_ADMIN, or unreviewed helper activation.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 282 (2026-12-10)
 
 - Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
