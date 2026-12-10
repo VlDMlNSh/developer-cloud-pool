@@ -88,8 +88,9 @@ jobs:
           if command -v unshare >/dev/null 2>&1 && unshare --user --map-root-user true >/dev/null 2>&1; then record "unprivileged_user_namespace" "AVAILABLE"; else record "unprivileged_user_namespace" "UNAVAILABLE"; fi
           if [[ "$(stat -fc %T /sys/fs/cgroup 2>/dev/null || true)" == "cgroup2fs" ]]; then
             record "cgroup_version" "v2"
-            if [[ -r /sys/fs/cgroup/cgroup.controllers ]]; then record "cgroup_controllers" "$(tr '\\n' ' ' < /sys/fs/cgroup/cgroup.controllers | xargs)"; else record "cgroup_controllers" "UNAVAILABLE"; fi
+            if [[ -r /sys/fs/cgroup/cgroup.controllers ]]; then record "cgroup_controllers" "$(awk '{printf "%s ", $0}' /sys/fs/cgroup/cgroup.controllers)"; else record "cgroup_controllers" "UNAVAILABLE"; fi
             if [[ -w /sys/fs/cgroup ]]; then record "runner_cgroup_root_writable" "YES"; else record "runner_cgroup_root_writable" "NO"; fi
+            if [[ -w /sys/fs/cgroup/cgroup.subtree_control ]]; then record "runner_cgroup_subtree_control_writable" "YES"; else record "runner_cgroup_subtree_control_writable" "NO"; fi
           else
             record "cgroup_version" "NOT V2 OR UNAVAILABLE"
           fi
