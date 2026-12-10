@@ -141,6 +141,24 @@ jobs:
           assert_policy_denies fill fill "#__agent_browser_policy_probe__" "probe"
           assert_policy_denies eval eval "1 + 1"
 
+          assert_navigation_denied() {
+            local url="$1"
+            local host="$2"
+            local log="$RUNNER_TEMP/domain-policy-${host}.log"
+            local status=0
+            agent-browser --config .agent-browser/free-web-surfing.json open "$url" >"$log" 2>&1 || status=$?
+            if [[ "$status" -eq 0 ]] || ! grep -Fq "not in the allowed domains list" "$log"; then
+              cat "$log" >&2
+              echo "Expected Agent Browser domain allowlist to deny ${host}." >&2
+              exit 1
+            fi
+            echo "Domain allowlist denial verified: ${host}"
+          }
+
+          # Verify the browser itself blocks an off-list top-level navigation;
+          # Python DNS preflight is not the only hostname boundary.
+          assert_navigation_denied "https://iana.org/" "iana.org"
+
           agent-browser --config .agent-browser/free-web-surfing.json open "$TARGET_URL"
           agent-browser --config .agent-browser/free-web-surfing.json snapshot > "$RUNNER_TEMP/public-page.snapshot"
           test -s "$RUNNER_TEMP/public-page.snapshot"
@@ -162,7 +180,7 @@ jobs:
               f"- Host: `{host}`",
               "- Page title: omitted (page-controlled text is untrusted)",
               f"- Snapshot characters: {len(snapshot)}",
-              "- Browser policy: default-deny; only navigate and snapshot allowed; click, fill and eval denial checks passed; no upload/download or state persistence",
+              "- Browser policy: default-deny; only navigate and snapshot allowed; click, fill, eval and off-list navigation denial checks passed; no upload/download or state persistence",
               "- Credentials, cookies, saved state, downloads and uploads: not used",
               "- Runner: ephemeral GitHub-hosted `ubuntu-24.04`",
               "",
