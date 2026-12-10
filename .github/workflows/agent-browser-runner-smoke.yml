@@ -104,12 +104,20 @@ jobs:
           if command -v sudo >/dev/null 2>&1 && sudo -n -u nobody -- id -u >/dev/null 2>&1; then
             browser_home="$(mktemp -d /tmp/agent-browser-nobody.XXXXXX)"
             sudo -n chown nobody:nogroup "$browser_home"
-            sudo -n -u nobody -- mkdir -p "$browser_home/.config" "$browser_home/.cache" "$browser_home/.local/share" "$browser_home/tmp"
+            sudo -n -u nobody -- mkdir -p "$browser_home/.config" "$browser_home/.cache" "$browser_home/.local/share" "$browser_home/tmp" "$browser_home/sockets"
             browser_bin="$(command -v agent-browser)"
+            chrome_bin="$(find "$HOME/.agent-browser/browsers" -type f -name chrome -perm -0100 -print -quit 2>/dev/null || true)"
             record "agent_browser_binary" "$browser_bin"
-            nobody_env=(sudo -n -u nobody -- env "PATH=$PATH" "HOME=$browser_home" "XDG_CONFIG_HOME=$browser_home/.config" "XDG_CACHE_HOME=$browser_home/.cache" "XDG_DATA_HOME=$browser_home/.local/share" "TMPDIR=$browser_home/tmp")
+            if [[ -z "$chrome_bin" || ! -r "$chrome_bin" || ! -x "$chrome_bin" ]]; then
+              record "shared_chromium_binary_for_nobody" "UNAVAILABLE"
+              record "agent_browser_separate_uid_about_blank_and_snapshot" "NOT RUN (shared Chromium binary not readable/executable)"
+              sudo -n rm -rf -- "$browser_home"
+              exit 0
+            fi
+            record "shared_chromium_binary_for_nobody" "$chrome_bin"
+            nobody_env=(sudo -n -u nobody -- env "PATH=$PATH" "HOME=$browser_home" "XDG_CONFIG_HOME=$browser_home/.config" "XDG_CACHE_HOME=$browser_home/.cache" "XDG_DATA_HOME=$browser_home/.local/share" "TMPDIR=$browser_home/tmp" "AGENT_BROWSER_SOCKET_DIR=$browser_home/sockets")
             browser_open_status=0
-            timeout 45s "${nobody_env[@]}" "$browser_bin" --ignore-https-errors open about:blank > "$RUNNER_TEMP/agent-browser-nobody-open.log" 2>&1 || browser_open_status=$?
+            timeout 45s "${nobody_env[@]}" "$browser_bin" --executable-path "$chrome_bin" --ignore-https-errors open about:blank > "$RUNNER_TEMP/agent-browser-nobody-open.log" 2>&1 || browser_open_status=$?
             browser_snapshot_status=1
             if [[ "$browser_open_status" -eq 0 ]]; then
               timeout 20s "${nobody_env[@]}" "$browser_bin" snapshot > "$RUNNER_TEMP/agent-browser-nobody.snapshot" 2> "$RUNNER_TEMP/agent-browser-nobody-snapshot.log" || browser_snapshot_status=$?
