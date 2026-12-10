@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+import hashlib,json,os,subprocess,time
+from pathlib import Path
+from html.parser import HTMLParser
+CHROME="/opt/chrome/chrome-linux64/chrome"
+VERSION="Google Chrome for Testing 160.0.8195.19"
+SHA="eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9"
+FIX=Path("/tmp/pass283-fixture.html")
+PROFILE=Path("/tmp/pass283-profile")
+class Text(HTMLParser):
+ def __init__(self): super().__init__(); self.parts=[]
+ def handle_data(self,d):
+  if d.strip(): self.parts.append(d.strip())
+def status(pid):
+ out={}
+ for line in Path(f"/proc/{pid}/status").read_text().splitlines():
+  if ":" in line:
+   k,v=line.split(":",1); out[k]=v.strip()
+ return out
+def cmd(pid):
+ return Path(f"/proc/{pid}/cmdline").read_bytes().replace(bytes([0]),b" ").decode("utf-8","replace")
+def renderers():
+ found=[]
+ for p in Path("/proc").iterdir():
+  if p.name.isdigit():
+   try:
+    c=cmd(int(p.name))
+    if CHROME in c and "--type=renderer" in c: found.append(int(p.name))
+   except (FileNotFoundError,ProcessLookupError,PermissionError): pass
+ return found
+def main():
+ version=subprocess.run([CHROME,"--version"],text=True,capture_output=True,check=True).stdout.strip()
+ digest=hashlib.sha256(Path(CHROME).read_bytes()).hexdigest()
+ if version!=VERSION or digest!=SHA: raise RuntimeError("Chrome pin mismatch: "+version+" "+digest)
+ if Path("/opt/chrome/chrome-linux64/chrome-sandbox").exists(): raise RuntimeError("unexpected SUID helper")
+ FIX.write_text("<!doctype html><title>PASS283</title><body>PASS283_LOCAL_FIXTURE<script>setInterval(()=>document.body.dataset.t=Date.now(),500)</script></body>",encoding="utf-8")
+ args=[CHROME,"--headless=new","--disable-gpu","--disable-dev-shm-usage","--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-component-update"]
+ if any("no-sandbox" in a.lower() for a in args): raise RuntimeError("sandbox bypass flag present")
+ page=subprocess.run(args+["--user-data-dir=/tmp/pass283-status","--virtual-time-budget=3000","--dump-dom","chrome://sandbox"],text=True,capture_output=True,timeout=45,check=False,env={**os.environ,"HOME":"/tmp"})
+ parser=Text(); parser.feed(page.stdout); pagetext=" ".join(parser.parts); lower=pagetext.lower()
+ if page.returncode!=0 or "sandbox" not in lower or "user namespace" not in lower or "seccomp" not in lower:
+  raise RuntimeError("chrome://sandbox omitted expected status: "+pagetext[:1800]+" stderr="+page.stderr[-900:])
+ dump=subprocess.run(args+["--user-data-dir=/tmp/pass283-dump","--dump-dom",FIX.as_uri()],text=True,capture_output=True,timeout=45,check=False,env={**os.environ,"HOME":"/tmp"})
+ if dump.returncode!=0 or "PASS283_LOCAL_FIXTURE" not in dump.stdout: raise RuntimeError("local fixture did not render: "+dump.stderr[-1000:])
+ PROFILE.mkdir(mode=0o700,parents=True,exist_ok=True)
+ with open("/tmp/pass283-browser.log","w") as log:
+  browser=subprocess.Popen(args+["--remote-debugging-address=127.0.0.1","--remote-debugging-port=0",f"--user-data-dir={PROFILE}",FIX.as_uri()],stdout=log,stderr=subprocess.STDOUT,env={**os.environ,"HOME":"/tmp"})
+ renderer=None; end=time.monotonic()+30
+ while time.monotonic()<end and browser.poll() is None:
+  candidates=renderers()
+  if candidates:
+   renderer=candidates[0]
+   try:
+    if "Seccomp" in status(renderer): break
+   except (FileNotFoundError,ProcessLookupError): renderer=None
+  time.sleep(.25)
+ try:
+  if browser.poll() is not None: raise RuntimeError("Chrome exited before renderer state check")
+  if renderer is None: raise RuntimeError("no renderer process found")
+  bs=status(browser.pid); rs=status(renderer)
+  bns=os.readlink(f"/proc/{browser.pid}/ns/user"); rns=os.readlink(f"/proc/{renderer}/ns/user")
+  filters=int(rs.get("Seccomp_filters","0"))
+  checks={"browser_seccomp_2":bs.get("Seccomp")=="2","browser_no_new_privs":bs.get("NoNewPrivs")=="1","renderer_seccomp_2":rs.get("Seccomp")=="2","renderer_seccomp_filters_gte_2":filters>=2,"renderer_no_new_privs":rs.get("NoNewPrivs")=="1","renderer_caps_zero":rs.get("CapEff","").lower()=="0000000000000000","renderer_userns_differs":rns!=bns,"renderer_nonroot":rs.get("Uid","").split()[0]!="0"}
+  result={"probe":"pass283-chromium-sandbox","final_state":"CHROMIUM_USERNS_AND_SECCOMP_SANDBOX_VERIFIED" if all(checks.values()) else "FAILED","version":version,"sha256":digest,"chrome_sandbox_page":pagetext[:2500],"synthetic_local_page_rendered":True,"no_sandbox_flag_used":False,"browser_pid":browser.pid,"renderer_pid":renderer,"browser_userns":bns,"renderer_userns":rns,"renderer_seccomp_filters":filters,"renderer_status":{"NoNewPrivs":rs.get("NoNewPrivs"),"CapEff":rs.get("CapEff"),"Uid":rs.get("Uid")},"checks":checks}
+  print(json.dumps(result,sort_keys=True))
+  if not all(checks.values()): raise RuntimeError("renderer sandbox assertions failed")
+ finally:
+  browser.terminate()
+  try: browser.wait(timeout=5)
+  except subprocess.TimeoutExpired: browser.kill(); browser.wait(timeout=5)
+if __name__=="__main__": main()
