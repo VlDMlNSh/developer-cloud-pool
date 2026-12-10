@@ -3140,3 +3140,23 @@ This terminal block supersedes the earlier Pass 243 RUNNING snapshot above.
 - Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
 - Next: Reuse First evaluation of runner/container egress controls, including preserving GitHub Actions control-plane traffic and closing DNS exfiltration; no dispatch or merge until gates pass.
 - Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+---
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 284 (2026-12-10)
+
+- Canonical Cloud Pool branch Основной: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch before this documentation update: `ops/agent-browser-runner-setup-2026-12-10` @ `9cc61a7e874165f51cdc90e4826d6708dc1521fe`.
+- PR #246 OPEN/DRAFT/UNMERGED; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 86 commits / 44 files; mergeable=false; formal reviews 0. Exact-head push smoke run 48547962819 SUCCESS; exact-head pull_request runs absent / NOT VERIFIED.
+- PR #247 OPEN/UNMERGED; head `72addb0c12806b60f48e39920d627696cb7e563f`; base canonical `c0ab6a2e610901e3f070c59e895897416416c9a1`; 2 files; formal reviews 0.
+- Active ruleset #26550182: PR required, deletion/non-fast-forward restrictions, review-thread resolution required, 0 required approvals, no bypass actors.
+- Pass 283 local Chromium sandbox blocker remains. Do not use `--no-sandbox`, privileged containers, SYS_ADMIN, unconfined profiles, or host-policy relaxation.
+- Reuse First: Agent Browser v0.45.0 (Apache-2.0) REUSE; Cloudflare Browser Run (formerly Browser Rendering) ADAPT candidate for bounded remote CDP browser tasks; nested VM and gVisor DEFER.
+- Exact tagged Agent Browser v0.45.0 docs support remote WSS CDP URLs and authenticated `--cdp-headers`, including a Cloudflare Browser Rendering example. This is documented compatibility, not live integration proof.
+- Cloudflare official docs list Workers Free Browser Run allowance as 10 minutes/day and up to 3 concurrent browsers, with no Free-plan overage. Connected account plan, entitlement, remaining usage and token permissions NOT VERIFIED.
+- Read-only Cloudflare inventory: one connected account visible; Browser Rendering session list empty; Worker scripts list empty. No browser session acquired, no Worker created/deployed, no secrets read.
+- No code/runtime/workflow changes in Pass 284. No live CDP test. Actual time NOT MEASURED; no completion percentage. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Pass 284 report: [Remote managed browser Reuse First](../reports/2026-12-10-pass284-remote-managed-browser-reuse-first.md); checkpoint: [Pass 284](../checkpoints/2026-12-10-pass284-remote-managed-browser-reuse-first.md).
+- Next: verify Cloudflare Browser Run free entitlement and usage without reading secret values; then consider a quota-capped, no-secret CDP compatibility PoC. Do not create sessions until free entitlement and permission scope are verified.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
