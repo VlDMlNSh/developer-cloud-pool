@@ -93,7 +93,7 @@ jobs:
           else
             dpkg-deb --contents "$deb" | awk '$NF ~ /\/chrome-sandbox$/ {print "- archive_entry: " $0}' >> "$GITHUB_STEP_SUMMARY"
             dpkg-deb -x "$deb" "$tmp/extracted"
-            helper="$tmp/extracted$helper_path"
+            helper="$tmp/extracted/${helper_path#./}"
             test -f "$helper"
             {
               echo "- helper_archive_path: $helper_path"
