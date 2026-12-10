@@ -42,7 +42,12 @@ def main():
     "ENV DEBIAN_FRONTEND=noninteractive",
     f"RUN apt-get update && apt-get install -y --no-install-recommends {packages} && rm -rf /var/lib/apt/lists/*",
     "RUN mkdir -p /opt/chrome",
-    f"RUN curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 {CHROME_URL} -o /tmp/chrome.zip && unzip -q /tmp/chrome.zip -d /opt/chrome && test \"$(sha256sum /opt/chrome/chrome-linux64/chrome | awk '{{print $1}}')\" = \"{CHROME_SHA}\" && test \"$(/opt/chrome/chrome-linux64/chrome --version)\" = \"Google Chrome for Testing {CHROME_VERSION}\" && test ! -e /opt/chrome/chrome-linux64/chrome-sandbox && ! ldd /opt/chrome/chrome-linux64/chrome | grep -q 'not found' && rm /tmp/chrome.zip",
+    f"RUN curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 {CHROME_URL} -o /tmp/chrome.zip && unzip -q /tmp/chrome.zip -d /opt/chrome && echo CFT_ARCHIVE_EXTRACTED",
+    f"RUN actual=\$(sha256sum /opt/chrome/chrome-linux64/chrome | awk '{{print \$1}}'); echo CFT_BINARY_SHA256=\$actual; test \"\$actual\" = \"{CHROME_SHA}\"",
+    f"RUN version=\$(/opt/chrome/chrome-linux64/chrome --version | sed 's/[[:space:]]*\\$//'); echo CFT_BROWSER_VERSION=\$version; test \"\$version\" = \"Google Chrome for Testing {CHROME_VERSION}\"",
+    "RUN test ! -e /opt/chrome/chrome-linux64/chrome-sandbox && echo CFT_SUID_HELPER_ABSENT",
+    "RUN ldd /opt/chrome/chrome-linux64/chrome > /tmp/chrome-ldd.txt 2>&1 || true; cat /tmp/chrome-ldd.txt; ! grep -q 'not found' /tmp/chrome-ldd.txt",
+    "RUN rm -f /tmp/chrome.zip",
     "COPY verify.py /opt/verify.py",
     "RUN chmod 0555 /opt/verify.py"
    ])
