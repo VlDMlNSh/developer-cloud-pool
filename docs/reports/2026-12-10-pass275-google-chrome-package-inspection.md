@@ -4,7 +4,7 @@ Date: 2026-12-10
 
 ## Status
 
-**RUNNING / NOT VERIFIED.** The package-inspection workflow was added to the disposable GitHub-hosted runner smoke job. The latest exact-head workflow run had not reached a terminal state at checkpoint time. No package installation, helper execution, SUID/capability activation, or browser sandbox launch using the candidate package was performed.
+**RUNNING / NOT VERIFIED.** The latest implementation adds path normalization for the archive's `./...` paths. Exact-head push run [48504253810](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48504253810) is PENDING at the latest read; exact-head PR run is not yet visible. No package installation, helper execution, SUID/capability activation, or browser sandbox launch using the candidate package was performed.
 
 ## Target and scope
 
@@ -30,7 +30,8 @@ Date: 2026-12-10
 3. Corrected the isolated temporary `GNUPGHOME`, full package-list consumption before filtering, and shell summary formatting. Latest implementation SHA: `62cbd354af3db63bc09fcb082d8041d9f0821c03`.
 4. Exact-head Pool Contract Validation PR run [48503872028](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503872028): SUCCESS.
 5. Exact-head Agent Browser Runner Smoke PR run [48503872083](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503872083): RUNNING at checkpoint.
-6. Exact-head Agent Browser Runner Smoke push run [48503865664](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503865664): PENDING at checkpoint.
+6. Exact-head Agent Browser Runner Smoke push run [48503865664](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48503865664): FAILED after package download and archive extraction reached a path check; source inspection identified a likely `./` prefix normalization mismatch, corrected in latest SHA `5ff3780cbb5176f07c01640f4516e6ca147edcf7`.
+7. Latest implementation SHA `5ff3780cbb5176f07c01640f4516e6ca147edcf7`: Agent Browser Runner Smoke push [48504253810](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48504253810) PENDING at latest read.
 
 ## Results
 
@@ -44,7 +45,7 @@ Date: 2026-12-10
 
 ## Governance correction
 
-The report and checkpoint were initially created without specifying the working branch, so the GitHub Contents API wrote them to the default branch. This was an unintended direct documentation write and did not follow the PR-only governance path. The same documents are now being copied to the working branch. A corrective PR is required to remove the accidental default-branch copies; no further direct writes to the canonical branch are permitted. This is recorded as a governance defect, not hidden as a successful documentation pass.
+The report and checkpoint were initially created without specifying the working branch, so the GitHub Contents API wrote them to the default branch. This was an unintended direct documentation write and did not follow the PR-only governance path. Copies now exist on this working branch. Corrective PR [#247](https://github.com/VlDMlNSh/developer-cloud-pool/pull/247) removes the accidental canonical-branch copies; it is OPEN / UNMERGED with 0 formal reviews. No further direct writes to the canonical branch were performed. This is a governance defect, not hidden as a successful documentation pass.
 
 ## Security and governance
 
@@ -57,9 +58,9 @@ The report and checkpoint were initially created without specifying the working 
 ## Metrics
 
 - Actual engineering time: NOT MEASURED.
-- Latest exact-head smoke: RUNNING/PENDING; contract validation SUCCESS.
-- Test-harness defects: missing isolated GPG home; early-exit archive-listing pipeline; shell backtick command substitution. Source fixes committed; final validation pending.
-- Governance defect: two documentation files accidentally written to default branch; corrective PR required.
+- Latest exact-head smoke: PENDING on SHA `5ff3780cbb5176f07c01640f4516e6ca147edcf7`; earlier PR smoke on `62cbd354...` FAILED; contract validation SUCCESS only on `62cbd354...`.
+- Test-harness defects: missing isolated GPG home; early-exit archive-listing pipeline; shell backtick command substitution; likely `./` archive-path normalization mismatch. Source fixes committed; final validation pending.
+- Governance defect: two documentation files accidentally written to default branch; corrective PR #247 OPEN / UNMERGED.
 - Browser sandbox qualification: BLOCKED.
 - No project completion percentage inferred.
 
