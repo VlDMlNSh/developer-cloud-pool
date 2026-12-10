@@ -1,3 +1,18 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 291 (2026-12-10)
+
+- Working branch `ops/agent-browser-runner-setup-2026-12-10`, target SHA `085b6347d533a88fcb5678e0ccea5763018e6381`; canonical `Основной` SHA `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Latest exact-head push smoke run 48597195361 / job 149333470656: SUCCESS. Scope: Agent Browser/Chromium install, package/helper metadata, read-only runner isolation probe and local browser control. This does not qualify sandboxed Chromium or a browser service. Exact-head PR-event CI NOT VERIFIED.
+- PR #246 OPEN/DRAFT/UNMERGED; head `085b6347d533a88fcb5678e0ccea5763018e6381`; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 108 commits / 57 files; mergeable=false; 0 formal reviews / 0 review threads.
+- Issue #239 remains OPEN: distributed OAuth-start exhaustion, browser response-header/CSP policy, deterministic AuthStore/Worker integration tests and independent security review remain outstanding.
+- Cloudflare connected profile lists one account; subscription and billing-usage GET calls return HTTP 403 because Billing Read is not granted. Workers Free/Paid plan and Browser Run usage NOT VERIFIED. Browser session inventory response is empty/un-normalized; session count NOT VERIFIED. No writes or sessions created.
+- Gemini Agents 1–4 NOT RUN; Claude Code server 3 NOT VERIFIED; independent review NOT RUN.
+- No code/runtime changes, merge, deployment, secret read, paid fallback or Contour B work. Actual time NOT MEASURED; completion percentage NOT REPORTED.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Pass 291 checkpoint: [runner, PR and Cloudflare entitlement recheck](../checkpoints/2026-12-10-pass291-runner-cloudflare-pr-recheck.md).
+- Next: bounded source-backed review of Issue #239 and current PR stack; keep PR #246 draft/unmerged pending Chromium isolation qualification and independent security review.
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 283 (2026-12-10)
 
 - Canonical Cloud Pool branch Основной: c0ab6a2e610901e3f070c59e895897416416c9a1.
