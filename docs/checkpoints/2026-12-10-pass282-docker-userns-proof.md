@@ -1,0 +1,17 @@
+# Pass 282 checkpoint — constrained Docker user namespace proof
+
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; verified code SHA `f8d08c0cf20f4a647148c2ef640ca44fbb28ab92`; parent `17e6e52326aa014eb540a7370ac5238159de37cd`; canonical `Основной` `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Added workflow `.github/workflows/docker-userns-seccomp-proof.yml` and script `scripts/docker-userns-seccomp-proof.py`. Push/workflow_dispatch only; no pull_request trigger because Docker daemon access is host-root-equivalent. `contents: read`, checkout credentials not persisted.
+- Pinned Moby `seccomp/default.json` at signed commit `9ee3204f0d0cfa19ca2c6a7b0fcf5a2b353954ae`; SHA-256 `3320527d4568265ac97a077609b1bfd4cfd0d789eeb9239b7e094b1526675406`; Apache-2.0. Test-only rule allows `unshare(CLONE_NEWUSER)` using masked namespace flags; no `setns` or `clone` rule added.
+- First harness attempt: code SHA `17e6e523...`, run [48540949054](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48540949054) FAILED before container start due an incorrect Docker inspect mount assertion. It did not test userns. Fixed in `f8d08c0...`.
+- Corrected Docker proof [48541270009](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48541270009), job 149133706874: SUCCESS. Docker inspect assertions all true; container `NetworkMode=none`, rootfs read-only, cap-drop ALL, no-new-privileges, UID/GID 65532, custom pinned-derived seccomp, no bind/volume mounts, bounded PID/memory/CPU, private PID namespace. In-container mapping proved root-in-userns `0:65532:1` for UID/GID with NoNewPrivs=1. Result `USERNS_PASS_NOT_CHROMIUM_SANDBOX_QUALIFICATION`.
+- Proof container had no network; workflow/build process fetched upstream profile and image/package data. This does not prove workflow-wide egress isolation. Docker daemon rootful and host-root-equivalent; no untrusted code executed.
+- Exact-head smoke [48541269991](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48541269991), job 149133706929: SUCCESS; ordinary local browser control PASS, but Chromium on runner outside Docker remains UNAVAILABLE (`No usable sandbox!`); host unprivileged user namespaces and cgroup delegation unavailable.
+- No PR-event runs returned for the corrected SHA; PR CI NOT VERIFIED.
+- PR #246 OPEN/DRAFT/UNMERGED, head `f8d08c0cf20f4a647148c2ef640ca44fbb28ab92`, base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, 76 commits / 37 files, mergeable=false, 0 reviews/threads. PR #247 OPEN/UNMERGED, head `72addb0c12806b60f48e39920d627696cb7e563f`, base canonical, 2 files, mergeable=true, 0 reviews/threads.
+- Ruleset 26550182 active; PR and thread resolution required, approvals 0, no bypass. Legacy branch protection endpoint `protected=false` discrepancy persists. Issues #1 and #5 OPEN.
+- Gemini NOT RUN (canonical controller absent); Claude server3 NOT VERIFIED. No dispatch, merge, deployment, production or Contour B work.
+- Actual time NOT MEASURED. Docker userns capability VERIFIED on this hosted-runner Docker daemon. Chromium sandbox NOT QUALIFIED; Browser Worker NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: add pinned Chromium to disposable container and verify local fixture launch, `chrome://sandbox`, renderer seccomp/no_new_privs and namespace evidence without `--no-sandbox`; retain network-none/non-root/cap-drop/read-only constraints.
+
+Report: [Pass 282](../reports/2026-12-10-pass282-docker-userns-proof.md)

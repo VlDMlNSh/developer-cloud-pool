@@ -1,3 +1,27 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 282 (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working branch `ops/agent-browser-runner-setup-2026-12-10`; Pass 282 verified code head `f8d08c0cf20f4a647148c2ef640ca44fbb28ab92`; parent `17e6e52326aa014eb540a7370ac5238159de37cd`.
+- Reused existing Pass 150 Docker boundary pattern; exact historical run [46488963177](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/46488963177) proved a bounded synthetic container configuration, not browser sandbox qualification.
+- Added `.github/workflows/docker-userns-seccomp-proof.yml` and `scripts/docker-userns-seccomp-proof.py`. Workflow triggers only on push to this trusted working branch or manual workflow_dispatch; no `pull_request` trigger because Docker daemon access is host-root-equivalent. Token permissions: contents:read; checkout credential persistence disabled.
+- Reuse First source: Moby `seccomp/default.json` pinned at signed commit `9ee3204f0d0cfa19ca2c6a7b0fcf5a2b353954ae`; SHA-256 `3320527d4568265ac97a077609b1bfd4cfd0d789eeb9239b7e094b1526675406`; Git blob `9c0fcd1c2ab524e1044af172b003b8b5563388f5`; Apache-2.0. The test-only generated profile appends only an `unshare` rule allowing the masked namespace flag set for `CLONE_NEWUSER`; no `setns` or `clone` exception is added.
+- Initial code SHA `17e6e52326aa014eb540a7370ac5238159de37cd`: Docker proof run [48540949054](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48540949054) FAILED before container start because the harness incorrectly expected tmpfs to appear as a normal bind mount in Docker inspect. No user-namespace attempt happened in that run. Corrected the mount assertion; no security controls were weakened.
+- Corrected code SHA `f8d08c0cf20f4a647148c2ef640ca44fbb28ab92): Docker userns run [48541270009](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48541270009), job [149133706874](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48541270009/job/149133706874): SUCCESS. All config assertions true: network none, read-only rootfs, cap-drop ALL, no-new-privileges, non-root UID 65532, custom seccomp, no bind/volume mounts, resource limits, private PID namespace. In-container result: `USERNS_PROOF inside_uid=0 inside_gid=0 uid_map=0:65532:1 gid_map=0:65532:1 no_new_privs=1`; final state `USERNS_PASS_NOT_CHROMIUM_SANDBOX_QUALIFICATION`.
+- Nuance: proof container ran with Docker `NetworkMode=none`; workflow job itself still fetched the pinned profile and image, and image build installed `util-linux` from Ubuntu repositories. This was not an end-to-end workflow egress-isolation test. Docker daemon was rootful, with AppArmor, built-in seccomp and cgroupns; Docker 28.0.4, cgroup v2. No task code or Chromium was executed.
+- Exact-head runner smoke at corrected SHA: run [48541269991](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48541269991), job 149133706929 — SUCCESS. Ordinary local browser control PASS; separate-UID and loopback-only network-namespace Chromium launches remain UNAVAILABLE with `No usable sandbox!`; unprivileged user namespaces remain unavailable in the host runner context and cgroup v2 delegation remains unavailable. Do not conflate this with successful userns proof inside Docker.
+- Exact-head PR-event workflow runs for `f8d08c0...`: none returned; PR CI NOT VERIFIED.
+- PR #246 OPEN/DRAFT/UNMERGED; head `f8d08c0cf20f4a647148c2ef640ca44fbb28ab92`; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 76 commits / 37 files; mergeable=false; formal reviews 0 / review threads 0.
+- PR #247 OPEN/UNMERGED; head `72addb0c12806b60f48e39920d627696cb7e563f`; base canonical `c0ab6a2e610901e3f070c59e895897416416c9a1`; 2 commits / 2 files; mergeable=true; formal reviews 0 / review threads 0.
+- Active ruleset 26550182: PR required, resolved review threads required, approvals configured 0, no bypass actors. Canonical branch API still reports legacy `protected=false`; discrepancy remains.
+- Issues #1 and #5 OPEN. Canonical Gemini dispatch controller absent; Gemini roles NOT RUN. Claude Code server 3 NOT VERIFIED. No dispatch or merge.
+- Runtime/browser Worker is not qualified; no Chromium sandbox proof inside Docker yet. Actual time NOT MEASURED; no completion percentage.
+- Pass 282 report: [Docker user namespace proof](../reports/2026-12-10-pass282-docker-userns-proof.md); checkpoint: [Pass 282](../checkpoints/2026-12-10-pass282-docker-userns-proof.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: extend the same disposable container fixture with a pinned Chromium/Chrome for Testing binary; launch a local synthetic page with no `--no-sandbox`; independently verify `chrome://sandbox`, renderer process seccomp/no_new_privs and namespace state. Keep network none, non-root, no capabilities, read-only rootfs and no host binds. If AppArmor/kernel denies the launch, stop; do not unconfine or activate an unreviewed helper.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 281 (2026-12-10)
 
 - Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
