@@ -157,6 +157,57 @@ jobs:
             record "agent_browser_separate_uid_about_blank_and_snapshot" "NOT RUN (cannot drop to nobody)"
           fi
 
+          if command -v ip >/dev/null 2>&1 && command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1; then
+            netns_home="$(mktemp -d /tmp/agent-browser-netns.XXXXXX)"
+            mkdir -p "$netns_home/sockets" "$netns_home/tmp"
+            netns_env=(env "PATH=$PATH" "HOME=$netns_home" "AGENT_BROWSER_SOCKET_DIR=$netns_home/sockets" "TMPDIR=$netns_home/tmp")
+            netns_open_status=0
+            timeout 45s sudo -n unshare --net --fork bash -c '
+              set -euo pipefail
+              uid="$1"
+              gid="$2"
+              inherited_path="$3"
+              user_home="$4"
+              socket_dir="$5"
+              tmp_dir="$6"
+              browser_cli="$7"
+              chrome_bin="$8"
+              ip link set lo up
+              interfaces="$(ip -o link show | awk -F": " "{print \\$2}" | sed "s/@.*//")"
+              if [[ "$interfaces" != "lo" ]]; then
+                echo "Unexpected interfaces in isolated network namespace: $interfaces" >&2
+                exit 81
+              fi
+              if ip -4 route show default | grep -q .; then
+                echo "Unexpected IPv4 default route in isolated network namespace" >&2
+                exit 82
+              fi
+              if ip -6 route show default | grep -q .; then
+                echo "Unexpected IPv6 default route in isolated network namespace" >&2
+                exit 83
+              fi
+              echo "Network namespace verified: loopback only; no IPv4/IPv6 default route."
+              exec setpriv --reuid="$uid" --regid="$gid" --clear-groups env "PATH=$inherited_path" "HOME=$user_home" "AGENT_BROWSER_SOCKET_DIR=$socket_dir" "TMPDIR=$tmp_dir" "$browser_cli" --executable-path "$chrome_bin" --ignore-https-errors open about:blank
+            ' agent-browser-netns "$(id -u)" "$(id -g)" "$PATH" "$netns_home" "$netns_home/sockets" "$netns_home/tmp" "$browser_bin" "$chrome_bin" > "$RUNNER_TEMP/agent-browser-netns-open.log" 2>&1 || netns_open_status=$?
+            netns_snapshot_status=1
+            if [[ "$netns_open_status" -eq 0 ]]; then
+              timeout 20s "${netns_env[@]}" "$browser_bin" snapshot > "$RUNNER_TEMP/agent-browser-netns.snapshot" 2> "$RUNNER_TEMP/agent-browser-netns-snapshot.log" || netns_snapshot_status=$?
+            fi
+            timeout 10s "${netns_env[@]}" "$browser_bin" close >/dev/null 2>&1 || true
+            if [[ "$netns_open_status" -eq 0 && "$netns_snapshot_status" -eq 0 && -s "$RUNNER_TEMP/agent-browser-netns.snapshot" ]]; then
+              record "agent_browser_netns_about_blank_and_host_socket_control" "PASS"
+            else
+              record "agent_browser_netns_about_blank_and_host_socket_control" "UNAVAILABLE (open_exit=$netns_open_status snapshot_exit=$netns_snapshot_status)"
+              cat "$RUNNER_TEMP/agent-browser-netns-open.log" || true
+              cat "$RUNNER_TEMP/agent-browser-netns-open.log" >> "$summary" || true
+              cat "$RUNNER_TEMP/agent-browser-netns-snapshot.log" 2>/dev/null || true
+              cat "$RUNNER_TEMP/agent-browser-netns-snapshot.log" >> "$summary" 2>/dev/null || true
+            fi
+            rm -rf -- "$netns_home"
+          else
+            record "agent_browser_netns_about_blank_and_host_socket_control" "NOT RUN (ip or sudo unavailable)"
+          fi
+
           {
             echo
             echo "Interpretation: AVAILABLE means the operation was observed on this ephemeral runner only. It does not prove policy enforcement, delegated cgroup ownership, or safe GitHub control-plane continuity. No network control was activated."
