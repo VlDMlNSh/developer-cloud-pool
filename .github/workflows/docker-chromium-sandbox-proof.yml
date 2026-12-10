@@ -1,0 +1,36 @@
+name: Docker Chromium Sandbox Proof
+
+on:
+  push:
+    branches:
+      - "ops/agent-browser-runner-setup-2026-12-10"
+    paths:
+      - ".github/workflows/docker-chromium-sandbox-proof.yml"
+      - "scripts/docker-chromium-sandbox-proof.py"
+      - "scripts/pass283-verify-chromium.py"
+  workflow_dispatch:
+
+# Never add pull_request: the hosted Docker daemon is host-root-equivalent.
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-chromium-sandbox-proof-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromium-sandbox-proof:
+    name: Verify Chromium userns and renderer seccomp offline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted working branch without persisting credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Run isolated Chromium sandbox proof
+        shell: bash
+        run: python3 scripts/docker-chromium-sandbox-proof.py
