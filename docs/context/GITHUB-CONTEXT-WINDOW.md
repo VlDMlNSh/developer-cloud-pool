@@ -1,3 +1,21 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 273 (2026-12-10)
+
+- Working branch: `ops/agent-browser-runner-setup-2026-12-10`; Pass 273 target HEAD `1f3c69f0031c33a71372d3dc46763b202815ad76`. Canonical Cloud Pool `Основной`: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- PR #246 remains OPEN / DRAFT / UNMERGED (47 commits / 19 changed files); 0 formal reviews, 0 review threads.
+- Exact-head CI on `1f3c69f0031c33a71372d3dc46763b202815ad76`: Agent Browser Runner Smoke push [48493373391](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48493373391) SUCCESS; Agent Browser Runner Smoke PR [48493378976](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48493378976) SUCCESS; Pool Contract Validation PR [48493378890](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48493378890) SUCCESS.
+- Contract Validation log parsed 7 workflow YAML files, emitted `POOL_CONTRACT_VALIDATION=PASS`, and observed `POOL_DISPATCH_ENABLED=false` at 2026-12-10 07:11 UTC. This is timestamped evidence only; re-read before any dispatch.
+- Pass 273 read-only runner results: UID 1001; passwordless sudo; `CAP_NET_ADMIN` and `CAP_SYS_ADMIN`; `unshare`, `setpriv`, iptables/ip6tables/nft available; root network and private mount namespaces available; drop to nobody available. cgroup v2 controllers visible, but cgroup root and `cgroup.subtree_control` not writable. Unprivileged user namespaces unavailable. Bubblewrap absent.
+- A fresh network namespace showed only loopback and no IPv4/IPv6 default route. Agent Browser/Chromium launch inside that namespace failed with Chromium `No usable sandbox`. Separate-UID browser launch also failed with the same error. No `--no-sandbox` bypass used.
+- No firewall rules, routes, sysctls, persistent runner state, secrets or provider credentials changed/accessed. No provider/model calls, Gemini/Claude dispatch, merge, deploy, production access, Cloudflare/SentinelX mutation or billing changes.
+- Pass 273 first autonomous-cycle estimate: **55–85 engineering hours** base; **70–110 hours** risk-adjusted. Scope: one CODE profile, separate independent reviewer identity, separate merge/promoter authority, one qualified free provider route, responsive status UI, durable admission/lease/audit, artifact integrity, preview/staging deployment and rollback. Excludes optional Gemini waves, 20-way scale, extra providers, server-3 persistent workspace, Contour B and unattended production deployment. Actual labor time NOT MEASURED; external authorization/provider/identity waiting excluded.
+- Open launch blockers: current-base D1 admission/lease/provenance chain (#96/#140; PR #170 remains old-base Draft); Claude Code + ECC/FCC executor and zero-loss lifecycle (#172); qualified free route/account quota isolation (#26/#70); secure console/auth/mobile E2E (#22/#239; PR #236/#240/#241/#243 remain Draft); browser sandbox/egr​​ess qualification (#5/#246); independent review identity and merge promotion governance; immutable artifact bytes/digest (#133). Production continues to require explicit owner authorization.
+- Pass 273 report: [runner isolation capability probe and launch estimate](../reports/2026-12-10-pass273-runner-isolation-capability-probe-and-launch-estimate.md); checkpoint: [Pass 273 checkpoint](../checkpoints/2026-12-10-pass273-runner-isolation-capability-probe.md).
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: Pass 274 inspect exact downloaded Chromium `chrome-sandbox` helper metadata and verify whether a safe supported sandboxed launch is possible; do not use `--no-sandbox`.
+- Canonical MediaHub OS map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 ## Pass 272 correction — dispatch gate read-back (2026-12-10 06:56 UTC)
 
 - Pool Contract Validation run [48491384576](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48491384576), job `148962894740`, ran on exact document HEAD `89b66b0bacd438e2c758c610ee8bd5e992a6d9e9`; job log explicitly reports `POOL_DISPATCH_ENABLED: false`. Contract validator returned `POOL_CONTRACT_VALIDATION=PASS` and workflow YAML parse passed for all 7 workflow files.
