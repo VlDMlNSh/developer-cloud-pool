@@ -12,8 +12,8 @@ Date: 2026-12-10
 - v0.2.9 adds named identities, persistent fingerprint seeds and stealth platform selection; all excluded from Cloud Pool scope.
 - No binary downloaded, installed, built or executed. No service, browser session, secrets, model calls or agent dispatch.
 - Cloudflare Browser Run published Workers Free limits: 10 minutes/day, 3 concurrent browser sessions, one new browser per 20 seconds, 60-second timeout. Account-specific plan/entitlement/remaining quota/token scope NOT VERIFIED.
-- Exact-head Cloud Pool push smoke run `48566140272`: SUCCESS. PR-event runs absent; combined commit status empty; full CI NOT VERIFIED.
-- PR #246 OPEN/DRAFT/UNMERGED, head `ec1cca3f6173304ce4e5665321a8e3a3178f6292`, base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, 92 commits / 48 files, mergeable=false, formal reviews 0. PR #247 OPEN/UNMERGED.
+- Pre-doc target `ec1cca3f6173304ce4e5665321a8e3a3178f6292` had push smoke run `48566140272` SUCCESS. After Pass 286 docs commits, final docs HEAD has no exact-head push or PR-event runs returned; combined commit status empty; final-HEAD CI NOT VERIFIED.
+- PR #246 OPEN/DRAFT/UNMERGED, final docs head `669360ed9865a00c8d2e947ea14789a78523a5fe`, base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, 95 commits / 50 files, mergeable=false, formal reviews 0. PR #247 OPEN/UNMERGED.
 - Issue #239 OPEN. Gemini controller not found; all agent roles NOT RUN.
 - No code/runtime/workflow changes. Actual time NOT MEASURED; completion % NOT REPORTED; no new defects known.
 - Report: [Pass 286 Obscura provenance and isolation](../reports/2026-12-10-pass286-obscura-provenance-isolation.md).
