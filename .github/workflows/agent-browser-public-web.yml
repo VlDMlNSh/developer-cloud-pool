@@ -121,6 +121,26 @@ jobs:
           }
           trap cleanup EXIT
 
+          assert_policy_denies() {
+            local label="$1"
+            shift
+            local log="$RUNNER_TEMP/action-policy-${label}.log"
+            local status=0
+            agent-browser --config .agent-browser/free-web-surfing.json "$@" >"$log" 2>&1 || status=$?
+            if [[ "$status" -eq 0 ]] || ! grep -Fq "not in the allow list" "$log"; then
+              cat "$log" >&2
+              echo "Expected Agent Browser action policy to deny '${label}'." >&2
+              exit 1
+            fi
+            echo "Action policy denial verified: ${label}"
+          }
+
+          # v0.45.0 checks protocol action names literally. Keep only the
+          # two actions this workflow needs and prove risky actions are denied.
+          assert_policy_denies click click "#__agent_browser_policy_probe__"
+          assert_policy_denies fill fill "#__agent_browser_policy_probe__" "probe"
+          assert_policy_denies eval eval "1 + 1"
+
           agent-browser --config .agent-browser/free-web-surfing.json open "$TARGET_URL"
           agent-browser --config .agent-browser/free-web-surfing.json snapshot > "$RUNNER_TEMP/public-page.snapshot"
           test -s "$RUNNER_TEMP/public-page.snapshot"
@@ -142,7 +162,7 @@ jobs:
               f"- Host: `{host}`",
               "- Page title: omitted (page-controlled text is untrusted)",
               f"- Snapshot characters: {len(snapshot)}",
-              "- Browser policy: curated domain allowlist; read-focused navigation; no form-fill, upload, download, eval or state persistence",
+              "- Browser policy: default-deny; only navigate and snapshot allowed; click, fill and eval denial checks passed; no upload/download or state persistence",
               "- Credentials, cookies, saved state, downloads and uploads: not used",
               "- Runner: ephemeral GitHub-hosted `ubuntu-24.04`",
               "",
