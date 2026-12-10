@@ -56,3 +56,9 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/validate-pool-contract.mjs
+
+      - name: Verify GitHub webhook HMAC implementation
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test scripts/github-webhook-hmac.test.mjs
