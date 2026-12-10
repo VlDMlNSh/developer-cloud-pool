@@ -65,6 +65,7 @@ jobs:
           if command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1; then
             record "passwordless_sudo" "AVAILABLE"
             if sudo -n unshare --net true >/dev/null 2>&1; then record "root_network_namespace" "AVAILABLE"; else record "root_network_namespace" "UNAVAILABLE"; fi
+            if sudo -n unshare --mount --propagation private true >/dev/null 2>&1; then record "root_mount_namespace" "AVAILABLE"; else record "root_mount_namespace" "UNAVAILABLE"; fi
             if sudo -n iptables -S >/dev/null 2>&1; then record "iptables_ipv4_read" "AVAILABLE"; else record "iptables_ipv4_read" "UNAVAILABLE"; fi
             if sudo -n ip6tables -S >/dev/null 2>&1; then record "ip6tables_ipv6_read" "AVAILABLE"; else record "ip6tables_ipv6_read" "UNAVAILABLE"; fi
             if sudo -n nft list ruleset >/dev/null 2>&1; then record "nft_ruleset_read" "AVAILABLE"; else record "nft_ruleset_read" "UNAVAILABLE"; fi
@@ -116,8 +117,35 @@ jobs:
             fi
             record "shared_chromium_binary_for_nobody" "$chrome_bin"
             nobody_env=(sudo -n -u nobody -- env "PATH=$PATH" "HOME=$browser_home" "XDG_CONFIG_HOME=$browser_home/.config" "XDG_CACHE_HOME=$browser_home/.cache" "XDG_DATA_HOME=$browser_home/.local/share" "TMPDIR=$browser_home/tmp" "AGENT_BROWSER_SOCKET_DIR=$browser_home/sockets")
+            chrome_root="$HOME/.agent-browser/browsers"
+            chrome_relative="$(realpath --relative-to="$chrome_root" "$chrome_bin")"
             browser_open_status=0
-            timeout 45s "${nobody_env[@]}" "$browser_bin" --executable-path "$chrome_bin" --ignore-https-errors open about:blank > "$RUNNER_TEMP/agent-browser-nobody-open.log" 2>&1 || browser_open_status=$?
+            if ! sudo -n unshare --mount --propagation private true >/dev/null 2>&1; then
+              browser_open_status=125
+              echo "Private mount namespace is unavailable; separate-UID browser launch not attempted."
+            else
+              timeout 45s sudo -n unshare --mount --propagation private bash -c '
+                set -euo pipefail
+                source_dir="$1"
+                mount_dir="$2"
+                chrome_rel="$3"
+                inherited_path="$4"
+                user_home="$5"
+                socket_dir="$6"
+                browser_cli="$7"
+                mount --bind "$source_dir" "$mount_dir"
+                mount -o remount,bind,ro "$mount_dir"
+                exec setpriv --reuid=65534 --regid=65534 --clear-groups env \\
+                  "PATH=$inherited_path" \\
+                  "HOME=$user_home" \\
+                  "XDG_CONFIG_HOME=$user_home/.config" \\
+                  "XDG_CACHE_HOME=$user_home/.cache" \\
+                  "XDG_DATA_HOME=$user_home/.local/share" \\
+                  "TMPDIR=$user_home/tmp" \\
+                  "AGENT_BROWSER_SOCKET_DIR=$socket_dir" \\
+                  "$browser_cli" --executable-path "$mount_dir/$chrome_rel" --ignore-https-errors open about:blank
+              ' agent-browser-probe "$chrome_root" "$browser_home/chrome-browsers" "$chrome_relative" "$PATH" "$browser_home" "$browser_home/sockets" "$browser_bin" > "$RUNNER_TEMP/agent-browser-nobody-open.log" 2>&1 || browser_open_status=$?
+            fi
             browser_snapshot_status=1
             if [[ "$browser_open_status" -eq 0 ]]; then
               timeout 20s "${nobody_env[@]}" "$browser_bin" snapshot > "$RUNNER_TEMP/agent-browser-nobody.snapshot" 2> "$RUNNER_TEMP/agent-browser-nobody-snapshot.log" || browser_snapshot_status=$?
