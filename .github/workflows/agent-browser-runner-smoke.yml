@@ -135,15 +135,7 @@ jobs:
                 browser_cli="$7"
                 mount --bind "$source_dir" "$mount_dir"
                 mount -o remount,bind,ro "$mount_dir"
-                exec setpriv --reuid=65534 --regid=65534 --clear-groups env \\
-                  "PATH=$inherited_path" \\
-                  "HOME=$user_home" \\
-                  "XDG_CONFIG_HOME=$user_home/.config" \\
-                  "XDG_CACHE_HOME=$user_home/.cache" \\
-                  "XDG_DATA_HOME=$user_home/.local/share" \\
-                  "TMPDIR=$user_home/tmp" \\
-                  "AGENT_BROWSER_SOCKET_DIR=$socket_dir" \\
-                  "$browser_cli" --executable-path "$mount_dir/$chrome_rel" --ignore-https-errors open about:blank
+                exec setpriv --reuid=65534 --regid=65534 --clear-groups env "PATH=$inherited_path" "HOME=$user_home" "XDG_CONFIG_HOME=$user_home/.config" "XDG_CACHE_HOME=$user_home/.cache" "XDG_DATA_HOME=$user_home/.local/share" "TMPDIR=$user_home/tmp" "AGENT_BROWSER_SOCKET_DIR=$socket_dir" "$browser_cli" --executable-path "$mount_dir/$chrome_rel" --ignore-https-errors open about:blank
               ' agent-browser-probe "$chrome_root" "$browser_home/chrome-browsers" "$chrome_relative" "$PATH" "$browser_home" "$browser_home/sockets" "$browser_bin" > "$RUNNER_TEMP/agent-browser-nobody-open.log" 2>&1 || browser_open_status=$?
             fi
             browser_snapshot_status=1
