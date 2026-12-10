@@ -1,3 +1,25 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 278 (2026-12-10)
+
+- Canonical Cloud Pool `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Tested implementation SHA: `aff2ad612f02570399a93169ea440eba1ba7c2e6`; working branch: `ops/agent-browser-runner-setup-2026-12-10`.
+- Agent Browser Runner Smoke push [48507617583](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48507617583), job [149017968670](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48507617583/job/149017968670): SUCCESS. All steps completed, including Agent Browser 0.45.0/Chromium install, Google Chrome stable package inspection, helper metadata inspection, read-only isolation probe and local browser control.
+- Standard runner-context local browser-control snapshot passed (`AGENT_BROWSER_RUNNER_SMOKE_OK`). This is not a positive sandbox qualification.
+- Separate-UID browser launch: UNAVAILABLE; Chrome stderr `No usable sandbox!`. Network namespace was verified loopback-only with no default IPv4/IPv6 route, but Chromium launch inside it was UNAVAILABLE with the same fatal sandbox error.
+- Runner capability probe: passwordless sudo, namespace primitives and root network/mount capabilities available; unprivileged user namespaces unavailable; bubblewrap absent; cgroup v2 root and subtree_control not writable. No firewall/routing/cgroup mutation or helper activation performed.
+- Chrome package identified as `google-chrome-stable 159.0.8154.58-1 amd64`, inspection only, not installed. Helper detail from step summary is not exposed by the retrieved API payload: NOT VERIFIED.
+- Agent Browser bundled Chromium observed at `chrome-160.0.8195.19/chrome`; SHA-256 `eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9`.
+- PR #246 OPEN / DRAFT / UNMERGED; head `aff2ad612f02570399a93169ea440eba1ba7c2e6`; base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 69 commits / 27 changed files; 0 reviews / 0 threads; mergeable=false. Push smoke SUCCESS; PR-event CI NOT VERIFIED.
+- PR #247 OPEN / UNMERGED; corrective deletion of two unintended docs; 0 reviews; no merge.
+- Ruleset 26550182 active, PR required, thread resolution required, 0 required approvals, no bypass actors. Legacy branch protection endpoint reports disabled; discrepancy remains.
+- Issue #5 browser acceptance remains open; Issue #1 governance gate remains open; dispatch stays fail-closed.
+- Canonical workflows do not include `gemini-batch-dispatch-controller.yml`; Gemini roles NOT RUN; Claude server 3 NOT VERIFIED.
+- Reuse First: retain Vercel Labs Agent Browser (Apache-2.0) pinned 0.45.0; no new dependency.
+- Pass 278 report: [sandbox findings](../reports/2026-12-10-pass278-agent-browser-sandbox-findings.md); checkpoint: [Pass 278](../checkpoints/2026-12-10-pass278-agent-browser-sandbox-findings.md).
+- Actual time NOT MEASURED; no completion percentage inferred. Browser isolation NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: evaluate supported sandboxed runtime for free ephemeral runners; no `--no-sandbox` or unreviewed helper privileges; obtain exact-head PR-event CI and independent security/governance review.
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 277 (2026-12-10)
 
 - Canonical Cloud Pool `Основной` HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
