@@ -376,3 +376,20 @@ The L1/L2/L3 topology above is the intended future architecture, not current inv
 The first build phase runs on GitHub-hosted ephemeral jobs. The 2011 Mac mini may later join as an optional low-intensity worker or backup helper after read-only inventory; it must not execute untrusted public PR code.
 
 DeepSeek Harness is now the primary candidate agent runtime for evaluation. Use its headless profile for one-shot cloud tasks only after the dedicated runtime smoke test and security gates. It does not replace GitHub Actions dispatch, Pool Bridge policy, immutable task envelopes, durable project state or independent acceptance. See [DeepSeek Harness adoption and cloud-first build plan](DEEPSEEK-HARNESS-ADOPTION-AND-CLOUD-FIRST-PLAN.md).
+
+
+---
+
+## Superseding decision — cloud-first Jarvis core (2026-12-07)
+
+**This section supersedes earlier recommendations in this historical reference that make local nodes, PostgreSQL, LangGraph or LiteLLM prerequisites for the first usable Jarvis.** Physical equipment is optional future capacity; the first usable Jarvis must run in the cloud.
+
+- First experience/runtime: Cloudflare Workers + Workers Static Assets + official Cloudflare Agents SDK.
+- Per-conversation persistence and resumable chat: Durable Objects SQLite, subject to verified free entitlement and limits.
+- Initial model candidate: Workers AI, only after free quota/account entitlement is verified by an actual bounded test. No paid fallback.
+- Initial tools: small explicit allowlist with schema validation; no arbitrary MCP URL registration, shell, filesystem, code execution or workflow dispatch.
+- Privileged task execution remains outside the chat agent and is added later through a separately governed Cloud Pool control plane and bounded GitHub Actions jobs.
+- GitHub Actions are ephemeral workers, not persistent agents or durable memory.
+- Cloudflare Containers/Sandbox are excluded from this free-only path.
+- Local nodes, PostgreSQL, LangGraph, LiteLLM and GPU inference may be reconsidered only when a measured requirement justifies them; none is a prerequisite for the first vertical slice.
+- This decision is a direction, not evidence of implementation, deployment or qualification. See [ADR](ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md).

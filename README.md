@@ -1,56 +1,81 @@
 # Developer Cloud Pool
 
-An independent project for a governed, cloud-first agent platform and Jarvis runtime.
+Cloud-first, policy-governed Jarvis runtime and remote development environment.
 
-## Current status
-- Repository: public.
-- 20-slot GitHub-hosted execution architecture: DESIGN.
-- GitHub Pool Supervisor and task queue: IMPLEMENTED SCAFFOLD, NOT RUN.
-- Pool Worker: IMPLEMENTED for one DSH headless smoke profile only, NOT RUN.
-- Scheduled/event-driven wake-up: IMPLEMENTED, NOT VERIFIED; dispatch fail-closed until branch governance is enabled and POOL_DISPATCH_ENABLED=true.
-- General-purpose agent execution, checkpoint/resume and automatic task continuation: NOT IMPLEMENTED.
-- DeepSeek Harness: selected as candidate task runtime; developer-preview evaluation only.
-- DSH headless evaluation: NOT RUN.
-- Baseline runner resource probe: IMPLEMENTED, NOT RUN.
-- Cloud runtime deployment and profile qualification: NOT RUN.
-- Only current local hardware: Mac mini Server 2011, 4 CPU cores, 16 GB RAM, Linux; not yet inventoried.
-- Mac mini 2018 and remote GPU server: FUTURE equipment, design only.
-- No local deployment is in scope until the cloud-first pool is qualified.
+## Current verified status — 2026-12-07 (Pass 218)
 
-## Architecture
-- [20-slot cloud architecture](docs/architecture/CLOUD-POOL-20-RUNNER-ARCHITECTURE.md)
-- [Jarvis hybrid platform reference architecture](docs/architecture/JARVIS-HYBRID-PLATFORM-REFERENCE-ARCHITECTURE.md)
-- [DeepSeek Harness adoption and cloud-first build plan](docs/architecture/DEEPSEEK-HARNESS-ADOPTION-AND-CLOUD-FIRST-PLAN.md)
-- [GitHub Pool Supervisor and recovery architecture](docs/architecture/GITHUB-POOL-SUPERVISOR-AND-RECOVERY.md)
+- **Contour A: NOT ACCEPTED.** Jarvis Cloud Core and the owner GitHub OAuth gate are implemented in draft PR #236; OAuth configuration is not set and live sign-in is NOT VERIFIED. Nothing is deployed or qualified; the full Cloud Development Pool is not accepted.
+- The canonical default branch is `Основной`; observed base SHA for PR #236: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- The Pages preview at [preview-pass209](https://preview-pass209.developer-cloud-pool.pages.dev/) is an observer/UI preview, not an authenticated task-execution control plane.
+- The canonical Supervisor is retired heartbeat-only; the legacy Worker intentionally fails closed. No task dispatch or general-purpose executor is qualified.
+- Workers AI free entitlement, selected model availability, quota and successful inference remain NOT VERIFIED. Provider credentials, independent account identities and quota isolation also remain NOT VERIFIED. Do not read or print secret values.
+- `POOL_DISPATCH_ENABLED` must remain unset/false. **Never enable it as a manual setup step.** Any future dispatch implementation requires the full Contour A gates and independent approval.
+- Local hardware is optional future capacity. The first usable Jarvis must operate in the cloud without a home server or physical equipment.
 
-## Cloud pool control
-1. Create a [Cloud Pool Task issue](https://github.com/VlDMlNSh/developer-cloud-pool/issues/new?template=pool-task.yml).
-2. Specify an exact 40-character target commit SHA.
-3. First enable default-branch governance, then set the repository variable `POOL_DISPATCH_ENABLED=true`.
-4. Review the task and apply the `pool:ready` label to approve dispatch.
-5. The supervisor claims and dispatches only the currently allowlisted DSH headless probe.
-6. Worker completion wakes the supervisor; a five-minute scheduled reconciliation is the fallback.
+## Paved-road implementation order
 
-The supervisor is event-driven and best-effort, not a continuously running daemon. GitHub may delay or drop scheduled events under high load. Dispatch is currently disabled by default because the default branch has not yet been protected. Hosted jobs are ephemeral and subject to a six-hour maximum; general checkpoint/resume is still pending.
+1. **Jarvis cloud core:** adapt the MIT-licensed [Cloudflare Agents Starter](https://github.com/cloudflare/agents-starter) and [Agents SDK](https://github.com/cloudflare/agents). Deliver a responsive phone/desktop chat, Workers AI route where free entitlement is verified, Durable Objects SQLite conversation state, streaming recovery, and a small allowlisted tool set.
+2. **Authenticated control plane:** owner GitHub OAuth + PKCE, server-side session hashing/revocation, CSRF/origin protection and fail-closed Worker routing are implemented in PR #236. OAuth configuration, live sign-in, read-only status/task APIs, audit events and rate limits remain outstanding gates.
+3. **Cloud Pool execution:** non-dispatching durable task admission first; then one allowlisted GitHub Actions executor on immutable SHA, bounded permissions, isolated job, quotas, artifacts and provenance.
+4. **Provider and agent orchestration:** model routing with account/quota-domain isolation, then the approved multi-agent controller and independent security/acceptance review.
+5. **Contour A acceptance:** mobile and desktop E2E, working auth, state/recovery, routing, qualified executor, quotas, isolation, audit, governance and independent evidence.
+6. Only after ACCEPTED may Contour B begin.
 
-## First cloud evaluations
+## Runtime boundaries
+
+- Cloudflare Workers + Agents SDK are the candidate experience/state runtime; they are not a code-execution sandbox.
+- GitHub Actions are ephemeral task executors, not persistent servers or memory stores.
+- Workers AI free allocation and the connected Cloudflare account's entitlement must be verified before model qualification. No paid fallback.
+- Cloudflare Containers/Sandbox are excluded from this free-only route because the selected deployment must not depend on a paid plan.
+- Never expose arbitrary shell, filesystem, MCP endpoint or workflow selection to chat users. Tools are explicit allowlists with schema validation and approval where needed.
+- Never enable dispatch, invoke model/provider credentials, create billable resources or deploy production without the required gates and explicit authorization.
+
+## First implemented cloud slice
+
+- [Jarvis Cloud Core](cloudflare/jarvis-core/README.md): responsive chat UI, Agents SDK AIChatAgent, Durable Object SQLite persistence, bounded history, chat recovery and Workers AI createAI candidate.
+- It exposes no MCP registration, shell, filesystem, task admission or workflow dispatch. Owner GitHub OAuth + PKCE is implemented but not configured/live-qualified; public deployment remains prohibited until owner configuration, live sign-in, independent security review and protected-preview approval.
+- Dependency baseline: agents 0.35.0, @cloudflare/ai-chat 0.12.4, AI SDK 7, and createAI. The previous starter lock had 26 advisories (including critical findings); the refreshed lock has zero vulnerabilities. Final Pass 218 Jarvis CI on code head `d1486b9195e82a3c66d0099edfd57a8819f5e519` (run `47769797853`) passed 17/17 tests, Oxlint, TypeScript, full + production npm audit, and Vite Worker/client production builds. Pool Contract Validation run `47769797815` passed.
+
+## Pass 218 — owner authentication implementation and CI evidence
+
+- Implemented a GitHub OAuth Code + PKCE S256 flow using vendored oauth4webapi 3.8.9 (MIT, zero runtime dependencies), with 10-minute one-time state and exact owner numeric-ID allowlist.
+- Added AuthStore Durable Object SQLite persistence for one-time OAuth state and opaque 8-hour sessions; only session-token SHA-256 hashes and owner identity are stored. No OAuth access token is persisted.
+- Protected all static assets with Worker-first auth middleware; /agents/* additionally requires a same-origin Origin; UI has a CSRF-checked logout action.
+- Synthetic-only OAuth and fail-closed auth tests pass (17/17). Exact-head CI `47769797853` succeeded; full and production dependency audits report 0 vulnerabilities; Oxlint/TypeScript pass; Worker and client production builds succeed. Credentials, live OAuth, hosted Durable Object persistence, Workers Free entitlement, browser/device E2E and deployment remain NOT VERIFIED / NOT RUN pending configuration and security review.
+- Evidence: [Pass 218 report](docs/reports/2026-12-07-pass218-owner-github-oauth-auth-runtime.md), [checkpoint](docs/checkpoints/2026-12-07-pass218-owner-github-oauth-auth-runtime.md).
+
+## Architecture and evidence
+
+- [Cloud-first Jarvis architecture](docs/architecture/JARVIS-HYBRID-PLATFORM-REFERENCE-ARCHITECTURE.md)
+- [Cloudflare Agents SDK adoption ADR](docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md)
+- [Pass 217 Jarvis Cloud Core implementation report](docs/reports/2026-12-07-pass217-jarvis-cloud-core-implementation.md)
+- [Pass 218 owner authentication implementation report](docs/reports/2026-12-07-pass218-owner-github-oauth-auth-runtime.md)
+- [Pass 218 owner authentication checkpoint](docs/checkpoints/2026-12-07-pass218-owner-github-oauth-auth-runtime.md)
+- [DeepSeek Harness evaluation (historical candidate)](docs/architecture/DEEPSEEK-HARNESS-ADOPTION-AND-CLOUD-FIRST-PLAN.md)
+- [20-slot GitHub execution architecture](docs/architecture/CLOUD-POOL-20-RUNNER-ARCHITECTURE.md)
+- [GitHub Context Window](docs/context/GITHUB-CONTEXT-WINDOW.md)
+- [Pass 216 report](docs/reports/2026-12-07-pass216-paved-road-reset.md)
+
+## Operational rules
+
+- Every implementation pass starts from current canonical SHA, refs, open PRs, CI and governance—not from stale conversation notes.
+- Reuse mature OSS before building; record license, activity, security posture, free-tier constraints and why reuse/adapt/build was selected.
+- One active implementation path and one bounded vertical slice at a time. Do not create competing prototypes or documentation-only PRs unless a specific governance requirement needs one.
+- Record target SHA, scope, risks, DoD, exact test commands/results, resulting SHA and evidence.
+- Missing CI, review, credentials, quota, account identity or deployment proof is NOT VERIFIED / NOT RUN—not an assumed pass.
+- Gemini tasks run only through the approved repository controller after its security gates. Claude Code runs only on a verified authorized host. No bypasses.
+- No secrets in code, logs, artifacts, browser storage or prompts. No cross-account credential or quota aggregation.
+- Contour B remains BLOCKED until Contour A is ACCEPTED.
+
+## Legacy workflow status
+
+The following links are retained for read-only inspection or explicitly bounded manual probes; they do not represent a running agent pool:
+
 - [Runner Resource Probe](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/runner-resource-probe.yml)
 - [DeepSeek Harness Runtime Evaluation](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/dsh-runtime-evaluation.yml)
-- [Pool Supervisor](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/pool-supervisor.yml)
+- [Retired Pool Supervisor](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/pool-supervisor.yml)
+- [Pool Contract Validation](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/pool-contract-validation.yml)
 
-The baseline probes require no provider secrets and make no model calls. A passing smoke test is not security qualification.
+## Related project boundary
 
-## Security
-- Worker profiles are allowlisted; issue text cannot provide shell commands or arbitrary workflow names.
-- Worker execution receives read-only repository permissions and no provider keys.
-- The issue-report job has issue-write permission but does not execute DSH.
-- Supervisor uses a short-lived job-scoped GITHUB_TOKEN with only the required repository permissions.
-- Never print API keys, private keys, tokens or authorization headers. Logs may contain non-secret credential identifiers only.
-- DSH is in developer preview and has not undergone a security audit.
-- Do not run untrusted public pull-request code on persistent local machines.
-- Cross-repository dispatch is deferred until GitHub App allowlisting and scoped credentials are implemented.
-- GitHub-hosted runner location and data residency are managed by GitHub; this design does not promise a selected execution country.
-
-## Latest engineering report
-- [DeepSeek Harness evaluation and cloud-first bootstrap — 2026-11-04](docs/reports/2026-11-04-deepseek-harness-cloud-first-bootstrap.md)
-- [Pool Supervisor implementation — 2026-11-04](docs/reports/2026-11-04-pool-supervisor-implementation.md)
+MediaHub OS is a separate project and remains out of scope until Contour A is ACCEPTED. Its canonical map is [MEDIAHUB-CHAT-TREE-MAP.md](https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md).

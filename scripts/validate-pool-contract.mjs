@@ -13,6 +13,8 @@ const supervisor = read(".github/workflows/pool-supervisor.yml");
 const supervisorScript = read("scripts/pool-supervisor.mjs");
 const dsh = read(".github/workflows/dsh-runtime-evaluation.yml");
 const resource = read(".github/workflows/runner-resource-probe.yml");
+const readme = read("README.md");
+const jarvisArchitecture = read("docs/architecture/JARVIS-HYBRID-PLATFORM-REFERENCE-ARCHITECTURE.md");
 
 const workflows = [
   ".github/workflows/pool-contract-validation.yml",
@@ -85,6 +87,26 @@ for (const [name, source] of [["DSH evaluation", dsh], ["Resource Probe", resour
 }
 if (!dsh.includes("@deepseek-ai/dsh@0.2.1-rc.5")) fail("DSH package version must remain exact-pinned");
 if (failures.length === 0) pass("standalone DSH and Resource Probe remain manual, read-only and secret-free");
+
+
+
+// Documentation must not reopen retired dispatch or contradict the current cloud-first decision.
+const legacyDispatchEnablePattern = /POOL_DISPATCH_ENABLED\s*=\s*true/;
+if (!legacyDispatchEnablePattern.test("POOL_DISPATCH_ENABLED=true")) {
+  fail("dispatch documentation regression guard must detect the literal enable instruction");
+}
+if (legacyDispatchEnablePattern.test(readme)) {
+  fail("README must not instruct operators to enable the retired dispatch variable");
+} else {
+  pass("README does not instruct operators to enable legacy pool dispatch");
+}
+if (!readme.includes("Cloudflare Agents SDK") || !readme.includes("Contour A: NOT ACCEPTED") || !readme.includes("Contour B remains BLOCKED")) {
+  fail("README must identify the current cloud-first runtime and acceptance boundary");
+}
+if (!jarvisArchitecture.includes("Superseding decision — cloud-first Jarvis core") || !jarvisArchitecture.includes("Cloudflare Workers + Workers Static Assets + official Cloudflare Agents SDK")) {
+  fail("Jarvis architecture must contain the current cloud-first superseding decision");
+}
+if (failures.length === 0) pass("current cloud-first architecture and Contour A/B boundary are documented");
 
 if (failures.length) {
   for (const message of failures) console.error("FAIL " + message);

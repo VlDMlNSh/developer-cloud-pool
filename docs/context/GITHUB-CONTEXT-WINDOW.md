@@ -2,13 +2,13 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-07 — Pass 217 Jarvis Cloud Core first vertical slice and dependency security correction
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
-This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+Observed canonical default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (branch API read-back, 2026-12-07)
+Current audit working branch: `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07` (live branch ref; based on canonical HEAD; not merged; re-read SHA from GitHub before each pass)
+Latest report: `docs/reports/2026-12-07-pass217-jarvis-cloud-core-implementation.md`; checkpoint: `docs/checkpoints/2026-12-07-pass217-jarvis-cloud-core.md`; ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`
+This document is maintained on the Pass 214 audit branch and is NOT merged into the default branch. Do not represent the audit branch as canonical production code.
 
 ---
 
@@ -2236,3 +2236,101 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 214 — Cloud Pool runtime and API credential utilization audit (2026-12-07)
+
+This addendum supersedes older runtime/HEAD statements elsewhere in this historical context file.
+
+- Canonical default branch `Основной` HEAD at audit: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Canonical Context Window was stale before this update (header 2026-11-08; old observed SHA `197ba98...`). The updated copy is on `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07`, based on canonical HEAD and NOT merged.
+- Cloudflare Pages observer preview is available at `https://preview-pass209.developer-cloud-pool.pages.dev/`; it is not a qualified task-execution control plane. D1 evidence is preview-only.
+- Canonical default workflow inventory: five workflows. `pool-supervisor.yml` is retired heartbeat; `pool-worker.yml` deliberately refuses legacy execution; `runner-resource-probe.yml` is manual/read-only; `dsh-runtime-evaluation.yml` is manual profile smoke with no API credentials and no model task; `pool-contract-validation.yml` is CI.
+- Scheduled supervisor run `47674105107` / job `146159763159` SUCCESS on SHA `34e8c055d20874966382a9de1b0c4ed341a667d2`; log explicitly shows `POOL_DISPATCH_ENABLED: false` and says D1-backed admission + qualified CODE executor are not deployed. This proves a heartbeat runner, not an active pool worker.
+- No Gemini batch dispatch controller is present in the canonical five-workflow inventory. Gemini dispatch NOT RUN.
+- PR #235 observer preview remains OPEN/DRAFT, latest observed head `c6aa5e84df57c9f6b790db896198a60ec422124f`; exact-head CI success is PR validation, not deployment or agent execution.
+- PR #224 runner resource probe remains OPEN/DRAFT. PR #218 four-agent integration remains OPEN/DRAFT and stacked; inspected `next-event-controller.yml` is read-only owner event collection, not Gemini dispatch.
+- GitHub connector does not support secrets endpoints. Secret presence, validity, account identity and quota are NOT VERIFIED. No secret values were accessed. Canonical DSH evaluation supplies no model/API credentials.
+- Runner Resource Probe and DSH Evaluation were NOT RUN in this audit; no GitHub workflow-dispatch action is exposed by the connected tools.
+- No production deploy, D1 write, secret read, provider call, Gemini dispatch, paid fallback, merge or Contour B work.
+- Cloud Pool execution runtime NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: `docs/reports/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`; checkpoint: `docs/checkpoints/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`.
+- Next: use a supported authorized route to run the read-only runner probe; reconcile PR #224/#218; implement non-dispatching durable task admission; then qualify one free provider route with per-account isolation.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 214 publication and verification update
+
+- Audit PR #236: https://github.com/VlDMlNSh/developer-cloud-pool/pull/236 — OPEN / DRAFT / UNMERGED, based on canonical `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`, 3 commits ahead / 0 behind at creation.
+- Latest audit report: `docs/reports/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`.
+- Latest audit checkpoint: `docs/checkpoints/2026-12-07-pass214-cloud-pool-runtime-secrets-audit.md`.
+- PR #236 exact-head workflow lookup returned no runs; it is documentation-only and application CI path filters do not require a run. CI NOT RUN; independent review NOT RUN.
+- The report/checkpoint were amended after PR creation to record publication and CI status. Re-read PR head before any subsequent update.
+
+
+## Pass 215 — Cloud-First Jarvis readiness scorecard (2026-12-07)
+
+- Canonical default branch `Основной` remains at `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; no new default-branch commit since Pass 214.
+- PR #236 remains OPEN/DRAFT/UNMERGED. Its audit branch now contains Pass 215 report and checkpoint.
+- Evidence-weighted Cloud-First Jarvis readiness estimate: **26/100**. Retrospective Pass 214 baseline using the same rubric: **26/100**. Functional delta since prior audit: **+0 percentage points**; this pass added no runtime capability. Score is a maturity estimate, not an SLA or code-completion percentage (confidence medium-low, ±5 pp).
+- Corrected evidence omission: PR #224's exact-head Runner Resource Probe did run in CI, run `46722543937`, job `142911586219`, SUCCESS. Runner: Ubuntu 24.04.5, 4 vCPU, 15 GiB RAM, 145 GiB root, 84.69 GiB workspace; KVM device present but KVM read/write denied; Firecracker jailer absent; no agents installed, secrets accessed, or worker profile qualified. The canonical workflow_dispatch probe was not run in this session.
+- PR #218 exact-head Isolated D1 Ledger Proof run `46755599779` SUCCESS; logs show 9 test files / 145 tests passed (admission, lease fencing, reconciliation, migrations, identity, owner event). It remains a stacked unmerged PR; this is component proof, not a deployed scheduler or model-agent run.
+- PR #235 exact-head observer checks `47704750554`, `47704750565`, `47704750583` all SUCCESS; observer preview only, not authenticated console or worker pool.
+- PR #228 exact-head contract validation `47179263852` SUCCESS; confirms fail-closed dispatch disabled, not runtime execution.
+- Inspected PRs #224/#218/#228/#235/#236 have no formal reviews. PR #236 exact-head CI has no runs.
+- No provider/model calls, Gemini/Claude execution, secret access, production deployment, production D1 write, merge, or Contour B work.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Detailed scorecard: `docs/reports/2026-12-07-pass215-cloud-first-jarvis-readiness-scorecard.md`.
+- Checkpoint: `docs/checkpoints/2026-12-07-pass215-cloud-first-jarvis-readiness.md`.
+- Next critical path: clean-base integration assessment for PR #224/#218/#228; refresh stale canonical Context Window; implement authenticated non-dispatching durable admission; qualify sandbox without assuming nested KVM; only later provider smoke via approved controller.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 216 — paved-road reset and cloud-first runtime decision (2026-12-07)
+
+- Canonical default `Основной` HEAD verified at start: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`.
+- Working branch: `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07`; PR #236 OPEN/DRAFT/UNMERGED. Pre-pass head: `5be2c7bc459f0657f2e4831b93c16d03ee271a88`.
+- Root-cause correction: canonical README previously instructed operators to set `POOL_DISPATCH_ENABLED=true`, which contradicted the retired heartbeat-only Supervisor and fail-closed Worker. README now explicitly prohibits manual re-enablement; static validator rejects this regression.
+- Current paved road: adapt official MIT Cloudflare Agents Starter + reuse Agents SDK for chat and durable conversation state; then add authenticated control plane; then one bounded GitHub Actions executor; then model routing and multi-agent orchestration; independent Contour A acceptance last.
+- Cloudflare Workers AI free entitlement/quota and actual route remain NOT VERIFIED. Durable Objects free eligibility must be checked against the connected account. No paid fallback.
+- Cloudflare Containers/Sandbox excluded from this path because paid-plan dependence violates the free-only constraint.
+- DSH remains a possible future executor evaluation only; not the first chat runtime, not security-qualified, and no dispatch.
+- README, hybrid architecture, DSH plan, ADR, report, checkpoint, contract validator and CI path filters updated on this branch. Canonical default remains unchanged until review/merge.
+- Latest PR merge-result Pool Contract Validation run `47706791781` / job `146263059350` SUCCESS on merge SHA `91ace0014cfd50ac750042a72b759f67314932cf` for PR head `88cdda847516124040e051eac71ac97e5c20793b`; logs confirm dispatch=false, 5/5 YAML parse, contract validation PASS, README dispatch guard PASS and cloud-first boundary PASS. Exact-head-only CI remains NOT VERIFIED. No local runner available through GitHub connector.
+- Read-only Cloudflare account inventory: 0 Worker scripts; Pages project `developer-cloud-pool` on production branch `Основной`; one D1 database `developer-cloud-pool-preview`; workers.dev subdomain exists. No Agents SDK Worker deployed. Billing/free entitlement and Workers AI quota remain NOT VERIFIED.
+- Pass 217 implementation: `cloudflare/jarvis-core/` added with responsive React chat, AIChatAgent, Durable Object SQLite history, recovery, Workers AI createAI candidate, lockfile, four contract tests and PR CI. Verified code head `71821bbd29e0662e25e5e70f68e97c18c3569f81`; current PR head at this check `0d3ce543ed4c48e3729424cb9ea36e7c77c9f1c1` contains documentation-only commits after the verified code head. No public auth; deployment prohibited.
+- Dependency upgrade: agents 0.35.0, @cloudflare/ai-chat 0.12.4, AI SDK 7, @ai-sdk/provider 4; deprecated workers-ai-provider removed. Previous lock audit found 26 advisories (4 critical); regenerated lock reported zero vulnerabilities. Final PR CI pending.
+- No deployment, provider/model request, secret access, workflow dispatch, D1 write, merge or production change.
+- Gemini roles NOT RUN (approved controller absent from canonical workflow inventory); Claude NOT RUN (Server 3 identity/session unverified).
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: `docs/reports/2026-12-07-pass217-jarvis-cloud-core-implementation.md`; checkpoint: `docs/checkpoints/2026-12-07-pass217-jarvis-cloud-core.md`; ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`.
+- Pass 217: first chat slice implemented on existing PR #236. Verified code head `71821bbd29e0662e25e5e70f68e97c18c3569f81`; temporary lock refresh workflow removed. Refreshed dependency tree and final PR CI report 0 vulnerabilities; final Jarvis CI is VERIFIED PASS.
+- Jarvis slice has no owner authentication and is not deployed. Workers AI entitlement, model availability, quota and live inference remain NOT VERIFIED. Do not deploy publicly or send model requests until gates pass.
+- Next: implement owner-only authentication and negative security tests, then verify Workers AI free entitlement/quota before a protected preview deployment.
+
+Canonical MediaHub map (separate project; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 218 — owner GitHub OAuth runtime implementation (2026-12-07)
+
+- Canonical base: Основной @ 8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd.
+- Target working-branch HEAD before changes: 2de6affc1534c5429c989d91603b8e0a836b2dbe.
+- PR #236 remains OPEN / DRAFT / UNMERGED; formal independent reviews remain zero at pass start.
+- Current PR exact-head CI before Pass 218: Jarvis Cloud Core run 47709484236 (SUCCESS); Pool Contract Validation run 47709484156 (SUCCESS). These predate Pass 218 changes.
+- Added GitHub OAuth Authorization Code + PKCE S256 using vendored MIT oauth4webapi 3.8.9 (zero dependencies, Cloudflare Workers supported). Upstream built-entry Git blob: 73db3349285a33d229c5e49a3dc170d9e7ff0384; upstream LICENSE retained.
+- Added one-use OAuth state and PKCE verifier storage, exact read:user scope enforcement, exact immutable numeric owner ID authorization, hashed opaque sessions, expiry and server-side revocation in an additive SQLite Durable Object migration. Durable Object RPCs are awaited; each request re-checks the stored owner ID against the live allowlist.
+- Static assets now pass through Worker-first auth middleware; /agents/* requires a valid session and same-origin HTTPS Origin. Added logout UI and CSRF-checked POST endpoint.
+- Added auth policy tests, Worker auth-contract tests and synthetic-only OAuth protocol test.
+- Required environment (not configured): PUBLIC_ORIGIN, GITHUB_OAUTH_CLIENT_ID, GITHUB_OAUTH_CLIENT_SECRET (secret), GITHUB_ALLOWED_USER_ID. No credentials or values were accessed or set.
+- Cloudflare Access is disabled and excluded from the selected architecture per Issue #22 no-card constraint. No attempt to enable it.
+- Verified Pass 218 code SHA: `d1486b9195e82a3c66d0099edfd57a8819f5e519`. Exact code-head CI: Jarvis run `47769797853` / job `146463276695` SUCCESS (17/17 tests; full + production npm audits 0; Oxlint 0; TypeScript pass; Vite Worker/client production builds); Pool Contract Validation run `47769797815` / job `146463276258` SUCCESS (dispatch=false, YAML/security contracts pass).
+- Live OAuth / hosted Cloudflare DO runtime / browser-phone-desktop E2E / independent security review: NOT RUN. PR #236 has no formal reviews.
+- Workers Free entitlement, Worker-first request costs, DO quotas, Workers AI quota/model: NOT VERIFIED.
+- No model request, deploy, dispatch, merge or production mutation. Gemini NOT RUN; Claude NOT RUN. Active ruleset #26550182 applies to canonical `Основной`, requiring PR and resolved review threads but zero approving reviews; project independent review gate remains mandatory.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Report: docs/reports/2026-12-07-pass218-owner-github-oauth-auth-runtime.md  
+Checkpoint: docs/checkpoints/2026-12-07-pass218-owner-github-oauth-auth-runtime.md  
+Next: independent security/architecture review of OAuth, Durable Object RPC, cookie/session and owner allowlist boundaries. After approval configure dedicated GitHub OAuth environment, verify Workers Free + DO quotas, then live OAuth and mobile/desktop E2E. Keep PR draft and no deployment.
