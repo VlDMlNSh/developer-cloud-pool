@@ -173,7 +173,7 @@ jobs:
               browser_cli="$7"
               chrome_bin="$8"
               ip link set lo up
-              interfaces="$(ip -o link show | awk -F": " "{print \\$2}" | sed "s/@.*//")"
+              interfaces="$(ip -o link show | cut -d: -f2 | xargs)"
               if [[ "$interfaces" != "lo" ]]; then
                 echo "Unexpected interfaces in isolated network namespace: $interfaces" >&2
                 exit 81
