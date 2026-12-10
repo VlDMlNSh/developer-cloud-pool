@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import hashlib,json,os,platform,shlex,shutil,subprocess,tempfile,urllib.request
+import hashlib,json,os,platform,shlex,shutil,subprocess,sys,tempfile,urllib.request
 from pathlib import Path
 IMAGE="ubuntu@sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a"
 REF="9ee3204f0d0cfa19ca2c6a7b0fcf5a2b353954ae"
