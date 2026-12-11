@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-11 — Pass 303 OAuth atomic-admission CI repair and governance refresh
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
+Observed canonical default HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1` (branch API read-back, 2026-12-11)
+Documentation continuation branch: `docs/pass300-pr248-atomic-oauth-state-review-2026-12-11` (PR #251 OPEN/DRAFT/UNMERGED; separate working branch)
+Latest Pass 303 report commit: `6d659aeca25a6a9f2855b294b6000baee27baa2d`; Context Window update is committed separately on the same docs branch.
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ---
@@ -2234,5 +2234,97 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Formal independent/external review: NOT RUN. PR #168 remains OPEN / DRAFT / UNMERGED. No dispatch, hosted D1, deployment, provider calls, merge, or execution authorization.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 300 — PR #248 atomic OAuth admission review — 2026-12-11
+
+- Current canonical default branch `Основной` HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1`; last default-branch commit 2026-12-10T08:22:18Z. Context Window on canonical branch is stale (last refreshed 2026-11-08; blob `d8580c147ef3ed25e2fa3aa42c5706bfe3d83a01`). Do not treat its old branch/PR/runtime inventory as current.
+- Active ruleset #26550182 targets `refs/heads/Основной`; PR required, deletion/non-fast-forward prohibited, review-thread resolution required; approving review count 0, no code-owner review, no last-push approval, no bypass actors.
+- PR #248 (head `c0d5c67b0041b7cdc57d1208968ee70da046e310`) is OPEN/DRAFT and stacked on PR #243 (head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`), itself stacked on PR #241. Do not treat as canonical or merge-ready. Exact-head Jarvis Cloud Core run #48735643817 / job #149815361179 completed SUCCESS including runtime tests, contract tests, audit, lint/typecheck and build. Formal reviews 0. PR #243 exact-head run #48102720733 SUCCESS.
+- Open Issue #239 remains the relevant OAuth abuse/browser-header/runtime qualification tracker.
+- Pass 300 review finding: PR #248 commits Turnstile fingerprint + rate event in `admitOAuthStartAttempt()`, then separately generates PKCE state and calls `createOAuthState()`. If the independent OAuth-state capacity check (50 rows) or later state creation fails, the one-time challenge and rate budget remain consumed without an OAuth state. Pre-existing states from before rollout can make these ledgers non-aligned. Classified as reliability/availability correctness, not auth bypass.
+- Review comment posted to PR #248: https://github.com/VlDMlNSh/developer-cloud-pool/pull/248#issuecomment-7614074272. Requested one synchronous transaction covering state-capacity check + state insert + Turnstile fingerprint + rate event; generate ephemeral PKCE values before transaction; add full rollback/50-preexisting-state/concurrency/replay/eviction tests.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass300-pr248-atomic-oauth-state-review-2026-12-11/docs/reports/2026-12-11-pass300-pr248-atomic-oauth-state-review.md
+- No source code changed in Pass 300; no secrets, live provider calls, dispatch, scans, D1 mutation, deployment or production changes. Tests were not run by this review; existing PR CI evidence above is historical exact-head CI, not a fresh run.
+- PR #250 (Pass 299 OSS evaluation) and #249 (Pass 298 D1 audit) remain OPEN/DRAFT. Both are docs-only and unmerged.
+- MediaHub main HEAD: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; canonical map remains https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md.
+- Contour A remains NOT ACCEPTED. Contour B remains BLOCKED.
+- Next: implement the atomic three-record admission correction in a branch stacked above PR #248; validate the full PR stack on current canonical base and rerun exact-head CI.
+
+
+
+### Pass 300 documentation PR read-back — 2026-12-11
+
+- PR #251: OPEN / DRAFT / UNMERGED; base `Основной` @ `c0ab6a2e610901e3f070c59e895897416416c9a1`; branch `docs/pass300-pr248-atomic-oauth-state-review-2026-12-11`; pre-update head `1fa78100c8c9a4e20b732256b8faff560d51eeea`.
+- PR #251 contains 2 documentation files (report + Context Window), 93 additions, 0 deletions. Report read-back blob `53aad20fb3411174d4f8cc9271f3429f71e3b249`; Context Window read-back blob before this addendum `3caec6c6d9c8406b65a036fe15d47ca234bb48d5`.
+- Exact-head check runs for PR #251: 0. No workflow triggered for docs-only paths; tests NOT RUN, CI NOT VERIFIED. No formal review submitted. `mergeable=true` does not mean approved.
+- No merge performed.
+
+
+## Pass 301 — OAuth state admission follow-up — 2026-12-11
+
+- Canonical default branch remains `Основной` @ `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- PR #248 remains OPEN/DRAFT/UNMERGED at `c0d5c67b0041b7cdc57d1208968ee70da046e310`, stacked on PR #243. Exact-head Jarvis Cloud Core run #48735643817 is SUCCESS; formal PR reviews remain 0.
+- Re-read of `server.ts` and runtime AuthStore tests confirms the Pass 300 finding persists: `admitOAuthStartAttempt()` commits Turnstile fingerprint + rate event, then `startGitHubOAuth()` separately creates OAuth state. A full/legacy-populated 50-row `oauth_states` table or later PKCE/state failure can consume challenge/rate quota without a usable OAuth state. Availability/reliability defect; not an auth-bypass claim.
+- Active ruleset #26550182 applies to `refs/heads/Основной`; PR required, thread resolution required, 0 approving reviews configured, no bypass actors. Independent security review remains a separate project acceptance gate.
+- Issue #239 remains OPEN. PR #251 remains OPEN/DRAFT/UNMERGED, 0 reviews, no CI runs.
+- Created implementation branch `fix/pass301-atomic-oauth-state-admission-2026-12-11` from PR #248 exact head. No source commit was made: a scripted edit attempt failed before any GitHub file write. Implementation and new tests NOT RUN.
+- Pass 301 report: [2026-12-11-pass301-oauth-state-admission-follow-up.md](../reports/2026-12-11-pass301-oauth-state-admission-follow-up.md).
+- Reuse First: ADAPT existing Durable Object `transactionSync`; REUSE current SHA-256/HMAC/PKCE/Vitest runtime infrastructure; BUILD no new service/dependency.
+- No secrets, live providers, Gemini/Claude dispatch, D1 mutation, deployment, merge or production changes. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: implement one atomic transaction for OAuth state + Turnstile fingerprint + rate event, add pre-existing-capacity/retry/concurrency/replay/eviction tests, then run exact-head CI and independent review.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 302 — atomic OAuth state admission implementation — 2026-12-11
+
+- Implemented atomic OAuth state allocation in draft PR #252, stacked directly on PR #248 branch. PR #252 remains OPEN/DRAFT/UNMERGED; base is PR #248 head `c0d5c67b0041b7cdc57d1208968ee70da046e310`.
+- Implementation branch `fix/pass301-atomic-oauth-state-admission-2026-12-11`; exact head `8dd95d28530cb348d0ee3ded437234efa6ae6d6c`.
+- One synchronous AuthStore Durable Object SQLite transaction now checks replay/state capacity/rate limits and writes OAuth state + Turnstile fingerprint + rate event together. PKCE state/verifier/challenge and hashes are prepared before admission. Separate `createOAuthState()` writer removed. Typed `state-capacity` denial is non-consuming.
+- Runtime tests migrated to atomic API and add state-capacity denial/free-slot/retry coverage; existing state lifecycle/replay/concurrency/eviction and combined-capacity tests updated.
+- Exact-head Jarvis Cloud Core run #48744397189 was IN_PROGRESS at last observation (checkout and Node setup complete; dependency install running; runtime tests/contracts/lint/build pending). Tests remain NOT VERIFIED until completion.
+- PR #252 formal reviews: 0. Independent review NOT RUN. Issue #239 OPEN. No merge/deploy/secrets/live OAuth or Turnstile/provider calls/dispatch/D1 writes.
+- Reuse First: ADAPT Durable Object transactionSync; REUSE existing HMAC/SHA-256/PKCE/Vitest runtime infrastructure; BUILD no new service/dependency.
+- Report: [2026-12-11-pass302-atomic-oauth-state-admission-implementation.md](../reports/2026-12-11-pass302-atomic-oauth-state-admission-implementation.md).
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: poll run #48744397189, fix failures and rerun; obtain independent review; reconcile full PR chain #241 → #243 → #248 → #252 against current canonical HEAD before any merge.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 302 CI correction — 2026-12-11
+
+- First exact-head run #48744397189 on `8dd95d28530cb348d0ee3ded437234efa6ae6d6c` FAILED in Workers runtime integration tests: 25 passed / 1 failed. The state-capacity retry test had filled both OAuth-state and replay-ledger tables, so after freeing one state the replay ledger correctly still returned `capacity`; the test did not isolate the legacy-state-only condition.
+- Corrected the test to seed 50 pre-existing `oauth_states` rows directly in the Workers runtime test, without replay/rate entries, then verify denial, free one state and retry the same challenge.
+- Current implementation branch head: `a72363439b84c7633bea1827051fad1496892ca7`. Second exact-head run #48744599108 is IN_PROGRESS; checkout underway, tests pending. No pass claim.
+- Updated Pass 302 report with failure evidence and correction.
+- Next: poll run #48744599108, then independent security review and full-stack reconciliation. PR #252 remains OPEN/DRAFT/UNMERGED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+
+### Pass 303 — exact-head CI repair and stack/governance refresh — 2026-12-11
+
+- Canonical `Основной` HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Atomic OAuth-state implementation remains in draft PR #252, implementation branch `fix/pass301-atomic-oauth-state-admission-2026-12-11`, exact final HEAD `56c6cb0368d06abeb89b3f7eb2cb484c538295ef`; PR #252 is OPEN/DRAFT/UNMERGED, stacked on PR #248 @ `c0d5c67b0041b7cdc57d1208968ee70da046e310`.
+- CI correction sequence: #48744599108 failed stale contract expectation for typed `state-capacity`; #48792072701 still failed because the contract regex did not tolerate the multi-line source condition; #48792322152 passed Workers runtime 26/26 and contracts 42/42 but TypeScript failed TS2394 because the overload implementation parameter was required while the prior overload exposed optional `now`; implementation parameter now defaults to `Date.now()`.
+- Final PR-head / merge-result evidence: [Jarvis Cloud Core run #48792481781](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48792481781), bound to PR head `56c6cb0368d06abeb89b3f7eb2cb484c538295ef` and base `c0d5c67b0041b7cdc57d1208968ee70da046e310`; runner checked synthetic merge-result SHA `393ae97da2a47c0deb3df87426c01da56f9fa541`. Workflow completed SUCCESS. All job steps passed: lockfile install; production and full runtime-test dependency audits (0 vulnerabilities); Wrangler types; Workers runtime 26/26 (Worker HTTP 15 + AuthStore 11); contract tests 42/42; Oxlint 0 warnings/0 errors; TypeScript; Worker and client production builds. Build only; no deploy.
+- Final read-back blobs: `cloudflare/jarvis-core/src/server.ts` `f975c7d5477f60c353d4513696bf246b66b0b6df`; `cloudflare/jarvis-core/tests/auth-runtime-contract.test.mjs` `80cc82ac9dadae28eb6dc3a7c4624b27f5723294`.
+- PR ancestry: #236 → #240 → #241 → #243 → #248 → #252. All remain OPEN/DRAFT/UNMERGED. Parent exact-head Jarvis CI runs observed SUCCESS at their respective heads: #236 runs #47867725627/#47867725636; #240 #48002508009; #241 #48004811736; #243 #48102720733; #248 #48735643817. These runs do not establish checks on a reconciled current-base stack.
+- PR #236 still targets former base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; current canonical is two commits ahead, with no behind commits in the GitHub compare. Full stack base reconciliation and exact merge-result revalidation remain required before merge.
+- Formal independent reviews on #240/#241/#243/#248/#252: 0. PR #236 has one earlier COMMENTED preliminary engineering review that explicitly does not qualify as independent review/approval. Active ruleset #26550182 applies to canonical `refs/heads/Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, 0 mandatory approving reviews, no bypass actors.
+- Issue #239 remains OPEN. Owner Pass 297 sequencing decision: internal independent read-only review is to run after an owner-authenticated read-only observer preview is operational; it remains mandatory before final Contour A ACCEPTED and is not waived. Independent review remains NOT RUN now.
+- Reuse First: ADAPT existing Durable Object SQLite `transactionSync`; REUSE existing HMAC/SHA-256/PKCE and Vitest Workers runtime harness; BUILD no new dependency/service.
+- No secrets or secret values read; no live Turnstile/GitHub OAuth requests; no provider/model calls, Gemini controller or Claude runs, D1 mutation, deployment, merge or production changes. No local test run separately; GitHub Actions exact-head CI is the recorded evidence.
+- Engineering elapsed time not measured; no time estimate or percentage asserted. One OAuth admission atomicity defect targeted; current code candidate verified by CI, broader Cloud Pool acceptance still NOT VERIFIED.
+- PR #252, report and evidence:
+  - PR #252: https://github.com/VlDMlNSh/developer-cloud-pool/pull/252
+  - Pass 303 report: [2026-12-11-pass303-oauth-ci-regression-correction.md](../reports/2026-12-11-pass303-oauth-ci-regression-correction.md)
+  - Final exact-head CI: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48792481781
+  - Issue #239: https://github.com/VlDMlNSh/developer-cloud-pool/issues/239
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: reconcile stack #236 → #240 → #241 → #243 → #248 → #252 with current canonical HEAD, validate all merge-result/exact-head checks, and keep Draft until preview, internal independent review and complete acceptance criteria are satisfied.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
