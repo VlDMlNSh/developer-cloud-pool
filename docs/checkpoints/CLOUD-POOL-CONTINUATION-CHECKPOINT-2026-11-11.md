@@ -360,3 +360,17 @@ The earlier note that PR #434 was the pending HMAC syntax fix is superseded by c
 - Next step: genuine storage-backed repository-wide lease with monotonic fencing, expiry and crash recovery for Issue #96 under Issue #94; dispatch remains disabled until exact-head CI, governance, trusted-main no-secret probe and independent review pass.
 - Detailed report: ../reports/2026-11-16-next-gemini-ci-gate-and-dispatch-correlation.md
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## Pass 306 — real Claude Code CLI / FCC loopback bridge — 2026-12-11
+
+- PR #253 remains DRAFT / OPEN / UNMERGED on `feat/pass305-real-fcc-launcher-mock-provider-2026-12-11`; canonical base SHA `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Installed official Claude Code APT package `2.1.332-1` on ephemeral GitHub-hosted Ubuntu 24.04. Verified Anthropic release signing-key fingerprint, detached release-manifest signature and installed executable checksum against the signed `linux-x64` manifest.
+- Real Claude Code CLI headless invocation through real FCC `fcc-claude` returned exactly `bridge-ok`. FCC proxy bound to loopback; one local mock-provider request authenticated with synthetic credentials; no real provider inference, no real provider credentials, no secret values emitted.
+- Exact code head `f11fe67957ccb017d04fe8943b536523e78d537a`: FCC integration run `48818961200` SUCCESS / job `150102301194` SUCCESS; contract run `48818961148` SUCCESS.
+- Artifact `16540184615`, 742 bytes, SHA-256 `388770ca1f7171b56ca69b8b29835f0360c0d491b820e44f71c6514abe5fc902`: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48818961200/artifacts/16540184615
+- Detailed evidence: `docs/reports/2026-12-11-pass306-real-claude-code-fcc.md`.
+- FCC AGPL-3.0-only legal/release gate remains open. PR has no formal review; no merge or deployment.
+- **VERIFIED:** real CLI through FCC to local mock. **NOT RUN:** live provider/account/quota check. **NOT VERIFIED:** Jarvis task intake, actual repository task execution, persistent state/recovery, authenticated UI and mobile/desktop E2E. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: independently establish free API eligibility and terms for one existing provider credential without reading its value; then only an explicitly authorized bounded canary. Reconcile Jarvis OAuth/task intake before wiring the executor.
