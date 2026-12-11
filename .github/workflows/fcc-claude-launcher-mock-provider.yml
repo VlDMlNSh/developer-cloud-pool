@@ -66,6 +66,9 @@ jobs:
           DISABLE_UPDATES: "1"
         run: |
           set -euo pipefail
+          mkdir -m 0700 -p "$RUNNER_TEMP/claude-install-home"
+          export HOME="$RUNNER_TEMP/claude-install-home"
+          test "$(dpkg --print-architecture)" = "amd64"
           expected_fingerprint="31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
           key_file="$RUNNER_TEMP/claude-code-release.asc"
           curl -fsSL https://downloads.claude.ai/keys/claude-code.asc -o "$key_file"
