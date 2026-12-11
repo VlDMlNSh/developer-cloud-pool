@@ -288,4 +288,54 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     expect(replay).toMatchObject({ allowed: false, reason: "replay" });
   });
 
+
+  it("enforces global capacity and expiry through combined OAuth admission", async () => {
+    const stub = newStore();
+    const now = Date.now();
+    const admitted = [];
+
+    for (let client = 1; client <= 5; client += 1) {
+      for (let attempt = 0; attempt < 10; attempt += 1) {
+        const fingerprint = (client * 100 + attempt).toString(16).padStart(64, "0");
+        admitted.push(
+          await runInDurableObject(stub, (instance) =>
+            instance.admitOAuthStartAttempt(
+              `198.51.100.${client}`,
+              fingerprint,
+              now + 5 * 60 * 1000,
+              now
+            )
+          )
+        );
+      }
+    }
+
+    expect(admitted).toHaveLength(50);
+    expect(admitted.every((decision) => decision.allowed)).toBe(true);
+
+    const blocked = await runInDurableObject(stub, (instance) =>
+      instance.admitOAuthStartAttempt(
+        "198.51.100.200",
+        "f".repeat(64),
+        now + 5 * 60 * 1000,
+        now
+      )
+    );
+    expect(blocked).toMatchObject({
+      allowed: false,
+      reason: "rate-limit",
+      scope: "global"
+    });
+
+    const recovered = await runInDurableObject(stub, (instance) =>
+      instance.admitOAuthStartAttempt(
+        "198.51.100.200",
+        "e".repeat(64),
+        now + OAUTH_START_WINDOW_MS + 5 * 60 * 1000 + 1,
+        now + OAUTH_START_WINDOW_MS + 1
+      )
+    );
+    expect(recovered).toMatchObject({ allowed: true, reason: null, scope: null });
+  });
+
 });
