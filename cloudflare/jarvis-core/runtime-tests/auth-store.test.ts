@@ -262,12 +262,13 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     const now = Date.now();
 
     for (let index = 0; index < 50; index += 1) {
+      const attemptNow = now + index * 2_000;
       const result = await admitState(
         stub,
         `198.51.100.${Math.floor(index / 10) + 10}`,
         index.toString(16).padStart(64, "0"),
         `legacy-state-${index}`,
-        now
+        attemptNow
       );
       expect(result.allowed).toBe(true);
     }
@@ -281,7 +282,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
         "new-state-hash",
         "pkce-verifier",
         now + 10 * 60 * 1000,
-        now
+        now + 100_000
       )
     );
     expect(denied).toMatchObject({
@@ -291,7 +292,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     });
 
     await runInDurableObject(stub, (instance) =>
-      instance.consumeOAuthState("legacy-state-0", now + 1)
+      instance.consumeOAuthState("legacy-state-0", now + 100_001)
     );
     const retried = await runInDurableObject(stub, (instance) =>
       instance.admitOAuthStartAttempt(
@@ -301,7 +302,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
         "new-state-hash",
         "pkce-verifier",
         now + 10 * 60 * 1000,
-        now + 1
+        now + 100_002
       )
     );
     expect(retried).toMatchObject({ allowed: true, reason: null });
