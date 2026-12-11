@@ -2236,3 +2236,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 298 — current-base integration audit — 2026-12-11
+
+- Canonical `Основной` HEAD at audit: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working docs branch: `docs/pass298-current-base-integration-audit-2026-12-11`; report: `docs/reports/2026-12-11-pass298-current-base-integration-audit.md`; checkpoint: `docs/checkpoints/2026-12-11-pass298-current-base-integration-audit.md`.
+- GitHub compare against canonical HEAD: PR #181 115 ahead / 6 behind; #188 437 / 6; #215 450 / 6; #217 446 / 6; #218 457 / 6; #248 154 / 2. All diverged; none is a clean current-base integration candidate.
+- PR #181/#188/#215/#217/#218 share `proofs/d1-ledger` and migrations 0001–0018. Their repeated path ownership means do not merge entire stacks or cherry-pick migrations independently of adapters/tests.
+- PR #217 carries later trusted-time verifier work than #215; #218 is broader controller/four-agent composition. Use these as source references only.
+- PR #188 read-only controller workflow remains absent from canonical default in last recorded check; active default-branch activation NOT VERIFIED.
+- Default branch API reports classic `protected=false`; active ruleset 26550182 applies to `Основной`, requires PR and review-thread resolution, forbids deletion/non-fast-forward, zero required approving reviews, no bypass.
+- README governance sentence says dispatch disabled because default branch is not protected; stale/inaccurate relative to active ruleset. Dispatch still remains disabled until runtime gates qualify.
+- Issue #140 OPEN; isolated D1 proof NOT QUALIFIED; dispatch false.
+- Owner decision: external independent review is not a pre-preview gate. After owner-authenticated preview, pool must run isolated read-only internal review with exact SHA and provenance; this remains required before final ACCEPTED.
+- Reuse First: ECC selective reuse only; FCC remains candidate/NOT QUALIFIED; no new dependencies.
+- Pass 298: source changes 0; migrations 0; local tests NOT RUN; CI NOT RUN (docs-only); secrets read 0; provider calls 0; hosted D1 writes 0; dispatch/executor/merge/deploy 0; active time NOT INSTRUMENTED.
+- Status: ancestry/governance audit VERIFIED; D1/controller/lease runtime NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: Pass 299 fresh current-base code branch; port cohesive D1 admission/receipt/lease slice with matching migrations/tests, resolve migration baseline, run exact-head CI. Keep dispatch and execution authorization false.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
