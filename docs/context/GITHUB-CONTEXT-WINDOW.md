@@ -2278,3 +2278,25 @@ This overlay supersedes older executor/Claude/FCC statements above where they co
 3. Connect the verified executor to Jarvis task intake/status only after the current Jarvis OAuth stack has been reconciled with canonical HEAD and exact-head CI.
 
 Status: FCC launcher mock-provider integration VERIFIED; real Claude Code CLI NOT VERIFIED; live provider route NOT RUN; Jarvis task executor NOT IMPLEMENTED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+---
+
+## Pass 306 — official Claude Code CLI through FCC (2026-12-11)
+
+**Current phase:** Cloud Development Pool / Contour A. Contour B remains blocked until Contour A is ACCEPTED.
+
+- Canonical base branch `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working PR: [#253](https://github.com/VlDMlNSh/developer-cloud-pool/pull/253), branch `feat/pass305-real-fcc-launcher-mock-provider-2026-12-11`; DRAFT / OPEN / UNMERGED, no formal review submissions. Do not merge based on CI alone.
+- Pass 306 implementation replaced the Pass 305 synthetic `claude` child with the official Claude Code CLI. Workflow installs package `claude-code=2.1.332-1` from Anthropic's signed APT repository, checks the release key fingerprint `31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE`, verifies the detached signature on the release manifest, and matches the installed executable SHA-256 against its signed `linux-x64` checksum.
+- The real CLI was invoked through pinned FCC `fcc-claude` using headless `-p` mode and `--output-format text`. `ANTHROPIC_BASE_URL` is constrained to FCC loopback. FCC routes to the local mock provider with synthetic-only proxy/upstream credentials. Provider observed one request; CLI output matched exactly `bridge-ok`.
+- The test explicitly checks that the Claude client environment does not contain `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GITHUB_TOKEN`, or `GH_TOKEN`. No provider secret values were read or emitted; no live provider inference request was sent.
+- Exact implementation-head `f11fe67957ccb017d04fe8943b536523e78d537a`: FCC integration run [#48818961200](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48818961200) SUCCESS, job `150102301194` SUCCESS; Pool Contract Validation run `48818961148` SUCCESS.
+- Sanitized artifact ID `16540184615`, 742 bytes, SHA-256 `388770ca1f7171b56ca69b8b29835f0360c0d491b820e44f71c6514abe5fc902`: [artifact](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48818961200/artifacts/16540184615).
+- Runner was standard ephemeral GitHub-hosted `ubuntu-24.04`; Actions interval 15:54:54Z–15:55:43Z (49 seconds). No self-hosted or physical host was used.
+- Reuse First: existing signed Anthropic APT/release-manifest verification pattern from earlier Cloud Pool qualification work; pinned FCC source `eb92e4c07af0d6ad8881dce1cd958c3d072c27c5`; existing Cloud Pool environment allowlist. FCC remains AGPL-3.0-only; legal/release review is still required before redistribution or network-exposed publication.
+- Pass report: [2026-12-11-pass306-real-claude-code-fcc.md](../reports/2026-12-11-pass306-real-claude-code-fcc.md).
+- Exact-head follow-up: workflow path filter now includes this Context Window, the continuation checkpoint and Pass 306 report. Documentation commits are expected to trigger another exact-head CI run; final run IDs and status are recorded in the PR evidence comment.
+- Evidence boundary: **VERIFIED** official Claude Code CLI → FCC launcher → FCC loopback proxy → local mock provider. **NOT RUN** live provider canary / account-free-tier eligibility. **NOT VERIFIED** Jarvis task intake, repository coding task, durable state/recovery, authenticated hosted UI, mobile/desktop E2E and independent security review. Contour A **NOT ACCEPTED**; Contour B **BLOCKED**.
+- Next step: verify one documented provider account's API eligibility, terms and free quota without reading the secret value; only then consider a bounded live canary under an explicit allowlist. Reconcile Jarvis OAuth/task intake against current canonical HEAD before connecting the executor.
+
