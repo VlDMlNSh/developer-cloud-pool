@@ -2256,3 +2256,12 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: verify PR #250 head after Context Window commit and its exact-head CI/reviews; then return to the critical-path durable admission/lease/recovery work, not runtime adoption of these projects.
 
 Canonical MediaHub map (separate project/control plane): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 299 PR read-back correction — 2026-12-11
+
+- After Context Window update, PR #250 current head is `c85f96195d86ae6fbe40c0328980a9f97b7a3b8f`; parent report-only commit `78fb1d84afccba7471f89527f6a3aaaab5b0d498`.
+- PR #250 current status: OPEN / DRAFT / UNMERGED; base SHA `c0ab6a2e610901e3f070c59e895897416416c9a1`; 2 files changed (research report + Context Window). `mergeable=true` is not a review or CI gate.
+- Formal PR review submissions: 0. Exact-head check runs for `c85f961...`: 0. PR-triggered workflow runs returned: 0. CI therefore NOT RUN / NOT VERIFIED for this documentation head.
+- Both files were read back from the PR branch; report blob `55a370e2f5f2b49c3cfeadce2694e31f8b818cac`, Context Window blob `9de7a7a7fb75162f1f8296d12393a1affa4466fd`.
+- No merge performed.
