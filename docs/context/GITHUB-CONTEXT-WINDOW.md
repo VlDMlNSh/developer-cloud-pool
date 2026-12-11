@@ -1,32 +1,33 @@
-## CURRENT QUALIFICATION SNAPSHOT — Pass 292 (2026-12-10)
+## CURRENT QUALIFICATION SNAPSHOT — Pass 293 (2026-12-11)
 
-- Canonical default branch: `Основной`; current HEAD VERIFIED by paginated branch listing: `c0ab6a2e610901e3f070c59e895897416416c9a1` (unprotected field reports false; effective ruleset details still require direct inspection).
-- Prior Pass 291 working branch `ops/agent-browser-runner-setup-2026-12-10`: VERIFIED in paginated branch listing at `f95e34bd2839e455209f26122a18bf65fb8d5192`. A direct lookup returned 404 because slash in the ref path was not URL-encoded; this was a lookup-path error, not branch deletion. This branch is separate from the current PR #243 code target.
-- Current code review target: PR #243 head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, base PR #241 head `bc5b79274234cb9e7ff495cb5149519f9a617f5c`; PR #243 OPEN/DRAFT/UNMERGED, 11 files / 14 commits, mergeable=true.
-- Exact PR-head CI: Jarvis Cloud Core run 48102720733, job 147606075621 — SUCCESS. Steps include committed lockfile install, dependency audits, binding types, Workers runtime integration tests, contract tests, lint/typecheck and production build.
-- PR #243 formal reviews: 0; review threads: 0. CI does not qualify the admission composition defect.
-- **Pass 292 HIGH finding:** `startGitHubOAuth()` redeems/inserts the Turnstile fingerprint before calling the per-client/global OAuth rate limiter. One source can submit 50 distinct valid challenges; first 10 pass per-client admission, next 40 are rate-limited but still consume replay-ledger rows. This fills the 50-row global replay ledger while OAuth global event budget has only 10 entries, denying the legitimate owner for up to five minutes. Static source-path finding; no live exploit or deployment claimed.
-- Existing runtime tests separately cover per-client/global rate limiting and replay-ledger capacity, but not their combined ordering or owner recovery. Remediation is NOT IMPLEMENTED.
-- Reuse: existing Turnstile + AuthStore DO SQLite + Workers Vitest/workerd. No new OSS dependency.
-- Gemini Agents 1–4 NOT RUN; Claude Code server 3 NOT VERIFIED; independent review NOT RUN.
-- No code changes, test execution, secret reads, live provider calls, deployment, merge or production mutation. Actual time NOT MEASURED.
-- Contour A BLOCKED / NOT ACCEPTED. Contour B BLOCKED.
-- Pass 292 report: [OAuth replay-ledger admission review](../reports/2026-12-10-pass292-oauth-replay-ledger-review.md).
-- Next: implement atomic combined replay + OAuth rate-limit admission on a branch stacked from `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`, add composition regression tests, verify transaction semantics, run exact-head CI and request independent review.
+- Canonical default branch: `Основной`; latest commit VERIFIED through the commits API query for the Cyrillic default branch: `c0ab6a2e610901e3f070c59e895897416416c9a1` (2026-12-10). No Pass 293 changes were written to the canonical branch.
+- Pass 293 code branch: `fix/pass293-atomic-oauth-admission-2026-12-11`; PR #248 OPEN / DRAFT / UNMERGED; final head `0ea4607721791c24117c82d217abaedc7cb23a83`; base is PR #243 head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; compare is 4 commits ahead / 0 behind. PR #248 mergeable=true at final read-back; no formal reviews and no review threads.
+- Parent PR #243 remains OPEN / DRAFT / UNMERGED at `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; Issue #239 remains OPEN.
+- Pass 293 remediates the Pass 292 HIGH OAuth-start availability defect in the candidate branch. `AuthStore.admitOAuthStartAttempt()` combines replay detection, per-client/global admission checks, and paired persistence of token fingerprint + admission event inside one SQLite `transactionSync()`. Rejected rate-limit attempts no longer fill replay storage. HTTP route calls the combined operation after successful Siteverify.
+- TDD evidence: test-only commit `e7f50f8709f162d562dda0e5864ad84ebe18db85` reproduced the issue on Workers/workerd; test run 48728378761 showed the owner recovery HTTP assertion returning 429 instead of 302 and three expected missing-method failures.
+- Final exact-head CI: [Jarvis Cloud Core run 48728887455](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48728887455), job 149793078381 — **SUCCESS** on `0ea4607721791c24117c82d217abaedc7cb23a83`. Worker runtime tests 28/28; contract tests 41/41; dependency audits 0 vulnerabilities; Wrangler types, lint/typecheck and production build all passed. Build only; no deploy.
+- Changed files in PR #248: `src/server.ts`, `runtime-tests/auth-store.test.ts`, `runtime-tests/worker-http.test.ts`, `tests/auth-runtime-contract.test.mjs`. No new dependencies, configuration or secret changes.
+- Governance: active ruleset 26550182 (`Основной — verified`) applies to `refs/heads/Основной`; requires PR and review-thread resolution but configured approving-review count is 0. Branch API's `protected=false` field does not override the active ruleset. PR #248 has 0 formal reviews and 0 review threads; independent security review remains NOT RUN.
+- Gemini Agents 1–4: NOT RUN (approved controller/security gates not qualified). Claude Code server 3: NOT VERIFIED. No live Siteverify/OAuth, secret reads, production mutation, merge or deployment.
+- Residual limitation: old separate AuthStore helpers `consumeTurnstileToken()` and `consumeOAuthStartAttempt()` remain for compatibility/legacy tests; the HTTP OAuth-start path no longer calls them. Future code should use only the combined API.
+- Pass 293 report: [atomic OAuth admission remediation](../reports/2026-12-11-pass293-atomic-oauth-admission.md); checkpoint: [Pass 293 checkpoint](../checkpoints/2026-12-11-pass293-oauth-admission.md).
+- Contour A: **BLOCKED / NOT ACCEPTED** (this is one verified security fix, not system acceptance). Contour B remains **BLOCKED**.
+- Next: obtain an independent final-SHA security review through an approved path, resolve any review comments, then continue the remaining Contour A qualification gates. Keep PR #248 and PR #243 draft until governance and full acceptance criteria are met.
 
+---
 ---
 
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-07 — Pass 217 Jarvis Cloud Core first vertical slice and dependency security correction
+Last refreshed: 2026-12-11 — Pass 293 atomic OAuth replay/rate-limit admission verified on draft PR #248
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed canonical default HEAD: `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd` (branch API read-back, 2026-12-07)
-Current audit working branch: `docs/pass214-cloud-pool-runtime-secrets-audit-2026-12-07` (live branch ref; based on canonical HEAD; not merged; re-read SHA from GitHub before each pass)
-Latest report: `docs/reports/2026-12-07-pass217-jarvis-cloud-core-implementation.md`; checkpoint: `docs/checkpoints/2026-12-07-pass217-jarvis-cloud-core.md`; ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`
-This document is maintained on the Pass 214 audit branch and is NOT merged into the default branch. Do not represent the audit branch as canonical production code.
+Observed canonical default HEAD: `c0ab6a2e610901e3f070c59e895897416416c9a1` (commits API read-back, 2026-12-11)
+Current code branch: `fix/pass293-atomic-oauth-admission-2026-12-11` at `0ea4607721791c24117c82d217abaedc7cb23a83` (PR #248, draft, unmerged; stacked on PR #243). Current documentation branch: `docs/pass293-atomic-oauth-admission-2026-12-11` (not merged).
+Latest report: `docs/reports/2026-12-11-pass293-atomic-oauth-admission.md`; checkpoint: `docs/checkpoints/2026-12-11-pass293-oauth-admission.md`; retained historical ADR: `docs/architecture/ADR-2026-12-07-CLOUDFLARE-AGENTS-SDK-FIRST.md`
+This document is maintained on `docs/pass293-atomic-oauth-admission-2026-12-11` and is NOT merged into the default branch. Do not represent this documentation branch or the Pass 293 code branch as canonical production code.
 
 ---
 
