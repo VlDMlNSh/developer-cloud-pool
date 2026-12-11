@@ -119,7 +119,7 @@ export class AuthStore extends DurableObject<JarvisEnv> {
     clientIp: string,
     tokenHash: string,
     tokenExpiresAt: number,
-    stateHashOrNow: string | number,
+    stateHashOrNow: string | number = Date.now(),
     suppliedVerifier?: string,
     suppliedStateExpiry?: number,
     suppliedNow = Date.now()
