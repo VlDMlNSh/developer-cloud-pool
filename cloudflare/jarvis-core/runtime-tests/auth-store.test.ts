@@ -317,7 +317,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     expect(retried).toMatchObject({ allowed: true, reason: null });
   });
 
-  it("enforces the combined global admission capacity and expiry", async () => {
+  it("enforces the combined OAuth-state admission capacity and expiry", async () => {
     const stub = newStore();
     const now = Date.now();
     const admitted = [];
@@ -351,7 +351,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     );
     expect(blocked).toMatchObject({
       allowed: false,
-      reason: "capacity",
+      reason: "state-capacity",
       scope: "global"
     });
 
@@ -359,8 +359,8 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
       instance.admitOAuthStartAttempt(
         "198.51.100.200",
         "e".repeat(64),
-        now + OAUTH_START_WINDOW_MS + 5 * 60 * 1000 + 1,
-        now + OAUTH_START_WINDOW_MS + 1
+        now + 10 * 60 * 1000 + 5 * 60 * 1000 + 1,
+        now + 10 * 60 * 1000 + 1
       )
     );
     expect(recovered).toMatchObject({ allowed: true, reason: null, scope: null });
