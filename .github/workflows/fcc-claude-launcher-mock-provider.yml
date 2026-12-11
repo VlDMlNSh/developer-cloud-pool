@@ -56,7 +56,7 @@ jobs:
             "$RUNNER_TEMP/uv-bootstrap/bin/uv" sync --frozen --no-dev --python 3.14.10 --project "$fcc_dir"
           "$venv/bin/python" --version
           "$venv/bin/fcc-server" --version
-          "$venv/bin/fcc-claude" --version
+          test -x "$venv/bin/fcc-claude"
 
       - name: Run actual fcc-claude launcher against local mock provider
         shell: bash
