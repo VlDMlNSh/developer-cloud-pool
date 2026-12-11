@@ -52,6 +52,14 @@ const GITHUB_AUTHORIZATION_SERVER = {
   token_endpoint: "https://github.com/login/oauth/access_token"
 };
 
+type OAuthAdmissionResult = ReturnType<typeof evaluateOAuthStartRateLimit> & {
+  reason: "replay" | "capacity" | "rate-limit" | "invalid-state" | null;
+};
+
+type OAuthAdmissionTransactionResult = OAuthAdmissionResult & {
+  nextExpiry?: number;
+};
+
 export class AuthStore extends DurableObject<JarvisEnv> {
   private rateLimitHmacKey: CryptoKey | null = null;
 
@@ -101,96 +109,129 @@ export class AuthStore extends DurableObject<JarvisEnv> {
     return true;
   }
 
-  consumeTurnstileToken(
+  /**
+   * Atomically binds a verified Turnstile fingerprint to OAuth rate-limit admission.
+   * HMAC derivation happens before the transaction; all replay/rate checks and both
+   * durable inserts run in one synchronous SQLite transaction with no await.
+   */
+  async admitOAuthStartAttempt(
+    clientIp: string,
     tokenHash: string,
     expiresAt: number,
-    now: number
-  ): { accepted: boolean; reason: "replay" | "capacity" | "invalid-state" | null; retryAfterSeconds: number } {
+    now = Date.now()
+  ): Promise<OAuthAdmissionResult> {
     if (
+      !this.rateLimitHmacKey ||
+      typeof clientIp !== "string" ||
+      clientIp.length === 0 ||
+      clientIp.length > 45 ||
       !/^[a-f0-9]{64}$/.test(tokenHash) ||
       !Number.isSafeInteger(expiresAt) ||
       !Number.isSafeInteger(now) ||
-      expiresAt <= now
+      expiresAt <= now ||
+      expiresAt > now + TURNSTILE_TOKEN_TTL_MS
     ) {
-      return { accepted: false, reason: "invalid-state", retryAfterSeconds: TURNSTILE_TOKEN_TTL_MS / 1000 };
-    }
-
-    const sql = this.ctx.storage.sql;
-    sql.exec("DELETE FROM turnstile_tokens WHERE expires_at <= ?", now);
-    const existing = sql.exec<{ token_hash: string }>(
-      "SELECT token_hash FROM turnstile_tokens WHERE token_hash = ?",
-      tokenHash
-    ).toArray()[0];
-    if (existing) return { accepted: false, reason: "replay", retryAfterSeconds: 0 };
-
-    // Bound the replay ledger to the same maximum volume as global OAuth admission.
-    // Only SHA-256 token fingerprints are persisted, never challenge tokens.
-    const count = sql.exec<{ count: number }>(
-      "SELECT COUNT(*) AS count FROM turnstile_tokens"
-    ).toArray()[0]?.count ?? 0;
-    if (count >= 50) {
-      const nextExpiry = sql.exec<{ next_expiry: number }>(
-        "SELECT MIN(expires_at) AS next_expiry FROM turnstile_tokens"
-      ).toArray()[0]?.next_expiry;
       return {
-        accepted: false,
-        reason: "capacity",
-        retryAfterSeconds: typeof nextExpiry === "number"
-          ? Math.max(1, Math.ceil((nextExpiry - now) / 1000))
-          : TURNSTILE_TOKEN_TTL_MS / 1000
+        ...evaluateOAuthStartRateLimit([], "", now),
+        reason: "invalid-state"
       };
     }
 
-    sql.exec(
-      "INSERT INTO turnstile_tokens (token_hash, expires_at) VALUES (?, ?)",
-      tokenHash,
-      expiresAt
-    );
-    return { accepted: true, reason: null, retryAfterSeconds: 0 };
-  }
-
-  async consumeOAuthStartAttempt(
-    clientIp: string,
-    now = Date.now()
-  ): Promise<ReturnType<typeof evaluateOAuthStartRateLimit>> {
-    if (!this.rateLimitHmacKey) throw new Error("OAUTH_RATE_LIMIT_KEY_UNAVAILABLE");
-    if (!Number.isSafeInteger(now)) {
-      return evaluateOAuthStartRateLimit([], "", now);
-    }
     const signature = await crypto.subtle.sign(
       "HMAC",
       this.rateLimitHmacKey,
       new TextEncoder().encode(clientIp)
     );
     const clientHash = base64Url(new Uint8Array(signature));
-    const sql = this.ctx.storage.sql;
 
-    // Expired event rows are pruned on every attempt. The global 50-event cap
-    // bounds the table even under a high-cardinality source-IP flood.
-    sql.exec(
-      "DELETE FROM oauth_start_events WHERE created_at <= ?",
-      now - OAUTH_START_WINDOW_MS
+    const result = this.ctx.storage.transactionSync(
+      (): OAuthAdmissionTransactionResult => {
+        const sql = this.ctx.storage.sql;
+        sql.exec(
+          "DELETE FROM oauth_start_events WHERE created_at <= ?",
+          now - OAUTH_START_WINDOW_MS
+        );
+        sql.exec("DELETE FROM turnstile_tokens WHERE expires_at <= ?", now);
+
+        const existing = sql.exec<{ token_hash: string }>(
+          "SELECT token_hash FROM turnstile_tokens WHERE token_hash = ?",
+          tokenHash
+        ).toArray()[0];
+        if (existing) {
+          return {
+            allowed: false,
+            scope: null,
+            retryAfterSeconds: 0,
+            reason: "replay"
+          };
+        }
+
+        // Legacy replay rows from the pre-combined admission path may not have a
+        // corresponding rate-limit event. Keep the hard cap until their short
+        // Turnstile TTL expires, without writing new denied attempts.
+        const tokenCount = sql.exec<{ count: number }>(
+          "SELECT COUNT(*) AS count FROM turnstile_tokens"
+        ).toArray()[0]?.count ?? 0;
+        if (tokenCount >= 50) {
+          const nextExpiry = sql.exec<{ next_expiry: number }>(
+            "SELECT MIN(expires_at) AS next_expiry FROM turnstile_tokens"
+          ).toArray()[0]?.next_expiry;
+          return {
+            allowed: false,
+            scope: "global",
+            retryAfterSeconds: typeof nextExpiry === "number"
+              ? Math.max(1, Math.ceil((nextExpiry - now) / 1000))
+              : TURNSTILE_TOKEN_TTL_MS / 1000,
+            reason: "capacity",
+            nextExpiry
+          };
+        }
+
+        const events = sql.exec<{ client_hash: string; created_at: number }>(
+          "SELECT client_hash, created_at FROM oauth_start_events ORDER BY created_at ASC"
+        ).toArray();
+        const decision = evaluateOAuthStartRateLimit(events, clientHash, now);
+        if (!decision.allowed) {
+          return {
+            ...decision,
+            reason: decision.scope === "invalid-state" || decision.scope === "clock-skew"
+              ? "invalid-state"
+              : "rate-limit"
+          };
+        }
+
+        // Both inserts commit or roll back together. Rate-limited attempts never
+        // occupy replay capacity; duplicate fingerprints never consume quota.
+        sql.exec(
+          "INSERT INTO turnstile_tokens (token_hash, expires_at) VALUES (?, ?)",
+          tokenHash,
+          expiresAt
+        );
+        sql.exec(
+          "INSERT INTO oauth_start_events (client_hash, created_at) VALUES (?, ?)",
+          clientHash,
+          now
+        );
+
+        const nextExpiry = sql.exec<{ next_expiry: number }>(
+          "SELECT MIN(created_at) + ? AS next_expiry FROM oauth_start_events",
+          OAUTH_START_WINDOW_MS
+        ).toArray()[0]?.next_expiry;
+        return { ...decision, reason: null, nextExpiry };
+      }
     );
-    const events = sql.exec<{ client_hash: string; created_at: number }>(
-      "SELECT client_hash, created_at FROM oauth_start_events ORDER BY created_at ASC"
-    ).toArray();
-    const decision = evaluateOAuthStartRateLimit(events, clientHash, now);
 
-    if (decision.allowed) {
-      sql.exec(
-        "INSERT INTO oauth_start_events (client_hash, created_at) VALUES (?, ?)",
-        clientHash,
-        now
-      );
-      const nextExpiry = sql.exec<{ next_expiry: number }>(
-        "SELECT MIN(created_at) + ? AS next_expiry FROM oauth_start_events",
-        OAUTH_START_WINDOW_MS
-      ).toArray()[0]?.next_expiry;
-      if (typeof nextExpiry === "number") {
-        await this.ctx.storage.setAlarm(nextExpiry);
+    // Alarm cleanup is best-effort; each admission prunes expired rows before
+    // counting, so a failed alarm cannot weaken limits or grow either table.
+    if (typeof result.nextExpiry === "number") {
+      try {
+        await this.ctx.storage.setAlarm(result.nextExpiry);
+      } catch {
+        // Durable admission remains committed; lazy cleanup runs on next request.
       }
     }
 
+    const { nextExpiry: _nextExpiry, ...decision } = result;
     return decision;
   }
 
@@ -472,21 +513,21 @@ async function startGitHubOAuth(request: Request, env: JarvisEnv): Promise<Respo
     }
 
     const now = Date.now();
-    const redemption = await authStore(env).consumeTurnstileToken(
+    const admission = await authStore(env).admitOAuthStartAttempt(
+      clientIp,
       await sha256Hex(token),
       now + TURNSTILE_TOKEN_TTL_MS,
       now
     );
-    if (!redemption.accepted) {
-      if (redemption.reason === "replay") return jsonError(403, "TURNSTILE_TOKEN_REPLAYED");
-      if (redemption.reason === "capacity") {
-        return oauthStartRateLimitError(redemption.retryAfterSeconds);
-      }
-      return jsonError(503, "TURNSTILE_REDEMPTION_FAILED");
+    if (admission.reason === "replay") {
+      return jsonError(403, "TURNSTILE_TOKEN_REPLAYED");
     }
-
-    const rateLimit = await authStore(env).consumeOAuthStartAttempt(clientIp);
-    if (!rateLimit.allowed) return oauthStartRateLimitError(rateLimit.retryAfterSeconds);
+    if (!admission.allowed) {
+      if (admission.reason === "rate-limit" || admission.reason === "capacity") {
+        return oauthStartRateLimitError(admission.retryAfterSeconds);
+      }
+      return jsonError(503, "TURNSTILE_ADMISSION_FAILED");
+    }
     const state = oauth.generateRandomState();
     const verifier = oauth.generateRandomCodeVerifier();
     if (!isOpaqueToken(state) || !isOpaqueToken(verifier)) {

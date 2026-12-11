@@ -58,15 +58,35 @@ test("Worker applies the common security header policy after every handled route
 });
 
 
-test("owner OAuth start requires server-side Turnstile verification before durable admission", async () => {
+test("owner OAuth start verifies Turnstile before atomic replay and rate-limit admission", async () => {
   const server = await read("../src/server.ts");
   const headers = await read("../src/security-headers.mjs");
-  const verification = server.indexOf("await verifyTurnstileToken({");
-  const redemption = server.indexOf("consumeTurnstileToken(", verification);
-  const rateLimit = server.indexOf("consumeOAuthStartAttempt(", verification);
-  assert.ok(verification >= 0);
-  assert.ok(redemption > verification);
-  assert.ok(rateLimit > redemption);
+  const routeStart = server.indexOf("async function startGitHubOAuth(");
+  const verification = server.indexOf("await verifyTurnstileToken({", routeStart);
+  const admission = server.indexOf("await authStore(env).admitOAuthStartAttempt(", verification);
+
+  const methodStart = server.indexOf("async admitOAuthStartAttempt(");
+  const transaction = server.indexOf("this.ctx.storage.transactionSync(", methodStart);
+  const replayCheck = server.indexOf("SELECT token_hash FROM turnstile_tokens", transaction);
+  const rateDecision = server.indexOf("evaluateOAuthStartRateLimit(events, clientHash, now)", transaction);
+  const rateDenial = server.indexOf("if (!decision.allowed)", rateDecision);
+  const tokenInsert = server.indexOf("INSERT INTO turnstile_tokens", rateDenial);
+  const eventInsert = server.indexOf("INSERT INTO oauth_start_events", tokenInsert);
+
+  assert.ok(routeStart >= 0);
+  assert.ok(verification > routeStart);
+  assert.ok(admission > verification);
+  assert.ok(methodStart >= 0);
+  assert.ok(transaction > methodStart);
+  assert.ok(replayCheck > transaction);
+  assert.ok(rateDecision > replayCheck);
+  assert.ok(rateDenial > rateDecision);
+  assert.ok(tokenInsert > rateDenial);
+  assert.ok(eventInsert > tokenInsert);
+  assert.doesNotMatch(server, /consumeTurnstileToken\s*\(/);
+  assert.doesNotMatch(server, /consumeOAuthStartAttempt\s*\(/);
+  assert.match(server, /if \(admission\.reason === "replay"\)/);
+  assert.match(server, /if \(admission\.reason === "rate-limit" \|\| admission\.reason === "capacity"\)/);
   assert.ok(server.includes('request.method === "POST"'));
   assert.ok(server.includes('data-action="${TURNSTILE_EXPECTED_ACTION}"'));
   assert.ok(headers.includes("https://challenges.cloudflare.com"));
