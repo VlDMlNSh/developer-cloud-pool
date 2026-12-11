@@ -2255,3 +2255,5 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Status: ancestry/governance audit VERIFIED; D1/controller/lease runtime NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: Pass 299 fresh current-base code branch; port cohesive D1 admission/receipt/lease slice with matching migrations/tests, resolve migration baseline, run exact-head CI. Keep dispatch and execution authorization false.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+- Pass 298 README correction: the stale sentence claiming dispatch was disabled because default branch lacked protection was corrected on the Pass 298 branch. README now distinguishes active ruleset 26550182 from classic protection=false and explicitly keeps dispatch disabled pending runtime qualification.
