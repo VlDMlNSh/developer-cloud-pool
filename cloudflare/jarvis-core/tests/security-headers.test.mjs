@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { applySecurityHeaders } from "../src/security-headers.mjs";
 
 test("security policy is strict and scopes WebSocket connections to the configured origin", () => {
@@ -78,4 +79,39 @@ test("security headers are attached to authentication error responses", async ()
   assert.equal(hardened.headers.get("X-Content-Type-Options"), "nosniff");
   assert.equal(hardened.headers.get("Strict-Transport-Security"), "max-age=31536000");
   assert.deepEqual(await hardened.json(), { error: "AUTHENTICATION_REQUIRED" });
+});
+
+
+test("checked-in SPA entrypoint and styles remain compatible with the same-origin CSP", async () => {
+  const [html, client, app, css] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../src/client.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../src/app.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../src/styles.css", import.meta.url), "utf8")
+  ]);
+
+  const policyResponse = applySecurityHeaders(
+    new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } }),
+    "https://jarvis.example.test"
+  );
+  const policy = policyResponse.headers.get("Content-Security-Policy") ?? "";
+
+  // The actual document references only same-origin URL assets and an external
+  // module entrypoint; it does not rely on inline script/style allowances.
+  const references = [...html.matchAll(/\\b(?:src|href)="([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(references.length > 0);
+  assert.ok(references.every((reference) =>
+    reference.startsWith("/") || reference.startsWith("./") || reference.startsWith("../")
+  ));
+  assert.doesNotMatch(html, /<script\\b(?![^>]*\\bsrc\\s*=)[^>]*>/i);
+  assert.doesNotMatch(html, /\\sstyle\\s*=/i);
+  assert.match(client, /import\\s+["']\\.\\/styles\\.css["'];/);
+  assert.doesNotMatch(app, /\\bstyle\\s*=\\s*\\{/i);
+  assert.doesNotMatch(css, /@import\\s+["']?https?:\\/\\//i);
+  assert.doesNotMatch(css, /url\\(["']?https?:\\/\\//i);
+
+  assert.match(policy, /script-src 'self'/);
+  assert.match(policy, /style-src 'self'/);
+  assert.match(policy, /frame-src https:\\/\\/challenges\\.cloudflare\\.com/);
+  assert.match(policy, /connect-src 'self'.*wss:\\/\\/jarvis\\.example\\.test/);
 });
