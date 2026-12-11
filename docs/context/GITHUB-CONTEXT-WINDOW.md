@@ -1,16 +1,34 @@
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
-> **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
+> **Единый источник восстановления контекста проекта.** При конфликте сохранённого контекста с GitHub сначала сверяй canonical refs, Issues, PR, exact-head CI и governance; рабочие ветки не являются canonical.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-11 — Pass 307 live audit
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
-This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+Verified canonical target SHA: `c0ab6a2e610901e3f070c59e895897416416c9a1`
+Documentation working branch: `docs/pass298-current-base-integration-audit-2026-12-11`
+This document remains on an OPEN/DRAFT/UNMERGED documentation PR; it is not the canonical branch.
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 307 (2026-12-11)
+
+- Canonical HEAD verified by GitHub commit lookup and PR base metadata: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Pass 307 documentation target is this branch only. No canonical/runtime changes made.
+- PR #253 current head `404b5cbbdf5e94acb845c1de71da114b35518439`, base canonical `c0ab6a2e610901e3f070c59e895897416416c9a1`, OPEN/DRAFT/UNMERGED, mergeable=true, formal reviews 0. Exact-head runs: FCC Claude Launcher Mock Provider Integration #48819378982 SUCCESS (job 150103785816); Pool Contract Validation #48819378933 SUCCESS (job 150103744502). The verified job invokes the official signed Claude Code CLI through FCC against a local mock provider; one synthetic request, no external inference or real provider credential.
+- PR #252 head `56c6cb0368d06abeb89b3f7eb2cb484c538295ef`, base PR #248 head `c0d5c67b0041b7cdc57d1208968ee70da046e310`; exact-head Jarvis Cloud Core run #48792481781 SUCCESS. Reviews 0. Atomic OAuth state allocation remains unqualified pending independent security review and full-stack current-base reconciliation.
+- PR #248 head `c0d5c67b0041b7cdc57d1208968ee70da046e310`, stacked on PR #243 head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; exact-head run #48735643817 SUCCESS. Reviews 0. Fix addresses per-client challenge/rate/replay admission atomicity, but remains draft and stacked.
+- PR #247 corrective deletion remains OPEN/UNMERGED, head `72addb0c12806b60f48e39920d627696cb7e563f`, base canonical. Exact-head PR CI returned no runs (NOT VERIFIED); reviews 0. Two accidental Pass 275 docs remain in canonical until normal correction is merged. Do not bypass governance.
+- PR #246 browser branch remains OPEN/DRAFT/UNMERGED, mergeable=false, 102 commits ahead / 2 behind canonical at last comparison. Browser smoke is not a permanent executor or proof of OS-level read-only/effective egress isolation. Its Chromium sandbox and free Cloudflare entitlement/usage are NOT VERIFIED; no Browser Run session or deployment.
+- Issues #1, #22, #26 and #239 remain OPEN. Issue #1's detailed ruleset/dispatch statements are historical; live ruleset detail and dispatch-variable metadata were not re-read in this pass. Never read secret values.
+- PR #24/#25/#30/#31 remain OPEN/DRAFT/UNMERGED; reviews are 0 where queried. Their old CI evidence is not current-head acceptance; exact-head runs for the currently observed PR heads were not established in this pass.
+- Ruleset #26550182 was last documented in Pass 298 as active on `refs/heads/Основной`, requiring PR and thread resolution, zero required approvals and no bypass actors. Current ruleset endpoint was not available in the read-only connector pass: mark live ruleset state NOT VERIFIED until re-read.
+- Pool executor evidence: PR #253 proves the official Claude Code CLI → FCC → local mock provider path in ephemeral CI only. No real external provider call, account/quota verification, repository coding task, durable state/recovery, Jarvis task intake or hosted authenticated UI.
+- Secret reads, provider/model calls, dispatch, DSH, Resource Probe, workflow launches, deployment, merge and production mutations: 0 in Pass 307.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: DEFERRED.
+- Pass 307 report: [2026-12-11-pass307-cloud-pool-daily-audit.md](../reports/2026-12-11-pass307-cloud-pool-daily-audit.md).
+- Pass 307 checkpoint: [2026-12-11-pass307-cloud-pool-daily-audit.md](../checkpoints/2026-12-11-pass307-cloud-pool-daily-audit.md).
 
 ---
+
 
 ## 1. Project objective, scope and priority order
 
