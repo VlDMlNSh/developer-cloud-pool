@@ -83,6 +83,8 @@ test("owner OAuth start verifies Turnstile before atomic replay and rate-limit a
   assert.ok(rateDenial > rateDecision);
   assert.ok(tokenInsert > rateDenial);
   assert.ok(eventInsert > tokenInsert);
+  assert.doesNotMatch(server, /consumeTurnstileToken\s*\(/);
+  assert.doesNotMatch(server, /consumeOAuthStartAttempt\s*\(/);
   assert.match(server, /if \(admission\.reason === "replay"\)/);
   assert.match(server, /if \(admission\.reason === "rate-limit" \|\| admission\.reason === "capacity"\)/);
   assert.ok(server.includes('request.method === "POST"'));
