@@ -320,4 +320,30 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
     expect(await response.json()).toEqual({ error: "OAUTH_CALLBACK_INVALID" });
     expectSecurityHeaders(response);
   });
+
+  it("keeps the replay ledger available after one client exhausts its per-client OAuth allowance", async () => {
+    stubTurnstile();
+    const attacker = { "CF-Connecting-IP": "198.51.100.201" };
+    const responses: Response[] = [];
+
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      responses.push(await dispatch(
+        "/auth/github/start",
+        oauthStartRequest(`synthetic-turnstile-flood-${attempt}`, attacker)
+      ));
+    }
+
+    expect(responses.slice(0, 10).every((response) => response.status === 302)).toBe(true);
+    expect(responses.slice(10).every((response) => response.status === 429)).toBe(true);
+
+    const owner = await dispatch(
+      "/auth/github/start",
+      oauthStartRequest("synthetic-turnstile-owner-recovery", {
+        "CF-Connecting-IP": "198.51.100.202"
+      })
+    );
+    expect(owner.status).toBe(302);
+    expectSecurityHeaders(owner);
+  });
+
 });

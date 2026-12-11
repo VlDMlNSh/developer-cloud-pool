@@ -204,4 +204,88 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     );
     expect(second.allowed).toBe(true);
   });
+
+  it("does not let per-client denied challenges consume replay-ledger capacity", async () => {
+    const stub = newStore();
+    const now = Date.now();
+    const decisions = [];
+
+    for (let index = 0; index < 50; index += 1) {
+      const fingerprint = index.toString(16).padStart(64, "0");
+      decisions.push(
+        await runInDurableObject(stub, (instance) =>
+          instance.admitOAuthStartAttempt(
+            "198.51.100.77",
+            fingerprint,
+            now + 5 * 60 * 1000,
+            now
+          )
+        )
+      );
+    }
+
+    expect(decisions.filter((decision) => decision.allowed)).toHaveLength(10);
+    expect(decisions.slice(10).every((decision) =>
+      decision.reason === "rate-limit" && decision.scope === "client"
+    )).toBe(true);
+
+    const owner = await runInDurableObject(stub, (instance) =>
+      instance.admitOAuthStartAttempt(
+        "198.51.100.200",
+        "f".repeat(64),
+        now + 5 * 60 * 1000,
+        now
+      )
+    );
+    expect(owner).toMatchObject({ allowed: true, reason: null, scope: null });
+  });
+
+  it("atomically admits one concurrent challenge and rejects its replays without extra quota", async () => {
+    const stub = newStore();
+    const now = Date.now();
+
+    const results = await Promise.all(
+      Array.from({ length: 8 }, () =>
+        runInDurableObject(stub, (instance) =>
+          instance.admitOAuthStartAttempt(
+            "198.51.100.31",
+            "a".repeat(64),
+            now + 5 * 60 * 1000,
+            now
+          )
+        )
+      )
+    );
+
+    expect(results.filter((result) => result.allowed)).toHaveLength(1);
+    expect(results.filter((result) => result.reason === "replay")).toHaveLength(7);
+  });
+
+  it("persists atomic OAuth admission across Durable Object isolate eviction", async () => {
+    const stub = newStore();
+    const now = Date.now();
+    const fingerprint = "b".repeat(64);
+
+    const first = await runInDurableObject(stub, (instance) =>
+      instance.admitOAuthStartAttempt(
+        "198.51.100.32",
+        fingerprint,
+        now + 5 * 60 * 1000,
+        now
+      )
+    );
+    await evictDurableObject(stub);
+    const replay = await runInDurableObject(stub, (instance) =>
+      instance.admitOAuthStartAttempt(
+        "198.51.100.33",
+        fingerprint,
+        now + 5 * 60 * 1000,
+        now + 1
+      )
+    );
+
+    expect(first).toMatchObject({ allowed: true });
+    expect(replay).toMatchObject({ allowed: false, reason: "replay" });
+  });
+
 });
