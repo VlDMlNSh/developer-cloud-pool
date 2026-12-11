@@ -1,3 +1,20 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 297 (2026-12-11)
+
+- Owner decision supersedes prior review sequencing: external/human independent review is NOT a precondition for continued development or the first controlled Cloud Pool preview. Do not spend future /next passes requesting/waiting for external reviewers.
+- After an owner-authenticated observer/read-only preview is operational, Cloud Pool must run its own independent reviewer as a separate ephemeral job/worktree and fresh context. Reviewer is read-only, exact-SHA bound, does not receive writer scratch/session, secrets or mutation permissions, and produces a provenance-backed verdict. This remains a requirement before final Contour A ACCEPTED; it is not a pre-launch/external dependency.
+- Initial preview may run with dispatch=false and executionAuthorized=false. Full dispatch remains blocked until D1 admission, trusted worker identity, lease/fencing, deadline, persistent checkpoints/recovery, artifact provenance, quota isolation and security controls are qualified.
+- Canonical Основной remains c0ab6a2e610901e3f070c59e895897416416c9a1; no source changes to canonical.
+- PR #248 code candidate remains c0d5c67b0041b7cdc57d1208968ee70da046e310, OPEN / DRAFT / UNMERGED; exact-head CI #48735643817 SUCCESS. PR #243 remains OPEN / DRAFT / UNMERGED. Issue #239 and #172 remain OPEN.
+- Reuse First for Issue #172: ECC upstream affaan-m/ECC, MIT, plugin v2.2.3, reviewed commit 4adeee6732a12d1540f49a4d50a38ce8c97f9a53; decision REUSE selected pinned skills/agents only, review hooks and MCP before enabling. FCC upstream candidate free-claude-code-app/free-claude-code, AGPL-3.0-only, reviewed commit 5177a32e2c91f9ca4ec4ac0676313beeb9ad9c1e; model/provider and multi-key fallback advertised; decision ADAPT candidate only/NOT QUALIFIED until single provider/account/quota domain, one key, fallback disabled, loopback-only proxy, task-scoped secret injection and no persistence are positively tested. No install/provider calls.
+- Canonical README describes general execution and checkpoint/resume as NOT IMPLEMENTED. Canonical supervisor workflow is heartbeat-only retired dispatch; canonical worker rejects legacy DSH. Existing D1/controller/lease candidates #188/#181/#215/#217/#218 are on old stacked bases; next work is clean current-base ancestry/file/migration reconciliation and a unified D1/controller/lease proof.
+- No secrets read, provider calls, D1 hosted writes, dispatch, executor launches, merge or deploy in Pass 297.
+- Pass 297 report: docs/reports/2026-12-11-pass297-review-sequencing-and-claude-reuse.md.
+- Pass 297 checkpoint: docs/checkpoints/2026-12-11-pass297-review-sequencing-and-claude-reuse.md.
+- Internal-review contract: docs/architecture/CLOUD-POOL-INTERNAL-REVIEW-AFTER-LAUNCH.md.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 296 (2026-12-11)
 
 - Cloud Pool canonical default branch `Основной` HEAD remains `c0ab6a2e610901e3f070c59e895897416416c9a1`; no source changes were written to the canonical branch.
