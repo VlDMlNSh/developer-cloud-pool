@@ -1,3 +1,19 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 295 (2026-12-11)
+
+- Cloud Pool canonical default branch: `Основной`; latest verified HEAD remains `c0ab6a2e610901e3f070c59e895897416416c9a1`. No source changes were written to the canonical branch.
+- PR #248 code branch: `fix/pass293-atomic-oauth-admission-2026-12-11`; current head `ce3f8f6cece8f8a4d77c6615503c2566fb93fd78`; base PR #243 SHA `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; OPEN / DRAFT / UNMERGED, mergeable=true at read-back.
+- Pass 295 removed legacy split AuthStore methods `consumeTurnstileToken()` and `consumeOAuthStartAttempt()`. Complete inventory of 19 TS/JS/MJS code files (18 non-vendor files fetched and scanned) at parent SHA `0ea4607721791c24117c82d217abaedc7cb23a83` found only definitions in `src/server.ts` and calls in `runtime-tests/auth-store.test.ts`; no other application callsites were found. Runtime tests now exercise the combined atomic API; static contract forbids reintroduction.
+- Exact-head CI run 48733907058 / job 149809544206: **SUCCESS** on `ce3f8f6cece8f8a4d77c6615503c2566fb93fd78`; Worker runtime 25/25, contract 41/41, both dependency audits 0 vulnerabilities, Wrangler types SUCCESS, lint/typecheck 0 warnings/0 errors, no-deploy production build SUCCESS.
+- Build emitted non-blocking existing source-map warnings and client bundle >500 kB warning; no build failures.
+- PR #248 formal reviews: 0; review threads: 0. PR #243 OPEN / DRAFT / UNMERGED; Issue #239 OPEN.
+- Independent security review remains NOT RUN. Gemini controller remains BLOCKED for this Cloud Pool target; its fixed MediaHub review task is unrelated. Do not dispatch via an invalid mode or bypass the controller.
+- No secrets read, provider calls, deployments or merges. Claude Code server 3 NOT VERIFIED; Cloudflare billing/Browser Run quota remains NOT VERIFIED from earlier evidence.
+- Contour A: **BLOCKED / NOT ACCEPTED**. Contour B: **BLOCKED**.
+- Pass 295 report: `docs/reports/2026-12-11-pass295-retire-split-oauth-admission.md`.
+- Pass 295 checkpoint: `docs/checkpoints/2026-12-11-pass295-retire-split-oauth-admission.md`.
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 294 (2026-12-11)
 
 - Cloud Pool canonical default branch: `Основной`; latest verified HEAD remains `c0ab6a2e610901e3f070c59e895897416416c9a1`. No source changes were made in Pass 294.
