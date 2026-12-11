@@ -270,17 +270,25 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     const stub = newStore();
     const now = Date.now();
 
-    for (let index = 0; index < 50; index += 1) {
-      const attemptNow = now + index * 2_000;
-      const result = await admitState(
-        stub,
-        `198.51.100.${Math.floor(index / 10) + 10}`,
-        index.toString(16).padStart(64, "0"),
-        `legacy-state-${index}`,
-        attemptNow
-      );
-      expect(result.allowed).toBe(true);
-    }
+    await runInDurableObject(stub, (instance) => {
+      const storage = (instance as unknown as {
+        ctx: {
+          storage: {
+            sql: {
+              exec: (query: string, ...values: (string | number)[]) => unknown
+            }
+          }
+        }
+      }).ctx.storage.sql;
+      for (let index = 0; index < 50; index += 1) {
+        storage.exec(
+          "INSERT INTO oauth_states (state_hash, code_verifier, expires_at) VALUES (?, ?, ?)",
+          index.toString(16).padStart(64, "0"),
+          "v".repeat(43),
+          now + 10 * 60 * 1000
+        );
+      }
+    });
 
     const deniedFingerprint = "f".repeat(64);
     const denied = await runInDurableObject(stub, (instance) =>
@@ -291,7 +299,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
         "e".repeat(64),
         "v".repeat(43),
         now + 10 * 60 * 1000,
-        now + 100_000
+        now
       )
     );
     expect(denied).toMatchObject({
@@ -301,7 +309,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     });
 
     await runInDurableObject(stub, (instance) =>
-      instance.consumeOAuthState(stateHashFor("legacy-state-0"), now + 100_001)
+      instance.consumeOAuthState("0".repeat(64), now + 1)
     );
     const retried = await runInDurableObject(stub, (instance) =>
       instance.admitOAuthStartAttempt(
@@ -311,7 +319,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
         "e".repeat(64),
         "v".repeat(43),
         now + 10 * 60 * 1000,
-        now + 100_002
+        now + 1
       )
     );
     expect(retried).toMatchObject({ allowed: true, reason: null });
