@@ -289,7 +289,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
   });
 
 
-  it("enforces global capacity and expiry through combined OAuth admission", async () => {
+  it("enforces the combined global admission capacity and expiry", async () => {
     const stub = newStore();
     const now = Date.now();
     const admitted = [];
@@ -323,7 +323,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     );
     expect(blocked).toMatchObject({
       allowed: false,
-      reason: "rate-limit",
+      reason: "capacity",
       scope: "global"
     });
 

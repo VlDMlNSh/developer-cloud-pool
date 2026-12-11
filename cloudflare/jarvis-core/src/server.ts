@@ -166,9 +166,9 @@ export class AuthStore extends DurableObject<JarvisEnv> {
           };
         }
 
-        // Legacy ledger rows may outlive the corresponding rate-limit events for
-        // at most the Turnstile TTL. Keep the table bounded while avoiding writes
-        // for requests that will be rejected by the rate limiter.
+        // Legacy replay rows from the pre-combined admission path may not have a
+        // corresponding rate-limit event. Keep the hard cap until their short
+        // Turnstile TTL expires, without writing new denied attempts.
         const tokenCount = sql.exec<{ count: number }>(
           "SELECT COUNT(*) AS count FROM turnstile_tokens"
         ).toArray()[0]?.count ?? 0;
