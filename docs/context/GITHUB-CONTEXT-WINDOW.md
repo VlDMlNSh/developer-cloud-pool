@@ -2236,3 +2236,45 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## Pass 305 current overlay — 2026-12-11 (authoritative for FCC executor lane)
+
+This overlay supersedes older executor/Claude/FCC statements above where they conflict. It does not declare Contour A accepted.
+
+### Canonical and working refs
+- Canonical default `Основной`: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Pass 305 branch: `feat/pass305-real-fcc-launcher-mock-provider-2026-12-11`.
+- Current implementation PR: [#253](https://github.com/VlDMlNSh/developer-cloud-pool/pull/253), OPEN / DRAFT / UNMERGED, base `Основной` at the canonical SHA above.
+- Earlier FCC install proof [PR #116](https://github.com/VlDMlNSh/developer-cloud-pool/pull/116) remains OPEN / DRAFT and is based on old SHA `35208f0ef28f0ac031a7acdf35fc90ccc9b16845`; do not merge or stack it directly without reconciliation.
+- Jarvis auth/OAuth stack PRs #236–#252 remain draft/stacked and are not merged or deployed. PR #252 head `56c6cb0368d06abeb89b3f7eb2cb484c538295ef` had successful merge-result CI, but that does not make the Jarvis UI live.
+
+### Pass 305 result — VERIFIED on the Pass 305 PR head
+- Target branch SHA before changes: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Pass 305 PR head at first exact-head verification: `36ee3ca63437b1d18b5b7598e55c7bcf0fcfab42`.
+- FCC integration workflow run [48796672810](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48796672810): COMPLETED / SUCCESS on that exact PR head. Job `150023531662`; checkout, uv/Python bootstrap, pinned FCC install, real `fcc-claude` launcher invocation, sanitized artifact upload all succeeded.
+- Pool Contract Validation run [48796672737](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48796672737): COMPLETED / SUCCESS on the same head. Workflow YAML parsing, dispatch-disabled assertion and pool contracts succeeded.
+- FCC source pinned to `eb92e4c07af0d6ad8881dce1cd958c3d072c27c5`; Python `3.14.10`; FCC version installed in runner `6.19.35`; upstream license is AGPL-3.0-only.
+- The integration starts FCC on loopback in a temporary private HOME, invokes the actual `fcc-claude` entrypoint and uses a controlled mock `claude` executable. The mock sends one synthetic Anthropic Messages request through the real FCC proxy; FCC routes exactly one request to a local OpenAI-compatible mock provider and returns `bridge-ok`.
+- Verified metadata: one provider request, FCC proxy auth succeeds, synthetic upstream API key is accepted by the mock, selected mock model/path and messages are valid, no provider credential is forwarded to the Claude child, and no secret values are emitted.
+- Artifact ID `16527308163`, 649 bytes, seven-day retention; archive SHA-256 `17d9b89514022ba2907c496ff1c55b51f3b2a5bf2c3f75a52f599347f7a10aa3`. Artifact: [download](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48796672810/artifacts/16527308163).
+- Runner execution window: 2026-12-11 13:54:13Z–13:54:32Z (about 19 seconds, from Actions run timestamps). Engineering authoring time was not measured.
+
+### Exact evidence boundary — do not overclaim
+- VERIFIED: real FCC `fcc-claude` wrapper → FCC local proxy → local mock provider → mock Claude response path on a standard GitHub-hosted Ubuntu runner.
+- NOT VERIFIED: real Claude Code binary executing against FCC; live external provider call; availability/free quota of any existing provider key; actual repository coding task; runner-to-Jarvis task dispatch; persistent task state/recovery; hosted authenticated Jarvis UI; browser/mobile E2E; independent security review.
+- No GitHub secret values were read, no real provider credentials were injected, no external inference request was sent, no deployment or merge occurred.
+- Cloud Pool physical/self-hosted hosts are not part of this execution path. Pass 305 used only standard GitHub-hosted runner infrastructure.
+
+### Reuse First
+- Reused upstream FCC native launcher and pinned FCC source; reused the existing Cloud Pool environment allowlist from the earlier FCC runner qualification; reused GitHub-hosted Ubuntu Actions.
+- No new third-party runtime dependency was added to the repository.
+- FCC AGPL-3.0-only licensing remains a legal/release gate before redistribution or network-exposed service publication; this CI-only private temporary execution is not evidence that such publication has been approved.
+
+### Next critical path
+1. Add the signed official Claude Code CLI install/provenance step to the current-base integration workflow and invoke the real binary through `fcc-claude` against the same local mock provider. This closes the remaining client-binary gap without using live provider keys.
+2. After that passes, select exactly one existing provider credential/account by its documented secret name and independently verify free API eligibility, provider terms and quota domain without reading secret values. Run one bounded live canary only through an explicitly allowlisted workflow; keep the key server/runner-side and never expose it to browser, artifacts or logs.
+3. Connect the verified executor to Jarvis task intake/status only after the current Jarvis OAuth stack has been reconciled with canonical HEAD and exact-head CI.
+
+Status: FCC launcher mock-provider integration VERIFIED; real Claude Code CLI NOT VERIFIED; live provider route NOT RUN; Jarvis task executor NOT IMPLEMENTED; Contour A NOT ACCEPTED; Contour B BLOCKED.
