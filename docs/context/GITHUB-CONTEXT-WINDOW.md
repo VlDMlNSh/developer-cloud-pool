@@ -2293,3 +2293,13 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: poll run #48744397189, fix failures and rerun; obtain independent review; reconcile full PR chain #241 → #243 → #248 → #252 against current canonical HEAD before any merge.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 302 CI correction — 2026-12-11
+
+- First exact-head run #48744397189 on `8dd95d28530cb348d0ee3ded437234efa6ae6d6c` FAILED in Workers runtime integration tests: 25 passed / 1 failed. The state-capacity retry test had filled both OAuth-state and replay-ledger tables, so after freeing one state the replay ledger correctly still returned `capacity`; the test did not isolate the legacy-state-only condition.
+- Corrected the test to seed 50 pre-existing `oauth_states` rows directly in the Workers runtime test, without replay/rate entries, then verify denial, free one state and retry the same challenge.
+- Current implementation branch head: `a72363439b84c7633bea1827051fad1496892ca7`. Second exact-head run #48744599108 is IN_PROGRESS; checkout underway, tests pending. No pass claim.
+- Updated Pass 302 report with failure evidence and correction.
+- Next: poll run #48744599108, then independent security review and full-stack reconciliation. PR #252 remains OPEN/DRAFT/UNMERGED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+
