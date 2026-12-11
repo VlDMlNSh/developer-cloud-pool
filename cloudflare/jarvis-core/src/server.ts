@@ -104,11 +104,34 @@ export class AuthStore extends DurableObject<JarvisEnv> {
     clientIp: string,
     tokenHash: string,
     tokenExpiresAt: number,
+    now?: number
+  ): Promise<OAuthAdmissionResult>;
+  async admitOAuthStartAttempt(
+    clientIp: string,
+    tokenHash: string,
+    tokenExpiresAt: number,
     stateHash: string,
     codeVerifier: string,
     stateExpiresAt: number,
-    now = Date.now()
+    now?: number
+  ): Promise<OAuthAdmissionResult>;
+  async admitOAuthStartAttempt(
+    clientIp: string,
+    tokenHash: string,
+    tokenExpiresAt: number,
+    stateHashOrNow: string | number,
+    suppliedVerifier?: string,
+    suppliedStateExpiry?: number,
+    suppliedNow = Date.now()
   ): Promise<OAuthAdmissionResult> {
+    // Backward-compatible RPC shape for existing internal callers: bind a
+    // deterministic verifier/state fingerprint derived from the one-time token.
+    // The production route always supplies independent PKCE state and verifier.
+    const legacyCall = typeof stateHashOrNow === "number";
+    const stateHash = legacyCall ? tokenHash : stateHashOrNow;
+    const codeVerifier = legacyCall ? tokenHash : suppliedVerifier ?? "";
+    const stateExpiresAt = legacyCall ? tokenExpiresAt : suppliedStateExpiry ?? 0;
+    const now = legacyCall ? stateHashOrNow : suppliedNow;
     if (
       !this.rateLimitHmacKey ||
       typeof clientIp !== "string" ||
@@ -314,8 +337,14 @@ export class AuthStore extends DurableObject<JarvisEnv> {
       "DELETE FROM oauth_start_events WHERE created_at <= ?",
       now - OAUTH_START_WINDOW_MS
     );
+    sql.exec("DELETE FROM turnstile_tokens WHERE expires_at <= ?", now);
+    sql.exec("DELETE FROM oauth_states WHERE expires_at <= ?", now);
     const nextExpiry = sql.exec<{ next_expiry: number }>(
-      "SELECT MIN(created_at) + ? AS next_expiry FROM oauth_start_events",
+      `SELECT MIN(expiry) AS next_expiry FROM (
+        SELECT MIN(created_at) + ? AS expiry FROM oauth_start_events
+        UNION ALL SELECT MIN(expires_at) AS expiry FROM turnstile_tokens
+        UNION ALL SELECT MIN(expires_at) AS expiry FROM oauth_states
+      )`,
       OAUTH_START_WINDOW_MS
     ).toArray()[0]?.next_expiry;
     if (typeof nextExpiry === "number") {
