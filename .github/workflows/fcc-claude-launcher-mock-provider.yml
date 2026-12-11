@@ -8,6 +8,9 @@ on:
       - ".github/workflows/fcc-claude-launcher-mock-provider.yml"
       - "scripts/cloud_pool/exec_allowlist.py"
       - "scripts/cloud_pool/test_fcc_claude_bridge.py"
+      - "docs/context/GITHUB-CONTEXT-WINDOW.md"
+      - "docs/checkpoints/CLOUD-POOL-CONTINUATION-CHECKPOINT-2026-11-11.md"
+      - "docs/reports/2026-12-11-pass306-real-claude-code-fcc.md"
 
 permissions:
   contents: read
@@ -116,6 +119,7 @@ jobs:
             echo "claude_code_binary_sha256=$(sha256sum "$resolved_claude_bin" | awk '{print $1}')"
             echo "claude_code_install_method=official_signed_apt"
           } > "$RUNNER_TEMP/claude-install-provenance.txt"
+          cat "$RUNNER_TEMP/claude-install-provenance.txt"
           printf '%s\n' "$claude_bin" > "$RUNNER_TEMP/claude-launcher-path.txt"
           printf '%s\n' "$resolved_claude_bin" > "$RUNNER_TEMP/claude-binary-path.txt"
           printf '%s\n' "$version" > "$RUNNER_TEMP/claude-version.txt"
