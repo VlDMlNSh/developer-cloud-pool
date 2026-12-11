@@ -22,13 +22,18 @@ async function admitState(
   stateHash: string,
   now: number
 ) {
+  const stateFingerprint = Array.from(new TextEncoder().encode(stateHash))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("")
+    .padEnd(64, "0")
+    .slice(0, 64);
   return runInDurableObject(stub, (instance) =>
     instance.admitOAuthStartAttempt(
       clientIp,
       fingerprint,
       now + 5 * 60 * 1000,
-      stateHash,
-      "pkce-verifier",
+      stateFingerprint,
+      "v".repeat(43),
       now + 10 * 60 * 1000,
       now
     )
@@ -52,7 +57,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
       instance.consumeOAuthState("state-hash", now + 2)
     );
 
-    expect(consumed).toBe("pkce-verifier");
+    expect(consumed).toBe("v".repeat(43));
     expect(replay).toBeNull();
   });
 
@@ -279,8 +284,8 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
         "198.51.100.99",
         deniedFingerprint,
         now + 5 * 60 * 1000,
-        "new-state-hash",
-        "pkce-verifier",
+        "e".repeat(64),
+        "v".repeat(43),
         now + 10 * 60 * 1000,
         now + 100_000
       )
@@ -299,8 +304,8 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
         "198.51.100.99",
         deniedFingerprint,
         now + 5 * 60 * 1000,
-        "new-state-hash",
-        "pkce-verifier",
+        "e".repeat(64),
+        "v".repeat(43),
         now + 10 * 60 * 1000,
         now + 100_002
       )
