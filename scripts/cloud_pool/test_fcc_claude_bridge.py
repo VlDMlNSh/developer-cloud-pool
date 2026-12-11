@@ -300,6 +300,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "HOST": "127.0.0.1",
         "PORT": str(args.fcc_port),
         "FCC_OPEN_BROWSER": "false",
+        "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{args.fcc_port}",
         "DISABLE_AUTOUPDATER": "1",
         "DISABLE_UPDATES": "1",
         "DISABLE_TELEMETRY": "1",
