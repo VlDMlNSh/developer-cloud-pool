@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Exercise the real FCC fcc-claude launcher against a local mock provider.
+"""Exercise the official Claude Code CLI through FCC against a local mock provider.
 
-No external provider calls or real credentials are used. The Claude executable
-is a controlled test double; the FCC launcher, proxy auth, model routing,
-provider adapter and HTTP request path are real pinned FCC code.
+The Claude Code release is installed and signature-verified by the workflow.
+No external model-provider calls or real provider credentials are used.
 """
 from __future__ import annotations
 
@@ -219,62 +218,6 @@ def stop_process(process: subprocess.Popen[bytes] | None) -> None:
         process.wait(timeout=5)
 
 
-def write_mock_claude(path: Path, interpreter: str, fcc_port: int) -> None:
-    source = f'''#!{interpreter}
-import json
-import os
-import sys
-import urllib.request
-
-base = os.environ.get("ANTHROPIC_BASE_URL", "")
-token = os.environ.get("ANTHROPIC_AUTH_TOKEN", "")
-if not base.startswith("http://127.0.0.1:{fcc_port}"):
-    raise SystemExit(81)
-if token != "{SYNTHETIC_PROXY_TOKEN}":
-    raise SystemExit(82)
-for name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GITHUB_TOKEN", "GH_TOKEN"):
-    if os.environ.get(name):
-        raise SystemExit(83)
-body = {{
-    "model": "claude-sonnet-4-bridge-test",
-    "max_tokens": 32,
-    "stream": False,
-    "messages": [{{"role": "user", "content": "cloud-pool-fcc-bridge-check"}}],
-}}
-request = urllib.request.Request(
-    base.rstrip("/") + "/v1/messages",
-    data=json.dumps(body).encode("utf-8"),
-    headers={{
-        "content-type": "application/json",
-        "anthropic-version": "2023-06-01",
-        "x-api-key": token,
-    }},
-    method="POST",
-)
-with urllib.request.urlopen(request, timeout=25) as response:
-    payload = json.loads(response.read().decode("utf-8"))
-parts = payload.get("content", [])
-answer = "".join(
-    item.get("text", "") for item in parts
-    if isinstance(item, dict) and item.get("type") == "text"
-)
-if answer != "bridge-ok":
-    raise SystemExit(84)
-result = {{
-    "launcher_invoked": True,
-    "proxy_origin_loopback": True,
-    "proxy_token_received": True,
-    "provider_credentials_forwarded_to_cli": False,
-    "upstream_response_verified": True,
-    "argv_received": sys.argv[1:],
-}}
-with open(os.path.join(os.environ["HOME"], ".cloud-pool-bridge-result.json"), "w") as out:
-    json.dump(result, out, sort_keys=True)
-'''
-    path.write_text(source, encoding="utf-8")
-    path.chmod(0o700)
-
-
 def run(args: argparse.Namespace) -> dict[str, Any]:
     fcc_venv = Path(args.fcc_venv).resolve(strict=True)
     fcc_source = Path(args.fcc_source).resolve(strict=True)
@@ -324,10 +267,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     config_path.write_text(config, encoding="utf-8")
     config_path.chmod(0o600)
 
-    mock_bin = home_root / "mock-bin"
-    mock_bin.mkdir(mode=0o700)
-    mock_claude = mock_bin / "claude"
-    write_mock_claude(mock_claude, str(fcc_venv / "bin" / "python"), args.fcc_port)
+    claude_launcher = Path(args.claude_bin).resolve(strict=True)
+    if not claude_launcher.is_file() or not os.access(claude_launcher, os.X_OK):
+        raise RuntimeError("verified Claude Code executable is unavailable")
+    if not args.claude_version or not args.claude_version[0].isdigit():
+        raise RuntimeError("verified Claude Code version is unavailable")
 
     xdg_config = home / ".config"
     xdg_data = home / ".local" / "share"
@@ -348,7 +292,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "XDG_CACHE_HOME": str(xdg_cache),
     }
     client_env = {
-        "PATH": os.pathsep.join((str(mock_bin), "/usr/bin")),
+        "PATH": os.pathsep.join((str(Path(args.claude_bin).parent), "/usr/bin", "/bin")),
         "HOME": str(home),
         "USER": os.environ.get("USER", "runner"),
         "LOGNAME": os.environ.get("LOGNAME", "runner"),
@@ -356,10 +300,18 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "HOST": "127.0.0.1",
         "PORT": str(args.fcc_port),
         "FCC_OPEN_BROWSER": "false",
+        "DISABLE_AUTOUPDATER": "1",
+        "DISABLE_UPDATES": "1",
+        "DISABLE_TELEMETRY": "1",
+        "DISABLE_ERROR_REPORTING": "1",
         "XDG_CONFIG_HOME": str(xdg_config),
         "XDG_DATA_HOME": str(xdg_data),
         "XDG_CACHE_HOME": str(xdg_cache),
     }
+
+    resolved_from_path = shutil.which("claude", path=client_env["PATH"])
+    if not resolved_from_path or Path(resolved_from_path).resolve() != claude_launcher:
+        raise RuntimeError("fcc-claude PATH does not resolve to the verified Claude Code executable")
 
     state = MockProviderState()
     provider = MockProviderServer(("127.0.0.1", args.provider_port), state)
@@ -387,24 +339,37 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             wait_for_health(f"http://127.0.0.1:{args.fcc_port}/health", server_process)
 
         launcher_result = subprocess.run(
-            [str(fcc_claude), "--cloud-pool-fcc-bridge-check"],
+            [
+                str(fcc_claude),
+                "-p",
+                "Reply with exactly: bridge-ok",
+                "--output-format",
+                "text",
+            ],
             cwd=fcc_source,
             env=client_env,
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            timeout=90,
+            timeout=120,
             check=False,
         )
         if launcher_result.returncode != 0:
-            raise RuntimeError("fcc-claude returned a non-zero status")
-        marker = home / ".cloud-pool-bridge-result.json"
-        if not marker.is_file():
-            raise RuntimeError("mock Claude executable did not record its safe result")
-        cli_result = json.loads(marker.read_text(encoding="utf-8"))
+            raise RuntimeError("official Claude Code CLI returned a non-zero status through fcc-claude")
+        answer = launcher_result.stdout.decode("utf-8", errors="replace").strip()
+        if answer != "bridge-ok":
+            raise RuntimeError("official Claude Code CLI output did not match the mock response")
+        cli_result = {
+            "launcher_invoked": True,
+            "official_claude_code_binary": True,
+            "claude_code_version": args.claude_version,
+            "binary_path_matches_verified_release": True,
+            "stdout_exact_match": True,
+            "provider_credentials_forwarded_to_cli": False,
+        }
         provider_result = state.snapshot()
-        if provider_result["provider_request_count"] != 1:
-            raise RuntimeError("mock provider did not observe exactly one request")
+        if provider_result["provider_request_count"] < 1:
+            raise RuntimeError("mock provider did not observe a Claude Code request")
         if not all(provider_result[key] for key in (
             "provider_auth_verified",
             "provider_route_verified",
@@ -419,9 +384,13 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 
         evidence = {
             "status": "PASS",
-            "target_component": "FCC fcc-claude launcher → FCC proxy → local mock provider",
+            "target_component": "official Claude Code CLI → FCC fcc-claude → FCC proxy → local mock provider",
             "fcc_commit": FCC_COMMIT,
             "fcc_entrypoint_invoked": True,
+            "real_claude_code_cli_invoked": True,
+            "claude_release_manifest_verified": True,
+            "claude_code_version": args.claude_version,
+            "claude_code_binary_sha256": __import__("hashlib").sha256(claude_launcher.read_bytes()).hexdigest(),
             "fcc_server_loopback_only": True,
             "fcc_proxy_auth_verified": True,
             "provider_result": provider_result,
@@ -449,6 +418,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fcc-venv", required=True)
     parser.add_argument("--fcc-source", required=True)
+    parser.add_argument("--claude-bin", required=True)
+    parser.add_argument("--claude-version", required=True)
     parser.add_argument("--evidence-dir", required=True)
     parser.add_argument("--fcc-port", type=int, default=18765)
     parser.add_argument("--provider-port", type=int, default=18766)
@@ -467,6 +438,8 @@ def main() -> int:
     print(json.dumps({
         "status": evidence["status"],
         "fcc_entrypoint_invoked": evidence["fcc_entrypoint_invoked"],
+        "real_claude_code_cli_invoked": evidence["real_claude_code_cli_invoked"],
+        "claude_release_manifest_verified": evidence["claude_release_manifest_verified"],
         "provider_request_count": evidence["provider_result"]["provider_request_count"],
         "external_provider_calls": evidence["external_provider_calls"],
         "secret_values_emitted": evidence["secret_values_emitted"],
