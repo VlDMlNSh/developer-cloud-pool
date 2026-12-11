@@ -86,7 +86,7 @@ test("owner OAuth start verifies Turnstile before atomic replay and rate-limit a
   assert.doesNotMatch(server, /consumeTurnstileToken\s*\(/);
   assert.doesNotMatch(server, /consumeOAuthStartAttempt\s*\(/);
   assert.match(server, /if \(admission\.reason === "replay"\)/);
-  assert.match(server, /if \(admission\.reason === "rate-limit" \|\| admission\.reason === "capacity"\)/);
+  assert.match(server, /if \(admission\.reason === "rate-limit" \|\| admission\.reason === "capacity" \|\| admission\.reason === "state-capacity"\)/);
   assert.ok(server.includes('request.method === "POST"'));
   assert.ok(server.includes('data-action="${TURNSTILE_EXPECTED_ACTION}"'));
   assert.ok(headers.includes("https://challenges.cloudflare.com"));
