@@ -2261,3 +2261,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - PR #251 contains 2 documentation files (report + Context Window), 93 additions, 0 deletions. Report read-back blob `53aad20fb3411174d4f8cc9271f3429f71e3b249`; Context Window read-back blob before this addendum `3caec6c6d9c8406b65a036fe15d47ca234bb48d5`.
 - Exact-head check runs for PR #251: 0. No workflow triggered for docs-only paths; tests NOT RUN, CI NOT VERIFIED. No formal review submitted. `mergeable=true` does not mean approved.
 - No merge performed.
+
+
+## Pass 301 — OAuth state admission follow-up — 2026-12-11
+
+- Canonical default branch remains `Основной` @ `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- PR #248 remains OPEN/DRAFT/UNMERGED at `c0d5c67b0041b7cdc57d1208968ee70da046e310`, stacked on PR #243. Exact-head Jarvis Cloud Core run #48735643817 is SUCCESS; formal PR reviews remain 0.
+- Re-read of `server.ts` and runtime AuthStore tests confirms the Pass 300 finding persists: `admitOAuthStartAttempt()` commits Turnstile fingerprint + rate event, then `startGitHubOAuth()` separately creates OAuth state. A full/legacy-populated 50-row `oauth_states` table or later PKCE/state failure can consume challenge/rate quota without a usable OAuth state. Availability/reliability defect; not an auth-bypass claim.
+- Active ruleset #26550182 applies to `refs/heads/Основной`; PR required, thread resolution required, 0 approving reviews configured, no bypass actors. Independent security review remains a separate project acceptance gate.
+- Issue #239 remains OPEN. PR #251 remains OPEN/DRAFT/UNMERGED, 0 reviews, no CI runs.
+- Created implementation branch `fix/pass301-atomic-oauth-state-admission-2026-12-11` from PR #248 exact head. No source commit was made: a scripted edit attempt failed before any GitHub file write. Implementation and new tests NOT RUN.
+- Pass 301 report: [2026-12-11-pass301-oauth-state-admission-follow-up.md](../reports/2026-12-11-pass301-oauth-state-admission-follow-up.md).
+- Reuse First: ADAPT existing Durable Object `transactionSync`; REUSE current SHA-256/HMAC/PKCE/Vitest runtime infrastructure; BUILD no new service/dependency.
+- No secrets, live providers, Gemini/Claude dispatch, D1 mutation, deployment, merge or production changes. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: implement one atomic transaction for OAuth state + Turnstile fingerprint + rate event, add pre-existing-capacity/retry/concurrency/replay/eviction tests, then run exact-head CI and independent review.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
