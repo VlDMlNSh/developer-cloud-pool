@@ -5,7 +5,7 @@
 - Working branch: `docs/pass298-current-base-integration-audit-2026-12-11`
 - Status: VERIFIED (GitHub metadata/ancestry audit); runtime qualification NOT RUN.
 - Report: [Pass 298](../reports/2026-12-11-pass298-current-base-integration-audit.md)
-- Default branch: API says classic `protected=false`; active ruleset 26550182 enforces PR, thread resolution, no deletion/non-fast-forward, zero required approving reviews, no bypass.
+- Default branch: API says classic `protected=false`; active ruleset 26550182 enforces PR, thread resolution, no deletion/non-fast-forward, zero required approving reviews, no bypass. README's stale governance rationale corrected on this branch.
 - PR compare against canonical HEAD: #181 115/6; #188 437/6; #215 450/6; #217 446/6; #218 457/6; #248 154/2 (ahead/behind). All diverged; none clean current-base.
 - #181/#188/#215/#217/#218 share `proofs/d1-ledger` and migration paths 0001–0018. Do not merge whole stacks or duplicate migration ownership.
 - #217 contains later trusted-time verifier than #215; #218 is broader controller/four-agent integration. Use as source references only, not merge candidates.
