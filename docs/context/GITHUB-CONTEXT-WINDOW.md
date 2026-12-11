@@ -1,3 +1,21 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 296 (2026-12-11)
+
+- Cloud Pool canonical default branch `Основной` HEAD remains `c0ab6a2e610901e3f070c59e895897416416c9a1`; no source changes were written to the canonical branch.
+- PR #248 candidate branch `fix/pass293-atomic-oauth-admission-2026-12-11` current SHA: `c0d5c67b0041b7cdc57d1208968ee70da046e310`; base PR #243 SHA `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; OPEN / DRAFT / UNMERGED; mergeable=true at read-back.
+- Pass 296 adds a CSP compatibility contract reading actual `index.html`, `src/client.tsx`, `src/app.tsx` and `src/styles.css`. It asserts same-origin asset refs, no inline script/style, no external CSS URL/import, and policy compatibility for self-hosted scripts/styles, Cloudflare Turnstile frames, and same-origin WSS. No CSP policy change and no dependency added.
+- Exact-head CI run 48735643817 / job 149815361179: **SUCCESS** on `c0d5c67b0041b7cdc57d1208968ee70da046e310`; Workers runtime 25/25; contract 42/42 (new CSP contract passed); dependency audits 0 vulnerabilities; Wrangler types SUCCESS; lint/typecheck 0 warnings / 0 errors; no-deploy production build SUCCESS.
+- Existing build emitted non-blocking missing source map warning in vendored OAuth artifact; build succeeded.
+- PR #248 formal reviews 0; review threads 0. PR #243 remains OPEN / DRAFT / UNMERGED; Issue #239 remains OPEN.
+- Independent security review remains NOT RUN. Gemini controller cannot dispatch this Cloud Pool task under its current fixed MediaHub FCC review profile. Do not misuse controller or bypass gates.
+- Existing runtime tests cover login HTML, asset serving, OAuth redirects/errors and same-origin authenticated WebSocket upgrade; new CSP contract is source-to-policy validation, not browser E2E enforcement.
+- Cloudflare docs reviewed: `_headers` does not apply to Worker-generated responses; Worker-first routing requires attaching headers within the Worker. WebSocket upgrade uses status 101 and WebSocket response handling. Source links are in Pass 296 report.
+- No secrets read, provider calls, Gemini dispatch, merge or deployment. Claude Code server 3 NOT VERIFIED; Cloudflare billing/Browser Run quota remains NOT VERIFIED.
+- Contour A: **BLOCKED / NOT ACCEPTED**. Contour B: **BLOCKED**.
+- Pass 296 report: `docs/reports/2026-12-11-pass296-csp-source-qualification.md`.
+- Pass 296 checkpoint: `docs/checkpoints/2026-12-11-pass296-csp-source-qualification.md`.
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 295 (2026-12-11)
 
 - Cloud Pool canonical default branch: `Основной`; latest verified HEAD remains `c0ab6a2e610901e3f070c59e895897416416c9a1`. No source changes were written to the canonical branch.
