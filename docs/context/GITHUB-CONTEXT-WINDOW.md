@@ -1,3 +1,19 @@
+## CURRENT QUALIFICATION SNAPSHOT — Pass 294 (2026-12-11)
+
+- Cloud Pool canonical default branch: `Основной`; latest verified HEAD remains `c0ab6a2e610901e3f070c59e895897416416c9a1`. No source changes were made in Pass 294.
+- Pass 293 code branch remains `fix/pass293-atomic-oauth-admission-2026-12-11`; PR #248 OPEN / DRAFT / UNMERGED at `0ea4607721791c24117c82d217abaedc7cb23a83`; base PR #243 head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`.
+- Exact-head CI run 48728887455 / job 149793078381 remains SUCCESS on the PR #248 SHA. No new CI was started in Pass 294.
+- PR #248 formal reviews 0; review threads 0. PR #243 OPEN / DRAFT / UNMERGED; Issue #239 OPEN.
+- Pass 294 determined that the MediaHub Gemini controller is not an eligible review route for Cloud Pool PR #248: its fixed `review` mode accepts only SHA `074f20eb495666946a14410ab88d566aaa754f24` and historic FCC PR #506/#508 review scope; `agents` mode dispatches MediaHub Contour A tasks on MediaHub main. No dispatch was attempted.
+- Controller source inspected on MediaHub main `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8`. Controller gate still requires `MEDIAHUB_GEMINI_BATCH_ENABLED=true`, controller secrets and trusted-main conditions; secret values were not accessed and presence/scope not verified.
+- Pass 294 recorded legacy split helper risk: `consumeTurnstileToken()` and `consumeOAuthStartAttempt()` remain defined alongside atomic `admitOAuthStartAttempt()`; HTTP OAuth-start route uses the atomic method. Do not remove compatibility helpers without complete call-site/contract verification.
+- Gemini independent review for Cloud Pool: NOT RUN. No child run IDs/artifacts. Claude Code server 3 remains NOT VERIFIED.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+- Pass 294 report: `docs/reports/2026-12-11-pass294-controller-review-reconciliation.md`.
+- Pass 294 checkpoint: `docs/checkpoints/2026-12-11-pass294-review-admission.md`.
+
+---
+
 ## CURRENT QUALIFICATION SNAPSHOT — Pass 293 (2026-12-11)
 
 - Canonical default branch: `Основной`; latest commit VERIFIED through the commits API query for the Cyrillic default branch: `c0ab6a2e610901e3f070c59e895897416416c9a1` (2026-12-10). No Pass 293 changes were written to the canonical branch.
