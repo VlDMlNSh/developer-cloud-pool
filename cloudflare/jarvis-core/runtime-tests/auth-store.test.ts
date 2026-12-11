@@ -15,6 +15,14 @@ function newStore() {
   return stub;
 }
 
+function stateHashFor(value: string) {
+  return Array.from(new TextEncoder().encode(value))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("")
+    .padEnd(64, "0")
+    .slice(0, 64);
+}
+
 async function admitState(
   stub: DurableObjectStub<AuthStore>,
   clientIp: string,
@@ -22,11 +30,7 @@ async function admitState(
   stateHash: string,
   now: number
 ) {
-  const stateFingerprint = Array.from(new TextEncoder().encode(stateHash))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("")
-    .padEnd(64, "0")
-    .slice(0, 64);
+  const stateFingerprint = stateHashFor(stateHash);
   return runInDurableObject(stub, (instance) =>
     instance.admitOAuthStartAttempt(
       clientIp,
@@ -51,7 +55,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     await evictDurableObject(stub);
 
     const consumed = await runInDurableObject(stub, (instance) =>
-      instance.consumeOAuthState("state-hash", now + 1)
+      instance.consumeOAuthState(stateHashFor("state-hash"), now + 1)
     );
     const replay = await runInDurableObject(stub, (instance) =>
       instance.consumeOAuthState("state-hash", now + 2)
@@ -71,12 +75,12 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     const results = await Promise.all(
       Array.from({ length: 8 }, () =>
         runInDurableObject(stub, (instance) =>
-          instance.consumeOAuthState("concurrent-state", now + 1)
+          instance.consumeOAuthState(stateHashFor("concurrent-state"), now + 1)
         )
       )
     );
 
-    expect(results.filter((value) => value === "single-use-verifier")).toHaveLength(1);
+    expect(results.filter((value) => value === "v".repeat(43))).toHaveLength(1);
     expect(results.filter((value) => value === null)).toHaveLength(7);
   });
 
