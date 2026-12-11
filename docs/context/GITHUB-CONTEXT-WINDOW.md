@@ -2277,3 +2277,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: implement one atomic transaction for OAuth state + Turnstile fingerprint + rate event, add pre-existing-capacity/retry/concurrency/replay/eviction tests, then run exact-head CI and independent review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 302 — atomic OAuth state admission implementation — 2026-12-11
+
+- Implemented atomic OAuth state allocation in draft PR #252, stacked directly on PR #248 branch. PR #252 remains OPEN/DRAFT/UNMERGED; base is PR #248 head `c0d5c67b0041b7cdc57d1208968ee70da046e310`.
+- Implementation branch `fix/pass301-atomic-oauth-state-admission-2026-12-11`; exact head `8dd95d28530cb348d0ee3ded437234efa6ae6d6c`.
+- One synchronous AuthStore Durable Object SQLite transaction now checks replay/state capacity/rate limits and writes OAuth state + Turnstile fingerprint + rate event together. PKCE state/verifier/challenge and hashes are prepared before admission. Separate `createOAuthState()` writer removed. Typed `state-capacity` denial is non-consuming.
+- Runtime tests migrated to atomic API and add state-capacity denial/free-slot/retry coverage; existing state lifecycle/replay/concurrency/eviction and combined-capacity tests updated.
+- Exact-head Jarvis Cloud Core run #48744397189 was IN_PROGRESS at last observation (checkout and Node setup complete; dependency install running; runtime tests/contracts/lint/build pending). Tests remain NOT VERIFIED until completion.
+- PR #252 formal reviews: 0. Independent review NOT RUN. Issue #239 OPEN. No merge/deploy/secrets/live OAuth or Turnstile/provider calls/dispatch/D1 writes.
+- Reuse First: ADAPT Durable Object transactionSync; REUSE existing HMAC/SHA-256/PKCE/Vitest runtime infrastructure; BUILD no new service/dependency.
+- Report: [2026-12-11-pass302-atomic-oauth-state-admission-implementation.md](../reports/2026-12-11-pass302-atomic-oauth-state-admission-implementation.md).
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: poll run #48744397189, fix failures and rerun; obtain independent review; reconcile full PR chain #241 → #243 → #248 → #252 against current canonical HEAD before any merge.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
