@@ -2236,3 +2236,32 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 299 — OSS project evaluation — 2026-12-11
+
+- Research report: [docs/research/2026-12-11-pass299-oss-project-evaluation.md](../research/2026-12-11-pass299-oss-project-evaluation.md); PR #250: https://github.com/VlDMlNSh/developer-cloud-pool/pull/250.
+- Target default branch snapshot: `Основной` @ `c0ab6a2e610901e3f070c59e895897416416c9a1`; branch `docs/pass299-oss-project-evaluation-2026-12-11`; report commit `78fb1d84afccba7471f89527f6a3aaaab5b0d498` (before Context Window update).
+- Current default branch HEAD read from branch API: `c0ab6a2e610901e3f070c59e895897416416c9a1` (commit 2026-12-10T08:22:18Z). Repository metadata last pushed 2026-12-11T07:36:03Z.
+- Active ruleset #26550182 re-read: targets only `refs/heads/Основной`; requires PR, prohibits deletion/non-fast-forward, requires review-thread resolution, but required approving review count is 0 and bypass actors are empty. Do not equate this with a mandatory independent approval.
+- Default HEAD check-run read: one completed SUCCESS check, `Verify legacy dispatch remains retired`, run `48621466514`; this is not full CI or runtime qualification.
+- Latest open PR observed before this pass: #249, draft, head `f026905fb8aa98fc2a1bd97da2810ad84971eb55`, documentation-only D1 integration audit. Its body states no runtime tests/CI were run in that pass. PR #249 is not merged.
+- Upstream snapshots reviewed:
+  - Hermes Agent `NousResearch/hermes-agent` main `7e0c21cc20e6498b69ad5e9b7efd98c895cd4b20`; v1.0.1 published 2026-12-11; MIT LICENSE. Decision ADAPT selected worker/tool/skill patterns only; defer runtime PoC; never bypass Cloud Pool admission, Model Router, quota ledger or approved Gemini controller.
+  - Shannon `KeygraphHQ/shannon` main `ccd96a286f635c6d1d7ccab1e353f7146ed81fc0`; v3.7.0 (2026-12-02); AGPL-3.0. Decision ADAPT as optional staging-only security assessment after explicit scope, disposable sandbox, free-route/provider qualification and legal review. No production testing or exploit execution.
+  - OpenOutreach `eracle/OpenOutreach` main `b010e720a1f241050246a420015623cc996f8f76`; Apache-2.0 in pyproject/LICENCE. Decision REUSE generic JSONL producer/consumer and CLI idempotency/status patterns only; no package/runtime integration, paid enrichment, personal-data processing or outbound email.
+- PR #250 created OPEN/DRAFT/UNMERGED against `Основной` @ `c0ab6a2e610901e3f070c59e895897416416c9a1`; head at creation `78fb1d84afccba7471f89527f6a3aaaab5b0d498`; 1 report file, 146 additions. Documentation only; tests NOT RUN; exact-head CI/review NOT VERIFIED. Do not merge without applicable gates.
+- No dependencies installed, no code copied, no secrets read, no model/provider calls, no Gemini dispatch, no Shannon exploit runs, no OpenOutreach email/data workflows, no deployment.
+- Contour A remains NOT ACCEPTED; dispatch and live executor qualification remain gated. Contour B remains BLOCKED until Contour A ACCEPTED.
+- Next: verify PR #250 head after Context Window commit and its exact-head CI/reviews; then return to the critical-path durable admission/lease/recovery work, not runtime adoption of these projects.
+
+Canonical MediaHub map (separate project/control plane): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 299 PR read-back correction — 2026-12-11
+
+- After Context Window update, PR #250 current head is `c85f96195d86ae6fbe40c0328980a9f97b7a3b8f`; parent report-only commit `78fb1d84afccba7471f89527f6a3aaaab5b0d498`.
+- PR #250 current status: OPEN / DRAFT / UNMERGED; base SHA `c0ab6a2e610901e3f070c59e895897416416c9a1`; 2 files changed (research report + Context Window). `mergeable=true` is not a review or CI gate.
+- Formal PR review submissions: 0. Exact-head check runs for `c85f961...`: 0. PR-triggered workflow runs returned: 0. CI therefore NOT RUN / NOT VERIFIED for this documentation head.
+- Both files were read back from the PR branch; report blob `55a370e2f5f2b49c3cfeadce2694e31f8b818cac`, Context Window blob `9de7a7a7fb75162f1f8296d12393a1affa4466fd`.
+- No merge performed.
