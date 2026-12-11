@@ -310,6 +310,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "XDG_CACHE_HOME": str(xdg_cache),
     }
 
+    for forbidden_name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GITHUB_TOKEN", "GH_TOKEN"):
+        if forbidden_name in client_env:
+            raise RuntimeError("provider or repository credential entered the Claude client environment")
     resolved_from_path = shutil.which("claude", path=client_env["PATH"])
     if not resolved_from_path or Path(resolved_from_path).resolve() != claude_launcher:
         raise RuntimeError("fcc-claude PATH does not resolve to the verified Claude Code executable")
@@ -378,8 +381,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "provider_messages_verified",
         )):
             raise RuntimeError("mock provider rejected or misrouted the FCC request")
-        if cli_result.get("upstream_response_verified") is not True:
-            raise RuntimeError("mock Claude did not verify the FCC response")
+        if cli_result.get("stdout_exact_match") is not True:
+            raise RuntimeError("Claude Code output did not verify the FCC response")
         if cli_result.get("provider_credentials_forwarded_to_cli") is not False:
             raise RuntimeError("provider credentials reached the Claude child process")
 
