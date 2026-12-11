@@ -24,9 +24,9 @@ Date: 2026-12-11
    - `tests/auth-runtime-contract.test.mjs`: blob `80cc82ac9dadae28eb6dc3a7c4624b27f5723294`.
    - Branch ref reads back exact final commit `56c6cb0368d06abeb89b3f7eb2cb484c538295ef`.
 
-## Exact-head CI
+## PR-head and merge-result CI
 
-Final evidence: [Jarvis Cloud Core run #48792481781](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48792481781), head SHA `56c6cb0368d06abeb89b3f7eb2cb484c538295ef`, completed **SUCCESS**. Job `150008919388` and every workflow step completed successfully.
+Final evidence: [Jarvis Cloud Core run #48792481781](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48792481781) is a `pull_request` run bound to PR #252 head SHA `56c6cb0368d06abeb89b3f7eb2cb484c538295ef` and base SHA `c0d5c67b0041b7cdc57d1208968ee70da046e310`. The runner checked out synthetic PR merge-result SHA `393ae97da2a47c0deb3df87426c01da56f9fa541` (`Merge 56c6cb… into c0d5c67…`). The merge-result run completed **SUCCESS**. Job `150008919388` and every workflow step completed successfully.
 
 - Clean committed-lockfile install: SUCCESS (`npm ci --legacy-peer-deps`).
 - Production dependency audit: 0 vulnerabilities.
