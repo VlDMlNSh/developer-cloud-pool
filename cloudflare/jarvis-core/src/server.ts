@@ -53,7 +53,7 @@ const GITHUB_AUTHORIZATION_SERVER = {
 };
 
 type OAuthAdmissionResult = ReturnType<typeof evaluateOAuthStartRateLimit> & {
-  reason: "replay" | "capacity" | "rate-limit" | "invalid-state" | null;
+  reason: "replay" | "capacity" | "state-capacity" | "rate-limit" | "invalid-state" | null;
 };
 
 type OAuthAdmissionTransactionResult = OAuthAdmissionResult & {
@@ -95,20 +95,6 @@ export class AuthStore extends DurableObject<JarvisEnv> {
     });
   }
 
-  createOAuthState(stateHash: string, codeVerifier: string, expiresAt: number, now: number): boolean {
-    const sql = this.ctx.storage.sql;
-    sql.exec("DELETE FROM oauth_states WHERE expires_at <= ?", now);
-    const count = sql.exec<{ count: number }>("SELECT COUNT(*) AS count FROM oauth_states").toArray()[0]?.count ?? 0;
-    if (count >= 50) return false;
-    sql.exec(
-      "INSERT INTO oauth_states (state_hash, code_verifier, expires_at) VALUES (?, ?, ?)",
-      stateHash,
-      codeVerifier,
-      expiresAt
-    );
-    return true;
-  }
-
   /**
    * Atomically binds a verified Turnstile fingerprint to OAuth rate-limit admission.
    * HMAC derivation happens before the transaction; all replay/rate checks and both
@@ -117,7 +103,10 @@ export class AuthStore extends DurableObject<JarvisEnv> {
   async admitOAuthStartAttempt(
     clientIp: string,
     tokenHash: string,
-    expiresAt: number,
+    tokenExpiresAt: number,
+    stateHash: string,
+    codeVerifier: string,
+    stateExpiresAt: number,
     now = Date.now()
   ): Promise<OAuthAdmissionResult> {
     if (
@@ -126,10 +115,15 @@ export class AuthStore extends DurableObject<JarvisEnv> {
       clientIp.length === 0 ||
       clientIp.length > 45 ||
       !/^[a-f0-9]{64}$/.test(tokenHash) ||
-      !Number.isSafeInteger(expiresAt) ||
+      !/^[a-f0-9]{64}$/.test(stateHash) ||
+      !isOpaqueToken(codeVerifier) ||
+      !Number.isSafeInteger(tokenExpiresAt) ||
+      !Number.isSafeInteger(stateExpiresAt) ||
       !Number.isSafeInteger(now) ||
-      expiresAt <= now ||
-      expiresAt > now + TURNSTILE_TOKEN_TTL_MS
+      tokenExpiresAt <= now ||
+      tokenExpiresAt > now + TURNSTILE_TOKEN_TTL_MS ||
+      stateExpiresAt <= now ||
+      stateExpiresAt > now + OAUTH_STATE_TTL_SECONDS * 1000
     ) {
       return {
         ...evaluateOAuthStartRateLimit([], "", now),
@@ -152,6 +146,7 @@ export class AuthStore extends DurableObject<JarvisEnv> {
           now - OAUTH_START_WINDOW_MS
         );
         sql.exec("DELETE FROM turnstile_tokens WHERE expires_at <= ?", now);
+        sql.exec("DELETE FROM oauth_states WHERE expires_at <= ?", now);
 
         const existing = sql.exec<{ token_hash: string }>(
           "SELECT token_hash FROM turnstile_tokens WHERE token_hash = ?",
@@ -163,6 +158,24 @@ export class AuthStore extends DurableObject<JarvisEnv> {
             scope: null,
             retryAfterSeconds: 0,
             reason: "replay"
+          };
+        }
+
+        const stateCount = sql.exec<{ count: number }>(
+          "SELECT COUNT(*) AS count FROM oauth_states"
+        ).toArray()[0]?.count ?? 0;
+        if (stateCount >= 50) {
+          const nextExpiry = sql.exec<{ next_expiry: number }>(
+            "SELECT MIN(expires_at) AS next_expiry FROM oauth_states"
+          ).toArray()[0]?.next_expiry;
+          return {
+            allowed: false,
+            scope: "global",
+            retryAfterSeconds: typeof nextExpiry === "number"
+              ? Math.max(1, Math.ceil((nextExpiry - now) / 1000))
+              : OAUTH_STATE_TTL_SECONDS,
+            reason: "state-capacity",
+            nextExpiry
           };
         }
 
@@ -200,12 +213,17 @@ export class AuthStore extends DurableObject<JarvisEnv> {
           };
         }
 
-        // Both inserts commit or roll back together. Rate-limited attempts never
-        // occupy replay capacity; duplicate fingerprints never consume quota.
+        // All three records commit or roll back together.
+        sql.exec(
+          "INSERT INTO oauth_states (state_hash, code_verifier, expires_at) VALUES (?, ?, ?)",
+          stateHash,
+          codeVerifier,
+          stateExpiresAt
+        );
         sql.exec(
           "INSERT INTO turnstile_tokens (token_hash, expires_at) VALUES (?, ?)",
           tokenHash,
-          expiresAt
+          tokenExpiresAt
         );
         sql.exec(
           "INSERT INTO oauth_start_events (client_hash, created_at) VALUES (?, ?)",
@@ -513,35 +531,38 @@ async function startGitHubOAuth(request: Request, env: JarvisEnv): Promise<Respo
     }
 
     const now = Date.now();
-    const admission = await authStore(env).admitOAuthStartAttempt(
-      clientIp,
-      await sha256Hex(token),
-      now + TURNSTILE_TOKEN_TTL_MS,
-      now
-    );
-    if (admission.reason === "replay") {
-      return jsonError(403, "TURNSTILE_TOKEN_REPLAYED");
-    }
-    if (!admission.allowed) {
-      if (admission.reason === "rate-limit" || admission.reason === "capacity") {
-        return oauthStartRateLimitError(admission.retryAfterSeconds);
-      }
-      return jsonError(503, "TURNSTILE_ADMISSION_FAILED");
-    }
     const state = oauth.generateRandomState();
     const verifier = oauth.generateRandomCodeVerifier();
     if (!isOpaqueToken(state) || !isOpaqueToken(verifier)) {
       return jsonError(503, "OAUTH_RANDOM_GENERATION_FAILED");
     }
     const challenge = await oauth.calculatePKCECodeChallenge(verifier);
-    const created = await authStore(env).createOAuthState(
-      await sha256Hex(state),
+    const [tokenHash, stateHash] = await Promise.all([
+      sha256Hex(token),
+      sha256Hex(state)
+    ]);
+    const admission = await authStore(env).admitOAuthStartAttempt(
+      clientIp,
+      tokenHash,
+      now + TURNSTILE_TOKEN_TTL_MS,
+      stateHash,
       verifier,
       now + OAUTH_STATE_TTL_SECONDS * 1000,
       now
     );
-    if (!created) return jsonError(503, "OAUTH_STATE_CAPACITY_REACHED");
-
+    if (admission.reason === "replay") {
+      return jsonError(403, "TURNSTILE_TOKEN_REPLAYED");
+    }
+    if (!admission.allowed) {
+      if (
+        admission.reason === "rate-limit" ||
+        admission.reason === "capacity" ||
+        admission.reason === "state-capacity"
+      ) {
+        return oauthStartRateLimitError(admission.retryAfterSeconds);
+      }
+      return jsonError(503, "TURNSTILE_ADMISSION_FAILED");
+    }
     const destination = buildGitHubAuthorizationUrl({
       clientId: config.clientId,
       redirectUri: config.redirectUri,
