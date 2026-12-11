@@ -98,20 +98,20 @@ test("checked-in SPA entrypoint and styles remain compatible with the same-origi
 
   // The actual document references only same-origin URL assets and an external
   // module entrypoint; it does not rely on inline script/style allowances.
-  const references = [...html.matchAll(/\\b(?:src|href)="([^"]+)"/g)].map((match) => match[1]);
+  const references = [...html.matchAll(/\b(?:src|href)="([^"]+)"/g)].map((match) => match[1]);
   assert.ok(references.length > 0);
   assert.ok(references.every((reference) =>
     reference.startsWith("/") || reference.startsWith("./") || reference.startsWith("../")
   ));
-  assert.doesNotMatch(html, /<script\\b(?![^>]*\\bsrc\\s*=)[^>]*>/i);
-  assert.doesNotMatch(html, /\\sstyle\\s*=/i);
-  assert.match(client, /import\\s+["']\\.\\/styles\\.css["'];/);
-  assert.doesNotMatch(app, /\\bstyle\\s*=\\s*\\{/i);
-  assert.doesNotMatch(css, /@import\\s+["']?https?:\\/\\//i);
-  assert.doesNotMatch(css, /url\\(["']?https?:\\/\\//i);
+  assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc\s*=)[^>]*>/i);
+  assert.doesNotMatch(html, /\sstyle\s*=/i);
+  assert.match(client, /import\s+["']\.\/styles\.css["'];/);
+  assert.doesNotMatch(app, /\bstyle\s*=\s*\{/i);
+  assert.doesNotMatch(css, /@import\s+["']?https?:\/\//i);
+  assert.doesNotMatch(css, /url\(["']?https?:\/\//i);
 
   assert.match(policy, /script-src 'self'/);
   assert.match(policy, /style-src 'self'/);
-  assert.match(policy, /frame-src https:\\/\\/challenges\\.cloudflare\\.com/);
-  assert.match(policy, /connect-src 'self'.*wss:\\/\\/jarvis\\.example\\.test/);
+  assert.match(policy, /frame-src https:\/\/challenges\.cloudflare\.com/);
+  assert.match(policy, /connect-src 'self'.*wss:\/\/jarvis\.example\.test/);
 });
