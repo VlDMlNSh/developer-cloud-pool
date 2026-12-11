@@ -129,7 +129,7 @@ export class AuthStore extends DurableObject<JarvisEnv> {
     // The production route always supplies independent PKCE state and verifier.
     const legacyCall = typeof stateHashOrNow === "number";
     const stateHash = legacyCall ? tokenHash : stateHashOrNow;
-    const codeVerifier = legacyCall ? tokenHash : suppliedVerifier ?? "";
+    const codeVerifier = legacyCall ? tokenHash.slice(0, 43) : suppliedVerifier ?? "";
     const stateExpiresAt = legacyCall ? tokenExpiresAt : suppliedStateExpiry ?? 0;
     const now = legacyCall ? stateHashOrNow : suppliedNow;
     if (
