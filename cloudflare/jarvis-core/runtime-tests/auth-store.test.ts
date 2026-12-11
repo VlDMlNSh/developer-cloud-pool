@@ -58,7 +58,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
       instance.consumeOAuthState(stateHashFor("state-hash"), now + 1)
     );
     const replay = await runInDurableObject(stub, (instance) =>
-      instance.consumeOAuthState("state-hash", now + 2)
+      instance.consumeOAuthState(stateHashFor("state-hash"), now + 2)
     );
 
     expect(consumed).toBe("v".repeat(43));
@@ -301,7 +301,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     });
 
     await runInDurableObject(stub, (instance) =>
-      instance.consumeOAuthState("legacy-state-0", now + 100_001)
+      instance.consumeOAuthState(stateHashFor("legacy-state-0"), now + 100_001)
     );
     const retried = await runInDurableObject(stub, (instance) =>
       instance.admitOAuthStartAttempt(
