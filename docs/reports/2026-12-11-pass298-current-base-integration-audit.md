@@ -18,7 +18,7 @@ After the owner-authenticated preview becomes operational, the Cloud Pool itself
 - Active repository ruleset `26550182`, name `Основной — verified`, enforcement `active`, applies to `refs/heads/Основной`.
 - Ruleset requires PRs, review-thread resolution, forbids deletion and non-fast-forward updates; required approving review count is 0; no bypass actors; current user cannot bypass.
 - Do not describe the branch as ungoverned: the classic branch-protection field and active ruleset are separate mechanisms.
-- README still says dispatch is disabled because default branch is not protected. This rationale is stale/inaccurate relative to the active ruleset. Dispatch must nevertheless remain disabled until the actual D1/controller/lease/executor gates are integrated and qualified.
+- The canonical README's previous dispatch rationale incorrectly attributed the disabled state to missing branch protection. Corrected in this Pass 298 branch: it now distinguishes active ruleset 26550182 from disabled classic protection and states that runtime qualification—not branch protection alone—controls dispatch. Dispatch remains disabled until D1/controller/lease/executor gates are integrated and qualified.
 
 ## PR ancestry reconciliation against canonical HEAD
 
@@ -70,7 +70,7 @@ The prior Pass 297 assessment remains applicable:
 
 ## Verification and limitations
 
-- Verified GitHub default branch HEAD, PR metadata, compare ancestry/file statistics, Issue #140 state/body, README, Context Window and active ruleset.
+- Verified GitHub default branch HEAD, PR metadata, compare ancestry/file statistics, Issue #140 state/body, README, Context Window and active ruleset. Corrected and read back the stale README governance sentence on this branch.
 - Current-base comparison shows PR #181: 115 ahead / 6 behind; #188: 437 / 6; #215: 450 / 6; #217: 446 / 6; #218: 457 / 6; #248: 154 / 2.
 - Source code changes: 0. Migrations changed: 0. Tests run locally: NOT RUN. New CI: NOT RUN (documentation-only audit).
 - No secrets read, provider calls, hosted D1 writes, dispatch, executor launch, merge or deployment.
