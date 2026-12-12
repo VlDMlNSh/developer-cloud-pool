@@ -226,3 +226,49 @@ This section supersedes the Pass 316 statement that the non-attested receipt INS
 Add a staged-upgrade fixture proving an existing empty-sentinel source receipt remains readable after migration 0019, then compose same-run verified owner-event → attested D1 admission/receipt → lease/fencing read-back, still non-dispatching. Keep PR #257 Draft pending independent review. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 318 — historical receipt compatibility + same-D1 event-to-lease composition — 2026-12-12
+
+### Target and scope
+- Canonical target/base: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (PR base unchanged).
+- PR #257 implementation branch: `integration/pass316-d1-ledger-current-base-2026-12-12`.
+- Final source HEAD: `be356330118abbb3a3e56ccd8ef77358daccf81f`.
+- Scope limited to local synthetic D1 compatibility/lifecycle tests and their documentation. No production code, runtime or deployment change.
+
+### Changes
+- Extended `UPGRADE_DB` staged-upgrade fixture: apply 0011–0018, seed a valid historical source-comment receipt with the all-empty attestation sentinel, apply 0019 separately, then read the same persisted row and assert the empty sentinel values remain unchanged. No historical receipt update/delete is performed.
+- Added same-local-D1 integration path: API-backed collector fixture → owner-event envelope verification → qualified admission + attested source-comment receipt → authenticated-principal lease adapter → joined durable readback of task state, attempt state, lease generation/event and attested receipt.
+- The lease adapter is invoked with synthetic injected authenticator and trusted clock. This proves local composition, not production identity/clock provenance.
+- Updated `proofs/d1-ledger/README.md` to describe the actual staged migration boundary and the new composed test.
+- Reuse First: no new framework/dependency; extended the existing pinned Cloudflare Workers Vitest/D1 test harness.
+
+### Verification
+- Final PR #257 source HEAD: `be356330118abbb3a3e56ccd8ef77358daccf81f`.
+- D1 run #48997463875 / job #150705975297: SUCCESS; 9/9 test files, 143/143 tests; `npm run check` passed; pinned offline zizmor 1.33.1: no findings.
+- Pool Contract run #48997463869 / job #150705975390: SUCCESS; `POOL_CONTRACT_VALIDATION=PASS`; worker dispatch remains disabled.
+- Exact source-head check runs: both SUCCESS and attached to `be356330...`.
+- Both workflows checked out merge-result SHA `17e0299d4a06738c366d7c0ef9e71ce9113d965` (PR source HEAD merged in CI with canonical base); this is CI merge-result, not a merge to default.
+- Previous pre-README HEAD `1b6b93acce6497bb972fd77a6694358e74be3197` also passed 143/143 tests; final verification was repeated after README update.
+
+### Governance and boundaries
+- PR #257 OPEN / DRAFT / UNMERGED; base exact canonical SHA; 45 changed files; formal reviews 0; review threads 0. Keep draft.
+- PR #256 documentation-only OPEN / DRAFT / UNMERGED; Pass 318 docs updates appended there.
+- No hosted D1 migration/write, Worker deployment, secret access, provider calls, Gemini/Claude live dispatch, executor process, production change or merge.
+- Worker entrypoint remains inert (404); dispatch and execution authorization remain false.
+- npm dependency audit NOT RUN (`npm ci --no-audit` by design); hosted Cloudflare plan/free quota NOT VERIFIED; production issuer/clock NOT VERIFIED; live controller/runner lifecycle NOT VERIFIED; phone/desktop UI E2E NOT VERIFIED.
+- Historical empty-sentinel read compatibility is now VERIFIED in a synthetic staged-upgrade fixture. It is not evidence about real hosted rows or a production database.
+
+### Metrics
+- Tests: +2 over Pass 317 (141 → 143), 9/9 files pass.
+- CI: 2/2 SUCCESS on final HEAD.
+- New dependencies: 0.
+- Hosted writes/deployments/live dispatch: 0.
+- Active engineering time: NOT MEASURED; no completion percentage calculated.
+
+### Next — Pass 319
+Move to Issue #172's zero-loss runner lifecycle gate: inspect the canonical lifecycle design and Reuse First options; implement one isolated fault-injection slice for lease expiry/runner loss → durable checkpoint/reconciliation → replacement attempt, asserting stale generation cannot write and duplicate delivery cannot create duplicate side effects. Keep dispatch disabled and do not claim a live Claude Code executor. Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
+
+Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
