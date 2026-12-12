@@ -2367,3 +2367,23 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 318 — historical receipt compatibility + event-to-lease composition — 2026-12-12
+
+- Report/checkpoint: `docs/reports/2026-12-12-pass316-current-base-d1-ledger-integration.md` and `docs/checkpoints/2026-12-12-pass316-current-base-d1-ledger-integration.md` (Pass 318 appended).
+- Canonical base: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- PR #257 OPEN/DRAFT/UNMERGED, final source HEAD `be356330118abbb3a3e56ccd8ef77358daccf81f`, base exact canonical SHA; 45 changed files, 0 formal reviews, 0 review threads.
+- Historical compatibility test stages migrations 0011–0018, seeds a valid source receipt with empty legacy attestation sentinel, applies 0019, and reads the persisted row back unchanged.
+- Same-local-D1 test composes collector-backed owner-event envelope verification, qualified admission, API-attested source receipt, injected authenticated-principal lease acquisition, and joined durable readback of lease generation/event and receipt.
+- D1 CI run #48997463875 / job #150705975297 SUCCESS: 9/9 files, 143/143 tests, `npm run check` PASS, zizmor 1.33.1 no findings.
+- Pool Contract run #48997463869 / job #150705975390 SUCCESS: `POOL_CONTRACT_VALIDATION=PASS`; dispatch disabled.
+- Both exact-head checks tested merge-result SHA `17e0299d4a06738c366d7c0ef9e71ce9113d965`.
+- PR #256 remains docs-only OPEN/DRAFT/UNMERGED; report, checkpoint and this Context Window updated in its branch.
+- No hosted D1 write/migration, deployment, secrets, provider calls, live Gemini/Claude dispatch, executor process, merge or production mutation. Worker remains inert 404; dispatch/execution false.
+- npm audit NOT RUN; Cloudflare free plan/quota NOT VERIFIED; production issuer/clock/runner lifecycle NOT VERIFIED; UI/mobile/desktop E2E NOT VERIFIED.
+- Next: Issue #172 no-secret fault-injection of runner loss/lease expiry → durable checkpoint/reconciliation → replacement attempt; stale generation must be denied and duplicate delivery idempotent. Keep dispatch false.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
