@@ -2236,3 +2236,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 310 — Gemini Agent 4 provenance hardening — 2026-12-12
+
+- MediaHub PR #760 hardening branch `feat/gemini-fourth-account-agent-2026-12-01`, exact HEAD `428467356d4537fd6b8ec16d6cf833720049a59b`, based on MediaHub main `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Agent 4 post-run validator now restricts the child PR to exactly one newly added Markdown checkpoint at the dispatch-ID-bound path, 1–200 added lines, zero deletions. Agent 4 permissions reduced to contents:write, pull-requests:write, actions:read; issues:read removed.
+- Added positive/negative provenance tests. Exact-head Gemini Workflow Contract Validation run `48942600564` SUCCESS; actionlint, child HMAC contracts, controller transport contracts and dispatch provenance adversarial tests all succeeded.
+- Other exact-head checks SUCCESS: AI Factory `48942600557`; Provider Contract `48942600555`; Astra Verify `48942600554`; Astra Cloud `48942600556`; non-launching controller probe `48942600588`; caller-context probe `48942600547`.
+- Controller probe readiness/dispatch jobs SKIPPED. No Agent 4 provider/model call, child run, secret read, merge, deployment or production mutation.
+- PR #760 remains OPEN/DRAFT/UNMERGED with 0 reviews. Active MediaHub ruleset 26108066 requires listed status checks and PR/thread resolution but 0 approving reviews; independent security review remains outstanding.
+- Agent 4 credential existence, four account identities and separate quotas remain NOT VERIFIED. No secret values read.
+- Official GHSA-wpqr-6v78-jr5g minimum patched versions are met by run-gemini-cli v0.1.22 and Gemini CLI 0.64.0. Official CLI release notes announce v0.73.0 on 2026-12-08; current pin is behind and must be compatibility-tested before updating.
+- Pass 310 report: [2026-12-12-pass310-agent4-contract-hardening.md](../reports/2026-12-12-pass310-agent4-contract-hardening.md); checkpoint: [2026-12-12-pass310-agent4-contract-hardening.md](../checkpoints/2026-12-12-pass310-agent4-contract-hardening.md).
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
