@@ -1,0 +1,165 @@
+# Pass 316 — current-base D1 ledger integration
+
+Date: 2026-12-12  
+Status: VERIFIED — local Workers/D1 merge-result CI; Contour A remains BLOCKED / NOT ACCEPTED.
+
+## 1. Execution contract
+
+- Target canonical branch: `Основной`
+- Target SHA: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`
+- Working implementation branch: `integration/pass316-d1-ledger-current-base-2026-12-12`
+- Implementation commit: `4f96464b7b2aeb11bcac3e754c601542ee4396ee`
+- Implementation parent: exact target SHA above.
+- Source lineage used: existing isolated PR #228 head `b93de66ce90b25248eb2f34bfb0a027a35450189`.
+- Integration method: reuse 43 existing immutable blob objects from the candidate tree, create one new workflow blob to enable PR validation, construct a new tree on current canonical base and create one commit. No old branch ancestry or stale commits imported.
+
+Goal: bring the existing D1 task/admission/attempt proof onto current canonical ancestry, run tests on the current PR merge result, and preserve dispatch/execution fail-closed.
+
+Prohibited: hosted D1 writes, deployment, secrets, provider calls, live dispatch, execution authorization, production changes, and merge.
+
+## 2. Work completed
+
+Opened Draft PR #257:
+https://github.com/VlDMlNSh/developer-cloud-pool/pull/257
+
+Ported 44 files (9,099 additions):
+- 18 ordered D1 migrations (0001–0018);
+- task approval, logical task and immutable attempt identity;
+- atomic qualified admission and admission receipt;
+- task delivery and projection outboxes;
+- SQL lease/fencing guards;
+- issuer-bound reconciliation evidence;
+- GitHub source-comment receipt and API-attested envelope validation;
+- source adapters and 9 Workers-runtime test files;
+- exact package lockfile and inert local Worker;
+- D1 validation workflow.
+
+D1 proof workflow change:
+- Adds `pull_request` targeting canonical `Основной`.
+- Retains the old branch-specific push validation trigger.
+- Checks out `github.sha` (the PR merge result for a pull_request run).
+- Uses read-only `contents:read` permission and `persist-credentials: false`.
+- Runs pinned offline zizmor, pinned Node.js, `npm ci --ignore-scripts --no-audit --no-fund`, syntax check and the complete Workers/D1 test suite.
+
+The current base had no D1-ledger paths or overlapping source files, so the clean-base integration is additive. Compare reports 1 commit ahead / 0 behind, with merge base equal to the canonical target SHA.
+
+## 3. Verification evidence
+
+PR merge-result SHA:
+`8489310d7ed05ec7bc5e3caf4135a8c930f51ed9`
+
+Its parents are:
+- canonical base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`;
+- implementation head `4f96464b7b2aeb11bcac3e754c601542ee4396ee`.
+
+### Exact PR validation
+
+- Isolated D1 Ledger Proof run [48989369090](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48989369090): SUCCESS.
+  - Offline pinned zizmor 1.33.1: no findings.
+  - Node.js 24.9.0.
+  - `npm ci --ignore-scripts --no-audit --no-fund`: success; 159 packages installed.
+  - `npm run check`: success.
+  - Vitest 4.1.12: 9/9 files passed, 140/140 tests passed.
+- Pool Contract Validation run [48989368849](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48989368849): SUCCESS.
+  - Workflow YAML syntax checks succeeded.
+  - Dispatch gate assertion succeeded.
+  - Pool security contract validation succeeded.
+
+These runs were triggered by PR #257 and checked out merge-result `8489310d7ed05ec7bc5e3caf4135a8c930f51ed9`, which binds both the target base and implementation commit. The check-runs are attached to implementation head `4f96464...`.
+
+### Governance snapshot
+
+- PR #257: OPEN / DRAFT / UNMERGED.
+- Mergeability after CI: clean / mergeable at last read-back.
+- Formal reviews: 0.
+- Review threads: 0.
+- No merge performed.
+
+## 4. Reuse-first and technology watch
+
+### Reuse decision
+
+- ADAPT the existing isolated D1 ledger proof and its selected single migration lineage.
+- REUSE Cloudflare's official Workers Vitest integration with local Miniflare/workerd D1 emulation.
+- BUILD no new queue framework and introduce no additional runtime dependency.
+- Durable Objects were not added as a second global queue/authority model.
+
+The repository pins `@cloudflare/vitest-plugin@1.4.7` and `vitest@4.1.12`. The current official Cloudflare documentation recommends the Workers Vitest integration for Worker unit/integration tests and documents offline local D1 simulation:
+https://developers.cloudflare.com/workers/testing/vitest-integration/
+
+Cloudflare's testing guidance also explicitly says Miniflare is not a hardened sandbox and must not be used to execute untrusted or potentially malicious Worker code directly:
+https://developers.cloudflare.com/workers/testing/
+
+Technology watch: npm currently lists `@cloudflare/vitest-plugin@1.11.1` under MIT, published recently relative to this pass:
+https://www.npmjs.com/package/@cloudflare/vitest-plugin
+
+The candidate remains pinned to the older 1.4.7 because that exact lockfile passed the 140-test current-base merge-result run. No dependency upgrade was attempted; 1.11.1 compatibility with this project's Vitest pin and configuration requires a separate compatibility PoC and regression run before adoption.
+
+## 5. Security and authority boundary
+
+Verified in source and local PR CI:
+- D1 proof Worker remains intentionally inert and returns 404.
+- All adapter outcomes preserve `dispatch:false` and `executionAuthorized:false`.
+- Lease adapter depends on injected executor authentication and trusted-clock boundaries.
+- Reconciliation adapter depends on injected evidence verification and trusted clock.
+- No provider secrets or real credentials are part of the proof.
+- No hosted resources were written or deployed.
+
+Not established:
+- Production/hosted issuer, OIDC or executor authentication.
+- Trusted-clock provenance in a deployed controller.
+- Actual Worker runtime or API route wiring.
+- Hosted D1 consistency/transaction/recovery semantics.
+- Provider account identity, free quota or model route.
+- Actual Claude Code task execution through an admitted task.
+- End-to-end runner loss, checkpoint restore and task resume.
+- Web Console backend integration or phone/desktop E2E.
+
+## 6. Cloudflare account boundary
+
+The prior Pass 315 read-only inventory showed:
+- Preview D1 database `developer-cloud-pool-preview` exists but had zero tables.
+- No deployed Worker scripts.
+- No Durable Object namespaces.
+- Account plan and remaining free quota were NOT VERIFIED.
+
+No D1 migrations were applied to the hosted preview database in Pass 316. All tests ran in the local Workers runtime inside GitHub Actions with synthetic test data.
+
+## 7. Metrics and defects
+
+- Files changed: 44.
+- Lines added: 9,099.
+- D1 migrations: 18.
+- Test files: 9.
+- Tests: 140 passed / 0 failed.
+- CI: 2/2 SUCCESS.
+- Qualified live executors: 0 proven by this pass.
+- Hosted D1 writes/deployments: 0.
+- Live provider calls/dispatches: 0.
+- Formal PR approvals: 0.
+- Engineering active time: NOT MEASURED.
+- CI duration: D1 log timestamps show approximately 14 seconds from zizmor completion through suite teardown; this is job runtime, not active engineering time.
+- Overall Contour A completion percentage: NOT CALCULATED; no verified end-to-end acceptance denominator has been completed.
+
+Defect/blocker: there is still no deployed scheduler/Worker or production caller connecting owner admission → D1 → lease acquisition → executor → result persistence. This PR supplies a tested local proof foundation only.
+
+## 8. Next critical-path step
+
+1. Review the 18-migration lineage and adapter contracts on PR #257.
+2. Keep the existing proof Worker inert.
+3. Build the first same-run, non-dispatching composition test around trusted owner-event envelope → attested D1 admission/receipt → lease acquisition → fenced state read-back.
+4. Add negative tests for missing/forged attestation, stale trusted time, expired lease, stale fencing generation, ambiguous write/read-back and replay.
+5. Only after local proof and account-specific free-plan/quota verification, evaluate the already-created preview D1 through an explicitly permitted non-production write qualification.
+6. Do not enable actual execution until worker identity, deadline, sandbox, checkpoint/recovery, artifact provenance and quota gates are independently qualified.
+
+## Evidence links
+
+- Implementation PR #257: https://github.com/VlDMlNSh/developer-cloud-pool/pull/257
+- D1 CI: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48989369090
+- Pool Contract CI: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48989368849
+- Source candidate PR #228: https://github.com/VlDMlNSh/developer-cloud-pool/pull/228
+- Issue #140: https://github.com/VlDMlNSh/developer-cloud-pool/issues/140
+- Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
