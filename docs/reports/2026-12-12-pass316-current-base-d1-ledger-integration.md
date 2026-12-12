@@ -194,3 +194,35 @@ Required before runtime/controller integration:
 4. Re-run the full 19-migration upgrade and Workers/D1 suites on exact head; do not enable dispatch.
 
 This finding is not resolved by the 140 passing tests; those tests currently include the compatibility path. No code change was made to PR #257 in Pass 316.
+
+
+## Pass 317 follow-up — API-attestation write-path hardening — 2026-12-12
+
+This section supersedes the Pass 316 statement that the non-attested receipt INSERT path remains open. The earlier finding is retained above as historical evidence.
+
+### Target and implementation
+- Canonical target/base: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (unchanged).
+- PR #257 remains OPEN / DRAFT / UNMERGED: https://github.com/VlDMlNSh/developer-cloud-pool/pull/257
+- Current implementation HEAD: `e9ba0cda43eb27312ee678f174dada72e4516d2d`.
+- Added forward-only migration `0019_require_api_attestation_for_new_source_receipts.sql`. New source receipt INSERTs now require complete API-attested v1 provenance; the old empty-sentinel INSERT exception is removed. Existing rows are not rewritten or deleted by this migration.
+- The legacy `admitGitHubNextEvent` compatibility symbol now returns `DENY / API_ATTESTATION_REQUIRED` before any D1 state change. New receipt writes flow only through `admitGitHubNextAttestedEvent` after envelope verification.
+- Added a regression assertion that a new empty-sentinel INSERT is rejected. Fixed three failing integration-test cases: duplicate fixture key, incorrect expectation for the same source-comment primary key, and incomplete attestation bindings in the direct-SQL route-guard test.
+- Updated proof README and staged-upgrade test description to include migration 0019.
+
+### Verification
+- Exact PR head: `e9ba0cda43eb27312ee678f174dada72e4516d2d`.
+- D1 workflow run #48995872055 / job #150700800934: SUCCESS; 9/9 test files and 141/141 tests passed; `npm run check` passed; pinned offline zizmor 1.33.1 reported no findings.
+- Pool Contract run #48995872068 / job #150700801107: SUCCESS; workflow syntax/security validation passed and `POOL_CONTRACT_VALIDATION=PASS`.
+- Both workflows checked out merge-result SHA `a80c9d6d900f5b50353f2ec1a6d97cf3deeab6c2`, merging exact PR head into canonical target `cc8d2d1...`.
+- PR #257 formal reviews: 0; review threads: 0. PR remains Draft and unmerged.
+
+### Security/qualification boundary
+- The identified path for creating new non-attested source receipts is closed in the local D1 proof. The 0019 migration is additive/forward-only and does not update or delete existing receipt rows; explicit persisted historical blank-row readback test remains a follow-up qualification item.
+- No hosted D1 migration/write, Worker deployment, secret access, provider call, Gemini/Claude dispatch, execution authorization, merge or production mutation.
+- Worker entrypoint remains inert (404). No deployed controller/runtime caller, hosted issuer, trusted production clock, qualified executor, UI/API path, persistence/recovery E2E or phone/desktop E2E is established.
+- Engineering active time: NOT MEASURED. Hosted account plan/free quota: NOT VERIFIED. No completion percentage calculated.
+
+### Next
+Add a staged-upgrade fixture proving an existing empty-sentinel source receipt remains readable after migration 0019, then compose same-run verified owner-event → attested D1 admission/receipt → lease/fencing read-back, still non-dispatching. Keep PR #257 Draft pending independent review. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
