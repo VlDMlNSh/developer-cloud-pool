@@ -40,7 +40,7 @@ npm run check
 npm test
 ```
 
-The ordinary D1 suite applies migrations 0001–0019 to a fresh local D1 database. The separate `UPGRADE_DB` test binding exercises a staged upgrade: it applies only 0001–0010, seeds historical synthetic approval/task/attempt/outbox rows at that boundary, and then applies only 0011–0019. It checks preservation of historical IDs and relationships, the intentionally-null legacy executor identity, fail-closed handling of unidentifiable legacy approvals, executor-bound atomic admission, receipt/outbox linkage, exact replay, cross-executor task-key conflict, migration reapplication and missing-receipt denial.
+The ordinary D1 suite applies migrations 0001–0019 to a fresh local D1 database. The separate `UPGRADE_DB` test binding exercises a staged upgrade: it applies only 0001–0010, seeds historical synthetic approval/task/attempt/outbox rows at that boundary, then applies 0011–0018. It creates a valid pre-0019 source-comment receipt with the historical empty-attestation sentinel, applies 0019 separately, and verifies that the persisted row remains readable with all sentinel defaults intact. It also checks preservation of historical IDs and relationships, the intentionally-null legacy executor identity, fail-closed handling of unidentifiable legacy approvals, executor-bound atomic admission, receipt/outbox linkage, exact replay, cross-executor task-key conflict, migration reapplication and missing-receipt denial.
 
 This is an isolated synthetic upgrade fixture, not a dump of any hosted or production database. The upgrade path does not run all migrations on an empty database and call that an upgrade.
 
@@ -172,3 +172,12 @@ This is a source-level adapter requirement only. No real controller currently ma
 - The context-only `admitGitHubNextEvent` compatibility symbol now returns `DENY / API_ATTESTATION_REQUIRED` without changing D1 state. Durable receipt admission is available only through `admitGitHubNextAttestedEvent` after envelope verification.
 - Regression coverage rejects a new empty-sentinel INSERT and retains attested receipt/replay coverage. All paths remain `dispatch: false` and `executionAuthorized: false`.
 - This is a local synthetic D1 boundary. It does not qualify hosted D1, runtime wiring, GitHub workflow execution, provider routing or dispatch.
+
+
+## Pass 318 — historical receipt compatibility and lifecycle composition
+
+- The staged `UPGRADE_DB` fixture now applies migrations 0011–0018, writes a valid historical source-comment receipt using the all-empty attestation sentinel, then applies migration 0019 and reads the persisted row back. The test asserts that the row and its sentinel values survive without rewrite or deletion.
+- The Workers integration suite composes the API collector fixture, owner-event envelope verification, D1 admission and attested source receipt, then calls the authenticated-principal lease adapter against the same local D1 database. It reads back the leased task, running attempt, generation-1 lease event and attested receipt in one joined assertion.
+- Both lifecycle stages remain non-dispatching: `dispatch=false`, `executionAuthorized=false`; no provider or executor process is started. The lease authenticator and clock are injected test authorities, not production identity/clock evidence.
+- Latest verification on PR head `1b6b93acce6497bb972fd77a6694358e74be3197`: 9/9 test files, 143/143 tests; `npm run check` PASS; offline zizmor 1.33.1 no findings; Pool Contract Validation PASS. The merge-result SHA is recorded in the Pass 318 checkpoint.
+- This qualifies local migration compatibility and local event-to-lease dataflow only. Hosted D1, real GitHub controller invocation, production issuer/clock, runner lifecycle recovery, web UI and dispatch remain NOT VERIFIED / NOT RUN.
