@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-12 — Pass 321 Cloud Pool console and Cloudflare live-state verification
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
@@ -2254,3 +2254,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+---
+
+## Pass 321 — Cloud Pool console and Cloudflare live-state verification — 2026-12-12
+
+- Default branch `Основной` re-read at `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; the prior Context Window body was stale (header last refreshed 2026-11-08).
+- PR #257 remains OPEN/DRAFT/UNMERGED at `ac090028793ea2bbf603d6f381ab07894dfc5699`; exact-head D1 run `48999182661` and Pool Contract run `48999182595` SUCCESS; formal reviews 0.
+- PR #258 remains OPEN/DRAFT/UNMERGED at `593132b2a9b48d50c984eb00c5cdd4e31ac2fb68`, stacked on PR #257. Merge-result `3ffc673dc9a8957d245997d845653ab7226e8426`; Actions run `49002459660` SUCCESS; `npm run check` PASS; 6/6 tests pass; formal reviews 0.
+- Active ruleset `26550182` applies to `Основной`; PR required, deletion/non-fast-forward blocked, review-thread resolution required, 0 required approving reviews, no bypass actors. Independent review remains a project gate.
+- Cloudflare API identity/account/D1 reads succeed; workers.dev subdomain is configured; deployed Worker scripts = 0. Hosted D1 has `pool_schema_migrations` version 1 only, `pool_runtime_state` 1 row, `pool_audit_events` 2 rows. No row payloads inspected; no writes/migrations.
+- Subscription inspection is BLOCKED: HTTP 403 / error 10000 because connection lacks `billing:read` or `billing:write`. Workers Free/Paid entitlement and billing usage remain NOT VERIFIED. This is distinct from the generic ChatGPT UI connection error, whose root cause remains NOT VERIFIED.
+- No Worker deployment; placeholder D1 ID remains. Hosted D1 schema is not proven compatible with PR #257's 20-migration local proof; do not bind/migrate until reconciled.
+- Gemini dispatch NOT RUN; independent review NOT RUN; production changes NOT RUN. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Detailed checkpoint: `docs/checkpoints/2026-12-12-pass321-cloudflare-console-live-state.md`.
+- Next: read-only compare hosted D1 schema with approved migrations, then require verified free entitlement and schema/rollback gates before preview deployment.
