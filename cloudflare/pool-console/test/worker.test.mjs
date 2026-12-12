@@ -83,3 +83,21 @@ test("rejects mutation methods and unknown paths with security headers", async (
   assert.equal(missing.status, 404);
   assertSecurityHeaders(missing);
 });
+
+test("fails closed when D1 returns an invalid schema count", async () => {
+  for (const table_count of [null, "20", -1, 1.5, Number.NaN]) {
+    const env = {
+      POOL_DB: {
+        prepare: () => ({ first: async () => ({ table_count }) })
+      }
+    };
+    const response = await worker.fetch(request("/api/status"), env);
+    assert.equal(response.status, 503, `table_count=${String(table_count)}`);
+    assertSecurityHeaders(response);
+    assert.deepEqual(await response.json(), {
+      status: "degraded",
+      reason: "D1_READ_FAILED",
+      execution: { dispatchEnabled: false }
+    });
+  }
+});
