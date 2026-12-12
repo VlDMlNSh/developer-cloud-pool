@@ -8,13 +8,15 @@ local D1 proof entrypoint under `proofs/d1-ledger`.
 - `GET /`: responsive, static browser console.
 - `GET /health`: process health.
 - `GET /api/status`: read-only D1 connectivity/schema-count probe.
-- Security headers, no-store caching, method allowlist, fail-closed D1 errors.
+- Security headers (`CSP`, `HSTS`, `Permissions-Policy`, `nosniff`, `Referrer-Policy`, frame denial), no-store caching, method allowlist, fail-closed D1 errors.
 - No task submission, provider calls, secrets, task payload reads, D1 writes,
   migrations, executor dispatch, or execution authorization.
 
 The D1 query reads only the SQLite schema catalog. It is not a production ledger
 qualification and does not prove that the hosted D1 database contains the required
 pool schema.
+
+The response-header contract is applied to HTML, JSON success responses, and route/method errors; regression tests assert the complete policy on each response class. HSTS is emitted with a one-year max-age and does not enable `includeSubDomains`.
 
 ## Local validation
 
