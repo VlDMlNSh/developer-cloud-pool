@@ -1,6 +1,12 @@
 name: Pool Console Validation
 
 on:
+  push:
+    branches:
+      - feat/pool-console-minimal-worker-2026-12-12
+    paths:
+      - "cloudflare/pool-console/**"
+      - ".github/workflows/pool-console-validation.yml"
   pull_request:
     branches:
       - "Основной"
