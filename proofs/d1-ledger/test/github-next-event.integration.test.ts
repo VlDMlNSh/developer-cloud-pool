@@ -5,6 +5,7 @@ import { digestOwnerNextEnvelope } from "../src/owner-next-envelope.mjs";
 import { collectOwnerNextEnvelope, mapGitHubActionsContext } from "../../../scripts/owner-next-api-envelope.mjs";
 import { admitQualifiedTask } from "../src/admit-qualified-task.mjs";
 import { canonicalTaskKey } from "../src/task-identity.mjs";
+import { acquireAttemptLease } from "../src/acquire-attempt-lease.mjs";
 
 const NOW = 1_800_000_000;
 const trustedClock = () => NOW;
@@ -580,5 +581,68 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
     const changed = JSON.parse(f.sourceJson); changed.run.workflowFileRefSha = "d".repeat(40);
     const result = await admitGitHubNextAttestedEvent(env.POOL_DB, f.input, JSON.stringify(changed), f.digest, f.context, trustedClock);
     expect(result).toMatchObject({ decision: "DENY", reason: "RUN_REF_PROVENANCE_MISMATCH", dispatch: false, executionAuthorized: false });
+  });
+
+  it("composes owner-event attestation, durable admission receipt and executor lease fencing", async () => {
+    const f = await fixture("9", undefined, true, true);
+    const admitted = await admitGitHubNextAttestedEvent(
+      env.POOL_DB, f.input, f.sourceJson, f.digest, f.trustedContext, trustedClock
+    );
+    expect(admitted).toMatchObject({
+      decision: "ADMITTED_QUEUED",
+      receiptDecision: "SOURCE_COMMENT_RECORDED",
+      dispatch: false,
+      executionAuthorized: false
+    });
+
+    const lease = await acquireAttemptLease(env.POOL_DB, {
+      taskKey: f.input.taskKey,
+      attemptId: f.input.attempt.attemptId,
+      executorId: f.input.executorId,
+      authContext: { subject: "runner-subject-alpha" },
+      ttlSeconds: 60
+    }, async (authContext, requested) => ({
+      authenticated: authContext?.subject === "runner-subject-alpha",
+      executorId: requested.executorId,
+      capabilityProfile: requested.capabilityProfile,
+      subject: "runner-subject-alpha"
+    }), trustedClock);
+    expect(lease).toMatchObject({
+      decision: "LEASE_ACQUIRED",
+      taskKey: f.input.taskKey,
+      attemptId: f.input.attempt.attemptId,
+      executorId: f.input.executorId,
+      leaseOwner: "runner-subject-alpha",
+      leaseGeneration: 1,
+      leaseExpiresAt: NOW + 60,
+      dispatch: false,
+      executionAuthorized: false
+    });
+
+    const durable = await env.POOL_DB.prepare(`
+      SELECT t.state AS task_state, t.lease_generation, t.lease_owner,
+             a.status AS attempt_status, a.lease_generation AS attempt_generation,
+             r.attestation_schema, r.attestation_version, r.dispatch_enabled,
+             e.event_type, e.actor_id, e.lease_generation AS event_generation
+        FROM pool_tasks t
+        JOIN pool_attempts a ON a.attempt_id = t.current_attempt_id
+        JOIN pool_admissions d ON d.task_key = t.task_key
+        JOIN pool_source_comment_receipts r ON r.admission_id = d.admission_id
+        JOIN pool_attempt_events e ON e.attempt_id = a.attempt_id
+       WHERE t.task_key = ? AND e.event_type = 'lease.acquired'
+    `).bind(f.input.taskKey).first();
+    expect(durable).toMatchObject({
+      task_state: "leased",
+      lease_generation: 1,
+      lease_owner: "runner-subject-alpha",
+      attempt_status: "running",
+      attempt_generation: 1,
+      attestation_schema: "cloud-pool.owner-next.api-attestation",
+      attestation_version: 1,
+      dispatch_enabled: 0,
+      event_type: "lease.acquired",
+      actor_id: "runner-subject-alpha",
+      event_generation: 1
+    });
   });
 });
