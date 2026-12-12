@@ -2332,3 +2332,12 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 316 internal security review follow-up — 2026-12-12
+
+- Review of PR #257 found a HIGH conditional pre-runtime blocker: `src/github-next-event.mjs` exports both legacy `admitGitHubNextEvent` and API-attested `admitGitHubNextAttestedEvent`. Migration 0018's `BEFORE INSERT` trigger accepts the all-empty attestation sentinel as well as attested v1. This preserves historical receipt read compatibility, but also permits new non-attested receipts from the legacy adapter.
+- Current deployed impact is NOT ESTABLISHED: PR #257 Worker returns 404; no deployed Worker or production controller callsite exists.
+- Required before controller/runtime wiring: remove/isolate/deny legacy non-attested admission; enforce API-attested v1 on all new receipt INSERTs while leaving historical blank rows readable; add regression tests; qualify full migration upgrade/full suite on exact head.
+- PR #257 implementation code was not changed in this pass. Its 140 tests pass, but do not close this security finding.
+- Report/checkpoint: Pass 316 engineering report and checkpoint. Contour A remains BLOCKED / NOT ACCEPTED.
