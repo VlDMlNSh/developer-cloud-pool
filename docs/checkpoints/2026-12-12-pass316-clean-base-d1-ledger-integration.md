@@ -29,3 +29,10 @@ Integrate the owner /next API-attested envelope and read-only event observation 
 
 Detailed report: ../reports/2026-12-12-pass316-clean-base-d1-ledger-integration.md
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Internal code-review finding — pre-runtime security gate
+- HIGH, conditional on future runtime/controller wiring: legacy `admitGitHubNextEvent` can persist non-attested source-comment receipts. Migration 0018 accepts empty attestation sentinel values on INSERT, not only on historical-row reads.
+- Current deployed impact is not established: Worker entrypoint is inert, no controller caller or deployed API exists on this PR.
+- Before runtime wiring: isolate/remove/deny the legacy export; require API-attested v1 for every new receipt; test new blank-sentinel INSERT rejection and historical-row readability; run full D1 suite after forward-only migration.
+- This is NOT VERIFIED / BLOCKED for production wiring. No code change was made in Pass 316.
