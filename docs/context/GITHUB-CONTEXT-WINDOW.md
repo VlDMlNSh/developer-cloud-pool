@@ -2373,3 +2373,8 @@ Canonical MediaHub map (Contour B deferred): https://github.com/VlDMlNSh/mediahu
 - Next: unblock authorized read-only billing entitlement proof; then prepare an isolated preview-only deployment with a dedicated database and explicit auth/quota/rollback gates. Separately, close Issue #239 only through its own Jarvis runtime fixes and independent final-SHA review.
 
 Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 326 — billing-scope follow-up
+- Cloudflare whoami confirms the same connected profile context; a fresh read-only `GET /accounts/{account_id}/subscriptions` still returns HTTP 403 / Authentication error and explicitly requires Billing Read or Billing Write. Billing Write is prohibited. Account plan, Workers Free entitlement and quotas remain NOT VERIFIED; owner reconnect with Billing Read only remains required.
+- No Cloudflare resources, D1 data, secrets, bindings, billing settings or deployments were modified. This does not change the verified console CI result or authorize deployment.
