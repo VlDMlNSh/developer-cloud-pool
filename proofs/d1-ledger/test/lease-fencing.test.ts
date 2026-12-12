@@ -299,6 +299,48 @@ describe("D1 lease and fencing SQL guards", () => {
     expect(count?.count).toBe(0);
   });
 
+  it("rejects a backdated checkpoint after the database-observed lease expiry", async () => {
+    const clock = await env.POOL_DB.prepare("SELECT unixepoch() AS now").first<{ now: number }>();
+    const dbNow = clock?.now;
+    if (!Number.isSafeInteger(dbNow)) throw new Error("D1_DATABASE_CLOCK_UNAVAILABLE");
+    const taskKey = "f".repeat(64);
+    const attemptId = "lease-expired-checkpoint-attempt";
+    await env.POOL_DB.prepare(`
+      INSERT INTO pool_tasks (
+        task_key, repository_id, issue_number, target_sha, profile, executor_id,
+        state, created_at, updated_at
+      ) VALUES (?, '20002', 43, ?, 'jarvis-code-sandbox-v1', 'executor-alpha',
+        'pending', ?, ?)
+    `).bind(taskKey, "b".repeat(40), dbNow - 10, dbNow - 10).run();
+    await env.POOL_DB.prepare(`
+      INSERT INTO pool_attempts (
+        attempt_id, task_key, attempt_number, status, input_digest,
+        execution_idempotency_key, created_at
+      ) VALUES (?, ?, 1, 'prepared', ?, 'lease-expired-checkpoint-idem', ?)
+    `).bind(attemptId, taskKey, "c".repeat(64), dbNow - 9).run();
+    await env.POOL_DB.prepare(`
+      UPDATE pool_tasks
+         SET state = 'leased', lease_owner = 'worker-alpha',
+             lease_generation = 1, lease_expires_at = ?,
+             lease_attempt_id = current_attempt_id, updated_at = ?
+       WHERE task_key = ? AND state = 'pending'
+    `).bind(dbNow - 1, dbNow - 2, taskKey).run();
+
+    // The claimed checkpoint timestamp predates expiry, but the D1 wall clock
+    // has already crossed it. Caller-supplied/backdated time cannot revive lease.
+    await expect(env.POOL_DB.prepare(`
+      INSERT INTO pool_attempt_checkpoints (
+        checkpoint_id, task_key, attempt_id, lease_generation, sequence,
+        input_digest, artifact_ref, artifact_digest, created_at
+      ) VALUES ('backdated-after-expiry', ?, ?, 1, 1, ?, 'r2://pool/task-1/object', ?, ?)
+    `).bind(taskKey, attemptId, "c".repeat(64), "d".repeat(64), dbNow - 2).run())
+      .rejects.toThrow(/CHECKPOINT_NOT_BOUND_TO_CURRENT_RUNNING_LEASE/);
+    const count = await env.POOL_DB.prepare(
+      "SELECT COUNT(*) AS count FROM pool_attempt_checkpoints WHERE attempt_id = ?"
+    ).bind(attemptId).first<{ count: number }>();
+    expect(count?.count).toBe(0);
+  });
+
   it("keeps checkpoint metadata append-only", async () => {
     await seedAttempt();
     await acquireLease();
