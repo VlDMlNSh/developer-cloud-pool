@@ -60,3 +60,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Current deployed impact is not established: Worker is inert (404), no deployed API or controller caller exists.
 - Before wiring runtime: isolate/remove/deny legacy export; require API-attested v1 for every new receipt INSERT while keeping historical blank rows readable; add regression tests; re-run complete migration upgrade/full D1 suite.
 - This is NOT VERIFIED / BLOCKED for production wiring. No code change to PR #257 was made in Pass 316.
+
+
+## Pass 317 — API-attestation hardening — 2026-12-12
+
+- Canonical base: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- PR #257 HEAD: `e9ba0cda43eb27312ee678f174dada72e4516d2d`; OPEN / DRAFT / UNMERGED.
+- Migration 0019 requires API-attested v1 for every new source receipt INSERT. Legacy context-only admission now denies before D1 state change. Historical rows are not rewritten/deleted.
+- Exact-head D1 CI: 9/9 files, 141/141 tests PASS; syntax check PASS; offline zizmor no findings.
+- Exact-head Pool Contract CI: PASS; `POOL_CONTRACT_VALIDATION=PASS`.
+- Merge-result SHA tested by both jobs: `a80c9d6d900f5b50353f2ec1a6d97cf3deeab6c2`.
+- Fixed 3 failing tests from the first Pass 317 attempt. Added explicit rejection coverage for new empty-sentinel receipt INSERT.
+- PR formal reviews 0; review threads 0. Keep Draft; no merge.
+- No hosted writes/migrations, deployment, secrets, provider calls, live dispatch or production changes. Worker remains 404/inert.
+- Follow-up: add staged-upgrade test proving existing empty-sentinel receipt rows remain readable; then same-run event → admission/receipt → lease/fencing E2E.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+Detailed report: ../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
