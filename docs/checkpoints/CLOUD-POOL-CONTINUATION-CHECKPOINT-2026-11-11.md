@@ -374,3 +374,16 @@ The earlier note that PR #434 was the pending HMAC syntax fix is superseded by c
 - FCC AGPL-3.0-only legal/release gate remains open. PR has no formal review; no merge or deployment.
 - **VERIFIED:** real CLI through FCC to local mock. **NOT RUN:** live provider/account/quota check. **NOT VERIFIED:** Jarvis task intake, actual repository task execution, persistent state/recovery, authenticated UI and mobile/desktop E2E. Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: independently establish free API eligibility and terms for one existing provider credential without reading its value; then only an explicitly authorized bounded canary. Reconcile Jarvis OAuth/task intake before wiring the executor.
+
+
+## Pass 312 — current-canonical FCC executor port — 2026-12-12
+
+- PR #255: https://github.com/VlDMlNSh/developer-cloud-pool/pull/255; OPEN / DRAFT / UNMERGED; exact head before final docs refresh `661b5aa12997ae52f50b48e5bf3ca23163b225d7`; base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b); 8 commits ahead / 0 behind; mergeable=true at read-back.
+- Exact-head Pool Contract Validation run `48949202054` SUCCESS / job `150552123836`.
+- Exact-head FCC integration run `48949202059` SUCCESS / job `150552123467`; actual official signed Claude Code CLI invoked via FCC to local loopback mock provider; sanitized evidence artifact upload succeeded.
+- Artifact `16606216217`, 742 bytes, SHA-256 `84ba6a37bbba6adbde28d093a6da59d471683fbdd9c27894685d2719f43c271c`; retention until 2026-12-19.
+- Ported implementation is source-derived from PR #253, but now has current canonical ancestry. PR #253 remains separate, stale-base, open/draft/unmerged.
+- No live provider/API call, real provider credentials, secret read, dispatch, merge or deployment. FCC AGPL-3.0-only legal/release gate remains open.
+- Independent security review NOT RUN; provider account identity, terms and free quota NOT VERIFIED; durable task state, UI and cancellation/recovery remain NOT VERIFIED.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: independent security review of PR #255; then integrate executor with qualified task state and Jarvis UI, preserving dispatch disabled until authorization and recovery gates pass.
