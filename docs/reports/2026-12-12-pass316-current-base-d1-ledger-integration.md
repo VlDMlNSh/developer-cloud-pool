@@ -163,3 +163,11 @@ Defect/blocker: there is still no deployed scheduler/Worker or production caller
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+
+
+## 9. Cross-repository continuity check
+
+- MediaHub OS default branch: `main`, observed HEAD `1694cde38c7b7d69baf9676b4908c1bb6e197fbe` (commit dated 2026-11-15).
+- MediaHub Issue #301 remains OPEN; last updated 2026-12-08. It is the Contour A control-fabric tracker, not permission to dispatch or deploy by itself.
+- MediaHub PR #760 remains OPEN / DRAFT / UNMERGED; head `a79ee08973e4dba612e826cc0831427ce16e4fb2`, base `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. No Agent 4 live run or provider dispatch was initiated in this pass.
+- No MediaHub Product / Contour B implementation was started. Contour B remains blocked pending Cloud Pool Contour A acceptance.
