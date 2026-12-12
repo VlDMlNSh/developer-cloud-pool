@@ -61,3 +61,22 @@ Date: 2026-12-12 (Europe/Vilnius)
 1. Owner reviews the three-file recovery diff in PR #254 and decides whether to merge it.
 2. After integration, re-read canonical HEAD and re-evaluate PR #249 ancestry; rebuild/rebase the documentation integration branch safely if needed.
 3. Obtain independent security review of MediaHub PR #760, then complete credential metadata/account/quota checks without reading secret values. Do not dispatch before gates pass.
+
+
+## Pass 311 follow-up — Agent 4 immutable-target provenance hardening
+
+A separate source-level review of MediaHub PR #760 identified a provenance gap: the signed controller payload carried `target_sha`, and the child checked out that SHA, but the post-run validator did not verify that the generated PR commit descended from it. This did not establish exploitation; it meant that the immutable-target guarantee was not yet enforced on the output commit.
+
+The gap was fixed on the MediaHub PR #760 branch only:
+- Workflow now creates the unique output branch with the GitHub REST API at exactly the signed `target_sha` before invoking Gemini. If ref creation fails (including an existing UUID branch), the workflow fails closed and never reuses a branch.
+- The model-facing GitHub MCP allowlist no longer includes `create_branch`; the pre-created branch is supplied explicitly to the bounded Agent 4 task.
+- Post-run validation now fetches the branch commit and requires the branch ref SHA to match that commit SHA, exactly one parent, and that parent SHA to equal the signed `target_sha`.
+- Added adversarial coverage for wrong parent, missing parent, multiple parents, commit SHA mismatch and missing/malformed target SHA, plus workflow contract checks.
+
+MediaHub PR #760 exact head: `a79ee08973e4dba612e826cc0831427ce16e4fb2`; base `main` @ `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; OPEN / DRAFT / UNMERGED; mergeable=true; 16 files; 29 commits ahead / 0 behind. Pass 311 blobs: workflow `44c68d427670ea684d25845842dda48bfb6eb70f`, validator `f4e5278c257f15c183df755823435da8f298e60c`, tests `87fbedbb38f18a6b2e490f2dfd43af9e159a398d`.
+
+Exact-head CI SUCCESS on `a79ee08973e4dba612e826cc0831427ce16e4fb2`: Gemini workflow contract validation `48948456062`; Astra Verify `48948456043`; Astra Cloud Runtime `48948456055`; provider contract `48948456070`; AI Factory `48948456071`; caller-context probe `48948456081`; controller non-launching probe `48948456105`. The contract validation completed actionlint and all seven contract/test groups (62 tests reported across groups), including the Agent 4 provenance adversarial suite. Controller readiness/admission and `dispatch_and_monitor` were SKIPPED. No child was dispatched.
+
+Formal reviews remain 0; independent security review NOT RUN. Agent 4 live execution NOT RUN; credential presence, account identity and quota separation NOT VERIFIED. No secret values read, provider/model calls, merge or deployment. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+This addendum updates the earlier Pass 311 reconciliation; the report/checkpoint and Context Window remain on the explicit Cloud Pool documentation working branch, not canonical.
