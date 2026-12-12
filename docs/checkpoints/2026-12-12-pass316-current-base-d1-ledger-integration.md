@@ -89,7 +89,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Injected authenticator/clock are synthetic; no production identity or clock qualification. Dispatch/execution remain false.
 - D1 run #48997463875 / job #150705975297: 9/9 files, 143/143 tests PASS; `npm run check` PASS; offline zizmor no findings.
 - Pool Contract run #48997463869 / job #150705975390: PASS; `POOL_CONTRACT_VALIDATION=PASS`.
-- Both exact-head checks tested merge-result SHA `17e0299d4a06738c366d7c0ef9e71ce9113d965`.
+- Both exact-head checks tested merge-result SHA `17e029945a0b56a1cd08ba8d835d4018157eae59`.
 - PR #257 45 files, 0 formal reviews, 0 review threads; keep Draft/unmerged. PR #256 docs-only Draft/unmerged.
 - No hosted D1 writes, deployment, secrets, provider calls, live agent dispatch, merge or production changes. Worker remains inert 404.
 - npm audit NOT RUN; hosted free quota NOT VERIFIED; production issuer/clock/executor NOT VERIFIED; UI/mobile/desktop E2E NOT VERIFIED.
