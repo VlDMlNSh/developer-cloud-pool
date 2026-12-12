@@ -181,3 +181,13 @@ This is a source-level adapter requirement only. No real controller currently ma
 - Both lifecycle stages remain non-dispatching: `dispatch=false`, `executionAuthorized=false`; no provider or executor process is started. The lease authenticator and clock are injected test authorities, not production identity/clock evidence.
 - Latest verification on PR head `1b6b93acce6497bb972fd77a6694358e74be3197`: 9/9 test files, 143/143 tests; `npm run check` PASS; offline zizmor 1.33.1 no findings; Pool Contract Validation PASS. The merge-result SHA is recorded in the Pass 318 checkpoint.
 - This qualifies local migration compatibility and local event-to-lease dataflow only. Hosted D1, real GitHub controller invocation, production issuer/clock, runner lifecycle recovery, web UI and dispatch remain NOT VERIFIED / NOT RUN.
+
+
+## Pass 320 — fenced durable checkpoint metadata
+
+- Migration `0020_durable_attempt_checkpoint_metadata.sql` adds an append-only `pool_attempt_checkpoints` ledger. Each record binds task, current attempt, lease generation, monotonic sequence, original input digest, opaque artifact reference, artifact SHA-256 digest and trusted timestamp.
+- SQL accepts a new checkpoint only while that exact attempt is running under the current unexpired task lease, with matching generation and input digest. Sequences must be contiguous per attempt/generation. Exact duplicate delivery may use `INSERT OR IGNORE` and must be confirmed by exact primary readback; conflicting duplicate content is rejected.
+- Checkpoint metadata is immutable. Artifact payloads are not stored in D1. The schema validates only a bounded opaque artifact reference; it does not prove that the external object exists, is durable, or can be retrieved. No object-storage provider/adapter is qualified in this pass.
+- Historical attempts receive no synthetic checkpoint rows. The staged upgrade applies 0019, reads the historical receipt, then applies 0020 and asserts the new checkpoint ledger is empty.
+- Tests cover exact duplicate, sequential progression, sequence gap, conflicting duplicate, stale generation, expired lease, wrong input lineage, missing reference, post-quarantine write, and append-only update/delete guards.
+- All behavior remains local D1 proof only. No checkpoint adapter, object-store readback, recovery scheduler, replacement attempt, dispatch or execution authorization is implemented.
