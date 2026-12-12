@@ -38,6 +38,7 @@ BEGIN
        AND t.lease_owner IS NOT NULL
        AND t.lease_generation = NEW.lease_generation
        AND t.lease_expires_at > NEW.created_at
+       AND t.lease_expires_at > unixepoch()
        AND a.status = 'running'
        AND a.lease_generation = NEW.lease_generation
        AND a.input_digest = NEW.input_digest
