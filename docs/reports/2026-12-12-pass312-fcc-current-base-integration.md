@@ -53,8 +53,10 @@ This proves only the local mock-provider executor bridge, not provider eligibili
 - Source read-back from PR #253: VERIFIED.
 - New branch created from exact current canonical SHA: VERIFIED.
 - Current-base file transplant: IMPLEMENTED; post-write readback verified for workflow, test, environment allowlist, checkpoint, report and Context Window.
-- No tests run locally in this pass.
-- No exact-head CI claimed until the new draft PR's Actions runs finish.
+- Exact-head CI on `661b5aa12997ae52f50b48e5bf3ca23163b225d7`: Pool Contract Validation run `48949202054` SUCCESS / job `150552123836`; FCC integration run `48949202059` SUCCESS / job `150552123467`. All integration steps succeeded, including official signed CLI install, invocation through FCC, and sanitized evidence upload.
+- Artifact `16606216217`, 742 bytes, SHA-256 `84ba6a37bbba6adbde28d093a6da59d471683fbdd9c27894685d2719f43c271c`; retention until 2026-12-19.
+- PR #255 compare: 8 commits ahead / 0 behind from exact canonical base; mergeable=true at read-back.
+- No local test run; hosted exact-head integration and contract checks are the evidence.
 - Independent security review: NOT RUN.
 - Provider account/plan/terms/free-quota eligibility: NOT VERIFIED.
 - Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
