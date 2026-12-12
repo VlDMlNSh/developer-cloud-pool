@@ -107,9 +107,9 @@ describe("fenced durable attempt checkpoint metadata adapter", () => {
   });
 
   it("rejects a checkpoint for an expired lease before attempting a write", async () => {
-    const target = await seedRunning("c", NOW - 1);
+    const target = await seedRunning("c");
     const input = request(target);
-    const result = await recordAttemptCheckpoint(env.POOL_DB, input, verifier(), () => NOW);
+    const result = await recordAttemptCheckpoint(env.POOL_DB, input, verifier(), () => NOW + 301);
     expect(result).toMatchObject({
       decision: "DENY",
       reason: "CHECKPOINT_LEASE_NOT_CURRENT",
