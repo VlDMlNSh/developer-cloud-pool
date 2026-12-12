@@ -2313,3 +2313,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - MediaHub Issue #301 OPEN, last updated 2026-12-08.
 - MediaHub PR #760 OPEN/DRAFT/UNMERGED, head `a79ee08973e4dba612e826cc0831427ce16e4fb2`, base `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
 - No Gemini controller dispatch, provider calls, Product/Contour B work or deployment in this pass. PR #760 remains unqualified and does not change Contour A status.
+
+
+## Pass 316 — clean-base D1 ledger integration — 2026-12-12
+
+- Report: [2026-12-12-pass316-clean-base-d1-ledger-integration.md](../reports/2026-12-12-pass316-clean-base-d1-ledger-integration.md).
+- Checkpoint: [2026-12-12-pass316-clean-base-d1-ledger-integration.md](../checkpoints/2026-12-12-pass316-clean-base-d1-ledger-integration.md).
+- Frozen canonical `Основной` target/base SHA: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; latest canonical commit list rechecked 2026-12-12 and unchanged.
+- PR #257: https://github.com/VlDMlNSh/developer-cloud-pool/pull/257 — OPEN / DRAFT / UNMERGED; integration branch `integration/pass316-d1-ledger-current-base-2026-12-12`; head `4f96464b7b2aeb11bcac3e754c601542ee4396ee`; single parent is exact frozen base SHA.
+- PR #257 adds the isolated D1 ledger package and validation workflow: 44 files; migrations 0001–0018; local Workers/D1 adapters and tests; inert Worker entrypoint.
+- Exact-head Isolated D1 Ledger Proof run `48989369090` / job `150680110485`: SUCCESS; 9/9 test files, 140/140 tests; Node 24.9.0; `npm run check` and `npm test` PASS; zizmor 1.33.1 reports no findings.
+- Exact-head Pool Contract Validation run `48989368849` / job `150680109730`: SUCCESS; 6 workflow YAML files parsed; existing validator reports `POOL_CONTRACT_VALIDATION=PASS`; legacy worker remains inert; legacy supervisor read-only; dispatch gate disabled/unset.
+- Both current check-run records bind exact PR head `4f96464b7b2aeb11bcac3e754c601542ee4396ee`. Commit has frozen canonical base as sole parent. Formal PR reviews 0; review threads 0.
+- Reuse: adapted the existing Cloudflare Workers Vitest/D1 proof lineage. Pinned `@cloudflare/vitest-plugin@1.4.7` (MIT) and Vitest 4.1.12 (MIT) retained; no dependency update. D1 batch transaction semantics confirmed in Cloudflare documentation.
+- Proof boundary: local synthetic Workers/D1 only; Worker returns 404; all adapters retain `dispatch:false` and `executionAuthorized:false`; no deployed API, hosted D1 write, production executor or runner-loss E2E.
+- No secrets read, provider/model calls, Gemini dispatch, Claude live route, deployment, merge or production mutation. No production worker qualified. Hosted Cloudflare plan/free quota NOT VERIFIED.
+- Next: compose the owner /next API-attested event envelope/read-only controller with the D1 admission and source receipt chain in one current-base local E2E slice. Preserve dispatch and execution authorization false; then separately gate hosted D1 and an observer-only preview.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
