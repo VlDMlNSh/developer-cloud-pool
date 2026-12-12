@@ -2378,7 +2378,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Same-local-D1 test composes collector-backed owner-event envelope verification, qualified admission, API-attested source receipt, injected authenticated-principal lease acquisition, and joined durable readback of lease generation/event and receipt.
 - D1 CI run #48997463875 / job #150705975297 SUCCESS: 9/9 files, 143/143 tests, `npm run check` PASS, zizmor 1.33.1 no findings.
 - Pool Contract run #48997463869 / job #150705975390 SUCCESS: `POOL_CONTRACT_VALIDATION=PASS`; dispatch disabled.
-- Both exact-head checks tested merge-result SHA `17e0299d4a06738c366d7c0ef9e71ce9113d965`.
+- Both exact-head checks tested merge-result SHA `17e029945a0b56a1cd08ba8d835d4018157eae59`.
 - PR #256 remains docs-only OPEN/DRAFT/UNMERGED; report, checkpoint and this Context Window updated in its branch.
 - No hosted D1 write/migration, deployment, secrets, provider calls, live Gemini/Claude dispatch, executor process, merge or production mutation. Worker remains inert 404; dispatch/execution false.
 - npm audit NOT RUN; Cloudflare free plan/quota NOT VERIFIED; production issuer/clock/runner lifecycle NOT VERIFIED; UI/mobile/desktop E2E NOT VERIFIED.
