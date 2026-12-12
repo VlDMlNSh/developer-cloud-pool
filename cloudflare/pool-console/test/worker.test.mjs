@@ -17,7 +17,7 @@ function assertSecurityHeaders(response) {
 test("serves a responsive console shell with restrictive security headers", async () => {
   const response = await worker.fetch(request("/"), {});
   assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type"), /text\\/html/);
+  assert.ok(response.headers.get("content-type").includes("text/html"));
   assertSecurityHeaders(response);
   const html = await response.text();
   assert.match(html, /Cloud Development Pool/);
