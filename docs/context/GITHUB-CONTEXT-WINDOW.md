@@ -2283,3 +2283,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - PR #258 current head at read-back: `087a1023d414cba33552d75f8a7b44e1d9ff03be`; exact merge-result `ed03202cdd05e5994286c1e04b1054ee6a46cca9`.
 - Pool Console Validation run `49003662556`, job `150726048863`: COMPLETED / SUCCESS; exact merge-result checkout confirmed in job log; syntax PASS; tests 6/6 passed, 0 failed, 0 skipped.
 - Formal PR #258 reviews remain 0. This is not deployment or acceptance. The Context Window refresh commit itself advances the feature branch; consult live PR metadata for the resulting tip SHA.
+
+
+## Pass 322 — hosted preview schema compatibility and current console PR reconciliation (2026-12-12)
+
+- Re-read the canonical default branch: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`. This remains the current canonical code HEAD; feature work below is not merged.
+- Re-read PR #257: OPEN / DRAFT / UNMERGED, head `ac090028793ea2bbf603d6f381ab07894dfc5699`, base canonical `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`. Reviews: 0. Exact-head check runs include D1 proof and workflow/security validation, both COMPLETED / SUCCESS. PR #257 introduces local 20-migration D1 proof, including checkpoint metadata migration 0020.
+- Re-read PR #258: OPEN / DRAFT / UNMERGED, current head `874592e7adecdea90e31fc141fb6a1c6798950e1`, stacked on PR #257 branch @ `ac090028793ea2bbf603d6f381ab07894dfc5699`. Reviews: 0. Exact-head Worker test run `49003791098` COMPLETED / SUCCESS; run checked head `874592e7adecdea90e31fc141fb6a1c6798950e1`. No merge or deployment.
+- PR #258 Worker remains an unauthenticated, read-only smoke shell: GET/HEAD only, static page, health, schema-count probe, no writes, no task payload access, no dispatch, and `dispatchEnabled=false`. This is not the authenticated Web Console or qualified API.
+- Direct Cloudflare D1 read-only schema inspection of `developer-cloud-pool-preview` (EU / EEUR; database UUID recorded in the prior Pass 321 checkpoint) returned only the preview tables `pool_audit_events`, `pool_runtime_state`, `pool_schema_migrations`, plus Cloudflare-managed `_cf_KV`. No rows beyond schema metadata were inspected. The hosted migration ledger remains version 1 per Pass 321; PR #257's local proof contains migrations 0001–0020. These are materially different schema generations; do not bind the new Worker to this database or apply migrations.
+- Cloudflare Workers Free entitlement / billing scope remains NOT VERIFIED (prior confirmed API limitation: connected OAuth lacks Billing Read). Worker deployment remains NOT RUN. No writes, migrations, secrets, provider calls, dispatch or production changes in this pass.
+- Reuse First: retain the existing Cloudflare Workers runtime and dependency-free Node.js `node:test` console harness. No new dependency justified for the fixed three-route smoke surface.
+- Governance: current PR reviews are zero; effective ruleset detail and independent review remain separate gates. Do not merge stacked PRs.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
+- Critical path: verify free-tier entitlement through an authorized metadata-only route; reconcile preview schema ownership/version/backup and decide whether to create a clean isolated preview DB only after free entitlement is proven; then implement authentication and live read API; qualify scheduler/executors/routing/quota/persistence/recovery/audit; independent security and acceptance.
+- Actual engineering time not measured. No time estimate or performance gain claimed. No Gemini dispatch: controller supports three roles only in current contract and no task-specific dispatch gates were established; Agent 4 is not supported by this evidence.
+- Next bounded step: inspect and reconcile the hosted preview migration contract against the local 20-step proof using metadata-only evidence, without writes; keep Worker deployment blocked until free entitlement and schema/rollback gates are proven.
+
+Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
