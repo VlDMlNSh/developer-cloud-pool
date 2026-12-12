@@ -14,6 +14,38 @@ const trustedClock = () => now;
 const admitQualifiedTask = (database, value, clock = trustedClock) => admitQualifiedTaskWithClock(database, value, clock);
 
 const admissionTaskKey = await canonicalTaskKey({ repositoryId: "20002", issueNumber: 43, targetSha: "c".repeat(40), profile: "jarvis-code-sandbox-v1", executorId: "executor-upgrade-alpha" });
+const historicalReceiptTaskKey = await canonicalTaskKey({
+  repositoryId: "1445644538", issueNumber: 96, targetSha: "7".repeat(40),
+  profile: "jarvis-code-sandbox-v1", executorId: "executor-upgrade-legacy-receipt"
+});
+const historicalReceiptInput = {
+  admissionId: "upgrade-legacy-receipt-admission",
+  taskKey: historicalReceiptTaskKey,
+  now,
+  executorId: "executor-upgrade-legacy-receipt",
+  approval: {
+    approvalId: "upgrade-legacy-receipt-approval", ownerNumericId: "157891068",
+    repositoryId: "1445644538", issueNumber: 96, targetSha: "7".repeat(40),
+    profile: "jarvis-code-sandbox-v1", executorId: "executor-upgrade-legacy-receipt",
+    envelopeDigest: "a".repeat(64)
+  },
+  route: {
+    schemaVersion: 1, qualificationId: "upgrade-legacy-receipt-route",
+    routeId: "local-ollama", providerId: "ollama", modelId: "qwen-local",
+    issuerId: "local-authority", accountRef: "upgrade-legacy-receipt-account",
+    credentialHandleRef: "upgrade-legacy-receipt-handle", quotaDomainId: null,
+    costClass: "local", capabilityId: "pool.execute.local",
+    capabilityProfile: "jarvis-code-sandbox-v1",
+    evidenceRef: "local-evidence:upgrade-legacy-receipt",
+    evidenceDigest: "e".repeat(64), observedAt: now - 60,
+    validUntil: now + 3600, revocationVersion: 0, registryVersion: "registry-v1"
+  },
+  attempt: {
+    attemptId: "upgrade-legacy-receipt-attempt", inputDigest: "f".repeat(64),
+    executionIdempotencyKey: "upgrade-legacy-receipt-idem"
+  }
+};
+
 const admissionInput = {
   admissionId: "upgrade-admission-001",
   taskKey: admissionTaskKey,
@@ -88,8 +120,57 @@ beforeAll(async () => {
       1, 'failed', ?, 'pending', ?, ?)
   `).bind(legacyTaskKey, legacyAttemptId, "a".repeat(40), "d".repeat(64), now - 560, now - 560).run();
 
-  // Apply only the nine forward migrations under test, never 0001-0010 to this DB.
-  await applyD1Migrations(db, migrations.slice(10));
+  // Apply 0011-0018 first so a pre-0019 historical sentinel receipt can be seeded.
+  await applyD1Migrations(db, migrations.slice(10, 18));
+
+  const legacyApproval = historicalReceiptInput.approval;
+  const legacyRoute = historicalReceiptInput.route;
+  await db.prepare(`
+    INSERT INTO pool_approval_ledger (
+      approval_id, owner_numeric_id, repository_id, issue_number, target_sha,
+      profile, envelope_digest, expires_at, state, executor_id
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'ready', ?)
+  `).bind(legacyApproval.approvalId, legacyApproval.ownerNumericId,
+    legacyApproval.repositoryId, legacyApproval.issueNumber, legacyApproval.targetSha,
+    legacyApproval.profile, legacyApproval.envelopeDigest, now + 3600,
+    historicalReceiptInput.executorId).run();
+  await db.prepare(`
+    INSERT INTO pool_route_qualifications (
+      schema_version, qualification_id, route_id, provider_id, model_id, issuer_id,
+      account_ref, credential_handle_ref, quota_domain_id, cost_class, capability_id,
+      capability_profile, evidence_ref, evidence_digest, observed_at, valid_until,
+      revocation_version, registry_version
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).bind(legacyRoute.schemaVersion, legacyRoute.qualificationId, legacyRoute.routeId,
+    legacyRoute.providerId, legacyRoute.modelId, legacyRoute.issuerId, legacyRoute.accountRef,
+    legacyRoute.credentialHandleRef, legacyRoute.quotaDomainId, legacyRoute.costClass,
+    legacyRoute.capabilityId, legacyRoute.capabilityProfile, legacyRoute.evidenceRef,
+    legacyRoute.evidenceDigest, legacyRoute.observedAt, legacyRoute.validUntil,
+    legacyRoute.revocationVersion, legacyRoute.registryVersion).run();
+  const legacyAdmission = await admitQualifiedTask(db, historicalReceiptInput);
+  if (legacyAdmission.decision !== "ADMITTED_QUEUED") {
+    throw new Error("HISTORICAL_RECEIPT_ADMISSION_SETUP_FAILED:" + legacyAdmission.decision);
+  }
+  await db.prepare(`
+    INSERT INTO pool_source_comment_receipts (
+      source_comment_id, repository_id, owner_numeric_id, issue_number,
+      event_name, event_action, actor_numeric_id, actor_login, author_association,
+      body_digest, ref, target_sha, workflow_ref, workflow_sha, run_id, run_attempt,
+      profile, event_digest, admission_id, recorded_at, dispatch_enabled
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+  `).bind(
+    "9876543210", legacyApproval.repositoryId, legacyApproval.ownerNumericId,
+    legacyApproval.issueNumber, "issue_comment", "created", legacyApproval.ownerNumericId,
+    "VlDMlNSh", "OWNER",
+    "65e2c8aed83c729f4663f27dceb83ec1b5abe5c0717eb156934fcce9658df2e3",
+    "refs/heads/Основной", legacyApproval.targetSha,
+    "VlDMlNSh/developer-cloud-pool/.github/workflows/next-event-controller.yml@refs/heads/Основной",
+    "f".repeat(40), 987654, 1, legacyApproval.profile,
+    legacyApproval.envelopeDigest, historicalReceiptInput.admissionId, now
+  ).run();
+
+  // Migration 0019 must preserve this already-persisted legacy row for reads.
+  await applyD1Migrations(db, migrations.slice(18));
 });
 
 async function seedAdmission() {
@@ -143,6 +224,33 @@ describe("frozen schema-0010 upgrade through migrations 0011-0019", () => {
     expect(ready).toMatchObject({ outbox_id: "legacy-ready:" + legacyTaskKey, event_type: "pool.task.ready", status: "pending" });
     expect(attempt).toMatchObject({ attempt_id: legacyAttemptId, task_key: legacyTaskKey, attempt_number: 1, status: "prepared" });
     expect(projection).toMatchObject({ outbox_id: "legacy-projection-001", comment_post_state: "not_attempted", comment_post_attempted_at: null });
+  });
+
+  it("keeps a pre-0019 empty-sentinel source receipt readable after the attestation guard is tightened", async () => {
+    const row = await db.prepare(`
+      SELECT source_comment_id, admission_id, attestation_schema, attestation_version,
+             issue_node_id, comment_node_id, observed_default_head_sha, run_head_sha,
+             workflow_id, workflow_state, workflow_commit_sha, workflow_file_blob_sha,
+             workflow_file_ref_sha, dispatch_enabled
+        FROM pool_source_comment_receipts
+       WHERE source_comment_id = '9876543210'
+    `).first();
+    expect(row).toMatchObject({
+      source_comment_id: "9876543210",
+      admission_id: historicalReceiptInput.admissionId,
+      attestation_schema: "",
+      attestation_version: 0,
+      issue_node_id: "",
+      comment_node_id: "",
+      observed_default_head_sha: "",
+      run_head_sha: "",
+      workflow_id: "",
+      workflow_state: "",
+      workflow_commit_sha: "",
+      workflow_file_blob_sha: "",
+      workflow_file_ref_sha: "",
+      dispatch_enabled: 0
+    });
   });
 
   it("fails closed for historical approvals whose executor identity cannot be inferred", async () => {
