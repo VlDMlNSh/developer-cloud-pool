@@ -2269,3 +2269,16 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Owner-provided Cloudflare API evidence dated 2026-12-12 reports Workers Free, Observability limit and D1 usage. These details were not independently re-fetched during Pass 319. Full billing remains NOT VERIFIED; Containers remain excluded.
 - Gemini controller dispatch, Claude runtime, Worker deployment, hosted D1 migration/write, production changes and live task dispatch: NOT RUN.
 - Contour A remains IN PROGRESS / NOT ACCEPTED. Contour B remains BLOCKED.
+
+
+## Pass 321 — D1 checkpoint metadata adapter (2026-12-12)
+
+- PR #257 head: `e773d0dd67a4aee940c22363e1ab2896c6e662f0`; canonical base remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Added `proofs/d1-ledger/src/record-attempt-checkpoint.mjs` and `proofs/d1-ledger/test/checkpoint-adapter.test.ts`; documented contract in `proofs/d1-ledger/README.md`.
+- Adapter requires an injected artifact verifier for exact opaque ref + SHA-256, binds metadata to current running attempt/lease generation/input digest, checks trusted time before write, and resolves ambiguous outcomes only through D1 `first-primary` readback.
+- SQL migration 0020 remains the independent database enforcement for live lease, identity, generation, contiguous sequence and append-only rows.
+- Exact-head Isolated D1 Ledger Proof run `49014610522` SUCCESS; job `150761682683` SUCCESS. Pool Contract Validation run `49014610647` SUCCESS. The workflow checked out exact SHA `e773d0dd67a4aee940c22363e1ab2896c6e662f0`.
+- Reuse First: existing Cloudflare D1 Sessions API and pinned Workers Vitest/D1 harness; no added packages.
+- Synthetic verifier only. Production object-store verifier, upload/download, restore, retention, hosted D1, deployment and scheduler integration remain NOT VERIFIED / NOT RUN. Dispatch and execution remain false.
+- PR #257 remains OPEN / DRAFT / UNMERGED; independent reviews absent. PR #258 remains stacked and must be revalidated against the updated PR #257 base.
+- Contour A IN PROGRESS / NOT ACCEPTED. Contour B BLOCKED.
