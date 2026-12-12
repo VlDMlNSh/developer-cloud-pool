@@ -248,7 +248,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - D1 run #48997463875 / job #150705975297: SUCCESS; 9/9 test files, 143/143 tests; `npm run check` passed; pinned offline zizmor 1.33.1: no findings.
 - Pool Contract run #48997463869 / job #150705975390: SUCCESS; `POOL_CONTRACT_VALIDATION=PASS`; worker dispatch remains disabled.
 - Exact source-head check runs: both SUCCESS and attached to `be356330...`.
-- Both workflows checked out merge-result SHA `17e0299d4a06738c366d7c0ef9e71ce9113d965` (PR source HEAD merged in CI with canonical base); this is CI merge-result, not a merge to default.
+- Both workflows checked out merge-result SHA `17e029945a0b56a1cd08ba8d835d4018157eae59` (PR source HEAD merged in CI with canonical base); this is CI merge-result, not a merge to default.
 - Previous pre-README HEAD `1b6b93acce6497bb972fd77a6694358e74be3197` also passed 143/143 tests; final verification was repeated after README update.
 
 ### Governance and boundaries
