@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** При конфликте сохранённого контекста с GitHub сначала сверяй canonical refs, Issues, PR, exact-head CI и governance; рабочие ветки не являются canonical.
 
-Last refreshed: 2026-12-12 — Pass 309 Gemini Agent 4 contract hardening
+Last refreshed: 2026-12-12 — Pass 310 Gemini Agent 4 contract hardening and canonical documentation recovery
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Verified canonical target SHA: `c0ab6a2e610901e3f070c59e895897416416c9a1`
