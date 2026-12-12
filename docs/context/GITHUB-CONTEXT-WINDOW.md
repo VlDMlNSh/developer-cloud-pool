@@ -2305,3 +2305,11 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 316 cross-repository continuity — 2026-12-12
+
+- MediaHub OS `main` observed HEAD: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe` (last commit date 2026-11-15).
+- MediaHub Issue #301 OPEN, last updated 2026-12-08.
+- MediaHub PR #760 OPEN/DRAFT/UNMERGED, head `a79ee08973e4dba612e826cc0831427ce16e4fb2`, base `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- No Gemini controller dispatch, provider calls, Product/Contour B work or deployment in this pass. PR #760 remains unqualified and does not change Contour A status.
