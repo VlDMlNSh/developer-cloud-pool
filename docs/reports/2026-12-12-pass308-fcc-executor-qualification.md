@@ -22,7 +22,7 @@ This proves the real Claude Code CLI launcher path through FCC against a local m
 ## Governance and remaining gaps
 - Active ruleset 26550182 applies to `refs/heads/Основной`; PR required, review-thread resolution required, deletion and non-fast-forward prohibited, but required approving review count is 0.
 - Classic branch protection endpoint returned 403 to the connected read integration; classic protection details remain NOT VERIFIED.
-- Expected Gemini controller file `.github/workflows/gemini-batch-dispatch-controller.yml` is absent from canonical Cloud Pool workflow directory inventory. This does not establish whether an approved controller exists in the separate MediaHub repository; it must not be bypassed.
+- Gemini controller is VERIFIED in the separate MediaHub repository: `main` @ `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`, workflow blob `7799f0fc713c5bd772ce6820df40a926a83445c8` (279 lines). It defines three execution roles (Agent 1/2/3) plus a fixed review mode; no Agent 4 workflow/identity is present in the controller. Dispatch requires explicit mode/confirm or owner `/next` on Issue #301, plus `MEDIAHUB_GEMINI_BATCH_ENABLED=true` and required secrets. Presence/value/availability of the flag and secret configuration was NOT VERIFIED; no dispatch performed. Do not bypass this controller.
 - Canonical Context Window remains stale (last refreshed 2026-11-08). The Pass 298 documentation branch already carries an updated Context Window and Pass 307 checkpoint; PR #249 remains OPEN / DRAFT / UNMERGED with 0 reviews and no exact-head Actions runs found.
 
 ## Status
