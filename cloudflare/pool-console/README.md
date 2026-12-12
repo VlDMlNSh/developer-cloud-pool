@@ -40,3 +40,19 @@ this console at production or run the D1 proof migrations against a hosted datab
 The console remains read-only and `dispatchEnabled=false`. Enabling task admission
 requires a separately reviewed adapter that consumes the qualified D1 admission
 receipt and approved controller; this Worker does not implement that authority.
+
+
+## Hosted preview database boundary (verified 2026-12-12)
+
+The existing Cloudflare database named `developer-cloud-pool-preview` is a legacy preview/runtime-state database, not the isolated proof schema. Read-only inspection found the tables `pool_audit_events`, `pool_runtime_state`, and `pool_schema_migrations` (plus Cloudflare-managed `_cf_KV`). Its migration ledger contains version `1`, named `001_cloud_pool_preview_runtime_state`.
+
+This version number is local to that database's own migration history. It is not equivalent to migration `0001` in `proofs/d1-ledger`. The latter is a local-only, synthetic D1 proof with its own 20-file migration manifest and independent upgrade fixture. Migration `0001` creates `pool_approval_ledger`; it does not describe or upgrade the hosted preview runtime-state schema. The proof README and Wrangler config explicitly isolate it from hosted resources.
+
+Therefore:
+
+- Do not apply `proofs/d1-ledger/migrations` to `developer-cloud-pool-preview`.
+- Do not treat the hosted migration version and proof migration count as comparable schema versions.
+- Keep the console's D1 UUID placeholder unchanged until a dedicated, non-production database is separately provisioned and its free-tier entitlement, owner authorization, schema bootstrap, rollback and quota are verified.
+- The current Worker is still a static/read-only shell. Its schema-count endpoint does not validate ledger compatibility or authorize any task operation.
+
+No hosted database writes, migration, database creation or Worker deployment occurred during this inspection.
