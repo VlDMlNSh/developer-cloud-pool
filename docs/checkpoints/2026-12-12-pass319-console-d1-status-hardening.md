@@ -14,3 +14,11 @@ Status: code change SUCCEEDED; exact-head CI VERIFIED; qualification NOT VERIFIE
 - Cloudflare Workers Free and D1 usage evidence was supplied by owner on 2026-12-12; not independently re-fetched in this pass. Billing remains NOT VERIFIED; Containers remain excluded.
 
 Next: independent review of PR #257, then review stacked PR #258; only after approval and explicit non-production resource authorization proceed to hosted D1 binding/deployment qualification. Keep dispatch disabled.
+
+
+## Pass 321 addendum
+
+- PR #257 exact head `e773d0dd67a4aee940c22363e1ab2896c6e662f0` adds a fenced checkpoint metadata adapter and tests.
+- Exact-head D1 run `49014610522` and Pool Contract run `49014610647` both SUCCESS.
+- Adapter uses injected artifact verification and trusted clock; database trigger remains the final enforcement boundary; exact replays use primary readback.
+- No production object-store adapter, restoration, hosted D1, deployment, dispatch or retry authorization. Independent review remains outstanding.
