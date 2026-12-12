@@ -1,16 +1,34 @@
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
-> **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
+> **Единый источник восстановления контекста проекта.** При конфликте сохранённого контекста с GitHub сначала сверяй canonical refs, Issues, PR, exact-head CI и governance; рабочие ветки не являются canonical.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-12 — Pass 309 Gemini Agent 4 contract hardening
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
-This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+Verified canonical target SHA: `c0ab6a2e610901e3f070c59e895897416416c9a1`
+Documentation working branch: `docs/pass298-current-base-integration-audit-2026-12-11`
+This document remains on an OPEN/DRAFT/UNMERGED documentation PR; it is not the canonical branch.
+
+## CURRENT QUALIFICATION SNAPSHOT — Pass 309 (2026-12-12)
+
+- Canonical HEAD verified by GitHub commit lookup and PR base metadata: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Pass 309 documentation target is this existing working branch only. Canonical runtime and source remain unchanged.
+- PR #253 current head `404b5cbbdf5e94acb845c1de71da114b35518439`, base canonical `c0ab6a2e610901e3f070c59e895897416416c9a1`, OPEN/DRAFT/UNMERGED, mergeable=true, formal reviews 0. Exact-head runs: FCC Claude Launcher Mock Provider Integration #48819378982 SUCCESS (job 150103785816); Pool Contract Validation #48819378933 SUCCESS (job 150103744502). The verified job invokes the official signed Claude Code CLI through FCC against a local mock provider; one synthetic request, no external inference or real provider credential.
+- PR #252 head `56c6cb0368d06abeb89b3f7eb2cb484c538295ef`, base PR #248 head `c0d5c67b0041b7cdc57d1208968ee70da046e310`; exact-head Jarvis Cloud Core run #48792481781 SUCCESS. Reviews 0. Atomic OAuth state allocation remains unqualified pending independent security review and full-stack current-base reconciliation.
+- PR #248 head `c0d5c67b0041b7cdc57d1208968ee70da046e310`, stacked on PR #243 head `cea3dd8f49ee6ee8a8412a8b743c6ccbf9e0ba23`; exact-head run #48735643817 SUCCESS. Reviews 0. Fix addresses per-client challenge/rate/replay admission atomicity, but remains draft and stacked.
+- PR #247 corrective deletion remains OPEN/UNMERGED, head `72addb0c12806b60f48e39920d627696cb7e563f`, base canonical. Exact-head PR CI returned no runs (NOT VERIFIED); reviews 0. Two accidental Pass 275 docs remain in canonical until normal correction is merged. Do not bypass governance.
+- PR #246 browser branch remains OPEN/DRAFT/UNMERGED, mergeable=false, 102 commits ahead / 2 behind canonical at last comparison. Browser smoke is not a permanent executor or proof of OS-level read-only/effective egress isolation. Its Chromium sandbox and free Cloudflare entitlement/usage are NOT VERIFIED; no Browser Run session or deployment.
+- Issues #1, #22, #26 and #239 remain OPEN. Issue #1's detailed ruleset/dispatch statements are historical; live ruleset detail and dispatch-variable metadata were not re-read in this pass. Never read secret values.
+- PR #24/#25/#30/#31 remain OPEN/DRAFT/UNMERGED; reviews are 0 where queried. Their old CI evidence is not current-head acceptance; exact-head runs for the currently observed PR heads were not established in this pass.
+- Ruleset #26550182 was last documented in Pass 298 as active on `refs/heads/Основной`, requiring PR and thread resolution, zero required approvals and no bypass actors. Current ruleset endpoint was not available in the read-only connector pass: mark live ruleset state NOT VERIFIED until re-read.
+- Pool executor evidence: PR #253 proves the official Claude Code CLI → FCC → local mock provider path in ephemeral CI only. No real external provider call, account/quota verification, repository coding task, durable state/recovery, Jarvis task intake or hosted authenticated UI.
+- Secret reads, provider/model calls, dispatch, DSH, Resource Probe, workflow launches, deployment, merge and production mutations: 0 in Pass 307.
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: DEFERRED.
+- Pass 307 report: [2026-12-11-pass307-cloud-pool-daily-audit.md](../reports/2026-12-11-pass307-cloud-pool-daily-audit.md).
+- Pass 307 checkpoint: [2026-12-11-pass307-cloud-pool-daily-audit.md](../checkpoints/2026-12-11-pass307-cloud-pool-daily-audit.md).
 
 ---
+
 
 ## 1. Project objective, scope and priority order
 
@@ -2234,5 +2252,76 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Formal independent/external review: NOT RUN. PR #168 remains OPEN / DRAFT / UNMERGED. No dispatch, hosted D1, deployment, provider calls, merge, or execution authorization.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
 - Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 298 — current-base integration audit — 2026-12-11
+
+- Canonical `Основной` HEAD at audit: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Working docs branch: `docs/pass298-current-base-integration-audit-2026-12-11`; report: `docs/reports/2026-12-11-pass298-current-base-integration-audit.md`; checkpoint: `docs/checkpoints/2026-12-11-pass298-current-base-integration-audit.md`.
+- GitHub compare against canonical HEAD: PR #181 115 ahead / 6 behind; #188 437 / 6; #215 450 / 6; #217 446 / 6; #218 457 / 6; #248 154 / 2. All diverged; none is a clean current-base integration candidate.
+- PR #181/#188/#215/#217/#218 share `proofs/d1-ledger` and migrations 0001–0018. Their repeated path ownership means do not merge entire stacks or cherry-pick migrations independently of adapters/tests.
+- PR #217 carries later trusted-time verifier work than #215; #218 is broader controller/four-agent composition. Use these as source references only.
+- PR #188 read-only controller workflow remains absent from canonical default in last recorded check; active default-branch activation NOT VERIFIED.
+- Default branch API reports classic `protected=false`; active ruleset 26550182 applies to `Основной`, requires PR and review-thread resolution, forbids deletion/non-fast-forward, zero required approving reviews, no bypass.
+- README governance sentence says dispatch disabled because default branch is not protected; stale/inaccurate relative to active ruleset. Dispatch still remains disabled until runtime gates qualify.
+- Issue #140 OPEN; isolated D1 proof NOT QUALIFIED; dispatch false.
+- Owner decision: external independent review is not a pre-preview gate. After owner-authenticated preview, pool must run isolated read-only internal review with exact SHA and provenance; this remains required before final ACCEPTED.
+- Reuse First: ECC selective reuse only; FCC remains candidate/NOT QUALIFIED; no new dependencies.
+- Pass 298: source changes 0; migrations 0; local tests NOT RUN; CI NOT RUN (docs-only); secrets read 0; provider calls 0; hosted D1 writes 0; dispatch/executor/merge/deploy 0; active time NOT INSTRUMENTED.
+- Status: ancestry/governance audit VERIFIED; D1/controller/lease runtime NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: Pass 299 fresh current-base code branch; port cohesive D1 admission/receipt/lease slice with matching migrations/tests, resolve migration baseline, run exact-head CI. Keep dispatch and execution authorization false.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+- Pass 298 README correction: the stale sentence claiming dispatch was disabled because default branch lacked protection was corrected on the Pass 298 branch. README now distinguishes active ruleset 26550182 from classic protection=false and explicitly keeps dispatch disabled pending runtime qualification.
+
+
+## Pass 308 — FCC / Claude Code executor qualification — 2026-12-12
+
+- Canonical `Основной` HEAD verified: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- PR #253 head `404b5cbbdf5e94acb845c1de71da114b35518439`: FCC Claude launcher integration run `48819378982` SUCCESS; Pool Contract Validation run `48819378933` SUCCESS. All job steps succeeded, including real Claude Code CLI invocation through FCC to a local mock provider.
+- Sanitized artifact: 742 bytes; SHA-256 `15ea39adb8705fdbc09dd86b002fc56e95df17f2ed3741631b55ac6d6cdd2ad5`; not expired.
+- PR #253 remains OPEN/DRAFT/UNMERGED; reviews 0. This proves launcher/proxy/mock-provider integration only; external provider inference, free quota, real repository coding task and durable runtime remain NOT VERIFIED.
+- Active ruleset 26550182: PR required; 0 required approving reviews; review-thread resolution required; deletion/non-fast-forward prohibited. Classic branch protection read returned 403 to connected integration (NOT VERIFIED).
+- Canonical Cloud Pool workflow inventory does not contain `.github/workflows/gemini-batch-dispatch-controller.yml`. The approved controller is VERIFIED in MediaHub `main` @ `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8` (279 lines); it supports Agent 1/2/3 and a fixed review mode, no Agent 4. Dispatch requires explicit confirmation/owner Issue #301 command, `MEDIAHUB_GEMINI_BATCH_ENABLED=true`, and required secrets. Configuration availability was NOT VERIFIED; no dispatch performed. Do not bypass controller governance.
+- Pass 308 Context Window refresh is on the working docs branch only and is not canonical until PR #249 is merged.
+- No source changes, secret reads, provider calls, task dispatch, merge, deployment or production changes in this pass.
+- Pass 308: executor mock integration VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Report: [Pass 308](../reports/2026-12-12-pass308-fcc-executor-qualification.md); checkpoint: [Pass 308 checkpoint](../checkpoints/2026-12-12-pass308-fcc-executor-qualification.md).
+- Next: reconcile canonical documentation via PR #249/#247; qualify a permitted free-provider canary and real task execution only after admission/security gates.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 309 — Gemini Agent 4 controller contract hardening — 2026-12-12
+
+- Cloud Pool canonical `Основной` remains `c0ab6a2e610901e3f070c59e895897416416c9a1`; no Cloud Pool source/runtime change in this pass.
+- MediaHub canonical `main` remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Existing MediaHub PR #760 is the four-agent controller extension. Its implementation head `338fb78f19bb82e0f934e8ee27c02cf4b32d8290` passed all five required CI contexts plus two non-launching probes. Current PR head `09679581a190e6da851d7bf8b3d3f1ccb683e689` is a one-commit report-only successor.
+- Pass 309 narrowed Agent 4 permissions, bound its output to exactly one dispatch-UUID checkpoint under `docs/checkpoints/`, added path/line/deletion constraints, and fixed the live GitHub API read to use PR detail because PR-list responses omit `changed_files`.
+- Exact source/test-head workflow contract validation #48942213204 SUCCESS; actionlint v1.7.7 and 59 tests SUCCESS. Agent 4 provenance suite: 17 tests. Controller probe #48942213315 and PR-context probe #48942213191 SUCCESS; child dispatch jobs SKIPPED. Other required contexts #48942213156, #48942213179, #48942213209, #48942213218 SUCCESS.
+- Intermediate code SHA `3ec288c...` had one failed API mock fixture after introducing the PR detail lookup. The mock was corrected; code head `338fb78...` is the tested green head. No outstanding test failure at that code SHA.
+- PR #760 remains OPEN/DRAFT/UNMERGED with 0 formal reviews. No Agent 4 dispatch, provider call, secret-value read, merge or deployment occurred.
+- Canonical MediaHub controller still supports only Agents 1–3; Agent 4 is branch-only until normal review/merge. `GEMINI_API_KEY_4` presence, account identity/quota separation, `MEDIAHUB_GEMINI_BATCH_ENABLED` readiness and trusted-main no-secret probe remain NOT VERIFIED/NOT RUN.
+- Technology watch: official Gemini CLI v0.73.0 released 2026-12-08 includes MCP OAuth origin verification and shell-wrapper policy hardening; Agent 4 remains pinned to v0.64.0 until no-secret compatibility smoke and action compatibility review.
+- Pass 309 report: [Gemini Agent 4 contract hardening](../reports/2026-12-12-pass309-gemini-agent4-contract-hardening.md); checkpoint: [Pass 309 checkpoint](../checkpoints/2026-12-12-pass309-gemini-agent4-contract-hardening.md).
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 309 final evidence — four-agent route and no-paid-model guard
+
+- MediaHub PR #760 branch code/test head `22efcde6c1aea8ef641aefed8547346fa5702831`; latest PR head `428467356d4537fd6b8ec16d6cf833720049a59b` is a documentation-only successor.
+- All four Gemini child workflows (Agent 1–4) now pin `gemini-3.5-flash-lite` and no longer allow arbitrary `vars.GEMINI_MODEL` override. Contract test enforces the model allowlist.
+- Exact-head Gemini workflow contract validation #48942530003 SUCCESS (job 150530653918); actionlint v1.7.7; 60 tests across seven suites. Controller non-launching probe #48942530022 SUCCESS with readiness/dispatch skipped; PR-context probe #48942529999 SUCCESS.
+- Required checks: Provider Contract #48942530013, Astra Cloud Runtime #48942529978, AI Factory #48942530069, Astra Verify #48942530016 — SUCCESS.
+- Official Gemini pricing lists `gemini-3.5-flash-lite` in Free Tier for eligible projects; this does not prove the configured project's account tier or remaining quota. Account identities, project tier, individual quotas and `GEMINI_API_KEY_4` presence remain NOT VERIFIED. No provider/model request was made.
+- PR #760 remains OPEN/DRAFT/UNMERGED with 0 reviews; canonical MediaHub main is still three-role until normal PR merge. Agent 4 not activated on main.
+- CLI version remains pinned at 0.64.0; latest stable version noted in Pass 309 report is 0.73.0 (2026-12-08). Upgrade deferred pending no-secret compatibility verification.
+- Cloud Pool canonical unchanged at `c0ab6a2e610901e3f070c59e895897416416c9a1`; no Cloud Pool source/runtime changes.
+- Pass 309 report: [Gemini Agent 4 contract hardening](../reports/2026-12-12-pass309-gemini-agent4-contract-hardening.md); checkpoint: [Pass 309 checkpoint](../checkpoints/2026-12-12-pass309-gemini-agent4-contract-hardening.md).
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
