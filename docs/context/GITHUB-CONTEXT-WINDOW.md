@@ -2301,3 +2301,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next bounded step: inspect and reconcile the hosted preview migration contract against the local 20-step proof using metadata-only evidence, without writes; keep Worker deployment blocked until free entitlement and schema/rollback gates are proven.
 
 Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 323 — D1 migration-domain reconciliation (2026-12-12)
+
+- Corrected the interpretation from Pass 322: the 20-file `proofs/d1-ledger` migration set is explicitly a local-only synthetic proof. Its README states it is not mounted in the product Worker, hosted D1 or production workflows. Its Wrangler config uses zero UUID placeholders for both local test bindings. It is not a migration package for the existing hosted preview database.
+- Hosted `developer-cloud-pool-preview` was inspected read-only. Its migration ledger contains version 1 named `001_cloud_pool_preview_runtime_state`; schema catalog contains `pool_audit_events`, `pool_runtime_state`, `pool_schema_migrations`, plus Cloudflare-managed `_cf_KV`. This independent version namespace is not comparable to the local proof's 0001–0020 migration filenames. Migration 0001 in the proof creates `pool_approval_ledger`; it is not an upgrade from the hosted runtime-state schema.
+- Console Worker source and Wrangler config re-read: /api/status only counts sqlite_master tables; it does not validate schema compatibility. The D1 binding UUID is a zero placeholder. Static console remains GET/HEAD-only, no writes, no task payload access, no dispatch; deployment must not occur with placeholder binding.
+- Documentation changes on PR #258 working branch: corrected proof README ordinary suite range from 0001–0019 to 0001–0020; expanded console README with explicit hosted-vs-proof D1 boundary and prohibitions. No SQL, Worker runtime, schema, credentials or cloud resources changed.
+- Reuse First: retain Cloudflare Workers + D1 and the existing dependency-free node:test harness; no added dependencies. No alternative queue/database engine is warranted by this narrow schema-boundary task.
+- Exact-head previous Worker validation run 49004266476 succeeded for `b5e36fe6c04fccae05c6339f75ca4ea7ef5f2b30`. Documentation commits advance the branch; new exact-head CI must be checked separately.
+- PR #257 and #258 remain OPEN / DRAFT / UNMERGED, with zero formal reviews at last read. PR #258 remains stacked on PR #257. Canonical default branch remains `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Cloudflare Workers Free entitlement remains NOT VERIFIED because billing read scope is unavailable; do not create a database, deploy or change bindings until entitlement and owner authorization are proven. No migrations, writes, deploy, production changes, Gemini dispatch or paid fallback.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Actual engineering time not measured. No throughput/performance gain claimed. No Gemini agent runs; controller dispatch gates and four-agent independence remain unqualified.
+- Next: verify exact-head CI for the new documentation commit; then resolve the authorized free-tier/quota evidence and plan a dedicated isolated preview D1 bootstrap with explicit rollback, without touching the existing preview DB.
+
+Canonical MediaHub map (Contour B deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
