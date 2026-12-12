@@ -195,7 +195,7 @@ This is a source-level adapter requirement only. No real controller currently ma
 
 ## Pass 327 — fenced checkpoint metadata adapter
 
-- Added `src/record-attempt-checkpoint.mjs`, which accepts checkpoint metadata only after an injected artifact verifier confirms the exact opaque reference and SHA-256 digest.
+- Added `src/record-attempt-checkpoint.mjs`, which authenticates the executor principal and requires its subject to equal the current lease owner before accepting checkpoint metadata; an injected artifact verifier must also confirm the exact opaque reference and SHA-256 digest.
 - The adapter binds each checkpoint to the current running task/attempt, lease generation and input digest; checks the lease with the injected trusted clock before the write; and relies on migration 0020 SQL triggers for an independent D1 wall-clock, identity, generation, and contiguous-sequence guard.
 - Ambiguous write outcomes are resolved only by `first-primary` readback. Exact replays are idempotent; checkpoint-ID and attempt-sequence conflicts fail closed.
 - Regression tests cover successful record/replay, mismatched artifact digest, lease expiry, trusted-clock advancement before commit, stale generation, input digest mismatch, sequence gaps/conflicts, malformed artifact refs, missing authority, and append-only enforcement.
