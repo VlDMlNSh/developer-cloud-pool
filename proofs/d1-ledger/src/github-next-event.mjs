@@ -165,10 +165,10 @@ async function admitBoundGitHubNextEvent(db, input, event, trustedClock) {
     receiptDecision: receipt.decision, dispatch: false, executionAuthorized: false };
 }
 
-export async function admitGitHubNextEvent(db, input, context, trustedClock) {
-  const bound = await bindGitHubNextEvent(context);
-  if (bound.decision !== "BOUND") return bound;
-  return admitBoundGitHubNextEvent(db, input, bound.context, trustedClock);
+// Context-only admission is retained as a compatibility symbol but can never
+// create a durable source receipt. New writes require independently API-attested v1.
+export async function admitGitHubNextEvent() {
+  return deny("API_ATTESTATION_REQUIRED");
 }
 
 export async function admitGitHubNextAttestedEvent(db, input, sourceJson, suppliedDigest, trustedContext, trustedClock) {
