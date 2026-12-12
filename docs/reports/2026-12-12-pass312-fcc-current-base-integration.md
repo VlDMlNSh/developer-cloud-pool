@@ -56,7 +56,7 @@ This proves only the local mock-provider executor bridge, not provider eligibili
 - Final exact-head CI on `1987a75df7b05f6eca52db65bbd25ffbee3ebdf2`: Pool Contract Validation run `48949332222` SUCCESS / job `150552559424`; FCC integration run `48949332217` SUCCESS / job `150552563176`. All integration steps succeeded, including official signed CLI installation and signature verification, actual CLI invocation through FCC to the loopback mock provider, and sanitized evidence upload.
 - Final artifact `16606091993`, 742 bytes, SHA-256 `dac92ad34517a6eafaad9715c7c5713c3f8153bc5a4774d7f5138b9b94862f21`; retention until 2026-12-19.
 - Earlier exact-head port CI on `661b5aa12997ae52f50b48e5bf3ca23163b225d7` also passed: Pool Contract `48949202054`, FCC integration `48949202059`, artifact `16606216217`.
-- Final PR #255 compare: 11 commits ahead / 0 behind from exact canonical base; mergeable=true at read-back.
+- At the final pre-report read-back (head `1987a75df7b05f6eca52db65bbd25ffbee3ebdf2`), PR #255 compared 11 commits ahead / 0 behind from exact canonical base. A subsequent report-only commit advanced the head; current PR metadata is recorded in the PR itself.
 - No local test run; hosted exact-head integration and contract checks are the evidence.
 - Independent security review: NOT RUN.
 - Provider account/plan/terms/free-quota eligibility: NOT VERIFIED.
