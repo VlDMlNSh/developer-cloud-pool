@@ -2254,3 +2254,18 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## Pass 312 — FCC / Claude Code executor ported to current canonical base — 2026-12-12
+
+- Current canonical base at branch creation: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; branch `integration/pass306-fcc-current-canonical-2026-12-12` was created directly from this exact SHA after a fresh GitHub default-branch read.
+- Ported the no-secret FCC executor slice from PR #253 onto this clean base: pinned FCC source/lockfile hashes, official Claude Code signed APT release-manifest and binary checksum verification, loopback-only FCC server, synthetic local OpenAI-compatible mock provider, fresh isolated HOME, explicit child environment allowlist, and sanitized evidence artifact only.
+- Original PR #253 head `404b5cbbdf5e94acb845c1de71da114b35518439`: exact-head FCC integration run `48819378982` SUCCESS (job `150103785816`); contract validation `48819378933` SUCCESS (job `150103744502`). The integration job steps, including signed CLI install, invocation via `fcc-claude`, and sanitized artifact upload, all SUCCESS. Artifact `16539748506`, 742 bytes, retention until 2026-12-18.
+- The previous PR #253 is OPEN/DRAFT/UNMERGED and mergeable=false against stale base `c0ab6a2e610901e3f070c59e895897416416c9a1`; it was not merged. This port uses a new branch rooted at current canonical instead of rebasing/force-pushing the existing PR.
+- New branch CI is pending until a draft PR is created; no claims of new exact-head CI yet.
+- FCC upstream remains pinned to `eb92e4c07af0d6ad8881dce1cd958c3d072c27c5`, license AGPL-3.0-only. No new runtime dependency was introduced.
+- No live provider/API call, real provider credential, secret read, dispatch, merge, deployment or production mutation. The mock integration does not prove free-tier eligibility, provider account identity/quota, persistent task state, Jarvis UI, cancellation/recovery or mobile/desktop E2E.
+- Status: executor mock integration VERIFIED on original PR #253; current-base port IMPLEMENTED / exact-head CI PENDING; independent security review NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Related: PR #253 https://github.com/VlDMlNSh/developer-cloud-pool/pull/253; Cloud Pool recovery PR #254 https://github.com/VlDMlNSh/developer-cloud-pool/pull/254; Jarvis qualification Issue #172 https://github.com/VlDMlNSh/developer-cloud-pool/issues/172; security gaps Issue #239 https://github.com/VlDMlNSh/developer-cloud-pool/issues/239.
+- Next: open draft PR from this branch, verify new exact-head FCC and contract runs, then request independent security review. Do not run live provider canary before account/quota/terms gates.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
