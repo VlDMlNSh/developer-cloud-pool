@@ -2285,7 +2285,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - PR #253 remains OPEN/DRAFT/UNMERGED; reviews 0. This proves launcher/proxy/mock-provider integration only; external provider inference, free quota, real repository coding task and durable runtime remain NOT VERIFIED.
 - Active ruleset 26550182: PR required; 0 required approving reviews; review-thread resolution required; deletion/non-fast-forward prohibited. Classic branch protection read returned 403 to connected integration (NOT VERIFIED).
 - Canonical workflow inventory does not contain `.github/workflows/gemini-batch-dispatch-controller.yml`; controller in the separate MediaHub repository NOT VERIFIED. Do not bypass controller governance.
-- Canonical Context Window's prior Last refreshed date (2026-11-08) remains historically stale; this Pass 308 refresh is on the working docs branch only and is not canonical until merged.
+- Pass 308 Context Window refresh is on the working docs branch only and is not canonical until PR #249 is merged.
 - No source changes, secret reads, provider calls, task dispatch, merge, deployment or production changes in this pass.
 - Pass 308: executor mock integration VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Report: [Pass 308](../reports/2026-12-12-pass308-fcc-executor-qualification.md); checkpoint: [Pass 308 checkpoint](../checkpoints/2026-12-12-pass308-fcc-executor-qualification.md).
