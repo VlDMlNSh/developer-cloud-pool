@@ -314,3 +314,45 @@ Design and implement the first durable checkpoint contract as a separate additiv
 Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 320 — durable checkpoint metadata contract — 2026-12-12
+
+### Scope and reuse
+- Canonical base: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Implementation PR #257 source HEAD: `ac090028793ea2bbf603d6f381ab07894dfc5699`; merge-result CI SHA: `1253ec81f0376347d2b201fda14199976a5b6e2e`.
+- Reuse First: existing pinned Cloudflare Workers Vitest/D1 harness and D1 schema/migration path. No new dependencies or framework. Artifact storage provider intentionally not selected because free-tier/quota, retention and object-readback qualification are not yet evidenced.
+
+### Schema and invariants
+- Added forward-only migration `0020_durable_attempt_checkpoint_metadata.sql` and explicit manifest registration in `vitest.config.ts`.
+- New append-only `pool_attempt_checkpoints` ledger binds task key, current attempt ID, lease generation, monotonic sequence, input digest, opaque artifact reference, artifact SHA-256 digest and record timestamp. Payload bytes remain outside D1.
+- Insert guard requires exact current task/attempt pointer, `leased` task, `running` attempt, matching generation/input digest, start-time ordering and lease validity. It checks both the supplied record timestamp and D1 `unixepoch()` wall clock, preventing a caller from reviving an expired lease by backdating metadata.
+- Sequences are contiguous per attempt/generation. Exact duplicate delivery may use `INSERT OR IGNORE` only with exact primary readback; conflicting duplicate content and gaps fail closed. UPDATE/DELETE are blocked.
+- Upgrade fixture applies 0019 separately, reads the historical sentinel receipt, then applies 0020 and confirms no synthetic checkpoint records are fabricated for legacy attempts.
+
+### Verification
+- D1 run #48999182661 / job #150711569591: SUCCESS; 9/9 files, 149/149 tests; `npm run check` PASS; offline pinned zizmor 1.33.1 reports no findings.
+- Pool Contract run #48999182595 / job #150711529620: SUCCESS; `POOL_CONTRACT_VALIDATION=PASS`.
+- Both workflows checked out merge-result `1253ec81f0376347d2b201fda14199976a5b6e2e` (source HEAD merged with canonical base). Exact-head check runs are SUCCESS on `ac090028793ea2bbf603d6f381ab07894dfc5699`.
+- The first CI attempt on the initial migration addition correctly failed because the explicit 0019-file manifest had not yet been extended. The manifest was updated to 0020; final exact-head CI above passed.
+- npm dependency audit remains NOT RUN: workflow uses `npm ci --no-audit`.
+
+### Qualification limits
+- This is a local D1 metadata contract, not a complete durable checkpoint service. There is no checkpoint adapter, object-store upload/readback, existence/durability proof, retention policy, restore implementation, recovery scheduler or replacement-attempt transition.
+- SQL enforces lease state and wall-clock expiry; a future adapter must provide trusted timestamp and compare exact persisted row on primary readback. The test clock and artifact references are synthetic.
+- No hosted D1 writes/migrations, deployment, secrets, provider calls, live runner, dispatch, merge or production mutation. Worker remains inert 404; `dispatch=false` and `executionAuthorized=false` remain.
+- UI continuity, object-store outage recovery, checkpoint latency/RPO, replacement latency, concurrency scaling and actual zero-loss recovery remain NOT VERIFIED / NOT RUN.
+
+### Metrics
+- Tests: 144 → 149; 9/9 files pass.
+- CI: 2/2 SUCCESS.
+- New dependencies: 0.
+- Hosted writes/deployments/live dispatch: 0.
+- Active engineering time: NOT MEASURED; no completion percentage calculated.
+
+### Next — Pass 321
+Reuse-first qualification of a free durable artifact store and the existing GitHub Actions artifact path as a bounded non-system-of-record option. Verify current free quota, retention, object identity, authenticated access model and read-after-write semantics without reading secrets. Then implement a narrow artifact adapter with upload → digest → primary metadata insert → exact readback, plus missing-object, checksum mismatch, ambiguous upload and expiry tests. Do not enable replacement attempt or dispatch.
+
+Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
