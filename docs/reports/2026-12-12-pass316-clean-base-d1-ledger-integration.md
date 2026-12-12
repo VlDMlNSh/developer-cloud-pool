@@ -109,3 +109,26 @@ Compose the current default read-only owner /next event attestation with this D1
 - Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
 - Issue #140: https://github.com/VlDMlNSh/developer-cloud-pool/issues/140
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Internal code-review finding — pre-runtime security blocker
+
+**HIGH (conditional; blocks production/controller wiring, not the current inert local proof): legacy non-attested source-comment receipt path remains available.**
+
+Evidence on exact PR #257 head:
+- `proofs/d1-ledger/src/github-next-event.mjs` exports both `admitGitHubNextEvent` (legacy context-only path) and `admitGitHubNextAttestedEvent` (API-attested path).
+- Migration `0018_api_attested_source_comment_receipts.sql` has a `BEFORE INSERT` guard that accepts either API-attested v1 fields OR the all-empty sentinel tuple (`attestation_schema=''`, `attestation_version=0`, empty API provenance columns).
+- That empty sentinel clause preserves old rows for read compatibility, but because it is an INSERT trigger it also permits creation of new non-attested receipts through the legacy adapter.
+- The legacy adapter accepts a context object with GitHub Actions identity fields; it does not perform the v1 serialized-envelope/API attestation verification. The local integration tests exercise this path.
+
+Current impact boundary:
+- PR #257's Worker entrypoint is inert (404), no deployed Worker or production callsite exists, and the package README explicitly says it is local-only. There is no present deployed ingress established by this PR.
+- However, future controller/runtime wiring that imports the legacy function could record a source-comment receipt without the API-attested v1 contract.
+
+Required before runtime/controller integration:
+1. Remove or isolate the legacy admission export from the production import surface (or make it unconditionally deny before admission).
+2. Preserve historical blank-sentinel rows as readable data, but make new INSERTs require `cloud-pool.owner-next.api-attestation` v1 with complete provenance fields.
+3. Add a regression test proving new non-attested receipt insertion is rejected while historical blank rows remain readable.
+4. Re-run all 19-migration upgrade and full Workers/D1 suites on exact head; do not enable dispatch.
+
+This finding is not silently treated as resolved by the 140 passing tests; those tests currently include the compatibility path. No code change was made to PR #257 in this pass.
