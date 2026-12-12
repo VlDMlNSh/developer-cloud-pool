@@ -2315,10 +2315,10 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - No Gemini controller dispatch, provider calls, Product/Contour B work or deployment in this pass. PR #760 remains unqualified and does not change Contour A status.
 
 
-## Pass 316 — clean-base D1 ledger integration — 2026-12-12
+## Pass 316 — current-base D1 ledger integration — 2026-12-12
 
-- Report: [2026-12-12-pass316-clean-base-d1-ledger-integration.md](../reports/2026-12-12-pass316-clean-base-d1-ledger-integration.md).
-- Checkpoint: [2026-12-12-pass316-clean-base-d1-ledger-integration.md](../checkpoints/2026-12-12-pass316-clean-base-d1-ledger-integration.md).
+- Report: [2026-12-12-pass316-current-base-d1-ledger-integration.md](../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md).
+- Checkpoint: [2026-12-12-pass316-current-base-d1-ledger-integration.md](../checkpoints/2026-12-12-pass316-current-base-d1-ledger-integration.md).
 - Frozen canonical `Основной` target/base SHA: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; latest canonical commit list rechecked 2026-12-12 and unchanged.
 - PR #257: https://github.com/VlDMlNSh/developer-cloud-pool/pull/257 — OPEN / DRAFT / UNMERGED; integration branch `integration/pass316-d1-ledger-current-base-2026-12-12`; head `4f96464b7b2aeb11bcac3e754c601542ee4396ee`; single parent is exact frozen base SHA.
 - PR #257 adds the isolated D1 ledger package and validation workflow: 44 files; migrations 0001–0018; local Workers/D1 adapters and tests; inert Worker entrypoint.
@@ -2341,3 +2341,11 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Required before controller/runtime wiring: remove/isolate/deny legacy non-attested admission; enforce API-attested v1 on all new receipt INSERTs while leaving historical blank rows readable; add regression tests; qualify full migration upgrade/full suite on exact head.
 - PR #257 implementation code was not changed in this pass. Its 140 tests pass, but do not close this security finding.
 - Report/checkpoint: Pass 316 engineering report and checkpoint. Contour A remains BLOCKED / NOT ACCEPTED.
+
+
+## Pass 316 code-review follow-up — 2026-12-12
+
+- The detailed current-base Pass 316 report records a HIGH conditional pre-runtime blocker: legacy `admitGitHubNextEvent` remains exported, while migration 0018 permits empty-sentinel values on new INSERTs. This can persist non-attested source-comment receipts if future controller/runtime wiring selects the legacy method.
+- No deployed impact is established: PR #257's Worker returns 404; no deployed API/caller is present.
+- Before runtime wiring: isolate/remove/deny the legacy export; require API-attested v1 for all new receipts; keep historical blank rows readable; add regression tests and rerun full upgrade and D1 suites.
+- No code changes were made to PR #257 after its passing exact-head checks. The finding is not counted as resolved by the 140 tests.
