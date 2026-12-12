@@ -9,7 +9,7 @@
 - Artifact SHA-256: `15ea39adb8705fdbc09dd86b002fc56e95df17f2ed3741631b55ac6d6cdd2ad5` (742 bytes, not expired).
 - PR #253 remains OPEN / DRAFT / UNMERGED; reviews 0. No external provider inference, quota qualification or real coding task proven.
 - Active ruleset 26550182: PR required; 0 required approving reviews; thread resolution required. Classic protection endpoint NOT VERIFIED (403).
-- Gemini controller file not present in canonical Cloud Pool workflow inventory; separate-repository controller status NOT VERIFIED.
+- Gemini controller VERIFIED in MediaHub `main` @ `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8`; supports three execution roles plus fixed review mode, no Agent 4. Batch flag and required secret availability NOT VERIFIED; no dispatch performed.
 - No source changes, secrets, dispatch, provider calls, merge, deployment or production mutation.
 - Status: executor mock integration VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Report: [Pass 308](../reports/2026-12-12-pass308-fcc-executor-qualification.md).
