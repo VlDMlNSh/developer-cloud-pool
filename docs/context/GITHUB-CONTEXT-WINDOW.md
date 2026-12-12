@@ -2254,3 +2254,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## Pass 315 — canonical runtime and durable lifecycle reconciliation — 2026-12-12
+
+- Report: [2026-12-12-pass315-canonical-runtime-reconciliation.md](../reports/2026-12-12-pass315-canonical-runtime-reconciliation.md).
+- Checkpoint: [2026-12-12-pass315-canonical-runtime-reconciliation.md](../checkpoints/2026-12-12-pass315-canonical-runtime-reconciliation.md).
+- Canonical default branch `Основной` HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Working documentation branch: `docs/pass315-cloud-runtime-reconciliation-2026-12-12`, created from that exact SHA.
+- Canonical source inspection: `scripts/pool-supervisor.mjs` is heartbeat-only and fail-closed; `.github/workflows/pool-worker.yml` is an inert legacy guard. Canonical tree has no `proofs/d1-ledger`, durable task scheduler or active worker runtime.
+- Cloudflare read-only inventory: one connected account; D1 database `developer-cloud-pool-preview` exists but reports zero tables; zero deployed Worker scripts; zero Durable Object namespaces. No writes or deployments. Account plan/free quota headroom NOT VERIFIED.
+- PR #255 remains OPEN/DRAFT, base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`, head `231caa7ae67b3fe5d06e2100307c35c5212b5dd2`; FCC integration run `48954399154` and Pool Contract run `48954399142` SUCCESS; formal reviews 0. This verifies only the official Claude Code CLI → FCC → local mock-provider path, not a live provider or durable task execution.
+- PR #163/#164 lease adapter work is older and stacked; historical CI does not qualify it on the current default base. Do not transplant blindly.
+- Active ruleset `26550182` requires PRs, prevents deletion/non-fast-forward and requires review-thread resolution; it requires zero approving reviews and has no bypass actors. Branch API reports protected=false; ruleset is the relevant protection source.
+- Reuse decision: ADAPT the existing isolated D1 ledger lineage after full migration/trigger/schema reconciliation; do not introduce a second ledger. Durable Objects are not selected as a replacement global queue. No new OSS dependency.
+- Gemini/Claude live provider dispatch NOT RUN; secrets not read; hosted D1 writes, deployment, merge and production mutation NOT RUN. Dispatch and execution authorization remain false.
+- Next: build one clean-base D1 integration branch from the current default SHA; reconcile the canonical migration lineage first, then port compatible lease/fencing code and add trusted-clock, expiry, stale-generation and crash-recovery tests. Keep all execution disabled.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
