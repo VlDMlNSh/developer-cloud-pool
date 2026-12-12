@@ -2277,3 +2277,9 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Before this Context Window refresh commit, the branch tip was `be75e1fef72eacbd9e0a0f8d47aeac981247afd3`; the current PR merge-result at that read-back was `e10d385b05f33974debcc9c52f27dc1b6163074f`.
 - Validation run `49003560352` was IN_PROGRESS at last read-back; prior code-only merge-result `3ffc673dc9a8957d245997d845653ab7226e8426` passed run `49002459660` (syntax check and 6/6 tests).
 - The Context Window refresh commit itself advances the branch; use the live PR head SHA as final authority. This working-branch copy is not canonical until merged through governance.
+
+
+### Pass 321 CI closure — 2026-12-12
+- PR #258 current head at read-back: `087a1023d414cba33552d75f8a7b44e1d9ff03be`; exact merge-result `ed03202cdd05e5994286c1e04b1054ee6a46cca9`.
+- Pool Console Validation run `49003662556`, job `150726048863`: COMPLETED / SUCCESS; exact merge-result checkout confirmed in job log; syntax PASS; tests 6/6 passed, 0 failed, 0 skipped.
+- Formal PR #258 reviews remain 0. This is not deployment or acceptance. The Context Window refresh commit itself advances the feature branch; consult live PR metadata for the resulting tip SHA.
