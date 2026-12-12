@@ -10,15 +10,15 @@ function assertSecurityHeaders(response) {
   assert.equal(response.headers.get("strict-transport-security"), "max-age=31536000");
   assert.equal(response.headers.get("permissions-policy"), "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()");
   assert.equal(response.headers.get("referrer-policy"), "no-referrer");
-  assertSecurityHeaders(response);
+  assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(response.headers.get("x-frame-options"), "DENY");
 }
 
 test("serves a responsive console shell with restrictive security headers", async () => {
   const response = await worker.fetch(request("/"), {});
   assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type"), /text\/html/);
-  assert.equal(response.headers.get("x-content-type-options"), "nosniff");
-  assert.equal(response.headers.get("x-frame-options"), "DENY");
+  assert.match(response.headers.get("content-type"), /text\\/html/);
+  assertSecurityHeaders(response);
   const html = await response.text();
   assert.match(html, /Cloud Development Pool/);
   assert.match(html, /execution disabled/);
@@ -75,12 +75,11 @@ test("fails closed when D1 read fails", async () => {
   assert.equal((await response.json()).reason, "D1_READ_FAILED");
 });
 
-test("rejects mutation methods and unknown paths", async () => {
-  assert.equal((await worker.fetch(request("/api/status", "POST"), {})).status, 405);
-  const missing = await worker.fetch(request("/unknown"), {});
-  assert.equal(missing.status, 404);
-  assertSecurityHeaders(missing);
+test("rejects mutation methods and unknown paths with security headers", async () => {
   const methodDenied = await worker.fetch(request("/api/status", "POST"), {});
   assert.equal(methodDenied.status, 405);
   assertSecurityHeaders(methodDenied);
+  const missing = await worker.fetch(request("/unknown"), {});
+  assert.equal(missing.status, 404);
+  assertSecurityHeaders(missing);
 });
