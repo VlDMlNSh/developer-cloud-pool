@@ -53,3 +53,10 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - MediaHub `main` observed HEAD: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
 - Issue #301 OPEN (last updated 2026-12-08); PR #760 OPEN/DRAFT/UNMERGED. No Gemini dispatch or provider call in Pass 316.
 - Contour B remains BLOCKED.
+
+
+## Pre-runtime security gate — NOT VERIFIED
+- HIGH, conditional on future runtime/controller wiring: legacy `admitGitHubNextEvent` persists non-attested source-comment receipts; migration 0018 accepts empty attestation sentinel values on INSERT, not only historical-row reads.
+- Current deployed impact is not established: Worker is inert (404), no deployed API or controller caller exists.
+- Before wiring runtime: isolate/remove/deny legacy export; require API-attested v1 for every new receipt INSERT while keeping historical blank rows readable; add regression tests; re-run complete migration upgrade/full D1 suite.
+- This is NOT VERIFIED / BLOCKED for production wiring. No code change to PR #257 was made in Pass 316.
