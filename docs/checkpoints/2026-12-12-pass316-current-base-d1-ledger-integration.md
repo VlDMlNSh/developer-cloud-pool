@@ -117,3 +117,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Detailed report: ../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md
 Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 320 — durable checkpoint metadata contract — 2026-12-12
+
+- PR #257 source HEAD `ac090028793ea2bbf603d6f381ab07894dfc5699`; canonical base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; merge-result `1253ec81f0376347d2b201fda14199976a5b6e2e`.
+- Added migration 0020: append-only checkpoint metadata bound to current task/attempt/lease generation, contiguous sequence, input digest, opaque artifact ref, artifact digest and record timestamp; artifact payload stays outside D1.
+- SQL validates current running attempt, matching generation/input lineage, supplied timestamp and D1 `unixepoch()` wall clock; backdated writes cannot revive an expired lease. Duplicate delivery must use `INSERT OR IGNORE` plus exact primary readback; gaps/conflicts denied; UPDATE/DELETE denied.
+- Upgrade fixture applies 0019 separately, preserves historical sentinel read, applies 0020, and verifies historical attempts have no fabricated checkpoints.
+- D1 run #48999182661 / job #150711569591: 9/9 files, 149/149 tests, check PASS, zizmor no findings. Pool Contract run #48999182595 / job #150711529620 PASS.
+- First CI attempt caught an unextended explicit migration manifest (expected 0019); manifest corrected to 0020; final exact-head CI passed.
+- No adapter, object storage, object readback/durability, restore, scheduler or replacement attempt. External artifact existence remains NOT VERIFIED. npm audit NOT RUN (`--no-audit`).
+- No hosted writes, deployment, secrets, provider calls, live runner, dispatch, merge or production mutation. Worker inert 404.
+- Next Pass 321: Reuse First qualify free artifact storage and GitHub Actions artifact limitations; then implement a narrow upload/digest/metadata/readback adapter and failure tests. No replacement/dispatch enablement.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+Detailed report: ../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md
+Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
