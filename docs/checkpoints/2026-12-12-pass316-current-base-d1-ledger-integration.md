@@ -47,3 +47,9 @@ Compose a non-dispatching same-run owner-event attestation → D1 receipt/admiss
 Detailed report: ../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Cross-repository continuity
+- MediaHub `main` observed HEAD: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Issue #301 OPEN (last updated 2026-12-08); PR #760 OPEN/DRAFT/UNMERGED. No Gemini dispatch or provider call in Pass 316.
+- Contour B remains BLOCKED.
