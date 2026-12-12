@@ -9,7 +9,7 @@ Status: implementation SUCCEEDED; exact-head CI VERIFIED; hosted artifact-store 
 - Canonical branch: `Основной`
 - Canonical HEAD observed: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`
 - PR #257 branch: `integration/pass316-d1-ledger-current-base-2026-12-12`
-- PR #257 final source HEAD: `e773d0dd67a4aee940c22363e1ab2896c6e662f0`
+- PR #257 final source HEAD: `428918bf51de54e3a749d8c7e33027a2fd268e29`
 - PR #257 remains OPEN / DRAFT / UNMERGED.
 
 ## Implementation
@@ -27,9 +27,9 @@ Official Cloudflare docs describe `withSession("first-primary")` as starting the
 
 ## Exact-head evidence
 
-- Isolated D1 Ledger Proof run `49014610522`: SUCCESS.
+- Isolated D1 Ledger Proof run `49014910025`: SUCCESS.
 - Job `150761682683`: SUCCESS. Exact SHA checked out; pinned zizmor 1.33.1; pinned Node 24.9.0; `npm ci --ignore-scripts --no-audit --no-fund`; inert Worker check; D1 migration and authority test suite all SUCCESS.
-- Pool Contract Validation run `49014610647`: SUCCESS.
+- Pool Contract Validation run `49014909875`: SUCCESS.
 - Read-back confirmed source blob `7c5b5e86cdcd811cbc7244d8cd9ef1e8af0ab9c4`, test blob `a7631f5f4995cf72e9f2fd65139b0a9d96f8ae96`, README commit included in final source HEAD.
 
 ## Boundaries and blockers
