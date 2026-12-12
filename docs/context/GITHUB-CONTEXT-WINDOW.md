@@ -2272,3 +2272,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Related: PR #253 https://github.com/VlDMlNSh/developer-cloud-pool/pull/253; Cloud Pool recovery PR #254 https://github.com/VlDMlNSh/developer-cloud-pool/pull/254; Jarvis qualification Issue #172 https://github.com/VlDMlNSh/developer-cloud-pool/issues/172; security gaps Issue #239 https://github.com/VlDMlNSh/developer-cloud-pool/issues/239.
 - Next: obtain independent security review of PR #255; verify FCC AGPL-3.0-only release implications and continue Jarvis task-state/UI integration only after security boundaries are reviewed. Do not run live provider canary before account/quota/terms gates.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 313 — FCC child environment policy regression tests — 2026-12-12
+
+- Added scripts/cloud_pool/test_exec_allowlist.py: 11 adversarial unittest cases for the existing child-process environment allowlist; no runtime behavior or dependency changes.
+- Added the test to the FCC integration workflow before tool installation and included the test path in its trigger filter.
+- Reuse First: Python standard library is sufficient for this narrow environment/path/mode policy; no third-party dependency added.
+- Code/workflow commit `b29c91d405586a18c4b721c72267d543012d5146`; test blob `43b95216205b1b09e553ed64323e9fe33d6228aa`; workflow blob `c89ba17dcae030ef126e94d8f2afb81852dbd734`.
+- Local unittest: 11 passed / 0 failed. Exact-head Pool Contract run `48954151918` SUCCESS; FCC integration run `48954151996` SUCCESS; new allowlist test step SUCCESS.
+- No real provider credentials, external provider calls, secret reads, dispatch, merge, deployment or production mutation.
+- Independent security review NOT RUN; FCC AGPL-3.0-only legal/release review remains open; durable task state, cancellation/recovery and UI continuity NOT VERIFIED.
+- PR #255 remains OPEN/DRAFT/UNMERGED. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Report: docs/reports/2026-12-12-pass313-fcc-child-environment-tests.md.
+- Next: independent security review of PR #255 and continue durable task-state/runner lifecycle qualification under Issue #172, with dispatch disabled.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
