@@ -11,7 +11,6 @@ on:
     branches:
       - "Основной"
       - integration/pass316-d1-ledger-current-base-2026-12-12
-      - fix/pass319-d1-status-result-validation-2026-12-12
     paths:
       - "cloudflare/pool-console/**"
       - ".github/workflows/pool-console-validation.yml"
