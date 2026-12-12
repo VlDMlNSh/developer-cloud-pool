@@ -114,3 +114,12 @@ Do not attempt to patch “recovery” into the current heartbeat-only superviso
 ## Status
 
 This report records a read-only reconciliation, not implementation or qualification. Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+
+
+## Documentation PR validation boundary
+
+- Documentation PR: #256, draft, base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`, current head before this clarification `b5caa201a4cb9b932c7ce6698abd4cda81e5cbff`.
+- Read-back confirms exactly three changed files: this report, the Pass 315 checkpoint, and the append-only Context Window update.
+- Formal reviews: 0; review threads: 0.
+- Exact-head Actions query returned zero check runs and zero commit statuses. Pool Contract Validation is path-filtered to workflow files, scripts, and one named historical report; this documentation-only PR does not match those paths. CI is therefore NOT RUN / NOT REQUIRED for the docs-only change, not PASS.
+- PR is open/draft and unmerged. No attempt was made to force unrelated CI or alter workflow triggers.
