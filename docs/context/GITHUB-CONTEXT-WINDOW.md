@@ -2284,7 +2284,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Sanitized artifact: 742 bytes; SHA-256 `15ea39adb8705fdbc09dd86b002fc56e95df17f2ed3741631b55ac6d6cdd2ad5`; not expired.
 - PR #253 remains OPEN/DRAFT/UNMERGED; reviews 0. This proves launcher/proxy/mock-provider integration only; external provider inference, free quota, real repository coding task and durable runtime remain NOT VERIFIED.
 - Active ruleset 26550182: PR required; 0 required approving reviews; review-thread resolution required; deletion/non-fast-forward prohibited. Classic branch protection read returned 403 to connected integration (NOT VERIFIED).
-- Canonical workflow inventory does not contain `.github/workflows/gemini-batch-dispatch-controller.yml`; controller in the separate MediaHub repository NOT VERIFIED. Do not bypass controller governance.
+- Canonical Cloud Pool workflow inventory does not contain `.github/workflows/gemini-batch-dispatch-controller.yml`. The approved controller is VERIFIED in MediaHub `main` @ `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8` (279 lines); it supports Agent 1/2/3 and a fixed review mode, no Agent 4. Dispatch requires explicit confirmation/owner Issue #301 command, `MEDIAHUB_GEMINI_BATCH_ENABLED=true`, and required secrets. Configuration availability was NOT VERIFIED; no dispatch performed. Do not bypass controller governance.
 - Pass 308 Context Window refresh is on the working docs branch only and is not canonical until PR #249 is merged.
 - No source changes, secret reads, provider calls, task dispatch, merge, deployment or production changes in this pass.
 - Pass 308: executor mock integration VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
