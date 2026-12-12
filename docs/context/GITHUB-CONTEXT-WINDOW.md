@@ -2354,3 +2354,22 @@ Canonical MediaHub map (Contour B deferred): https://github.com/VlDMlNSh/mediahu
 - Owner action: reconnect Cloudflare with Billing Read only. Do not grant Billing Write or paste credentials/tokens into chat.
 
 Canonical MediaHub map (Contour B deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 326 — Cloud Pool Console browser security-header hardening (2026-12-12)
+
+- Immutable implementation target before this pass: PR #258 head `67ddf15c62e30aa768b49da89a5de9b9510f90a3`; canonical branch `Основной` remained `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`. PR #258 remains stacked on PR #257 head `ac090028793ea2bbf603d6f381ab07894dfc5699`; both PRs OPEN / DRAFT / UNMERGED.
+- Reuse First: retain Cloudflare Workers native Request/Response APIs and the dependency-free Node `node:test` harness. The console has only three fixed routes and no external assets/scripts; no framework or security package adds needed capability.
+- Scope: harden only the separate read-only console Worker. Added `Strict-Transport-Security: max-age=31536000` (without includeSubDomains) and a restrictive `Permissions-Policy` disabling unused device, geolocation, payment and USB capabilities. Existing CSP, no-store, Referrer-Policy, nosniff and frame-denial headers remain.
+- Regression tests now assert the full header set on HTML, health JSON, D1 success, D1 unavailable/read-failure, method-denied and unknown-route responses. No auth, routes, D1 schema, bindings, dispatch or task behavior changed.
+- Files changed: `cloudflare/pool-console/src/worker.mjs`, `cloudflare/pool-console/test/worker.test.mjs`, `cloudflare/pool-console/README.md`. Runtime commits include `e1f04e6cfc150c8e662e807a886f953132f49ce3`, correction `5f31efa1ed7a6367d551af6b8511605b76ad69c8`; test commits include `2b72bb0c9524e8043ae87c4a846f210396655f16`, `3894709cc2a469bef9881a76d8f896c1f0b4fbc0`, `0399e4b22342979d6467040346bfa898bccbf3db`, `cf9fc0030eae65c4cf390284536f8f9415a4028b`; README commit `e23439d00ee793e76b4aa792e5804d47b1047420`.
+- Exact code/test HEAD `cf9fc0030eae65c4cf390284536f8f9415a4028b`: Pool Console Validation run `49008153684`, job `150740579415`, COMPLETED / SUCCESS. Job log confirms checkout of exact HEAD, `npm run check` PASS, `npm test` PASS (6/6, 0 failed, 0 skipped).
+- PR #258 current before documentation follow-up: OPEN / DRAFT / UNMERGED, base PR #257 at `ac090028793ea2bbf603d6f381ab07894dfc5699`; formal reviews 0. PR #257 remains OPEN / DRAFT / UNMERGED on canonical base; formal reviews 0. Exact-head CI for PR #257 remains D1 proof run `48999182661` and Pool Contract Validation run `48999182595`, both COMPLETED / SUCCESS.
+- Active ruleset `26550182` remains enforced on `refs/heads/Основной`; PR and review-thread resolution required, configured approving-review count 0. Independent security review is still required by project DoD and is NOT RUN.
+- Issue #239 remains OPEN and concerns the distinct Jarvis OAuth-start abuse and browser-header qualification surface. This console-only header change does not remediate or close #239.
+- Cloudflare billing entitlement remains NOT VERIFIED from the prior Billing Read scope failure. No Cloudflare Worker deployed, no D1 database created or modified, no binding change, no secrets/provider calls, no Gemini/Claude dispatch, no merge, no paid fallback and no production mutation.
+- Status: console header hardening VERIFIED by exact-head CI; cloud deployment NOT RUN; account plan/quota NOT VERIFIED; independent review NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Metrics: code changes limited to 2 response headers and expanded response-path assertions; 6 tests pass. Actual engineering time not measured; no completion-hour estimate claimed.
+- Next: unblock authorized read-only billing entitlement proof; then prepare an isolated preview-only deployment with a dedicated database and explicit auth/quota/rollback gates. Separately, close Issue #239 only through its own Jarvis runtime fixes and independent final-SHA review.
+
+Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
