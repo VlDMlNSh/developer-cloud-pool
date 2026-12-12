@@ -69,9 +69,13 @@ export default {
         const result = await env.POOL_DB
           .prepare("SELECT COUNT(*) AS table_count FROM sqlite_master WHERE type = 'table'")
           .first();
+        const tableCount = result?.table_count;
+        if (!Number.isSafeInteger(tableCount) || tableCount < 0) {
+          throw new TypeError("D1 returned an invalid schema count");
+        }
         return json({
           status: "ok",
-          ledger: { connected: true, tableCount: Number(result?.table_count ?? 0), access: "read-only" },
+          ledger: { connected: true, tableCount, access: "read-only" },
           execution: { dispatchEnabled: false }
         });
       } catch {
