@@ -265,13 +265,18 @@ async function receiptCount(sourceCommentId) {
 
 describe("GitHub /next admission and durable source-comment receipt — local D1", () => {
   it("denies context-only legacy admission before any D1 state change", async () => {
-    const f = await fixture("9", undefined, false);
-    const denied = await admitGitHubNextEvent(env.POOL_DB, f.input, f.context, trustedClock);
+    const before = await env.POOL_DB.prepare(
+      "SELECT COUNT(*) AS count FROM pool_source_comment_receipts"
+    ).first();
+    const denied = await admitGitHubNextEvent(env.POOL_DB, {}, {}, trustedClock);
     expect(denied).toMatchObject({
       decision: "DENY", reason: "API_ATTESTATION_REQUIRED",
       dispatch: false, executionAuthorized: false
     });
-    expect(await receiptCount(f.event.sourceCommentId)).toMatchObject({ count: 0 });
+    const after = await env.POOL_DB.prepare(
+      "SELECT COUNT(*) AS count FROM pool_source_comment_receipts"
+    ).first();
+    expect(after.count).toBe(before.count);
   });
 
   it("writes a complete receipt and returns the same durable result on exact replay", async () => {
@@ -394,13 +399,28 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
       env.POOL_DB, second.event, second.input.admissionId
     )).rejects.toThrow();
     expect(await receiptCount(first.event.sourceCommentId)).toMatchObject({ count: 1 });
-    expect(await receiptCount(second.event.sourceCommentId)).toMatchObject({ count: 0 });
+    expect(await receiptCount(second.event.sourceCommentId)).toMatchObject({ count: 1 });
+    const durable = await env.POOL_DB.prepare(
+      "SELECT admission_id FROM pool_source_comment_receipts WHERE repository_id = ? AND source_comment_id = ?"
+    ).bind(first.event.repositoryId, first.event.sourceCommentId).first();
+    expect(durable).toMatchObject({ admission_id: first.input.admissionId });
+    expect(durable.admission_id).not.toBe(second.input.admissionId);
   });
 
   it("rejects forged receipt INSERT bindings even when the admission id exists", async () => {
     const f = await fixture("2");
     const admitted = await admitQualifiedTask(env.POOL_DB, f.input, trustedClock);
     expect(admitted.decision).toBe("ADMITTED_QUEUED");
+    const legacySentinel = {
+      attestation_schema: "", attestation_version: 0,
+      issue_node_id: "", comment_node_id: "",
+      observed_default_head_sha: "", run_head_sha: "",
+      workflow_id: "", workflow_state: "", workflow_commit_sha: "",
+      workflow_file_blob_sha: "", workflow_file_ref_sha: ""
+    };
+    await expect(sourceReceiptInsert(
+      env.POOL_DB, f.event, f.input.admissionId, legacySentinel
+    )).rejects.toThrow("SOURCE_COMMENT_ATTESTATION_REQUIRED");
     await expect(sourceReceiptInsert(
       env.POOL_DB, f.event, f.input.admissionId, { event_digest: "0".repeat(64) }
     )).rejects.toThrow("SOURCE_COMMENT_ADMISSION_BINDING_INVALID");
@@ -459,7 +479,11 @@ describe("GitHub /next admission and durable source-comment receipt — local D1
           f.event.eventName, f.event.eventAction, f.event.actorNumericId, f.event.actorLogin,
           f.event.authorAssociation, f.event.bodyDigest, f.event.ref, f.event.targetSha,
           f.event.workflowRef, f.event.workflowSha, f.event.runId, f.event.runAttempt,
-          f.event.profile, f.event.eventDigest, f.input.admissionId, NOW, 0
+          f.event.profile, f.event.eventDigest, f.input.admissionId, NOW, 0,
+          f.event.attestationSchema, f.event.attestationVersion, f.event.issueNodeId,
+          f.event.commentNodeId, f.event.observedDefaultHeadSha, f.event.runHeadSha,
+          f.event.workflowId, f.event.workflowState, f.event.workflowCommitSha,
+          f.event.workflowFileBlobSha, f.event.workflowFileRefSha
         ]),
       env.POOL_DB.prepare(`INSERT INTO pool_route_qualifications (
         schema_version, qualification_id, route_id, provider_id, model_id, issuer_id,
