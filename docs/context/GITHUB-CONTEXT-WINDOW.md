@@ -2336,3 +2336,21 @@ Canonical MediaHub map (Contour B deferred): https://github.com/VlDMlNSh/mediahu
 - Actual engineering time not measured; no throughput/performance gain claimed. Main blocker is authorized read-only Billing Read scope for account subscription verification; after that, verify free-tier quota and establish an approved isolated D1/Worker deployment gate. Owner action required: reconnect Cloudflare with Billing Read only (not Billing Write); do not provide or paste tokens/secrets.
 
 Canonical MediaHub map (Contour B deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 325 — D1 metadata discrepancy and billing-scope recheck (2026-12-12)
+
+- Target working-branch HEAD before this pass: `b6695b818774b7a22848da2cff76e61263563fd0`; canonical default `Основной` remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- PR #257 remains OPEN/DRAFT/UNMERGED, head `ac090028793ea2bbf603d6f381ab07894dfc5699`, base canonical; PR #258 remains OPEN/DRAFT/UNMERGED, head `b6695b818774b7a22848da2cff76e61263563fd0`, stacked on PR #257. PR #257/#258 formal reviews remain 0. Active ruleset 26550182 remains active on canonical branch; required approving reviews = 0, review-thread resolution required.
+- Exact-head CI for `b6695b818774b7a22848da2cff76e61263563fd0`: workflow run 49004947034, Pool Console Validation, COMPLETED/SUCCESS; check-run `worker-tests` COMPLETED/SUCCESS.
+- Cloudflare read-only recheck: account's D1 database list reports `developer-cloud-pool-preview` with `num_tables: 0`, but D1 Studio executed a fresh read-only sqlite_master query and returned exactly three user tables: `pool_audit_events`, `pool_runtime_state`, `pool_schema_migrations`. The catalog query is the direct schema observation; the D1 list metadata field is inconsistent/stale and must not be used as proof that the DB is empty. No D1 rows, task payloads or secrets inspected; no writes.
+- Cloudflare Workers Scripts API again returns an empty list: no deployed Worker script observed. Existing console Worker remains source-only, GET/HEAD-only, unauthenticated, with no task submission/dispatch or writes. Wrangler D1 binding remains zero UUID placeholder.
+- Billing gate rechecked. `GET /accounts/{account_id}/subscriptions` still returns HTTP 403 and explicitly requires OAuth scope `billing:read` (or billing:write, which must NOT be granted). The OpenAPI spec advertises no scopes for `GET /accounts/{account_id}/billable-usage/info`, but a live GET also returned HTTP 403 Authentication error; this route is not an alternate entitlement proof. Account plan, Workers Free entitlement and actual quotas therefore remain NOT VERIFIED.
+- Reuse First: no new dependency or platform introduced. Keep Cloudflare Workers + D1 and dependency-free Node `node:test` harness. No code change warranted from this metadata inconsistency; document direct SQL as source for current table inventory and preserve the fail-closed deployment gate.
+- No resource creation, binding change, migration, Worker deployment, secrets access, provider call, Gemini dispatch, merge, paid fallback or production mutation.
+- Tests: no new tests executed; exact-head CI above passed for the target pre-pass SHA. This pass changes only project context/checkpoint documentation; no runtime behavior changed.
+- Status: D1 catalog read VERIFIED; list metadata inconsistency recorded; Worker deployment NOT RUN; account plan NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Metrics: actual engineering time not measured; no performance gain claimed. Blocker remains explicit Billing Read authorization and subsequent free-tier/quota proof; no reliable completion-hour estimate.
+- Owner action: reconnect Cloudflare with Billing Read only. Do not grant Billing Write or paste credentials/tokens into chat.
+
+Canonical MediaHub map (Contour B deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
