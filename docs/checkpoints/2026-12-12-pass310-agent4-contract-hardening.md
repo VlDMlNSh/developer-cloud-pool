@@ -18,3 +18,8 @@
 - Report: [Pass 310](../reports/2026-12-12-pass310-agent4-contract-hardening.md).
 - Next: independent security review, then metadata-only credential/account/quota preflight; only after gates may a bounded Agent 4 canary be considered.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Cloud Pool Context Window publication status
+- Documentation working PR #249: OPEN / DRAFT / UNMERGED; head `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`, GitHub reports `mergeable=false`.
+- No exact-head Actions run was returned for PR #249 head `961a804dc844285bfe08586a45a02937f2df5f09`. This checkpoint is read-back verified on the working branch only, not canonical.
