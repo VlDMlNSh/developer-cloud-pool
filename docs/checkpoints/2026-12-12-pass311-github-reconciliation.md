@@ -13,3 +13,13 @@
 - Status: Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 - Next: owner review of PR #254; after integration, reconcile PR #249; independent security review of PR #760 before any canary.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Agent 4 immutable-target follow-up
+
+- MediaHub PR #760 current exact head: `a79ee08973e4dba612e826cc0831427ce16e4fb2`, base `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`, OPEN / DRAFT / UNMERGED.
+- Fixed missing provenance gate: unique output branch created from signed `target_sha`; model-facing MCP branch-create tool removed; validator requires output commit's only parent to equal signed target SHA and validates branch-ref/commit SHA consistency.
+- Pass 311 blobs: workflow `44c68d427670ea684d25845842dda48bfb6eb70f`; validator `f4e5278c257f15c183df755823435da8f298e60c`; tests `87fbedbb38f18a6b2e490f2dfd43af9e159a398d`.
+- Seven exact-head CI workflows SUCCESS: `48948456062`, `48948456043`, `48948456055`, `48948456070`, `48948456071`, `48948456081`, `48948456105`. Workflow contract actionlint and 62 tests across seven suites SUCCESS. Probe dispatch/admission jobs SKIPPED.
+- Formal reviews=0; independent security review NOT RUN; Agent 4 dispatch NOT RUN; secret/account/quota qualification NOT VERIFIED.
+- No secrets read, provider calls, merge or deployment. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
