@@ -185,7 +185,7 @@ This is a source-level adapter requirement only. No real controller currently ma
 
 ## Pass 320 — fenced durable checkpoint metadata
 
-- Migration `0020_durable_attempt_checkpoint_metadata.sql` adds an append-only `pool_attempt_checkpoints` ledger. Each record binds task, current attempt, lease generation, monotonic sequence, original input digest, opaque artifact reference, artifact SHA-256 digest and trusted timestamp.
+- Migration `0020_durable_attempt_checkpoint_metadata.sql` adds an append-only `pool_attempt_checkpoints` ledger. Each record binds task, current attempt, lease generation, monotonic sequence, original input digest, opaque artifact reference, artifact SHA-256 digest and record timestamp (the future adapter must supply it from a trusted clock).
 - SQL accepts a new checkpoint only while that exact attempt is running under the current unexpired task lease, with matching generation and input digest. Sequences must be contiguous per attempt/generation. Exact duplicate delivery may use `INSERT OR IGNORE` and must be confirmed by exact primary readback; conflicting duplicate content is rejected.
 - Checkpoint metadata is immutable. Artifact payloads are not stored in D1. The schema validates only a bounded opaque artifact reference; it does not prove that the external object exists, is durable, or can be retrieved. No object-storage provider/adapter is qualified in this pass.
 - Historical attempts receive no synthetic checkpoint rows. The staged upgrade applies 0019, reads the historical receipt, then applies 0020 and asserts the new checkpoint ledger is empty.
