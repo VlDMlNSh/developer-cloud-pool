@@ -18,7 +18,7 @@ Next: independent review of PR #257, then review stacked PR #258; only after app
 
 ## Pass 327 addendum
 
-- PR #257 exact head `e773d0dd67a4aee940c22363e1ab2896c6e662f0` adds a fenced checkpoint metadata adapter and tests.
-- Exact-head D1 run `49014610522` and Pool Contract run `49014610647` both SUCCESS.
+- PR #257 exact head `428918bf51de54e3a749d8c7e33027a2fd268e29` adds a fenced checkpoint metadata adapter and tests.
+- Exact-head D1 run `49014910025` and Pool Contract run `49014909875` both SUCCESS.
 - Adapter uses injected artifact verification and trusted clock; database trigger remains the final enforcement boundary; exact replays use primary readback.
 - No production object-store adapter, restoration, hosted D1, deployment, dispatch or retry authorization. Independent review remains outstanding.
