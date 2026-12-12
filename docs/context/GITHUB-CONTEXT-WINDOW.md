@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** При конфликте сохранённого контекста с GitHub сначала сверяй canonical refs, Issues, PR, exact-head CI и governance; рабочие ветки не являются canonical.
 
-Last refreshed: 2026-12-12 — Pass 311 GitHub governance and recovery reconciliation
+Last refreshed: 2026-12-12 — Pass 311 Agent 4 provenance hardening and GitHub recovery reconciliation
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Pre-incident canonical base SHA: `c0ab6a2e610901e3f070c59e895897416416c9a1`
@@ -2347,10 +2347,11 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 
 - Canonical Cloud Pool `Основной` remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; Pass 310 documentation writes remain present until recovery PR #254 is integrated.
 - PR #254 is OPEN/DRAFT/UNMERGED, head `78b1ea9a2c92e92c7869d84f1d84fd7bf943173b`, 3 documentation files, 0 additions / 121 deletions. It restores the Context Window to pre-incident blob `d8580c147ef3ed25e2fa3aa42c5706bfe3d83a01` and removes two Pass 310 files. Exact-head Actions runs: 0; docs CI NOT RUN; reviews 0; threads 0. Recovery is NOT COMPLETE.
-- Cloud Pool PR #249 is OPEN/DRAFT/UNMERGED; before Pass311 doc refresh HEAD `e9dc3905e574fa9026102c2b5da94fda41732916`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`. Compare to current canonical = diverged, 30 ahead / 6 behind. Exact-head Actions runs before this docs refresh: 0. Not mergeable at last read.
+- Cloud Pool PR #249 is OPEN/DRAFT/UNMERGED; immediately before this Pass311 follow-up update HEAD `a1b9b4e4ab4a6c01889f3042c92f7de1ce5b4c89`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`. Compare to current canonical `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`: diverged, 34 ahead / 6 behind; mergeable=false. Exact-head Actions runs: 0; docs-only CI NOT RUN. Still a working branch, not canonical.
 - Current Pass311 report/checkpoint and this Context Window refresh are written only to explicit working branch `docs/pass298-current-base-integration-audit-2026-12-11`; not canonical.
 - Active Cloud Pool ruleset #26550182: PR required, review-thread resolution required, required approval count 0, deletion/non-fast-forward blocked, no bypass actors and `can_bypass=never`. Classic branch-protection endpoint: NOT VERIFIED.
-- MediaHub PR #760 exact head `428467356d4537fd6b8ec16d6cf833720049a59b` has seven exact-head Actions workflows SUCCESS: `48942600564`, `48942600557`, `48942600555`, `48942600554`, `48942600556`, `48942600588`, `48942600547`. Controller readiness/dispatch jobs SKIPPED. Formal reviews 0. Agent4 live execution NOT RUN; credential presence/account identity/quota separation NOT VERIFIED.
+- MediaHub PR #760 current exact head `a79ee08973e4dba612e826cc0831427ce16e4fb2`, base `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`, OPEN/DRAFT/UNMERGED, 29 commits ahead / 0 behind, 16 files changed. Exact-head CI workflows all SUCCESS: contract validation `48948456062`, Astra Verify `48948456043`, Astra Cloud Runtime `48948456055`, provider contract `48948456070`, AI Factory `48948456071`, caller-context probe `48948456081`, controller no-launch probe `48948456105`. Contract workflow ran actionlint and seven contract/test groups (62 tests reported) including Agent4 immutable-target provenance tests. Controller admission/dispatch jobs SKIPPED.
+- Pass 311 Agent4 hardening: unique output branch is created from the signed `target_sha`; model-facing MCP branch creation removed; validator fetches output commit and requires exactly one parent equal to the signed target SHA. Relevant blobs: workflow `44c68d427670ea684d25845842dda48bfb6eb70f`, validator `f4e5278c257f15c183df755823435da8f298e60c`, tests `87fbedbb38f18a6b2e490f2dfd43af9e159a398d`. This improves contract enforcement but is not a live dispatch qualification. Formal reviews=0; independent security review NOT RUN; Agent4 live execution NOT RUN; credential presence/account identity/quota separation NOT VERIFIED.
 - Issue #301 remains OPEN; its queue is documentary and does not authorize secret access, provider calls, dispatch, merge or deployment.
 - No secrets read, provider calls, dispatch, merge, deployment, or production mutation.
 - Status: Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
