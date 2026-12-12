@@ -193,7 +193,7 @@ This is a source-level adapter requirement only. No real controller currently ma
 - All behavior remains local D1 proof only. No checkpoint adapter, object-store readback, recovery scheduler, replacement attempt, dispatch or execution authorization is implemented.
 
 
-## Pass 321 — fenced checkpoint metadata adapter
+## Pass 327 — fenced checkpoint metadata adapter
 
 - Added `src/record-attempt-checkpoint.mjs`, which accepts checkpoint metadata only after an injected artifact verifier confirms the exact opaque reference and SHA-256 digest.
 - The adapter binds each checkpoint to the current running task/attempt, lease generation and input digest; checks the lease with the injected trusted clock before the write; and relies on migration 0020 SQL triggers for an independent D1 wall-clock, identity, generation, and contiguous-sequence guard.
