@@ -78,3 +78,24 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 
 Detailed report: ../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 318 — historical receipt compatibility + event-to-lease composition — 2026-12-12
+
+- Canonical base: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- PR #257 HEAD: `be356330118abbb3a3e56ccd8ef77358daccf81f`; OPEN / DRAFT / UNMERGED.
+- Added staged upgrade: 0011–0018 → seed historical source-comment receipt with empty attestation sentinel → apply 0019 → verify persisted row remains readable with sentinel values intact.
+- Added same-local-D1 collector-backed test: API envelope → verified owner event → D1 admission/attested receipt → authenticated-principal lease acquisition → joined readback of task, attempt, lease event and attestation receipt.
+- Injected authenticator/clock are synthetic; no production identity or clock qualification. Dispatch/execution remain false.
+- D1 run #48997463875 / job #150705975297: 9/9 files, 143/143 tests PASS; `npm run check` PASS; offline zizmor no findings.
+- Pool Contract run #48997463869 / job #150705975390: PASS; `POOL_CONTRACT_VALIDATION=PASS`.
+- Both exact-head checks tested merge-result SHA `17e0299d4a06738c366d7c0ef9e71ce9113d965`.
+- PR #257 45 files, 0 formal reviews, 0 review threads; keep Draft/unmerged. PR #256 docs-only Draft/unmerged.
+- No hosted D1 writes, deployment, secrets, provider calls, live agent dispatch, merge or production changes. Worker remains inert 404.
+- npm audit NOT RUN; hosted free quota NOT VERIFIED; production issuer/clock/executor NOT VERIFIED; UI/mobile/desktop E2E NOT VERIFIED.
+- Next: Issue #172 zero-loss runner lifecycle fault-injection slice — lease expiry/runner loss, durable checkpoint/reconciliation, replacement attempt, stale-generation denial and duplicate-delivery idempotency. No dispatch.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+Detailed report: ../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md
+Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
