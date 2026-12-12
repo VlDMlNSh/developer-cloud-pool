@@ -1,0 +1,9 @@
+{
+  "name": "cloud-pool-console-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/worker.mjs && node --check test/worker.test.mjs"
+  }
+}

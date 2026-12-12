@@ -1,0 +1,43 @@
+name: Pool Console Validation
+
+on:
+  pull_request:
+    branches:
+      - "Основной"
+      - integration/pass316-d1-ledger-current-base-2026-12-12
+    paths:
+      - "cloudflare/pool-console/**"
+      - ".github/workflows/pool-console-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pool-console-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  worker-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: cloudflare/pool-console
+    steps:
+      - name: Checkout exact pull request revision without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.9.0
+          check-latest: false
+          package-manager-cache: false
+      - name: Syntax validation
+        run: npm run check
+      - name: Worker route and fail-closed tests
+        run: npm test
