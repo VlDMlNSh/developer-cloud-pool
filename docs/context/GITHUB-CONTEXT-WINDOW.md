@@ -2254,3 +2254,169 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## Pass 315 — canonical runtime and durable lifecycle reconciliation — 2026-12-12
+
+- Report: [2026-12-12-pass315-canonical-runtime-reconciliation.md](../reports/2026-12-12-pass315-canonical-runtime-reconciliation.md).
+- Checkpoint: [2026-12-12-pass315-canonical-runtime-reconciliation.md](../checkpoints/2026-12-12-pass315-canonical-runtime-reconciliation.md).
+- Canonical default branch `Основной` HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Working documentation branch: `docs/pass315-cloud-runtime-reconciliation-2026-12-12`, created from that exact SHA.
+- Canonical source inspection: `scripts/pool-supervisor.mjs` is heartbeat-only and fail-closed; `.github/workflows/pool-worker.yml` is an inert legacy guard. Canonical tree has no `proofs/d1-ledger`, durable task scheduler or active worker runtime.
+- Cloudflare read-only inventory: one connected account; D1 database `developer-cloud-pool-preview` exists but reports zero tables; zero deployed Worker scripts; zero Durable Object namespaces. No writes or deployments. Account plan/free quota headroom NOT VERIFIED.
+- PR #255 remains OPEN/DRAFT, base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`, head `231caa7ae67b3fe5d06e2100307c35c5212b5dd2`; FCC integration run `48954399154` and Pool Contract run `48954399142` SUCCESS; formal reviews 0. This verifies only the official Claude Code CLI → FCC → local mock-provider path, not a live provider or durable task execution.
+- PR #163/#164 lease adapter work is older and stacked; historical CI does not qualify it on the current default base. Do not transplant blindly.
+- Active ruleset `26550182` requires PRs, prevents deletion/non-fast-forward and requires review-thread resolution; it requires zero approving reviews and has no bypass actors. Branch API reports protected=false; ruleset is the relevant protection source.
+- Reuse decision: ADAPT the existing isolated D1 ledger lineage after full migration/trigger/schema reconciliation; do not introduce a second ledger. Durable Objects are not selected as a replacement global queue. No new OSS dependency.
+- Gemini/Claude live provider dispatch NOT RUN; secrets not read; hosted D1 writes, deployment, merge and production mutation NOT RUN. Dispatch and execution authorization remain false.
+- Next: build one clean-base D1 integration branch from the current default SHA; reconcile the canonical migration lineage first, then port compatible lease/fencing code and add trusted-clock, expiry, stale-generation and crash-recovery tests. Keep all execution disabled.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 315 documentation PR follow-up — 2026-12-12
+
+- Documentation PR #256: https://github.com/VlDMlNSh/developer-cloud-pool/pull/256
+- Base SHA: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Current branch head before this follow-up: `b5caa201a4cb9b932c7ce6698abd4cda81e5cbff`.
+- PR contains only report/checkpoint/Context Window documentation (3 files). Formal reviews 0; review threads 0.
+- Exact-head Actions/check-runs query returned zero checks and zero statuses. Pool Contract Validation's path filter excludes these documentation paths; CI is NOT RUN / NOT REQUIRED for this docs-only PR, not PASS.
+- PR remains OPEN/DRAFT/UNMERGED. Do not merge without applicable governance review.
+
+
+## Pass 316 — current-base D1 ledger integration — 2026-12-12
+
+- Report: [2026-12-12-pass316-current-base-d1-ledger-integration.md](../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md).
+- Checkpoint: [2026-12-12-pass316-current-base-d1-ledger-integration.md](../checkpoints/2026-12-12-pass316-current-base-d1-ledger-integration.md).
+- Canonical `Основной` target SHA: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Current-base implementation branch: `integration/pass316-d1-ledger-current-base-2026-12-12`; implementation head `4f96464b7b2aeb11bcac3e754c601542ee4396ee`, parent is exact target SHA.
+- Draft PR #257: https://github.com/VlDMlNSh/developer-cloud-pool/pull/257. Reused the isolated D1 candidate's file blobs only; no old branch ancestry imported.
+- Ported 44 files / 9,099 additions, including migrations 0001–0018, D1 admission/attempt/lease/fencing/reconciliation/source-receipt adapters, lockfile, inert Worker and nine Workers-runtime test files.
+- D1 proof workflow now triggers on pull_request targeting `Основной`; it checks out the PR merge SHA, has contents:read only, persists no checkout credentials, runs pinned offline zizmor and the exact-lockfile test suite.
+- PR merge-result SHA tested: `8489310d7ed05ec7bc5e3caf4135a8c930f51ed9` (parents: target SHA + implementation head).
+- D1 run `48989369090` SUCCESS: offline zizmor no findings; Node 24.9.0; `npm ci --ignore-scripts --no-audit --no-fund`; syntax check; 9/9 test files and 140/140 tests passed.
+- Pool Contract run `48989368849` SUCCESS: workflow YAML and pool security contract passed; dispatch gate disabled/unset.
+- PR #257 OPEN/DRAFT/UNMERGED; mergeable/clean at last read-back; formal reviews 0; threads 0.
+- Reuse: existing Cloudflare Workers Vitest integration and current pinned lockfile; no new dependency. Cloudflare's current docs recommend Workers Vitest and local D1 emulation; Miniflare is explicitly not a hardened sandbox. Plugin 1.11.1 is currently published under MIT but not adopted; compatibility PoC deferred because this candidate pins 1.4.7 and passed its exact test suite.
+- No hosted D1 writes/migrations, deployment, secret access, provider calls, live dispatch, execution authorization, merge or production changes.
+- Remaining gaps: no deployed Worker/scheduler or trusted owner-event production caller; injected auth/verifier/clock are seams, not qualified runtime authorities; no live provider/account/quota; no runner-loss/checkpoint/resume E2E; no Web Console/API integration or phone/desktop E2E.
+- Next: same-run non-dispatching integration of verified owner-event attestation → D1 admission/receipt → lease acquisition → fenced state read-back with adversarial replay, expiry, stale generation and ambiguous-write tests. Keep dispatch and execution authorization false.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 316 cross-repository continuity — 2026-12-12
+
+- MediaHub OS `main` observed HEAD: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe` (last commit date 2026-11-15).
+- MediaHub Issue #301 OPEN, last updated 2026-12-08.
+- MediaHub PR #760 OPEN/DRAFT/UNMERGED, head `a79ee08973e4dba612e826cc0831427ce16e4fb2`, base `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- No Gemini controller dispatch, provider calls, Product/Contour B work or deployment in this pass. PR #760 remains unqualified and does not change Contour A status.
+
+
+## Pass 316 — current-base D1 ledger integration — 2026-12-12
+
+- Report: [2026-12-12-pass316-current-base-d1-ledger-integration.md](../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md).
+- Checkpoint: [2026-12-12-pass316-current-base-d1-ledger-integration.md](../checkpoints/2026-12-12-pass316-current-base-d1-ledger-integration.md).
+- Frozen canonical `Основной` target/base SHA: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; latest canonical commit list rechecked 2026-12-12 and unchanged.
+- PR #257: https://github.com/VlDMlNSh/developer-cloud-pool/pull/257 — OPEN / DRAFT / UNMERGED; integration branch `integration/pass316-d1-ledger-current-base-2026-12-12`; head `4f96464b7b2aeb11bcac3e754c601542ee4396ee`; single parent is exact frozen base SHA.
+- PR #257 adds the isolated D1 ledger package and validation workflow: 44 files; migrations 0001–0018; local Workers/D1 adapters and tests; inert Worker entrypoint.
+- Exact-head Isolated D1 Ledger Proof run `48989369090` / job `150680110485`: SUCCESS; 9/9 test files, 140/140 tests; Node 24.9.0; `npm run check` and `npm test` PASS; zizmor 1.33.1 reports no findings.
+- Exact-head Pool Contract Validation run `48989368849` / job `150680109730`: SUCCESS; 6 workflow YAML files parsed; existing validator reports `POOL_CONTRACT_VALIDATION=PASS`; legacy worker remains inert; legacy supervisor read-only; dispatch gate disabled/unset.
+- Both current check-run records bind exact PR head `4f96464b7b2aeb11bcac3e754c601542ee4396ee`. Commit has frozen canonical base as sole parent. Formal PR reviews 0; review threads 0.
+- Reuse: adapted the existing Cloudflare Workers Vitest/D1 proof lineage. Pinned `@cloudflare/vitest-plugin@1.4.7` (MIT) and Vitest 4.1.12 (MIT) retained; no dependency update. D1 batch transaction semantics confirmed in Cloudflare documentation.
+- Proof boundary: local synthetic Workers/D1 only; Worker returns 404; all adapters retain `dispatch:false` and `executionAuthorized:false`; no deployed API, hosted D1 write, production executor or runner-loss E2E.
+- No secrets read, provider/model calls, Gemini dispatch, Claude live route, deployment, merge or production mutation. No production worker qualified. Hosted Cloudflare plan/free quota NOT VERIFIED.
+- Next: compose the owner /next API-attested event envelope/read-only controller with the D1 admission and source receipt chain in one current-base local E2E slice. Preserve dispatch and execution authorization false; then separately gate hosted D1 and an observer-only preview.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 316 internal security review follow-up — 2026-12-12
+
+- Review of PR #257 found a HIGH conditional pre-runtime blocker: `src/github-next-event.mjs` exports both legacy `admitGitHubNextEvent` and API-attested `admitGitHubNextAttestedEvent`. Migration 0018's `BEFORE INSERT` trigger accepts the all-empty attestation sentinel as well as attested v1. This preserves historical receipt read compatibility, but also permits new non-attested receipts from the legacy adapter.
+- Current deployed impact is NOT ESTABLISHED: PR #257 Worker returns 404; no deployed Worker or production controller callsite exists.
+- Required before controller/runtime wiring: remove/isolate/deny legacy non-attested admission; enforce API-attested v1 on all new receipt INSERTs while leaving historical blank rows readable; add regression tests; qualify full migration upgrade/full suite on exact head.
+- PR #257 implementation code was not changed in this pass. Its 140 tests pass, but do not close this security finding.
+- Report/checkpoint: Pass 316 engineering report and checkpoint. Contour A remains BLOCKED / NOT ACCEPTED.
+
+
+## Pass 316 code-review follow-up — 2026-12-12
+
+- The detailed current-base Pass 316 report records a HIGH conditional pre-runtime blocker: legacy `admitGitHubNextEvent` remains exported, while migration 0018 permits empty-sentinel values on new INSERTs. This can persist non-attested source-comment receipts if future controller/runtime wiring selects the legacy method.
+- No deployed impact is established: PR #257's Worker returns 404; no deployed API/caller is present.
+- Before runtime wiring: isolate/remove/deny the legacy export; require API-attested v1 for all new receipts; keep historical blank rows readable; add regression tests and rerun full upgrade and D1 suites.
+- No code changes were made to PR #257 after its passing exact-head checks. The finding is not counted as resolved by the 140 tests.
+
+
+## Pass 317 — API-attestation hardening — 2026-12-12
+
+- Report/checkpoint: `docs/reports/2026-12-12-pass316-current-base-d1-ledger-integration.md` and `docs/checkpoints/2026-12-12-pass316-current-base-d1-ledger-integration.md` (Pass 317 follow-up appended).
+- Canonical `Основной` SHA remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- PR #257 OPEN/DRAFT/UNMERGED, current head `e9ba0cda43eb27312ee678f174dada72e4516d2d`, base exact canonical SHA.
+- Added migration 0019 requiring API-attested v1 for all new source receipt INSERTs; legacy context-only adapter now denies before D1 state change. Existing historical rows are not rewritten/deleted. Regression test rejects new empty-sentinel inserts.
+- Fixed three integration test failures from first Pass 317 CI attempt; final exact-head D1 CI run #48995872055 / job #150700800934 SUCCESS: 9/9 files, 141/141 tests; check PASS; zizmor 1.33.1 no findings.
+- Exact-head Pool Contract run #48995872068 / job #150700801107 SUCCESS; `POOL_CONTRACT_VALIDATION=PASS`.
+- Both jobs tested merge-result SHA `a80c9d6d900f5b50353f2ec1a6d97cf3deeab6c2` (PR head merged in CI with base; not merged to default).
+- PR #257 has 0 formal reviews and 0 review threads; keep Draft/unmerged. PR #256 remains docs-only Draft/unmerged.
+- Follow-up verification still required: staged-upgrade test for readability of a persisted historical empty-sentinel receipt after migration 0019; same-run owner-event → attested D1 admission/receipt → lease/fencing readback E2E.
+- No hosted D1 writes/migrations, deployment, secret access, provider calls, Gemini/Claude live dispatch, execution authorization, merge or production mutation. Worker remains inert (404).
+- Hosted Cloudflare plan/free quota NOT VERIFIED; production issuer/clock/executor NOT VERIFIED; UI/API and mobile/desktop E2E NOT VERIFIED.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 318 — historical receipt compatibility + event-to-lease composition — 2026-12-12
+
+- Report/checkpoint: `docs/reports/2026-12-12-pass316-current-base-d1-ledger-integration.md` and `docs/checkpoints/2026-12-12-pass316-current-base-d1-ledger-integration.md` (Pass 318 appended).
+- Canonical base: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- PR #257 OPEN/DRAFT/UNMERGED, final source HEAD `be356330118abbb3a3e56ccd8ef77358daccf81f`, base exact canonical SHA; 45 changed files, 0 formal reviews, 0 review threads.
+- Historical compatibility test stages migrations 0011–0018, seeds a valid source receipt with empty legacy attestation sentinel, applies 0019, and reads the persisted row back unchanged.
+- Same-local-D1 test composes collector-backed owner-event envelope verification, qualified admission, API-attested source receipt, injected authenticated-principal lease acquisition, and joined durable readback of lease generation/event and receipt.
+- D1 CI run #48997463875 / job #150705975297 SUCCESS: 9/9 files, 143/143 tests, `npm run check` PASS, zizmor 1.33.1 no findings.
+- Pool Contract run #48997463869 / job #150705975390 SUCCESS: `POOL_CONTRACT_VALIDATION=PASS`; dispatch disabled.
+- Both exact-head checks tested merge-result SHA `17e029945a0b56a1cd08ba8d835d4018157eae59`.
+- PR #256 remains docs-only OPEN/DRAFT/UNMERGED; report, checkpoint and this Context Window updated in its branch.
+- No hosted D1 write/migration, deployment, secrets, provider calls, live Gemini/Claude dispatch, executor process, merge or production mutation. Worker remains inert 404; dispatch/execution false.
+- npm audit NOT RUN; Cloudflare free plan/quota NOT VERIFIED; production issuer/clock/runner lifecycle NOT VERIFIED; UI/mobile/desktop E2E NOT VERIFIED.
+- Next: Issue #172 no-secret fault-injection of runner loss/lease expiry → durable checkpoint/reconciliation → replacement attempt; stale generation must be denied and duplicate delivery idempotent. Keep dispatch false.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 319 — runner-loss stale-writer fault injection — 2026-12-12
+
+- PR #257 source HEAD `3d88b34faad4d55a1ee44bd94bdf925436e0f2a1`, base canonical `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`, OPEN/DRAFT/UNMERGED.
+- Added D1 fault injection: lease expiry/indeterminate → verified safe_to_retry decision → duplicate reconciliation replay → stale late completion denied by SQL (`ATTEMPT_FINALIZATION_NOT_FENCED`).
+- Verified state remains quarantined at generation 1; one attempt, one reconciliation decision; queue pending; no state change/retry/dispatch/execution authorization.
+- D1 run #48998169771 / job #150708236330 SUCCESS: 9/9 files, 144/144 tests, `npm run check` PASS, zizmor 1.33.1 no findings.
+- Pool Contract run #48998169773 / job #150708236366 SUCCESS: `POOL_CONTRACT_VALIDATION=PASS`. CI merge-result `2195366`.
+- Reuse: existing pinned Workers Vitest/D1 harness; no new dependencies.
+- New blocker: no durable checkpoint schema/adapter/artifact pointer or replacement-attempt recovery transition exists in current proof. NOT IMPLEMENTED / NOT VERIFIED.
+- No hosted D1 changes, deployment, secrets, provider calls, Gemini/Claude dispatch, executor, merge or production mutation. Worker inert 404.
+- Next Pass 320: additive append-only checkpoint contract, bound to current task/attempt/lease generation and trusted time; test duplicate, stale generation, ambiguous write/readback and missing artifact. No retry/dispatch enablement.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 320 — durable checkpoint metadata contract — 2026-12-12
+
+- PR #257 source HEAD `ac090028793ea2bbf603d6f381ab07894dfc5699`, base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`, OPEN/DRAFT/UNMERGED. 46 changed files.
+- Added forward-only migration 0020 `pool_attempt_checkpoints`: append-only metadata binds task/current attempt/lease generation/contiguous sequence/input digest/artifact reference+digest/record timestamp. Artifact payload stays external.
+- SQL validates exact running attempt, matching generation/input, lease timestamp and D1 `unixepoch()` wall clock (prevents backdated expired-lease writes). Exact duplicate delivery uses INSERT OR IGNORE + exact primary readback; sequence gaps/conflicting duplicate denied; UPDATE/DELETE denied.
+- Historical upgrade fixture applies 0019 separately, reads historical sentinel, applies 0020 and proves no synthetic checkpoint rows.
+- D1 run #48999182661 / job #150711569591 SUCCESS: 9/9 files, 149/149 tests, check PASS, offline zizmor 1.33.1 no findings. Pool Contract run #48999182595 / job #150711529620 SUCCESS, `POOL_CONTRACT_VALIDATION=PASS`. Merge-result `1253ec81f0376347d2b201fda14199976a5b6e2e`.
+- Initial CI caught explicit migration manifest still capped at 0019; updated to 0020. Final exact-head CI passed. npm audit NOT RUN (`--no-audit`).
+- Adapter/object storage/upload/readback/durability/restore/scheduler/replacement-attempt are NOT IMPLEMENTED / NOT VERIFIED. No hosted writes, deployment, secrets, provider calls, live runner, dispatch, merge or production mutation. Worker inert 404.
+- Next Pass 321: Reuse First qualification of free durable artifact storage vs GitHub Actions artifacts; then bounded upload/digest/metadata/readback adapter and fault injection. No replacement or dispatch.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
