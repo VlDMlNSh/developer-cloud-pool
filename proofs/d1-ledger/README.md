@@ -191,3 +191,13 @@ This is a source-level adapter requirement only. No real controller currently ma
 - Historical attempts receive no synthetic checkpoint rows. The staged upgrade applies 0019, reads the historical receipt, then applies 0020 and asserts the new checkpoint ledger is empty.
 - Tests cover exact duplicate, sequential progression, sequence gap, conflicting duplicate, stale generation, expired lease, wrong input lineage, missing reference, post-quarantine write, and append-only update/delete guards.
 - All behavior remains local D1 proof only. No checkpoint adapter, object-store readback, recovery scheduler, replacement attempt, dispatch or execution authorization is implemented.
+
+
+## Pass 321 — fenced checkpoint metadata adapter
+
+- Added `src/record-attempt-checkpoint.mjs`, which accepts checkpoint metadata only after an injected artifact verifier confirms the exact opaque reference and SHA-256 digest.
+- The adapter binds each checkpoint to the current running task/attempt, lease generation and input digest; checks the lease with the injected trusted clock before the write; and relies on migration 0020 SQL triggers for an independent D1 wall-clock, identity, generation, and contiguous-sequence guard.
+- Ambiguous write outcomes are resolved only by `first-primary` readback. Exact replays are idempotent; checkpoint-ID and attempt-sequence conflicts fail closed.
+- Regression tests cover successful record/replay, mismatched artifact digest, lease expiry, trusted-clock advancement before commit, stale generation, input digest mismatch, sequence gaps/conflicts, malformed artifact refs, missing authority, and append-only enforcement.
+- Reuse First: existing Cloudflare D1 binding/Sessions API and the pinned Workers Vitest harness; no added package or framework.
+- This remains a local metadata adapter. The artifact verifier is an injected trust boundary; no production R2/object-store implementation, artifact upload/download, content restoration, retention policy, or hosted D1 qualification is included. Dispatch and execution authorization remain false.
