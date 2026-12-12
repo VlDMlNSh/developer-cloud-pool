@@ -2283,3 +2283,25 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - PR contains only report/checkpoint/Context Window documentation (3 files). Formal reviews 0; review threads 0.
 - Exact-head Actions/check-runs query returned zero checks and zero statuses. Pool Contract Validation's path filter excludes these documentation paths; CI is NOT RUN / NOT REQUIRED for this docs-only PR, not PASS.
 - PR remains OPEN/DRAFT/UNMERGED. Do not merge without applicable governance review.
+
+
+## Pass 316 — current-base D1 ledger integration — 2026-12-12
+
+- Report: [2026-12-12-pass316-current-base-d1-ledger-integration.md](../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md).
+- Checkpoint: [2026-12-12-pass316-current-base-d1-ledger-integration.md](../checkpoints/2026-12-12-pass316-current-base-d1-ledger-integration.md).
+- Canonical `Основной` target SHA: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Current-base implementation branch: `integration/pass316-d1-ledger-current-base-2026-12-12`; implementation head `4f96464b7b2aeb11bcac3e754c601542ee4396ee`, parent is exact target SHA.
+- Draft PR #257: https://github.com/VlDMlNSh/developer-cloud-pool/pull/257. Reused the isolated D1 candidate's file blobs only; no old branch ancestry imported.
+- Ported 44 files / 9,099 additions, including migrations 0001–0018, D1 admission/attempt/lease/fencing/reconciliation/source-receipt adapters, lockfile, inert Worker and nine Workers-runtime test files.
+- D1 proof workflow now triggers on pull_request targeting `Основной`; it checks out the PR merge SHA, has contents:read only, persists no checkout credentials, runs pinned offline zizmor and the exact-lockfile test suite.
+- PR merge-result SHA tested: `8489310d7ed05ec7bc5e3caf4135a8c930f51ed9` (parents: target SHA + implementation head).
+- D1 run `48989369090` SUCCESS: offline zizmor no findings; Node 24.9.0; `npm ci --ignore-scripts --no-audit --no-fund`; syntax check; 9/9 test files and 140/140 tests passed.
+- Pool Contract run `48989368849` SUCCESS: workflow YAML and pool security contract passed; dispatch gate disabled/unset.
+- PR #257 OPEN/DRAFT/UNMERGED; mergeable/clean at last read-back; formal reviews 0; threads 0.
+- Reuse: existing Cloudflare Workers Vitest integration and current pinned lockfile; no new dependency. Cloudflare's current docs recommend Workers Vitest and local D1 emulation; Miniflare is explicitly not a hardened sandbox. Plugin 1.11.1 is currently published under MIT but not adopted; compatibility PoC deferred because this candidate pins 1.4.7 and passed its exact test suite.
+- No hosted D1 writes/migrations, deployment, secret access, provider calls, live dispatch, execution authorization, merge or production changes.
+- Remaining gaps: no deployed Worker/scheduler or trusted owner-event production caller; injected auth/verifier/clock are seams, not qualified runtime authorities; no live provider/account/quota; no runner-loss/checkpoint/resume E2E; no Web Console/API integration or phone/desktop E2E.
+- Next: same-run non-dispatching integration of verified owner-event attestation → D1 admission/receipt → lease acquisition → fenced state read-back with adversarial replay, expiry, stale generation and ambiguous-write tests. Keep dispatch and execution authorization false.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
