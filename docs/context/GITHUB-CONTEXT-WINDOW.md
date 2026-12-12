@@ -2309,3 +2309,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 309 final evidence — four-agent route and no-paid-model guard
+
+- MediaHub PR #760 branch code/test head `22efcde6c1aea8ef641aefed8547346fa5702831`; latest PR head `428467356d4537fd6b8ec16d6cf833720049a59b` is a documentation-only successor.
+- All four Gemini child workflows (Agent 1–4) now pin `gemini-3.5-flash-lite` and no longer allow arbitrary `vars.GEMINI_MODEL` override. Contract test enforces the model allowlist.
+- Exact-head Gemini workflow contract validation #48942530003 SUCCESS (job 150530653918); actionlint v1.7.7; 60 tests across seven suites. Controller non-launching probe #48942530022 SUCCESS with readiness/dispatch skipped; PR-context probe #48942529999 SUCCESS.
+- Required checks: Provider Contract #48942530013, Astra Cloud Runtime #48942529978, AI Factory #48942530069, Astra Verify #48942530016 — SUCCESS.
+- Official Gemini pricing lists `gemini-3.5-flash-lite` in Free Tier for eligible projects; this does not prove the configured project's account tier or remaining quota. Account identities, project tier, individual quotas and `GEMINI_API_KEY_4` presence remain NOT VERIFIED. No provider/model request was made.
+- PR #760 remains OPEN/DRAFT/UNMERGED with 0 reviews; canonical MediaHub main is still three-role until normal PR merge. Agent 4 not activated on main.
+- CLI version remains pinned at 0.64.0; latest stable version noted in Pass 309 report is 0.73.0 (2026-12-08). Upgrade deferred pending no-secret compatibility verification.
+- Cloud Pool canonical unchanged at `c0ab6a2e610901e3f070c59e895897416416c9a1`; no Cloud Pool source/runtime changes.
+- Pass 309 report: [Gemini Agent 4 contract hardening](../reports/2026-12-12-pass309-gemini-agent4-contract-hardening.md); checkpoint: [Pass 309 checkpoint](../checkpoints/2026-12-12-pass309-gemini-agent4-contract-hardening.md).
+- Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
