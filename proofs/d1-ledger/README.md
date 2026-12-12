@@ -17,6 +17,7 @@ The clean-base candidate starts from the owner-approved CODE capability root and
 - 0016: disables INSERT/UPDATE/DELETE on retired per-approval claim and outbox tables; canonical task delivery remains in `pool_task_delivery_outbox`.
 - 0017: persists repository-scoped GitHub `/next` source-comment receipts bound to the admitted task, attempt, route and commit receipt.
 - 0018: adds API-attested source-comment receipts with independent trusted-context binding and replay protection.
+- 0019: preserves historical empty-sentinel receipts for reads but requires complete API-attested v1 provenance on every new receipt INSERT; context-only legacy admission is fail-closed.
 
 Migration 0011 deliberately does not backfill historical rows because their executor identity cannot be inferred. Existing rows without an executor ID cannot be consumed through the canonical task-keyed trigger. Pass 27 adds a forward-only atomic qualified-admission migration (0012) and adapts the local admission adapter to canonical task identity v2. The adapter binds executor identity across approval, logical task, admission, outbox linkage and commit receipt. Pass 34 adds SQL lease/fencing guards; Pass 35 adds a local authenticated-principal lease adapter seam with primary-first readback. Migration 0016 seals both retired per-approval tables against direct SQL writes while preserving historical rows.
 
@@ -39,7 +40,7 @@ npm run check
 npm test
 ```
 
-The ordinary D1 suite applies migrations 0001–0018 to a fresh local D1 database. The separate `UPGRADE_DB` test binding exercises a staged upgrade: it applies only 0001–0010, seeds historical synthetic approval/task/attempt/outbox rows at that boundary, and then applies only 0011–0018. It checks preservation of historical IDs and relationships, the intentionally-null legacy executor identity, fail-closed handling of unidentifiable legacy approvals, executor-bound atomic admission, receipt/outbox linkage, exact replay, cross-executor task-key conflict, migration reapplication and missing-receipt denial.
+The ordinary D1 suite applies migrations 0001–0019 to a fresh local D1 database. The separate `UPGRADE_DB` test binding exercises a staged upgrade: it applies only 0001–0010, seeds historical synthetic approval/task/attempt/outbox rows at that boundary, and then applies only 0011–0019. It checks preservation of historical IDs and relationships, the intentionally-null legacy executor identity, fail-closed handling of unidentifiable legacy approvals, executor-bound atomic admission, receipt/outbox linkage, exact replay, cross-executor task-key conflict, migration reapplication and missing-receipt denial.
 
 This is an isolated synthetic upgrade fixture, not a dump of any hosted or production database. The upgrade path does not run all migrations on an empty database and call that an upgrade.
 
@@ -163,3 +164,11 @@ This is a source-level adapter requirement only. No real controller currently ma
 - Unit tests verify field mapping, distinct event/workflow SHAs, missing-context fail-closed behavior and comment-vs-issue body separation.
 - This adapter is a pure normalization function. It does not authenticate GitHub's runtime, prove a workflow callsite, write D1, or authorize execution. No workflow invokes it yet; live context-to-binder wiring remains NOT VERIFIED.
 - Every binder result remains `dispatch: false` and `executionAuthorized: false`.
+
+
+## Pass 317 — API-attestation required for new source receipts
+
+- Forward-only migration 0019 replaces the permissive INSERT guard from 0018: all new source-comment receipts must carry `cloud-pool.owner-next.api-attestation` v1 and complete provenance fields. Historical rows with the all-empty sentinel remain readable; the migration does not rewrite or delete them.
+- The context-only `admitGitHubNextEvent` compatibility symbol now returns `DENY / API_ATTESTATION_REQUIRED` without changing D1 state. Durable receipt admission is available only through `admitGitHubNextAttestedEvent` after envelope verification.
+- Regression coverage rejects a new empty-sentinel INSERT and retains attested receipt/replay coverage. All paths remain `dispatch: false` and `executionAuthorized: false`.
+- This is a local synthetic D1 boundary. It does not qualify hosted D1, runtime wiring, GitHub workflow execution, provider routing or dispatch.
