@@ -5,7 +5,8 @@
 Last refreshed: 2026-12-12 — Pass 310 Gemini Agent 4 contract hardening and canonical documentation recovery
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Verified canonical target SHA: `c0ab6a2e610901e3f070c59e895897416416c9a1`
+Pre-incident canonical base SHA: `c0ab6a2e610901e3f070c59e895897416416c9a1`
+Current canonical HEAD at Pass 310 read-back: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (documentation-only writes pending recovery PR #254)
 Documentation working branch: `docs/pass298-current-base-integration-audit-2026-12-11`
 This document remains on an OPEN/DRAFT/UNMERGED documentation PR; it is not the canonical branch.
 
