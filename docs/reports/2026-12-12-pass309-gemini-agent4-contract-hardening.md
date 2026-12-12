@@ -46,3 +46,18 @@ Date: 2026-12-12 (Europe/Vilnius)
 - Next: complete PR #760's independent security review and canonical merge gates; only then perform an authorized trusted-main no-secret probe, read metadata-only credential/variable availability, and later a separately authorized free-tier canary. Do not dispatch a provider task until all gates pass.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 309 final update — four-role free-model routing guard
+
+- The four MediaHub child workflows previously allowed `vars.GEMINI_MODEL` to replace the default model. This was an unbounded routing override and could defeat the free-only policy.
+- Agent 1, Agent 2, Agent 3 and Agent 4 are now pinned to `gemini-3.5-flash-lite`; the arbitrary repository-variable override has been removed from all four child workflows.
+- Added a contract test requiring that exact model in all four roles and rejecting variable/expression overrides.
+- Official Google pricing lists standard `gemini-3.5-flash-lite` under Free Tier with no per-token charge. This does not prove that the configured Gemini project is on the free tier or has quota remaining; project billing/tier and per-account quota remain NOT VERIFIED. No model was invoked.
+- Final tested MediaHub code SHA: `22efcde6c1aea8ef641aefed8547346fa5702831`.
+- Exact-head Gemini contract validation run `48942530003`, job `150530653918`: SUCCESS; actionlint v1.7.7; 60 tests across seven suites (3 + 4 + 8 + 12 + 13 + 3 + 17).
+- Exact-head controller probe `48942530022`: SUCCESS, readiness/dispatch jobs SKIPPED. PR-context no-secret probe `48942529999`: SUCCESS.
+- Exact-head required status checks: Provider Contract `48942530013`, Astra Cloud Runtime `48942529978`, AI Factory `48942530069`, Astra Verify `48942530016` — SUCCESS.
+- Latest PR #760 head `428467356d4537fd6b8ec16d6cf833720049a59b` adds only a documentation update to the tested code head `22efcde...` (report-only successor). PR remains OPEN/DRAFT/UNMERGED with 0 reviews.
+- Four-agent code/config contract: VERIFIED. Actual provider/project free-tier entitlement, individual account identities/quota separation, controller batch-flag readiness, trusted-main no-secret probe and actual Gemini execution: NOT VERIFIED / NOT RUN.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains BLOCKED.
