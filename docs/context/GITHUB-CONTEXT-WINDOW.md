@@ -2254,3 +2254,18 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## Pass 319 — 2026-12-12 current verified snapshot
+
+- Canonical branch `Основной` HEAD observed: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Current snapshot: [PASS-319-CURRENT-SNAPSHOT.md](./PASS-319-CURRENT-SNAPSHOT.md).
+- Checkpoint: [2026-12-12-pass319-console-d1-status-hardening.md](../checkpoints/2026-12-12-pass319-console-d1-status-hardening.md).
+- PR #257 remains OPEN/DRAFT/UNMERGED at `ac090028793ea2bbf603d6f381ab07894dfc5699`; exact-head Pool Contract Validation and Isolated D1 Ledger Proof both SUCCESS; formal reviews absent.
+- PR #258 remains OPEN/DRAFT/UNMERGED at `20bba612b69892e558d099c88bf5a4452e1e82ed`, stacked on PR #257. Exact-head Pool Console Validation run `49013185237` SUCCESS. Formal reviews absent.
+- Pass 319 hardens `GET /api/status`: malformed D1 schema counts fail closed with HTTP 503; regression tests cover null, string, negative, fractional and NaN values.
+- PR #259 is CLOSED/UNMERGED/superseded; its implementation was applied directly to PR #258's working branch.
+- PR #260 carries this context/checkpoint update and remains OPEN/DRAFT until reviewed.
+- Owner-provided Cloudflare API evidence dated 2026-12-12 reports Workers Free, Observability limit and D1 usage. These details were not independently re-fetched during Pass 319. Full billing remains NOT VERIFIED; Containers remain excluded.
+- Gemini controller dispatch, Claude runtime, Worker deployment, hosted D1 migration/write, production changes and live task dispatch: NOT RUN.
+- Contour A remains IN PROGRESS / NOT ACCEPTED. Contour B remains BLOCKED.
