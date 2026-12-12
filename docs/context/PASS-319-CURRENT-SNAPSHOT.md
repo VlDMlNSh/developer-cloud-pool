@@ -95,3 +95,9 @@ For the narrow D1 status validation, REUSE native Cloudflare Workers D1 APIs and
 - Synthetic verifier only. Production object-store verifier, upload/download, restore, retention, hosted D1, deployment and scheduler integration remain NOT VERIFIED / NOT RUN. Dispatch and execution remain false.
 - PR #257 remains OPEN / DRAFT / UNMERGED; independent reviews absent. PR #258 remains stacked and must be revalidated against the updated PR #257 base.
 - Contour A IN PROGRESS / NOT ACCEPTED. Contour B BLOCKED.
+
+
+### Pass 327 — stacked console dependency recheck
+- PR #257 final head is `47eda9f01909f8dbb522b84df4ecc9c6b894c9de` on canonical base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; exact-head D1 run `49015133306` and Pool Contract run `49015133304` both SUCCESS.
+- PR #258 remains OPEN/DRAFT/UNMERGED at `20bba612b69892e558d099c88bf5a4452e1e82ed`, still based on old integration SHA `ac090028793ea2bbf603d6f381ab07894dfc5699`. Compare current PR #257 head to PR #258 head: DIVERGED, 34 commits ahead / 7 behind. Its prior console CI was against the old base and does not qualify the updated integration result. Rebase/reconstruct PR #258 onto the current PR #257 head, then rerun exact-head and merge-result validation. Do not merge out of order.
+- PR #258 contains console checkpoint passes 321–326; the D1 checkpoint metadata adapter work in PR #257 is Pass 327. Avoid reusing pass numbers across parallel branches.
