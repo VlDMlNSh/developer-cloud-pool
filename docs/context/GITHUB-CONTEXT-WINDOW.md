@@ -5,7 +5,7 @@
 Last refreshed: 2026-12-12 — Pass 321 Cloud Pool console and Cloudflare live-state verification
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
+Observed default HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (direct branch read-back, 2026-12-12)
 Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
 Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
@@ -48,7 +48,7 @@ Contour B is explicitly deferred. It must not be pulled forward because a scope 
 ## 3. Repository state, branches and governance
 
 - Repository metadata currently reports default branch `Основной`, public repository, pushed_at 2026-11-06T12:17:27Z, open issues count 28.
-- Observed default HEAD: `64d2636d4500127e635c214ccfb722c6b3fcda80`.
+- Observed default HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (direct branch read-back, 2026-12-12).
 - Branch API returned `protected=false` for `Основной` and all listed feature/docs branches. This field alone does NOT establish whether a repository ruleset is effective.
 - Active repository ruleset collection returned one active ruleset: ID `26550182`, name `Основной — verified`, target branch, enforcement active. Its current conditions/rules must be read directly before any merge or dispatch; do not infer effective protections solely from the collection listing.
 - Historical Issue #1 evidence (2026-11-04) reported exact selector `refs/heads/Основной`, PR required, zero required approvals, deletion/non-fast-forward restrictions, review-thread resolution enabled, no bypass actors, and `POOL_DISPATCH_ENABLED=false` read back through owner-authenticated GitHub CLI. Treat the variable read-back and detailed ruleset condition as historical until rechecked; do not read secret values.
@@ -2270,3 +2270,10 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Gemini dispatch NOT RUN; independent review NOT RUN; production changes NOT RUN. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Detailed checkpoint: `docs/checkpoints/2026-12-12-pass321-cloudflare-console-live-state.md`.
 - Next: read-only compare hosted D1 schema with approved migrations, then require verified free entitlement and schema/rollback gates before preview deployment.
+
+
+### Pass 321 documentation follow-up — 2026-12-12
+- PR #258 code target is `593132b2a9b48d50c984eb00c5cdd4e31ac2fb68`; checkpoint and context updates are documentation-only follow-ups on the same feature branch.
+- Before this Context Window refresh commit, the branch tip was `be75e1fef72eacbd9e0a0f8d47aeac981247afd3`; the current PR merge-result at that read-back was `e10d385b05f33974debcc9c52f27dc1b6163074f`.
+- Validation run `49003560352` was IN_PROGRESS at last read-back; prior code-only merge-result `3ffc673dc9a8957d245997d845653ab7226e8426` passed run `49002459660` (syntax check and 6/6 tests).
+- The Context Window refresh commit itself advances the branch; use the live PR head SHA as final authority. This working-branch copy is not canonical until merged through governance.
