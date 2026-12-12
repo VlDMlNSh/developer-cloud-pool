@@ -4,6 +4,15 @@ import worker from "../src/worker.mjs";
 
 const request = (path, method = "GET") => new Request(`https://pool-console.test${path}`, { method });
 
+function assertSecurityHeaders(response) {
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal(response.headers.get("content-security-policy"), "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
+  assert.equal(response.headers.get("strict-transport-security"), "max-age=31536000");
+  assert.equal(response.headers.get("permissions-policy"), "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()");
+  assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+  assertSecurityHeaders(response);
+}
+
 test("serves a responsive console shell with restrictive security headers", async () => {
   const response = await worker.fetch(request("/"), {});
   assert.equal(response.status, 200);
@@ -18,6 +27,7 @@ test("serves a responsive console shell with restrictive security headers", asyn
 test("health endpoint is available and explicitly keeps dispatch disabled", async () => {
   const response = await worker.fetch(request("/health"), {});
   assert.equal(response.status, 200);
+  assertSecurityHeaders(response);
   assert.deepEqual(await response.json(), {
     status: "ok",
     service: "cloud-pool-console",
@@ -28,6 +38,7 @@ test("health endpoint is available and explicitly keeps dispatch disabled", asyn
 test("reports missing D1 binding as degraded without enabling execution", async () => {
   const response = await worker.fetch(request("/api/status"), {});
   assert.equal(response.status, 503);
+  assertSecurityHeaders(response);
   const body = await response.json();
   assert.equal(body.reason, "D1_BINDING_UNAVAILABLE");
   assert.equal(body.execution.dispatchEnabled, false);
@@ -45,6 +56,7 @@ test("performs only a read-only D1 schema probe", async () => {
   };
   const response = await worker.fetch(request("/api/status"), env);
   assert.equal(response.status, 200);
+  assertSecurityHeaders(response);
   assert.equal(sql, "SELECT COUNT(*) AS table_count FROM sqlite_master WHERE type = 'table'");
   assert.match(sql, /^SELECT/);
   assert.doesNotMatch(sql, /INSERT|UPDATE|DELETE|DROP|ALTER/i);
@@ -59,10 +71,16 @@ test("fails closed when D1 read fails", async () => {
   const env = { POOL_DB: { prepare: () => ({ first: async () => { throw new Error("offline"); } }) } };
   const response = await worker.fetch(request("/api/status"), env);
   assert.equal(response.status, 503);
+  assertSecurityHeaders(response);
   assert.equal((await response.json()).reason, "D1_READ_FAILED");
 });
 
 test("rejects mutation methods and unknown paths", async () => {
   assert.equal((await worker.fetch(request("/api/status", "POST"), {})).status, 405);
-  assert.equal((await worker.fetch(request("/unknown"), {})).status, 404);
+  const missing = await worker.fetch(request("/unknown"), {});
+  assert.equal(missing.status, 404);
+  assertSecurityHeaders(missing);
+  const methodDenied = await worker.fetch(request("/api/status", "POST"), {});
+  assert.equal(methodDenied.status, 405);
+  assertSecurityHeaders(methodDenied);
 });
