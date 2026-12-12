@@ -2,14 +2,14 @@
 
 > **Единый источник восстановления контекста проекта.** При конфликте сохранённого контекста с GitHub сначала сверяй canonical refs, Issues, PR, exact-head CI и governance; рабочие ветки не являются canonical.
 
-Last refreshed: 2026-12-11 — Pass 307 live audit
+Last refreshed: 2026-12-12 — Pass 308 FCC/Claude executor qualification
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Verified canonical target SHA: `c0ab6a2e610901e3f070c59e895897416416c9a1`
 Documentation working branch: `docs/pass298-current-base-integration-audit-2026-12-11`
 This document remains on an OPEN/DRAFT/UNMERGED documentation PR; it is not the canonical branch.
 
-## CURRENT QUALIFICATION SNAPSHOT — Pass 307 (2026-12-11)
+## CURRENT QUALIFICATION SNAPSHOT — Pass 308 (2026-12-12)
 
 - Canonical HEAD verified by GitHub commit lookup and PR base metadata: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
 - Pass 307 documentation target is this branch only. No canonical/runtime changes made.
