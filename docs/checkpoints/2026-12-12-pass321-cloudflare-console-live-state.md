@@ -66,3 +66,11 @@ Date: 2026-12-12
 Inspect the hosted D1 schema/migration contract against the PR #257 migrations without writes, then decide whether this database is eligible for a separately approved preview binding. Do not deploy or migrate until billing and schema gates are verified.
 
 Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Documentation-only follow-up read-back
+- PR #258 source-code target remains `593132b2a9b48d50c984eb00c5cdd4e31ac2fb68`; the two subsequent commits update only this checkpoint and Context Window.
+- Branch tip before this follow-up: `be75e1fef72eacbd9e0a0f8d47aeac981247afd3`.
+- After the checkpoint/context documentation commits, PR #258 merge-result SHA is `e10d385b05f33974debcc9c52f27dc1b6163074f`.
+- New validation run `49003560352` was IN_PROGRESS at last read-back. The earlier code merge-result `3ffc673dc9a8957d245997d845653ab7226e8426` remains validated by run `49002459660` (6/6 tests, syntax PASS).
+- Context Window and checkpoint are updated on the feature branch only. The canonical default branch is not modified; it remains behind this unmerged work.
