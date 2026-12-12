@@ -2275,3 +2275,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 298 README correction: the stale sentence claiming dispatch was disabled because default branch lacked protection was corrected on the Pass 298 branch. README now distinguishes active ruleset 26550182 from classic protection=false and explicitly keeps dispatch disabled pending runtime qualification.
+
+
+## Pass 308 — FCC / Claude Code executor qualification — 2026-12-12
+
+- Canonical `Основной` HEAD verified: `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- PR #253 head `404b5cbbdf5e94acb845c1de71da114b35518439`: FCC Claude launcher integration run `48819378982` SUCCESS; Pool Contract Validation run `48819378933` SUCCESS. All job steps succeeded, including real Claude Code CLI invocation through FCC to a local mock provider.
+- Sanitized artifact: 742 bytes; SHA-256 `15ea39adb8705fdbc09dd86b002fc56e95df17f2ed3741631b55ac6d6cdd2ad5`; not expired.
+- PR #253 remains OPEN/DRAFT/UNMERGED; reviews 0. This proves launcher/proxy/mock-provider integration only; external provider inference, free quota, real repository coding task and durable runtime remain NOT VERIFIED.
+- Active ruleset 26550182: PR required; 0 required approving reviews; review-thread resolution required; deletion/non-fast-forward prohibited. Classic branch protection read returned 403 to connected integration (NOT VERIFIED).
+- Canonical workflow inventory does not contain `.github/workflows/gemini-batch-dispatch-controller.yml`; controller in the separate MediaHub repository NOT VERIFIED. Do not bypass controller governance.
+- Canonical Context Window's prior Last refreshed date (2026-11-08) remains historically stale; this Pass 308 refresh is on the working docs branch only and is not canonical until merged.
+- No source changes, secret reads, provider calls, task dispatch, merge, deployment or production changes in this pass.
+- Pass 308: executor mock integration VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Report: [Pass 308](../reports/2026-12-12-pass308-fcc-executor-qualification.md); checkpoint: [Pass 308 checkpoint](../checkpoints/2026-12-12-pass308-fcc-executor-qualification.md).
+- Next: reconcile canonical documentation via PR #249/#247; qualify a permitted free-provider canary and real task execution only after admission/security gates.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
