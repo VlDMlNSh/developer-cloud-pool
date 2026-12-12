@@ -170,7 +170,10 @@ beforeAll(async () => {
   ).run();
 
   // Migration 0019 must preserve this already-persisted legacy row for reads.
-  await applyD1Migrations(db, migrations.slice(18));
+  await applyD1Migrations(db, migrations.slice(18, 19));
+  // Migration 0020 adds only new checkpoint metadata; it must not fabricate
+  // checkpoints for historical attempts that never persisted an artifact.
+  await applyD1Migrations(db, migrations.slice(19));
 });
 
 async function seedAdmission() {
@@ -197,7 +200,7 @@ async function seedAdmission() {
     r.observedAt, r.validUntil, r.revocationVersion, r.registryVersion).run();
 }
 
-describe("frozen schema-0010 upgrade through migrations 0011-0019", () => {
+describe("frozen schema-0010 upgrade through migrations 0011-0020", () => {
   it("preserves historical identifiers, task links, attempts and schema-0010 comment defaults", async () => {
     const approval = await db.prepare(
       "SELECT approval_id, task_key, executor_id FROM pool_approval_ledger WHERE approval_id = ?"
@@ -251,6 +254,17 @@ describe("frozen schema-0010 upgrade through migrations 0011-0019", () => {
       workflow_file_ref_sha: "",
       dispatch_enabled: 0
     });
+  });
+
+  it("adds an empty checkpoint ledger without inventing historical checkpoint records", async () => {
+    const table = await db.prepare(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'pool_attempt_checkpoints'"
+    ).first();
+    const count = await db.prepare(
+      "SELECT COUNT(*) AS count FROM pool_attempt_checkpoints"
+    ).first();
+    expect(table).toMatchObject({ name: "pool_attempt_checkpoints" });
+    expect(count).toMatchObject({ count: 0 });
   });
 
   it("fails closed for historical approvals whose executor identity cannot be inferred", async () => {
