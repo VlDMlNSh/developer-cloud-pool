@@ -18,3 +18,14 @@
 - Next: independent security review and normal PR governance; then trusted-main no-secret probe and metadata-only readiness review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## Final follow-up — four-role model allowlist
+
+- All four Gemini child workflows now hard-pin `gemini-3.5-flash-lite`; removed the arbitrary `vars.GEMINI_MODEL` override.
+- Contract test enforces exact model for all four workflows and rejects variable overrides.
+- Tested code SHA: `22efcde6c1aea8ef641aefed8547346fa5702831`.
+- Gemini contract run `48942530003`: SUCCESS; actionlint v1.7.7; 60 tests. Controller probe `48942530022` SUCCESS with dispatch skipped; caller-context probe `48942529999` SUCCESS.
+- Required status runs: `48942530013`, `48942529978`, `48942530069`, `48942530016` all SUCCESS.
+- PR #760 report-only successor: `428467356d4537fd6b8ec16d6cf833720049a59b`; OPEN/DRAFT/UNMERGED, reviews 0.
+- Model is listed in Google's Free Tier pricing for eligible projects; actual project tier and quota remain NOT VERIFIED. No provider dispatch.
+- Agent 4 runtime/account qualification NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
