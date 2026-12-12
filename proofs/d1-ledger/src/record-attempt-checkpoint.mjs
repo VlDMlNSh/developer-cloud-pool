@@ -166,6 +166,20 @@ export async function recordAttemptCheckpoint(db, input, verifyArtifact, trusted
       return deny("CHECKPOINT_LEASE_NOT_CURRENT");
     }
 
+    // Re-check the trusted clock immediately before the first durable write.
+    // The SQL trigger independently checks D1 wall-clock lease expiry as well.
+    let writeNow;
+    try {
+      writeNow = trustedClock();
+    } catch {
+      return deny("TRUSTED_CLOCK_UNAVAILABLE");
+    }
+    if (!Number.isSafeInteger(writeNow) || writeNow <= 0 || writeNow < createdAt ||
+        writeNow < current.started_at || writeNow >= current.lease_expires_at) {
+      return deny("CHECKPOINT_LEASE_NOT_CURRENT");
+    }
+    createdAt = writeNow;
+
     // The SQL trigger independently rechecks the live lease using D1's clock,
     // task/attempt identity, generation, input digest, and next sequence.
     await db.prepare(`
