@@ -171,3 +171,26 @@ Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
 - MediaHub Issue #301 remains OPEN; last updated 2026-12-08. It is the Contour A control-fabric tracker, not permission to dispatch or deploy by itself.
 - MediaHub PR #760 remains OPEN / DRAFT / UNMERGED; head `a79ee08973e4dba612e826cc0831427ce16e4fb2`, base `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. No Agent 4 live run or provider dispatch was initiated in this pass.
 - No MediaHub Product / Contour B implementation was started. Contour B remains blocked pending Cloud Pool Contour A acceptance.
+
+
+## 10. Internal code-review finding — pre-runtime security blocker
+
+**HIGH (conditional; blocks production/controller wiring, not the current inert local proof): legacy non-attested source-comment receipt path remains available.**
+
+Evidence on exact PR #257 head:
+- `proofs/d1-ledger/src/github-next-event.mjs` exports both `admitGitHubNextEvent` (legacy context-only path) and `admitGitHubNextAttestedEvent` (API-attested path).
+- Migration `0018_api_attested_source_comment_receipts.sql` has a `BEFORE INSERT` guard that accepts either API-attested v1 fields OR the all-empty sentinel tuple (`attestation_schema=''`, `attestation_version=0`, empty API provenance columns).
+- That empty sentinel clause is described as preserving legacy rows for read compatibility, but because it is in an INSERT trigger it also permits creation of new non-attested receipts through the legacy adapter.
+- The legacy adapter accepts a context object with GitHub Actions identity fields; it does not perform the v1 serialized-envelope/API attestation verification. Existing local integration tests exercise this path.
+
+Current impact boundary:
+- PR #257's Worker entrypoint is inert (404), the package is documented as local-only, and no deployed API/controller callsite is present. No deployed exploit path is established by this PR.
+- Future controller/runtime wiring that imports the legacy function could record a source-comment receipt without the API-attested v1 contract.
+
+Required before runtime/controller integration:
+1. Remove or isolate the legacy admission export from the production import surface (or make it unconditionally deny before admission).
+2. Preserve historical blank-sentinel rows as readable data, but require every new receipt INSERT to use `cloud-pool.owner-next.api-attestation` v1 with complete provenance fields.
+3. Add a regression test proving new non-attested receipt insertion is rejected while historical blank rows remain readable.
+4. Re-run the full 19-migration upgrade and Workers/D1 suites on exact head; do not enable dispatch.
+
+This finding is not resolved by the 140 passing tests; those tests currently include the compatibility path. No code change was made to PR #257 in Pass 316.
