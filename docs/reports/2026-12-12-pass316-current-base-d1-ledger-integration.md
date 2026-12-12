@@ -272,3 +272,45 @@ Move to Issue #172's zero-loss runner lifecycle gate: inspect the canonical life
 Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 319 — runner-loss stale-writer fault injection — 2026-12-12
+
+### Scope and reuse
+- Canonical PR base remains `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Reused the existing pinned Cloudflare Workers Vitest/D1 test harness. No new framework/dependencies, no provider or runner process.
+- Implementation branch: `integration/pass316-d1-ledger-current-base-2026-12-12`; final source HEAD `3d88b34faad4d55a1ee44bd94bdf925436e0f2a1`.
+
+### Fault-injection scenario
+- Seed a task whose lease expired and whose current attempt is quarantined as `indeterminate` with generation 1.
+- Record synthetic issuer-verified `safe_to_retry` reconciliation evidence.
+- Deliver the same reconciliation twice: first call records the immutable decision; duplicate resolves to `RECONCILIATION_ALREADY_RECORDED`.
+- Simulate the old runner returning late and attempting terminal success with its stale generation after lease expiry. SQL rejects it with `ATTEMPT_FINALIZATION_NOT_FENCED`.
+- Primary readback proves the task remains leased/quarantined at generation 1, exactly one attempt and one reconciliation decision exist, and the reconciliation queue remains pending.
+- The result is deliberately non-authorizing: `dispatch=false`, `executionAuthorized=false`, `stateChanged=false`, `retryAuthorized=false`. A `safe_to_retry` observation is not permission to create a replacement attempt.
+
+### Verification
+- D1 run #48998169771 / job #150708236330: SUCCESS; 9/9 files, 144/144 tests; `npm run check` PASS; offline zizmor 1.33.1 no findings.
+- Pool Contract run #48998169773 / job #150708236366: SUCCESS; `POOL_CONTRACT_VALIDATION=PASS`.
+- Both workflows checked out merge-result `2195366` (source HEAD merged with canonical base); exact-head check runs are SUCCESS on `3d88b34faad4d55a1ee44bd94bdf925436e0f2a1`.
+- PR #257 remains OPEN / DRAFT / UNMERGED; 45 changed files, 0 formal reviews, 0 review threads.
+
+### Confirmed lifecycle gap / boundaries
+- The current D1 proof tree contains no durable task-checkpoint schema, checkpoint adapter, or durable artifact pointer. The runner architecture describes persistence as a requirement, but a checkpoint recovery path is NOT IMPLEMENTED / NOT VERIFIED.
+- Replacement-attempt orchestration after reconciliation is also not implemented by this pass. Existing reconciliation intentionally records evidence only and does not change task/attempt/lease state.
+- No hosted D1 writes/migrations, deployment, secret access, provider calls, live agent dispatch, executor process, merge or production mutation. Worker remains inert 404.
+- UI reconnect/freshness, object-storage outage, checkpoint latency/RPO, replacement latency, concurrency scaling and actual runner-loss recovery remain NOT VERIFIED / NOT RUN.
+
+### Metrics
+- Tests: +1 (143 → 144); 9/9 files pass.
+- CI: 2/2 SUCCESS.
+- New dependencies: 0.
+- Hosted writes/deployments/live dispatch: 0.
+- Active engineering time: NOT MEASURED; no completion percentage calculated.
+
+### Next — Pass 320
+Design and implement the first durable checkpoint contract as a separate additive, append-only D1 record plus bounded artifact-reference metadata (no artifact payloads/secrets in D1). Bind each checkpoint to task key, attempt ID, lease generation, monotonic checkpoint sequence, input digest, artifact digest/reference and trusted timestamp; enforce current-running-lease fencing in SQL. Add fault injection for duplicate checkpoint, delayed/stale generation, ambiguous write/readback and missing artifact. Do not yet create a replacement attempt or dispatch until a separately reviewed owner-authorized recovery transition exists.
+
+Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
