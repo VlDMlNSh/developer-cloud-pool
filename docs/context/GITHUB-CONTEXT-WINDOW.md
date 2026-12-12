@@ -2404,3 +2404,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 
 Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 320 — durable checkpoint metadata contract — 2026-12-12
+
+- PR #257 source HEAD `ac090028793ea2bbf603d6f381ab07894dfc5699`, base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`, OPEN/DRAFT/UNMERGED. 46 changed files.
+- Added forward-only migration 0020 `pool_attempt_checkpoints`: append-only metadata binds task/current attempt/lease generation/contiguous sequence/input digest/artifact reference+digest/record timestamp. Artifact payload stays external.
+- SQL validates exact running attempt, matching generation/input, lease timestamp and D1 `unixepoch()` wall clock (prevents backdated expired-lease writes). Exact duplicate delivery uses INSERT OR IGNORE + exact primary readback; sequence gaps/conflicting duplicate denied; UPDATE/DELETE denied.
+- Historical upgrade fixture applies 0019 separately, reads historical sentinel, applies 0020 and proves no synthetic checkpoint rows.
+- D1 run #48999182661 / job #150711569591 SUCCESS: 9/9 files, 149/149 tests, check PASS, offline zizmor 1.33.1 no findings. Pool Contract run #48999182595 / job #150711529620 SUCCESS, `POOL_CONTRACT_VALIDATION=PASS`. Merge-result `1253ec81f0376347d2b201fda14199976a5b6e2e`.
+- Initial CI caught explicit migration manifest still capped at 0019; updated to 0020. Final exact-head CI passed. npm audit NOT RUN (`--no-audit`).
+- Adapter/object storage/upload/readback/durability/restore/scheduler/replacement-attempt are NOT IMPLEMENTED / NOT VERIFIED. No hosted writes, deployment, secrets, provider calls, live runner, dispatch, merge or production mutation. Worker inert 404.
+- Next Pass 321: Reuse First qualification of free durable artifact storage vs GitHub Actions artifacts; then bounded upload/digest/metadata/readback adapter and fault injection. No replacement or dispatch.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
