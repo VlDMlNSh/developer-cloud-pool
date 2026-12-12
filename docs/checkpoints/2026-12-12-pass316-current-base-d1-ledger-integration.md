@@ -99,3 +99,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Detailed report: ../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md
 Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 319 — runner-loss stale-writer fault injection — 2026-12-12
+
+- PR #257 source HEAD: `3d88b34faad4d55a1ee44bd94bdf925436e0f2a1`; base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Added a composed D1 fault-injection test: expired runner → indeterminate quarantine → safe_to_retry evidence → duplicate reconciliation replay → late stale completion denied by SQL.
+- Assertions: one attempt, one immutable decision, queue remains pending, task/attempt generation remains 1, stale finalization fails `ATTEMPT_FINALIZATION_NOT_FENCED`; dispatch/execution/state-change/retry authorization all false.
+- D1 run #48998169771 / job #150708236330: 9/9 files, 144/144 tests PASS; check PASS; offline zizmor no findings.
+- Pool Contract run #48998169773 / job #150708236366: PASS; `POOL_CONTRACT_VALIDATION=PASS`.
+- CI merge-result `2195366`; PR remains Draft/unmerged, 0 formal reviews, 0 review threads.
+- Confirmed gap: no durable task-checkpoint schema/adapter/artifact pointer or replacement-attempt recovery transition in current proof. These remain NOT IMPLEMENTED / NOT VERIFIED.
+- No hosted writes, deployment, secrets, providers, live dispatch, runner process, merge or production change.
+- Next: Pass 320 additive append-only durable checkpoint contract with current-lease/generation fencing and duplicate/stale/ambiguous-write/missing-artifact tests. No replacement attempt or dispatch yet.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+Detailed report: ../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md
+Issue #172: https://github.com/VlDMlNSh/developer-cloud-pool/issues/172
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
