@@ -36,12 +36,24 @@ function request(target, overrides = {}) {
   return {
     checkpointId: "checkpoint-" + target.attemptId,
     ...target,
+    executorId: "executor-alpha",
+    authContext: { syntheticCredential: "test-only" },
     sequence: 1,
     inputDigest: INPUT_DIGEST,
     artifactRef: "r2://pool-artifacts/" + target.attemptId + "/checkpoint-1",
     artifactDigest: ARTIFACT_DIGEST,
     ...overrides
   };
+}
+
+function authenticator(overrides = {}) {
+  return async (_authContext, expected) => ({
+    authenticated: true,
+    executorId: expected.executorId,
+    subject: "checkpoint-worker",
+    capabilityProfile: expected.capabilityProfile,
+    ...overrides
+  });
 }
 
 function verifier(overrides = {}) {
@@ -53,12 +65,15 @@ function verifier(overrides = {}) {
   });
 }
 
-describe("fenced durable attempt checkpoint metadata adapter", () => {
-  it("records metadata only after artifact verification and resolves exact replay", async () => {
+const record = (input, clock = () => NOW, auth = authenticator(), artifact = verifier()) =>
+  recordAttemptCheckpoint(env.POOL_DB, input, auth, artifact, clock);
+
+describe("authenticated, fenced durable attempt checkpoint metadata adapter", () => {
+  it("records metadata only for the authenticated lease owner and resolves exact replay", async () => {
     const target = await seedRunning("a");
     const input = request(target);
-    const first = await recordAttemptCheckpoint(env.POOL_DB, input, verifier(), () => NOW);
-    const replay = await recordAttemptCheckpoint(env.POOL_DB, input, verifier(), () => NOW);
+    const first = await record(input);
+    const replay = await record(input);
 
     expect(first).toMatchObject({
       decision: "CHECKPOINT_RECORDED",
@@ -88,12 +103,38 @@ describe("fenced durable attempt checkpoint metadata adapter", () => {
     });
   });
 
-  it("does not write when the artifact verifier returns a mismatched digest", async () => {
+  it("rejects an executor principal that does not match the requested executor", async () => {
     const target = await seedRunning("b");
     const input = request(target);
-    const result = await recordAttemptCheckpoint(
-      env.POOL_DB, input, verifier({ sha256: "e".repeat(64) }), () => NOW
-    );
+    const result = await record(input, () => NOW, authenticator({ executorId: "executor-other" }));
+    expect(result).toMatchObject({
+      decision: "DENY",
+      reason: "CHECKPOINT_EXECUTOR_PRINCIPAL_INVALID",
+      dispatch: false,
+      executionAuthorized: false
+    });
+    const row = await env.POOL_DB.prepare(
+      "SELECT checkpoint_id FROM pool_attempt_checkpoints WHERE checkpoint_id = ?"
+    ).bind(input.checkpointId).first();
+    expect(row).toBeNull();
+  });
+
+  it("rejects a principal that is not the current lease owner", async () => {
+    const target = await seedRunning("c");
+    const input = request(target);
+    const result = await record(input, () => NOW, authenticator({ subject: "different-worker" }));
+    expect(result).toMatchObject({
+      decision: "DENY",
+      reason: "CHECKPOINT_LEASE_NOT_CURRENT",
+      dispatch: false,
+      executionAuthorized: false
+    });
+  });
+
+  it("does not write when the artifact verifier returns a mismatched digest", async () => {
+    const target = await seedRunning("d");
+    const input = request(target);
+    const result = await record(input, () => NOW, authenticator(), verifier({ sha256: "e".repeat(64) }));
     expect(result).toMatchObject({
       decision: "DENY",
       reason: "CHECKPOINT_ARTIFACT_VERIFICATION_FAILED",
@@ -107,9 +148,9 @@ describe("fenced durable attempt checkpoint metadata adapter", () => {
   });
 
   it("rejects a checkpoint for an expired lease before attempting a write", async () => {
-    const target = await seedRunning("c");
+    const target = await seedRunning("e");
     const input = request(target);
-    const result = await recordAttemptCheckpoint(env.POOL_DB, input, verifier(), () => NOW + 301);
+    const result = await record(input, () => NOW + 301);
     expect(result).toMatchObject({
       decision: "DENY",
       reason: "CHECKPOINT_LEASE_NOT_CURRENT",
@@ -118,16 +159,11 @@ describe("fenced durable attempt checkpoint metadata adapter", () => {
     });
   });
 
-  it("rechecks the trusted clock after the primary read and before the write", async () => {
+  it("rechecks the trusted clock after primary read and before the write", async () => {
     const target = await seedRunning("8");
     const input = request(target);
     let clockReads = 0;
-    const result = await recordAttemptCheckpoint(
-      env.POOL_DB,
-      input,
-      verifier(),
-      () => (++clockReads < 3 ? NOW : NOW + 301)
-    );
+    const result = await record(input, () => (++clockReads < 3 ? NOW : NOW + 301));
     expect(clockReads).toBe(3);
     expect(result).toMatchObject({
       decision: "DENY",
@@ -142,33 +178,30 @@ describe("fenced durable attempt checkpoint metadata adapter", () => {
   });
 
   it("rejects a stale lease generation and an input digest mismatch", async () => {
-    const target = await seedRunning("d");
+    const target = await seedRunning("f");
     const staleGeneration = request(target, { leaseGeneration: 2 });
-    const stale = await recordAttemptCheckpoint(env.POOL_DB, staleGeneration, verifier(), () => NOW);
+    const stale = await record(staleGeneration);
     expect(stale).toMatchObject({ decision: "DENY", reason: "CHECKPOINT_LEASE_NOT_CURRENT" });
 
     const wrongInput = request(target, { checkpointId: "checkpoint-wrong-input", inputDigest: "e".repeat(64) });
-    const mismatch = await recordAttemptCheckpoint(env.POOL_DB, wrongInput, verifier(), () => NOW);
+    const mismatch = await record(wrongInput);
     expect(mismatch).toMatchObject({ decision: "DENY", reason: "CHECKPOINT_LEASE_NOT_CURRENT" });
   });
 
   it("enforces contiguous sequence numbers and rejects a conflicting checkpoint at the same sequence", async () => {
-    const target = await seedRunning("e");
+    const target = await seedRunning("1");
     const first = request(target);
-    expect(await recordAttemptCheckpoint(env.POOL_DB, first, verifier(), () => NOW))
-      .toMatchObject({ decision: "CHECKPOINT_RECORDED" });
+    expect(await record(first)).toMatchObject({ decision: "CHECKPOINT_RECORDED" });
 
     const gap = request(target, { checkpointId: "checkpoint-gap", sequence: 3 });
-    const gapResult = await recordAttemptCheckpoint(env.POOL_DB, gap, verifier(), () => NOW);
-    expect(gapResult).toMatchObject({ decision: "DENY" });
+    expect(await record(gap)).toMatchObject({ decision: "DENY" });
 
     const conflict = request(target, {
       checkpointId: "checkpoint-conflict",
       artifactRef: "r2://pool-artifacts/other-object",
       sequence: 1
     });
-    const conflictResult = await recordAttemptCheckpoint(env.POOL_DB, conflict, verifier(), () => NOW);
-    expect(conflictResult).toMatchObject({
+    expect(await record(conflict)).toMatchObject({
       decision: "DENY",
       reason: "CHECKPOINT_SEQUENCE_CONFLICT",
       dispatch: false,
@@ -176,24 +209,28 @@ describe("fenced durable attempt checkpoint metadata adapter", () => {
     });
 
     const second = request(target, { checkpointId: "checkpoint-second", sequence: 2 });
-    expect(await recordAttemptCheckpoint(env.POOL_DB, second, verifier(), () => NOW))
-      .toMatchObject({ decision: "CHECKPOINT_RECORDED", sequence: 2 });
+    expect(await record(second)).toMatchObject({ decision: "CHECKPOINT_RECORDED", sequence: 2 });
   });
 
   it("rejects malformed artifact references and unavailable trusted authority", async () => {
-    const target = await seedRunning("f");
+    const target = await seedRunning("2");
     const malformed = request(target, { artifactRef: "r2://pool-artifacts/../escape" });
-    const invalid = await recordAttemptCheckpoint(env.POOL_DB, malformed, verifier(), () => NOW);
-    expect(invalid).toMatchObject({ decision: "DENY", reason: "INVALID_CHECKPOINT_REQUEST" });
+    expect(await record(malformed)).toMatchObject({
+      decision: "DENY",
+      reason: "INVALID_CHECKPOINT_REQUEST"
+    });
 
-    const noClock = await recordAttemptCheckpoint(env.POOL_DB, request(target), verifier());
-    expect(noClock).toMatchObject({ decision: "DENY", reason: "CHECKPOINT_AUTHORITY_UNAVAILABLE" });
+    const noClock = await recordAttemptCheckpoint(env.POOL_DB, request(target), authenticator(), verifier());
+    expect(noClock).toMatchObject({
+      decision: "DENY",
+      reason: "CHECKPOINT_AUTHORITY_UNAVAILABLE"
+    });
   });
 
   it("keeps checkpoint rows append-only", async () => {
-    const target = await seedRunning("9");
+    const target = await seedRunning("3");
     const input = request(target);
-    await recordAttemptCheckpoint(env.POOL_DB, input, verifier(), () => NOW);
+    await record(input);
     await expect(env.POOL_DB.prepare(
       "UPDATE pool_attempt_checkpoints SET artifact_digest = ? WHERE checkpoint_id = ?"
     ).bind("e".repeat(64), input.checkpointId).run())
