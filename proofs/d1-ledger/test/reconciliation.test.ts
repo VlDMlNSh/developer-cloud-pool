@@ -314,6 +314,69 @@ describe("issuer-bound indeterminate attempt reconciliation", () => {
     expect(row).toBeNull();
   });
 
+  it("contains runner-loss recovery: stale completion is fenced and duplicate reconciliation never creates a replacement attempt", async () => {
+    const target = await seedIndeterminate("b");
+    const input = {
+      reconciliationId: "reconcile:" + target.attemptId,
+      ...target,
+      leaseGeneration: 1,
+      evidence: { signedEnvelope: "synthetic-only" }
+    };
+
+    const first = await recordAttemptReconciliation(env.POOL_DB, input, verifier(), () => NOW);
+    const duplicateDelivery = await recordAttemptReconciliation(env.POOL_DB, input, verifier(), () => NOW);
+    expect(first).toMatchObject({
+      decision: "RECONCILIATION_RECORDED",
+      outcome: "safe_to_retry",
+      dispatch: false,
+      executionAuthorized: false,
+      stateChanged: false,
+      retryAuthorized: false
+    });
+    expect(duplicateDelivery).toMatchObject({
+      decision: "RECONCILIATION_ALREADY_RECORDED",
+      outcome: "safe_to_retry",
+      dispatch: false,
+      executionAuthorized: false,
+      stateChanged: false,
+      retryAuthorized: false
+    });
+
+    // A worker that returns after lease expiry cannot commit its stale result.
+    await expect(env.POOL_DB.prepare(`
+      UPDATE pool_attempts
+         SET status = 'succeeded', completed_at = ?,
+             result_digest = ?, provenance_digest = ?, terminal_reason = 'late-runner-result'
+       WHERE attempt_id = ? AND lease_generation = 1
+    `).bind(NOW + 1, "e".repeat(64), "f".repeat(64), target.attemptId).run())
+      .rejects.toThrow(/ATTEMPT_FINALIZATION_NOT_FENCED/);
+
+    const state = await env.POOL_DB.prepare(`
+      SELECT t.state AS task_state, t.lease_generation AS task_generation,
+             t.lease_owner, t.lease_expires_at,
+             a.status AS attempt_status, a.lease_generation AS attempt_generation,
+             (SELECT COUNT(*) FROM pool_attempts p WHERE p.task_key = t.task_key) AS attempt_count,
+             (SELECT COUNT(*) FROM pool_attempt_reconciliation_decisions d
+               WHERE d.attempt_id = a.attempt_id) AS decision_count,
+             (SELECT COUNT(*) FROM pool_attempt_reconciliations r
+               WHERE r.attempt_id = a.attempt_id AND r.status = 'pending') AS pending_reconciliation_count
+        FROM pool_tasks t
+        JOIN pool_attempts a ON a.attempt_id = t.current_attempt_id
+       WHERE t.task_key = ?
+    `).bind(target.taskKey).first();
+    expect(state).toMatchObject({
+      task_state: "leased",
+      task_generation: 1,
+      lease_owner: "worker-alpha",
+      attempt_status: "indeterminate",
+      attempt_generation: 1,
+      attempt_count: 1,
+      decision_count: 1,
+      pending_reconciliation_count: 1
+    });
+    expect(state.lease_expires_at).toBeLessThan(NOW);
+  });
+
   it("keeps reconciliation evidence append-only and SQL-bound to the current quarantined attempt", async () => {
     const target = await seedIndeterminate("5");
     const input = {
