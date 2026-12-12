@@ -74,3 +74,10 @@ Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh
 - After the checkpoint/context documentation commits, PR #258 merge-result SHA is `e10d385b05f33974debcc9c52f27dc1b6163074f`.
 - New validation run `49003560352` was IN_PROGRESS at last read-back. The earlier code merge-result `3ffc673dc9a8957d245997d845653ab7226e8426` remains validated by run `49002459660` (6/6 tests, syntax PASS).
 - Context Window and checkpoint are updated on the feature branch only. The canonical default branch is not modified; it remains behind this unmerged work.
+
+
+## Latest validation closure
+- After the earlier in-progress observation, PR #258 run `49003662556` completed SUCCESS; job `150726048863`.
+- The job checked out exact PR merge-result `ed03202cdd05e5994286c1e04b1054ee6a46cca9` (head `087a1023d414cba33552d75f8a7b44e1d9ff03be` + base `ac090028793ea2bbf603d6f381ab07894dfc5699`).
+- Syntax validation passed; Worker route/fail-closed tests passed 6/6, 0 failed, 0 skipped.
+- Formal reviews remain 0. This is local test evidence only, not deployment or Contour A acceptance.
