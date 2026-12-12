@@ -10,8 +10,9 @@ test("serves a responsive console shell with restrictive security headers", asyn
   assert.match(response.headers.get("content-type"), /text\/html/);
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert.equal(response.headers.get("x-frame-options"), "DENY");
-  assert.match(await response.text(), /Cloud Development Pool/);
-  assert.match(await response.text(), /execution disabled/);
+  const html = await response.text();
+  assert.match(html, /Cloud Development Pool/);
+  assert.match(html, /execution disabled/);
 });
 
 test("health endpoint is available and explicitly keeps dispatch disabled", async () => {
