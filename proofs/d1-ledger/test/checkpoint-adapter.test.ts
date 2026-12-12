@@ -118,6 +118,29 @@ describe("fenced durable attempt checkpoint metadata adapter", () => {
     });
   });
 
+  it("rechecks the trusted clock after the primary read and before the write", async () => {
+    const target = await seedRunning("8");
+    const input = request(target);
+    let clockReads = 0;
+    const result = await recordAttemptCheckpoint(
+      env.POOL_DB,
+      input,
+      verifier(),
+      () => (++clockReads < 3 ? NOW : NOW + 301)
+    );
+    expect(clockReads).toBe(3);
+    expect(result).toMatchObject({
+      decision: "DENY",
+      reason: "CHECKPOINT_LEASE_NOT_CURRENT",
+      dispatch: false,
+      executionAuthorized: false
+    });
+    const row = await env.POOL_DB.prepare(
+      "SELECT checkpoint_id FROM pool_attempt_checkpoints WHERE checkpoint_id = ?"
+    ).bind(input.checkpointId).first();
+    expect(row).toBeNull();
+  });
+
   it("rejects a stale lease generation and an input digest mismatch", async () => {
     const target = await seedRunning("d");
     const staleGeneration = request(target, { leaseGeneration: 2 });
