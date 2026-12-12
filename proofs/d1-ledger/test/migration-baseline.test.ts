@@ -20,7 +20,8 @@ describe("canonical D1 migration baseline", () => {
       "pool_attempt_reconciliations",
       "pool_attempt_projection_outbox",
       "pool_attempt_projection_events",
-      "pool_attempt_projection_comment_events"
+      "pool_attempt_projection_comment_events",
+      "pool_attempt_checkpoints"
     ]) expect(names.has(name), name).toBe(true);
 
     const ledger = await env.POOL_DB.prepare(
