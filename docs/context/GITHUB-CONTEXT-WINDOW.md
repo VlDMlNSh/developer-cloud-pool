@@ -2325,3 +2325,17 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A: BLOCKED / NOT ACCEPTED. Contour B: BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 310 — Gemini Agent 4 provenance hardening — 2026-12-12
+
+- MediaHub PR #760 exact HEAD `428467356d4537fd6b8ec16d6cf833720049a59b`, base `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. Agent 4 child PR validator restricts output to exactly one dispatch-ID-bound new Markdown checkpoint, 1–200 lines, zero deletions; Agent 4 permissions reduced to contents:write, pull-requests:write, actions:read.
+- Exact-head CI SUCCESS: Gemini workflow contracts `48942600564`, AI Factory `48942600557`, Provider Contract `48942600555`, Astra Verify `48942600554`, Astra Cloud Runtime `48942600556`, controller no-secret probe `48942600588`, caller-context probe `48942600547`. Controller readiness and dispatch jobs SKIPPED. Agent 4 actual execution NOT RUN.
+- PR #760 OPEN/DRAFT/UNMERGED; reviews 0. Agent 4 account identity and quota separation NOT VERIFIED.
+- GHSA-wpqr-6v78-jr5g minimum patched versions met by run-gemini-cli v0.1.22 and Gemini CLI 0.64.0. Official CLI release notes announced v0.73.0 on 2026-12-08; compatibility-tested upgrade remains open.
+- Pass 310 docs/report/checkpoint are being maintained on this documentation working branch, not directly on canonical.
+- Governance incident: six documentation-only commits were accidentally written to Cloud Pool canonical. Corrective PR #254 restores the pre-incident Context Window blob `d8580c147ef3ed25e2fa3aa42c5706bfe3d83a01` and removes the two added files. PR #254 is OPEN/DRAFT/UNMERGED, 3 files changed, 0 additions / 121 deletions, mergeable=true at last read; docs-only CI NOT RUN. No source/workflow/secret/production changes occurred.
+- Pass 310 report: [2026-12-12-pass310-agent4-contract-hardening.md](../reports/2026-12-12-pass310-agent4-contract-hardening.md); checkpoint: [2026-12-12-pass310-agent4-contract-hardening.md](../checkpoints/2026-12-12-pass310-agent4-contract-hardening.md).
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
