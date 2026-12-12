@@ -71,3 +71,8 @@ ADAPT the existing HMAC-authorized Agent 3 child workflow and shared provenance 
 4. Only then consider an explicitly authorized bounded Agent 4 canary through the trusted-main controller; no child dispatch before gates pass.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Cloud Pool Context Window publication status
+- Documentation working PR #249: OPEN / DRAFT / UNMERGED; head `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`, GitHub reports `mergeable=false`.
+- No exact-head Actions run was returned for PR #249 head `961a804dc844285bfe08586a45a02937f2df5f09`. Pass 310 report/checkpoint/context were read back on the working branch only; they are not canonical until normal integration succeeds.
