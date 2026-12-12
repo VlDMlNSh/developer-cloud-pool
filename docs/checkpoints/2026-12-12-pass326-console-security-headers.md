@@ -50,3 +50,9 @@ Retained Cloudflare Workers native Request/Response and the dependency-free Node
 Obtain authorized read-only Cloudflare Billing Read entitlement evidence. Then prepare an isolated preview deployment with a dedicated database, authenticated access, quota verification and rollback gates. Keep PRs stacked and unmerged until governance and independent review are complete.
 
 Canonical MediaHub map (Contour B deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 326 billing-gate follow-up
+- After the console code/tests and documentation were verified, the connected Cloudflare identity was rechecked read-only. `GET /accounts/{account_id}/subscriptions` still returns HTTP 403 / Authentication error. The endpoint accepts Billing Read or Billing Write; do not grant Billing Write. Actual account plan, Workers Free entitlement and quotas remain NOT VERIFIED.
+- This confirms the previous blocker is unchanged; no account resource, billing setting, D1 database, Worker, secret or deployment was modified. Owner reconnect with Billing Read only remains necessary before a free-tier deployment can be authorized.
+- PR #258 documentation-follow-up head at this read-back: `f2aa3f971ec60fe59249fd8fde56ad92773f4efa`; code/test CI evidence remains run `49008153684` on exact code/test SHA `cf9fc0030eae65c4cf390284536f8f9415a4028b`.
