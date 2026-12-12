@@ -84,7 +84,7 @@ For the narrow D1 status validation, REUSE native Cloudflare Workers D1 APIs and
 - Time: no reliable wall-clock engineering-time measurement available; NOT RECORDED.
 
 
-## Pass 321 — D1 checkpoint metadata adapter (2026-12-12)
+## Pass 327 — D1 checkpoint metadata adapter (2026-12-12)
 
 - PR #257 head: `e773d0dd67a4aee940c22363e1ab2896c6e662f0`; canonical base remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
 - Added `proofs/d1-ledger/src/record-attempt-checkpoint.mjs` and `proofs/d1-ledger/test/checkpoint-adapter.test.ts`; documented contract in `proofs/d1-ledger/README.md`.
