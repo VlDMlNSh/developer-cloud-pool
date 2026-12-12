@@ -16,7 +16,7 @@ Status: code change SUCCEEDED; exact-head CI VERIFIED; qualification NOT VERIFIE
 Next: independent review of PR #257, then review stacked PR #258; only after approval and explicit non-production resource authorization proceed to hosted D1 binding/deployment qualification. Keep dispatch disabled.
 
 
-## Pass 321 addendum
+## Pass 327 addendum
 
 - PR #257 exact head `e773d0dd67a4aee940c22363e1ab2896c6e662f0` adds a fenced checkpoint metadata adapter and tests.
 - Exact-head D1 run `49014610522` and Pool Contract run `49014610647` both SUCCESS.
