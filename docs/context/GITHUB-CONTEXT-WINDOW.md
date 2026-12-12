@@ -2349,3 +2349,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - No deployed impact is established: PR #257's Worker returns 404; no deployed API/caller is present.
 - Before runtime wiring: isolate/remove/deny the legacy export; require API-attested v1 for all new receipts; keep historical blank rows readable; add regression tests and rerun full upgrade and D1 suites.
 - No code changes were made to PR #257 after its passing exact-head checks. The finding is not counted as resolved by the 140 tests.
+
+
+## Pass 317 — API-attestation hardening — 2026-12-12
+
+- Report/checkpoint: `docs/reports/2026-12-12-pass316-current-base-d1-ledger-integration.md` and `docs/checkpoints/2026-12-12-pass316-current-base-d1-ledger-integration.md` (Pass 317 follow-up appended).
+- Canonical `Основной` SHA remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- PR #257 OPEN/DRAFT/UNMERGED, current head `e9ba0cda43eb27312ee678f174dada72e4516d2d`, base exact canonical SHA.
+- Added migration 0019 requiring API-attested v1 for all new source receipt INSERTs; legacy context-only adapter now denies before D1 state change. Existing historical rows are not rewritten/deleted. Regression test rejects new empty-sentinel inserts.
+- Fixed three integration test failures from first Pass 317 CI attempt; final exact-head D1 CI run #48995872055 / job #150700800934 SUCCESS: 9/9 files, 141/141 tests; check PASS; zizmor 1.33.1 no findings.
+- Exact-head Pool Contract run #48995872068 / job #150700801107 SUCCESS; `POOL_CONTRACT_VALIDATION=PASS`.
+- Both jobs tested merge-result SHA `a80c9d6d900f5b50353f2ec1a6d97cf3deeab6c2` (PR head merged in CI with base; not merged to default).
+- PR #257 has 0 formal reviews and 0 review threads; keep Draft/unmerged. PR #256 remains docs-only Draft/unmerged.
+- Follow-up verification still required: staged-upgrade test for readability of a persisted historical empty-sentinel receipt after migration 0019; same-run owner-event → attested D1 admission/receipt → lease/fencing readback E2E.
+- No hosted D1 writes/migrations, deployment, secret access, provider calls, Gemini/Claude live dispatch, execution authorization, merge or production mutation. Worker remains inert (404).
+- Hosted Cloudflare plan/free quota NOT VERIFIED; production issuer/clock/executor NOT VERIFIED; UI/API and mobile/desktop E2E NOT VERIFIED.
+- Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
