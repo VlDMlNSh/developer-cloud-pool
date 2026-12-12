@@ -1,0 +1,49 @@
+# Checkpoint — Pass 316 current-base D1 ledger integration
+
+Date: 2026-12-12
+
+## Recovery point
+- Canonical branch: `Основной`
+- Canonical target SHA: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`
+- Implementation branch: `integration/pass316-d1-ledger-current-base-2026-12-12`
+- Implementation head: `4f96464b7b2aeb11bcac3e754c601542ee4396ee`
+- PR: https://github.com/VlDMlNSh/developer-cloud-pool/pull/257
+- PR merge-result SHA tested: `8489310d7ed05ec7bc5e3caf4135a8c930f51ed9`
+
+## Status
+- D1 local Workers-runtime merge-result CI: SUCCESS — 9/9 files, 140/140 tests.
+- Pool Contract Validation: SUCCESS.
+- Offline zizmor 1.33.1: no findings.
+- PR #257: OPEN / DRAFT / UNMERGED; formal reviews 0.
+- Implementation: isolated proof only; Worker remains inert and non-dispatching.
+- Contour A: BLOCKED / NOT ACCEPTED.
+- Contour B: BLOCKED.
+
+## Change summary
+- 44 files, 9,099 additions.
+- Single D1 ledger migration lineage 0001–0018.
+- Atomic qualified admission, immutable task/attempt identity, lease/fencing SQL guards, issuer-bound reconciliation, source-comment receipt and API attestation.
+- Exact dependency lockfile and 9 Workers-runtime test files.
+- D1 validation workflow now runs for PRs targeting `Основной`.
+
+## Safety boundary
+- No hosted D1 writes/migrations.
+- No Worker deployment.
+- No secrets or provider calls.
+- No live dispatch or execution authorization.
+- No merge or production mutation.
+
+## Remaining blockers
+- No production controller or trusted issuer/OIDC runtime wiring.
+- No deployed Worker/scheduler or task-to-executor call chain.
+- No live provider/account/free-quota qualification.
+- No end-to-end runner-loss/checkpoint/resume proof.
+- No UI/API integration or mobile/desktop E2E.
+- Preview D1 still empty based on Pass 315 read-only inventory; account plan/quota NOT VERIFIED.
+
+## Next
+Compose a non-dispatching same-run owner-event attestation → D1 receipt/admission → lease/fencing read-back integration test. Preserve `dispatch:false` and `executionAuthorized:false` throughout. Do not deploy or enable execution.
+
+Detailed report: ../reports/2026-12-12-pass316-current-base-d1-ledger-integration.md
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
