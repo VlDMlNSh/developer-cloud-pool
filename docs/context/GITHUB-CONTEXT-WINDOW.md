@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** При конфликте сохранённого контекста с GitHub сначала сверяй canonical refs, Issues, PR, exact-head CI и governance; рабочие ветки не являются canonical.
 
-Last refreshed: 2026-12-12 — Pass 310 Gemini Agent 4 contract hardening and canonical documentation recovery
+Last refreshed: 2026-12-12 — Pass 311 GitHub governance and recovery reconciliation
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Pre-incident canonical base SHA: `c0ab6a2e610901e3f070c59e895897416416c9a1`
@@ -2340,3 +2340,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 311 — GitHub governance and recovery reconciliation — 2026-12-12
+
+- Canonical Cloud Pool `Основной` remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; Pass 310 documentation writes remain present until recovery PR #254 is integrated.
+- PR #254 is OPEN/DRAFT/UNMERGED, head `78b1ea9a2c92e92c7869d84f1d84fd7bf943173b`, 3 documentation files, 0 additions / 121 deletions. It restores the Context Window to pre-incident blob `d8580c147ef3ed25e2fa3aa42c5706bfe3d83a01` and removes two Pass 310 files. Exact-head Actions runs: 0; docs CI NOT RUN; reviews 0; threads 0. Recovery is NOT COMPLETE.
+- Cloud Pool PR #249 is OPEN/DRAFT/UNMERGED; before Pass311 doc refresh HEAD `e9dc3905e574fa9026102c2b5da94fda41732916`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`. Compare to current canonical = diverged, 30 ahead / 6 behind. Exact-head Actions runs before this docs refresh: 0. Not mergeable at last read.
+- Current Pass311 report/checkpoint and this Context Window refresh are written only to explicit working branch `docs/pass298-current-base-integration-audit-2026-12-11`; not canonical.
+- Active Cloud Pool ruleset #26550182: PR required, review-thread resolution required, required approval count 0, deletion/non-fast-forward blocked, no bypass actors and `can_bypass=never`. Classic branch-protection endpoint: NOT VERIFIED.
+- MediaHub PR #760 exact head `428467356d4537fd6b8ec16d6cf833720049a59b` has seven exact-head Actions workflows SUCCESS: `48942600564`, `48942600557`, `48942600555`, `48942600554`, `48942600556`, `48942600588`, `48942600547`. Controller readiness/dispatch jobs SKIPPED. Formal reviews 0. Agent4 live execution NOT RUN; credential presence/account identity/quota separation NOT VERIFIED.
+- Issue #301 remains OPEN; its queue is documentary and does not authorize secret access, provider calls, dispatch, merge or deployment.
+- No secrets read, provider calls, dispatch, merge, deployment, or production mutation.
+- Status: Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Report: [2026-12-12-pass311-github-reconciliation.md](../reports/2026-12-12-pass311-github-reconciliation.md).
+- Checkpoint: [2026-12-12-pass311-github-reconciliation.md](../checkpoints/2026-12-12-pass311-github-reconciliation.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
