@@ -82,7 +82,7 @@ class ChildEnvironmentPolicyTests(unittest.TestCase):
 
     def test_control_characters_are_rejected(self) -> None:
         with self.assertRaisesRegex(EnvironmentPolicyError, "invalid value"):
-            build_child_environment(self.source(LANG="C.UTF-8\\nGITHUB_TOKEN=leak"))
+            build_child_environment(self.source(LANG="C.UTF-8\nGITHUB_TOKEN=leak"))
 
     def test_valid_environment_is_canonicalized(self) -> None:
         child = build_child_environment(self.source())
