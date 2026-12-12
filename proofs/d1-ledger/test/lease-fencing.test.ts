@@ -43,6 +43,9 @@ beforeEach(async () => {
   await env.POOL_DB.prepare("DROP TRIGGER IF EXISTS pool_task_outbox_legacy_insert_block").run();
   await env.POOL_DB.prepare("DROP TRIGGER IF EXISTS pool_task_outbox_legacy_update_block").run();
   await env.POOL_DB.prepare("DROP TRIGGER IF EXISTS pool_task_outbox_legacy_delete_block").run();
+  await env.POOL_DB.prepare("DROP TRIGGER IF EXISTS pool_attempt_checkpoints_no_update").run();
+  await env.POOL_DB.prepare("DROP TRIGGER IF EXISTS pool_attempt_checkpoints_no_delete").run();
+  await env.POOL_DB.prepare("DELETE FROM pool_attempt_checkpoints").run();
   await env.POOL_DB.prepare("DROP TRIGGER IF EXISTS pool_attempt_events_no_update").run();
   await env.POOL_DB.prepare("DROP TRIGGER IF EXISTS pool_attempt_events_no_delete").run();
   await env.POOL_DB.prepare("DELETE FROM pool_attempt_projection_comment_events").run();
@@ -66,6 +69,16 @@ beforeEach(async () => {
   await env.POOL_DB.prepare("CREATE TRIGGER pool_task_outbox_legacy_insert_block BEFORE INSERT ON pool_task_outbox BEGIN SELECT RAISE(ABORT, 'LEGACY_CLAIM_PATH_DISABLED'); END").run();
   await env.POOL_DB.prepare("CREATE TRIGGER pool_task_outbox_legacy_update_block BEFORE UPDATE ON pool_task_outbox BEGIN SELECT RAISE(ABORT, 'LEGACY_CLAIM_PATH_DISABLED'); END").run();
   await env.POOL_DB.prepare("CREATE TRIGGER pool_task_outbox_legacy_delete_block BEFORE DELETE ON pool_task_outbox BEGIN SELECT RAISE(ABORT, 'LEGACY_CLAIM_PATH_DISABLED'); END").run();
+  await env.POOL_DB.prepare(`
+    CREATE TRIGGER pool_attempt_checkpoints_no_update
+    BEFORE UPDATE ON pool_attempt_checkpoints
+    BEGIN SELECT RAISE(ABORT, 'ATTEMPT_CHECKPOINTS_APPEND_ONLY'); END
+  `).run();
+  await env.POOL_DB.prepare(`
+    CREATE TRIGGER pool_attempt_checkpoints_no_delete
+    BEFORE DELETE ON pool_attempt_checkpoints
+    BEGIN SELECT RAISE(ABORT, 'ATTEMPT_CHECKPOINTS_APPEND_ONLY'); END
+  `).run();
   await env.POOL_DB.prepare(`
     CREATE TRIGGER pool_attempt_events_no_update
     BEFORE UPDATE ON pool_attempt_events
@@ -222,6 +235,87 @@ describe("D1 lease and fencing SQL guards", () => {
       "UPDATE pool_tasks SET attempt_number = 0 WHERE task_key = ?"
     ).bind(TASK_KEY).run()).rejects.toThrow(/TASK_ATTEMPT_POINTER_NOT_MONOTONIC/);
   });
+  it("persists immutable sequential checkpoint metadata and resolves exact duplicate delivery", async () => {
+    await seedAttempt();
+    await acquireLease(NOW + 60);
+    const insert = (checkpointId: string, sequence: number, ref = "r2://pool/task-1/checkpoint-1", createdAt = NOW + 1) =>
+      env.POOL_DB.prepare(`
+        INSERT OR IGNORE INTO pool_attempt_checkpoints (
+          checkpoint_id, task_key, attempt_id, lease_generation, sequence,
+          input_digest, artifact_ref, artifact_digest, created_at
+        ) VALUES (?, ?, ?, 1, ?, ?, ?, ?, ?)
+      `).bind(checkpointId, TASK_KEY, ATTEMPT_ID, sequence, "c".repeat(64), ref, "d".repeat(64), createdAt).run();
+
+    await insert("checkpoint-1", 1);
+    await insert("checkpoint-1", 1); // exact duplicate delivery: no second row
+    const first = await env.POOL_DB.prepare(
+      "SELECT checkpoint_id, sequence, lease_generation, input_digest, artifact_ref, artifact_digest FROM pool_attempt_checkpoints WHERE attempt_id = ?"
+    ).bind(ATTEMPT_ID).all();
+    expect(first.results).toHaveLength(1);
+    expect(first.results?.[0]).toMatchObject({
+      checkpoint_id: "checkpoint-1", sequence: 1, lease_generation: 1,
+      input_digest: "c".repeat(64), artifact_ref: "r2://pool/task-1/checkpoint-1",
+      artifact_digest: "d".repeat(64)
+    });
+
+    await insert("checkpoint-2", 2, "r2://pool/task-1/checkpoint-2", NOW + 2);
+    await expect(insert("checkpoint-4", 4, "r2://pool/task-1/checkpoint-4", NOW + 3))
+      .rejects.toThrow(/CHECKPOINT_SEQUENCE_NOT_MONOTONIC/);
+    await expect(insert("checkpoint-1", 1, "r2://pool/task-1/conflicting", NOW + 1))
+      .rejects.toThrow(/CHECKPOINT_SEQUENCE_NOT_MONOTONIC/);
+
+    const rows = await env.POOL_DB.prepare(
+      "SELECT sequence FROM pool_attempt_checkpoints WHERE attempt_id = ? ORDER BY sequence"
+    ).bind(ATTEMPT_ID).all<{ sequence: number }>();
+    expect(rows.results?.map(row => row.sequence)).toEqual([1, 2]);
+  });
+
+  it("rejects stale generation, expired lease, wrong input lineage and missing artifact reference", async () => {
+    await seedAttempt();
+    await acquireLease(NOW + 10);
+    const write = (generation: number, sequence: number, createdAt: number, inputDigest = "c".repeat(64), artifactRef = "r2://pool/task-1/object") =>
+      env.POOL_DB.prepare(`
+        INSERT INTO pool_attempt_checkpoints (
+          checkpoint_id, task_key, attempt_id, lease_generation, sequence,
+          input_digest, artifact_ref, artifact_digest, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).bind("checkpoint-fault-" + generation + "-" + sequence, TASK_KEY, ATTEMPT_ID,
+        generation, sequence, inputDigest, artifactRef, "d".repeat(64), createdAt).run();
+
+    await expect(write(2, 1, NOW + 1)).rejects.toThrow(/CHECKPOINT_NOT_BOUND_TO_CURRENT_RUNNING_LEASE/);
+    await expect(write(1, 1, NOW + 11)).rejects.toThrow(/CHECKPOINT_NOT_BOUND_TO_CURRENT_RUNNING_LEASE/);
+    await expect(write(1, 1, NOW + 1, "e".repeat(64))).rejects.toThrow(/CHECKPOINT_NOT_BOUND_TO_CURRENT_RUNNING_LEASE/);
+    await expect(write(1, 1, NOW + 1, "c".repeat(64), "")).rejects.toThrow();
+
+    await env.POOL_DB.prepare(`
+      UPDATE pool_attempts SET status = 'indeterminate', indeterminate_at = ?
+       WHERE attempt_id = ?
+    `).bind(NOW + 11, ATTEMPT_ID).run();
+    await expect(write(1, 1, NOW + 12))
+      .rejects.toThrow(/CHECKPOINT_NOT_BOUND_TO_CURRENT_RUNNING_LEASE/);
+    const count = await env.POOL_DB.prepare(
+      "SELECT COUNT(*) AS count FROM pool_attempt_checkpoints WHERE attempt_id = ?"
+    ).bind(ATTEMPT_ID).first<{ count: number }>();
+    expect(count?.count).toBe(0);
+  });
+
+  it("keeps checkpoint metadata append-only", async () => {
+    await seedAttempt();
+    await acquireLease();
+    await env.POOL_DB.prepare(`
+      INSERT INTO pool_attempt_checkpoints (
+        checkpoint_id, task_key, attempt_id, lease_generation, sequence,
+        input_digest, artifact_ref, artifact_digest, created_at
+      ) VALUES ('checkpoint-immutable', ?, ?, 1, 1, ?, 'r2://pool/task-1/object', ?, ?)
+    `).bind(TASK_KEY, ATTEMPT_ID, "c".repeat(64), "d".repeat(64), NOW + 1).run();
+    await expect(env.POOL_DB.prepare(
+      "UPDATE pool_attempt_checkpoints SET artifact_ref = 'r2://pool/other' WHERE checkpoint_id = 'checkpoint-immutable'"
+    ).run()).rejects.toThrow(/ATTEMPT_CHECKPOINTS_APPEND_ONLY/);
+    await expect(env.POOL_DB.prepare(
+      "DELETE FROM pool_attempt_checkpoints WHERE checkpoint_id = 'checkpoint-immutable'"
+    ).run()).rejects.toThrow(/ATTEMPT_CHECKPOINTS_APPEND_ONLY/);
+  });
+
 });
 
 
