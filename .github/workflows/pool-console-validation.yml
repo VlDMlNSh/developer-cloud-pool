@@ -6,6 +6,7 @@ on:
       - feat/pool-console-minimal-worker-2026-12-12
       - integration/pass328-console-reconstruction-2026-12-13
       - feat/pool-console-owner-auth-pass332-2026-12-13
+      - feat/pool-console-oauth-session-pass333-2026-12-13
     paths:
       - "cloudflare/pool-console/**"
       - ".github/workflows/pool-console-validation.yml"
@@ -18,6 +19,7 @@ on:
       - "Основной"
       - integration/pass316-d1-ledger-current-base-2026-12-12
       - integration/pass328-console-reconstruction-2026-12-13
+      - feat/pool-console-owner-auth-pass332-2026-12-13
     paths:
       - "cloudflare/pool-console/**"
       - ".github/workflows/pool-console-validation.yml"

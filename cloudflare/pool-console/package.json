@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "check": "node --check src/worker.mjs && node --check test/worker.test.mjs",
+    "check": "node --check src/worker.mjs && node --check src/worker-core.mjs && node --check src/auth-policy.mjs && node --check src/owner-auth-store.mjs && node --check test/*.test.mjs",
     "test:runtime": "vitest run --config vitest.runtime.config.ts"
   },
   "devDependencies": {
