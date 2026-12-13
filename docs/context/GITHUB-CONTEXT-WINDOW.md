@@ -2539,3 +2539,23 @@ Checkpoint: [PASS341 checkpoint](../checkpoints/2026-12-13-pass341-sentinelx-gre
 Canonical MediaHub map (reference only; Contour B remains blocked):
 https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
+
+
+## PASS342 — PR #267 merged; manual runner workflow integrated — 2026-12-13
+
+- PR #267 is CLOSED and `merged=true`; merged at `2026-12-13T07:48:50Z`. The connector did not return a merge commit SHA (`merge_commit_sha=null`); do not infer one. PR head: `8df8218a4527971cdd4b66d10b26985d5491d484`.
+- Repository metadata confirms default branch `Основной`.
+- Read-back from `Основной` confirms:
+  - `.github/workflows/sentinelx-ephemeral-runner.yml` is PR-only, contract-only. Blob `38501441245f0d4f1ee336ec551ca3f4894e3570`.
+  - `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml` is manual-only (`workflow_dispatch`), runs contract tests then a runner job guarded by exact ref `refs/heads/Основной`; uses `SENTINELX_ENROLL_CODE`, masks it, pins Agent Browser 0.45.0 and upstream SentinelX installer/core, strict browser-only operation policy, empty file paths, and unconditional cleanup. Blob `076f26de0256b59deffe04ba38cd441f5b5cd01d`.
+- PR #267 exact-head CI remains verified from PASS341: 2/2 SUCCESS, zero skipped (SentinelX run `49083622335`, Pool Contract run `49083622328`). No post-merge push run was returned for PR head `8df8218a4527971cdd4b66d10b26985d5491d484`; post-merge CI is NOT VERIFIED.
+- SentinelX live inventory rechecked: Free plan, 0 active / 1 available; no connected hosts; three previously enrolled physical hosts remain disabled. No physical host used.
+- Actions secret existence cannot be inspected or changed through the available GitHub connector tools. `SENTINELX_ENROLL_CODE` presence is NOT VERIFIED. No enrollment code minted, no secret value read, no runner dispatched, no host enrolled.
+- Safe next gate: owner creates a short-lived one-time enrollment code in SentinelX Dashboard and stores it directly as GitHub repository Actions secret `SENTINELX_ENROLL_CODE` (never paste it into chat). After owner confirms secret creation, dispatch the manual workflow on `Основной` and perform one bounded runtime qualification. Do not dispatch while secret presence is unverified.
+- PR #265 remains OPEN/DRAFT on the documentation branch; these PASS342 docs are on that same working branch, not default `Основной`. Default-branch Context Window remains an older snapshot until the docs PR is integrated.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Evidence:
+- PR #267: https://github.com/VlDMlNSh/developer-cloud-pool/pull/267
+- PR #266: https://github.com/VlDMlNSh/developer-cloud-pool/pull/266
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
