@@ -1,3 +1,17 @@
+# PASS 337 FINAL DOCUMENTATION READ-BACK — 2026-12-13
+
+- Working PR #265 is OPEN / DRAFT / UNMERGED; branch docs/pass336-free-tier-evidence-path-master-prompt-3-3; branch HEAD immediately before this final Context Window write: 9e27f7b80e8d5d555a8a1ef1e5a79f840cc620b2. This write advances the branch HEAD; re-read PR metadata for the resulting exact SHA.
+- Master Prompt 3.4 blob: f52902115cfd23a566a75691525fef83cebf6256. ADR-002 blob: 65593c29d5842f126cb95a3232a19df364da0296.
+- PASS337 checkpoint blob: 016b56a3b8f1e8093150c68c51b3016d289aa40f. PASS337 report blob: 02c827f940a22205b520218685e40f3ee4ca0670.
+- PR #246 remains OPEN/DRAFT/UNMERGED at f95e34bd2839e455209f26122a18bf65fb8d5192, mergeable=false. Runner smoke run 48598807321 SUCCESS. This work reuses its Agent Browser 0.45.0 implementation; no rebuild.
+- SentinelX live inventory: Free 1-slot plan, 0 active / 1 available; one physical host offline, two disabled; no connected GitHub runner. Do not activate physical hosts.
+- SentinelX bridge remains NOT IMPLEMENTED / NOT RUN. One-time enrollment not minted. No secrets read or configured. PASS338 is the next execution task.
+- Exact-head docs CI for prior branch head 67d513358440a1bc7f5e76fcfee92a365778f5e5 had no push or pull_request runs; current final-head CI must be queried after this commit.
+- Canonical branch Основной was last observed at cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b; canonical Context Window remains stale until documentation PR chain is integrated. Do not describe this working copy as canonical.
+- TinyFish, Cloudflare Browser Run and physical compute are closed alternatives under current evidence; no repeat without new positive evidence.
+
+---
+
 # CURRENT ENGINEERING SNAPSHOT — PASS 337 FINAL RECONCILIATION (2026-12-13)
 
 **Last refreshed:** 2026-12-13. **Status:** VERIFIED for cross-chat context, documentation, Agent Browser lineage, SentinelX inventory and Issue #5 decision. SentinelX-enrolled runner bridge remains NOT IMPLEMENTED / NOT RUN. Contour A NOT ACCEPTED; Contour B BLOCKED.
