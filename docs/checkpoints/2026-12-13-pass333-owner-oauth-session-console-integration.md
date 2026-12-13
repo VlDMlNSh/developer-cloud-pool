@@ -41,6 +41,7 @@ GitHub Actions Pool Console Validation exact-head and merge-result runs:
 
 - Final exact-head push run: `49071548315`, job `150946074502`, code HEAD `447b68798c31c31afd2b141ca79aa51ce4561421`: SUCCESS.
 - Final PR merge-result run: `49071550814`, job `150946077838`, merge SHA `42eb78c` over PR #262 base `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`: SUCCESS.
+- Documentation follow-up validation: push run `49071771266`, job `150946779824`, checked `b524c28ddd7add3a452efe24af83b023aa27d710`: SUCCESS; PR merge-result run `49071774551`, job `150946804257`, checked merge SHA `337729d` over the same PR #262 base: SUCCESS. Both repeated Node 16/16 and Workers runtime 10/10.
 - The final exact-head run includes the callback assertion that the exact PKCE verifier stored during OAuth initiation is sent to GitHub's token endpoint; the unauthorized-owner callback test also passes.
 - `npm run check`: SUCCESS.
 - Node suite: `16/16`, 0 failures.
@@ -57,7 +58,7 @@ The Worker Wrangler `compatibility_date` remains `2026-12-12`. The test-only Min
 - Browser/device layout QA is NOT RUN. The UI retains the graphite palette and responsive viewport styling.
 - Independent security review is NOT RUN. Formal review of the exact final SHA is required before qualification or merge.
 - The Cloudflare D1 UUID in Wrangler remains all-zero placeholder. No hosted D1 schema/data was accessed or mutated.
-- PR #263 is OPEN / DRAFT / UNMERGED, current documentation head `86f19ced5750cc8b11a1ea9d66487f21bc953b8e`, final tested code head `447b68798c31c31afd2b141ca79aa51ce4561421`, base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`. Exact-head push and merge-result CI are SUCCESS. PR #255/#257/#261/#262 remain separate OPEN/DRAFT candidates; none is merged.
+- PR #263 is OPEN / DRAFT / UNMERGED, current documentation head `b524c28ddd7add3a452efe24af83b023aa27d710`, final tested code head `447b68798c31c31afd2b141ca79aa51ce4561421`, base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`. Exact-head push and merge-result CI are SUCCESS. PR #255/#257/#261/#262 remain separate OPEN/DRAFT candidates; none is merged.
 - Branch protection detail remains NOT VERIFIED; active ruleset #26550182 requires PR/thread resolution but zero required approvals. No merge is authorized by the presence of passing CI.
 - Contour A is IN PROGRESS / NOT ACCEPTED. Contour B is BLOCKED.
 
