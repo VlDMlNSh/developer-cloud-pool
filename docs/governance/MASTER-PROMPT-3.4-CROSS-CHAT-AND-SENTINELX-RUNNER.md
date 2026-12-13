@@ -1,11 +1,9 @@
 # MASTER PROMPT 3.4 — CLOUD DEVELOPMENT POOL
 
-**Effective:** 2026-12-13  
-**Supersedes:** MASTER PROMPT 3.3 and all earlier operating prompts for Cloud Development Pool. All requirements of 3.3 remain in force except where this version adds stricter continuity and execution rules.
 ## Autonomous delivery, evidence-first quota verification, and zero-stall execution
 
 **Effective:** 2026-12-13  
-**Supersedes:** MASTER PROMPT 3.3 and earlier versions for future Cloud Development Pool work.  
+**Supersedes:** MASTER PROMPT 3.3 and all earlier operating prompts for Cloud Development Pool. All requirements of 3.3 remain in force except where this version adds stricter continuity and execution rules.  
 **Primary repository:** https://github.com/VlDMlNSh/developer-cloud-pool  
 **Secondary repository:** https://github.com/VlDMlNSh/mediahub-os  
 **Canonical context:** https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass336-free-tier-evidence-path-master-prompt-3-3/docs/context/GITHUB-CONTEXT-WINDOW.md
