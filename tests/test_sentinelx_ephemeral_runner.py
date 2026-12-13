@@ -113,5 +113,24 @@ class SentinelXWorkflowContract(unittest.TestCase):
         self.assertIn('"actionPolicy": "/opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json"', POLICY)
 
 
+    def test_agent_browser_uses_absolute_executable_for_service_user(self):
+        self.assertIn('agent_browser_bin="$(command -v agent-browser)"', RUNNER_WORKFLOW)
+        self.assertIn('sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" install', RUNNER_WORKFLOW)
+        self.assertIn('sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" doctor', RUNNER_WORKFLOW)
+        self.assertIn('sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" close', RUNNER_WORKFLOW)
+        self.assertNotIn('sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser ', RUNNER_WORKFLOW)
+
+    def test_installer_failure_category_is_allowlisted_and_non_sensitive(self):
+        for category in (
+            "enrollment_code_already_used",
+            "enrollment_code_invalid_or_expired",
+            "host_disabled",
+            "enrollment_input_empty",
+            "unclassified",
+        ):
+            self.assertIn(f"SentinelX installer failure category: {category}", RUNNER_WORKFLOW)
+        self.assertNotIn('echo "$SENTINELX_ENROLL_CODE"', RUNNER_WORKFLOW)
+
+
 if __name__ == "__main__":
     unittest.main()

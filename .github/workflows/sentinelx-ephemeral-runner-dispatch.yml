@@ -155,6 +155,18 @@ jobs:
                     echo "SentinelX installer diagnostic: exit=$failure_code line=$failure_line_no" >&2
                   fi
                 fi
+                if grep -Fq 'This enrollment token was already used' "$RUNNER_TEMP/sentinelx-install.log"; then
+                  echo "SentinelX installer failure category: enrollment_code_already_used" >&2
+                elif grep -Fq 'This enrollment token has expired' "$RUNNER_TEMP/sentinelx-install.log" \
+                  || grep -Fq 'That enrollment code is wrong or has expired' "$RUNNER_TEMP/sentinelx-install.log"; then
+                  echo "SentinelX installer failure category: enrollment_code_invalid_or_expired" >&2
+                elif grep -Fq 'This host id has been disabled' "$RUNNER_TEMP/sentinelx-install.log"; then
+                  echo "SentinelX installer failure category: host_disabled" >&2
+                elif grep -Fq 'Nothing entered.' "$RUNNER_TEMP/sentinelx-install.log"; then
+                  echo "SentinelX installer failure category: enrollment_input_empty" >&2
+                else
+                  echo "SentinelX installer failure category: unclassified" >&2
+                fi
                 last_command="$(sed -n 's/^    Last command: //p' "$RUNNER_TEMP/sentinelx-install.log" | head -n 1)"
                 if [[ -n "$last_command" ]]; then
                   command_name="${last_command%% *}"
@@ -182,8 +194,10 @@ jobs:
           sudo install -o sentinelx -g sentinelx -m 0644 \
             .agent-browser/public-read-only-policy.json \
             /opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json
-          sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser install
-          sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser doctor \
+          agent_browser_bin="$(command -v agent-browser)"
+          test -x "$agent_browser_bin"
+          sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" install
+          sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" doctor \
             >"$RUNNER_TEMP/sentinelx-agent-browser-doctor.log" 2>&1
           sudo systemctl is-active --quiet sentinelx-cloud-core.service
 
@@ -202,7 +216,10 @@ jobs:
           set +e
           rm -f "$RUNNER_TEMP/sentinelx-install.log"
           if id sentinelx >/dev/null 2>&1; then
-            sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser close >/dev/null 2>&1
+            agent_browser_bin="$(command -v agent-browser || true)"
+            if [[ -n "$agent_browser_bin" && -x "$agent_browser_bin" ]]; then
+              sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" close >/dev/null 2>&1
+            fi
           fi
           sudo systemctl disable --now sentinelx-cloud-core.service >/dev/null 2>&1
           sudo rm -rf /opt/sentinelx-cloud-core /etc/sentinelx /etc/systemd/system/sentinelx-cloud-core.service /var/lib/sentinelx /etc/sudoers.d/sentinelx
