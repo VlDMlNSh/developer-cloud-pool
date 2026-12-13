@@ -2473,3 +2473,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 
 Canonical MediaHub map (Contour B remains blocked):
 https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## PASS339 — SentinelX workflow_dispatch trust-boundary hardening — 2026-12-13
+
+- Report: [2026-12-13-pass339-sentinelx-workflow-dispatch-hardening.md](../reports/2026-12-13-pass339-sentinelx-workflow-dispatch-hardening.md).
+- Checkpoint: [2026-12-13-pass339-sentinelx-workflow-dispatch-hardening.md](../checkpoints/2026-12-13-pass339-sentinelx-workflow-dispatch-hardening.md).
+- PR #266 working branch `ops/sentinelx-ephemeral-runner-pass338-2026-12-13`; exact feature HEAD `bf227e15b5038ff9c7d2f5db959fd09f5039bd60`; base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; OPEN / non-draft / UNMERGED; 13 ahead, 0 behind.
+- PASS339 found and closed a trust-boundary gap: `workflow_dispatch` can select a non-default branch. The SentinelX enrollment job now requires both the manual event and `github.ref == 'refs/heads/Основной'`; a static contract assertion enforces the condition.
+- Exact-head SentinelX run `49082352342`, job `150979988455`: SUCCESS; 8/8 tests. Enrollment job `150980060254` SKIPPED on PR event, as designed.
+- Exact-head Pool Contract run `49082352308`, job `150979988215`: SUCCESS; all workflow YAML parsed; `POOL_CONTRACT_VALIDATION=PASS`; `POOL_DISPATCH_ENABLED=false`.
+- Effective repository ruleset details NOT VERIFIED through the connected GitHub interface; no merge. No manual-review requirement is added: current automated qualification policy supersedes person-based review gates. Automated security role qualification remains NOT RUN.
+- SentinelX Free inventory revalidated: 0 active / 1 available; all three physical hosts disabled. No enrollment code, Actions secret, runner dispatch, host enrollment, Agent Browser smoke, paid fallback, deployment or production mutation.
+- Next: governed automated security qualification on the immutable feature head; then verify governance and normal integration gates. Do not create the one-time enrollment code until workflow is on the default branch and ready for a bounded dispatch.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+
+Canonical MediaHub map (reference only; Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
