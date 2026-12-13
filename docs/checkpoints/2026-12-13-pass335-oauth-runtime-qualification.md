@@ -1,0 +1,22 @@
+# PASS 335 checkpoint — OAuth runtime security qualification
+
+- Date: 2026-12-13
+- Status: VERIFIED for deterministic runtime/CI expansion only.
+- Target code SHA: `e24e9ae93658d337e57b78d663fcc083a94ca12f`
+- PR #263: OPEN / DRAFT / UNMERGED.
+- Canonical ruleset `26550182`: PR required, zero required approvals, review-thread resolution required, no bypass actors. Branch-protection endpoint returned 403; ruleset detail was readable. PR #263 is based on PR #262 feature branch; no merge attempted.
+- Push CI: [49074335075](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49074335075) SUCCESS.
+- Merge-result CI: [49074338598](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49074338598) SUCCESS.
+- Node route/policy tests: 16/16.
+- Workers runtime / Durable Object tests: 13/13.
+- Test changes: missing/untrusted edge identity rejection; response-header assertions across success/redirect/error; distributed 5×10 OAuth-start saturation, owner denial and rolling-window recovery; synthetic-session cleanup after each test.
+- Intermediate failing CI `49074276664` was caused by test fixture session-capacity leakage. Cleanup was added and final exact-head + merge-result CI passed.
+- Cloudflare Worker Scripts: 0.
+- Existing D1: `developer-cloud-pool-preview`; three user tables. Read-only metadata query confirmed `rows_written=0`, `changed_db=false`. It is the Pool runtime-state DB; do not bind or migrate it for Console.
+- Workers Free entitlement/runtime quota: NOT VERIFIED. Entitlements API returned empty; Billing Usage permission unavailable.
+- Live OAuth/Turnstile, isolated Console D1, deployment, browser E2E: NOT RUN / NOT VERIFIED.
+- Gemini dispatch: NOT RUN; current controller supports Agent 1–3 only; Agent 4 remains unsupported.
+- Issue #239 updated to supersede person-based review as a current prerequisite. Use automated exact-head qualification; do not fabricate approvals or bypass effective GitHub governance.
+- No production code, D1 data, secrets, dispatch, merge or deployment changed.
+- Next: PASS 336 — resolve free-tier evidence and isolated Preview binding without touching existing runtime-state D1.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
