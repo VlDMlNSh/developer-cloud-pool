@@ -196,9 +196,51 @@ jobs:
             /opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json
           agent_browser_bin="$(command -v agent-browser)"
           test -x "$agent_browser_bin"
-          sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" install
-          sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" doctor \
-            >"$RUNNER_TEMP/sentinelx-agent-browser-doctor.log" 2>&1
+          browser_env=(
+            HOME=/opt/sentinelx-cloud-core
+            AGENT_BROWSER_CONFIG=/opt/sentinelx-cloud-core/.agent-browser/free-web-surfing.json
+            AGENT_BROWSER_ACTION_POLICY=/opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json
+          )
+          sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" install
+
+          doctor_log="$RUNNER_TEMP/sentinelx-agent-browser-doctor.json"
+          set +e
+          sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" doctor --offline --quick --json >"$doctor_log" 2>&1
+          doctor_rc=$?
+          set -e
+          python3 - "$doctor_log" "$doctor_rc" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          path = Path(sys.argv[1])
+          doctor_rc = int(sys.argv[2])
+          try:
+              payload = json.loads(path.read_text())
+          except Exception:
+              print("Agent Browser doctor diagnostic: invalid_json")
+              raise SystemExit(1)
+
+          summary = payload.get("summary", {})
+          checks = payload.get("checks", [])
+          failed = [check for check in checks if check.get("status") == "fail"]
+          print(
+              "Agent Browser doctor: "
+              f"exit={doctor_rc} pass={summary.get('pass', 0)} "
+              f"warn={summary.get('warn', 0)} fail={summary.get('fail', 0)}"
+          )
+          for check in failed:
+              category = str(check.get("category", "unknown"))
+              check_id = str(check.get("id", "unknown"))
+              print(f"Agent Browser doctor failed check: {category}.{check_id}")
+          if doctor_rc != 0 or payload.get("success") is not True or failed:
+              raise SystemExit(1)
+          PY
+          rm -f "$doctor_log"
+
+          sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" open about:blank
+          sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" snapshot >/dev/null
+          sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" close
           sudo systemctl is-active --quiet sentinelx-cloud-core.service
 
       - name: Open bounded remote-control window
