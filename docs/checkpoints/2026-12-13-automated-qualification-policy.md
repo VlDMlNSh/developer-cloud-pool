@@ -24,7 +24,7 @@ Documentation-only change. Validate by reading back every changed file from the 
 ## Status
 
 - Documentation authoring: SUCCEEDED.
-- Read-back verification: VERIFIED for all four documents; final branch head and blob SHAs recorded in the report.
+- Read-back verification: VERIFIED for all four documents; current blob SHAs are recorded in the engineering report.
 - CI: NOT VERIFIED; no workflow runs were returned for PR head at last check.
 - Runtime deployment: NOT RUN (out of scope).
 - Contour A: NOT ACCEPTED.
@@ -32,4 +32,4 @@ Documentation-only change. Validate by reading back every changed file from the 
 
 ## Next
 
-PR #264 is OPEN / DRAFT: https://github.com/VlDMlNSh/developer-cloud-pool/pull/264. Exact-head workflow lookup returned no runs (CI NOT VERIFIED). Next: inspect why no workflow run is associated with the PR head, then continue the Contour A runtime critical path. No manual reviewer task or owner action.
+PR #264 is OPEN / DRAFT: https://github.com/VlDMlNSh/developer-cloud-pool/pull/264. Exact-head workflow lookup returned no runs at the recorded snapshot (CI NOT VERIFIED); re-read live head before further CI checks. Next: inspect why no workflow run is associated with the PR head, then continue the Contour A runtime critical path. No manual reviewer task or owner action.
