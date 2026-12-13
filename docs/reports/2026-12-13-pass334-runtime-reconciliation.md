@@ -1,0 +1,29 @@
+# Engineering Report — Pass 334
+
+**Date:** 2026-12-13  
+**Result:** VERIFIED — bounded Console source cleanup and CI. Cloud runtime remains NOT VERIFIED.
+
+## Summary
+A dangling source-map reference in the vendored oauth4webapi 3.8.9 module generated a noisy Vite warning during runtime tests. The reference was removed without changing library code. Exact-head CI then passed on both push and PR merge-result contexts.
+
+## Evidence
+- Target implementation: `45a604b9f843af680deaaef80627c9cde5ed2337`.
+- Resulting implementation: `520122757ddac29d4a62e9a4338b158f16d60502`.
+- Push CI: [49073561430](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49073561430) — SUCCESS.
+- PR CI: [49073565299](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49073565299) — SUCCESS.
+- Job [150952387030](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49073561430/job/150952387030): syntax validation, Node 16/16, Workers Runtime 10/10.
+- Log verification: no dangling source-map warning; two form-body test warnings and one action runtime deprecation warning remain.
+
+## Live infrastructure read-only inspection
+The Cloudflare account contains no deployed Worker Scripts. The existing `developer-cloud-pool-preview` D1 database is a legacy preview/runtime-state DB, not an isolated Console DB. A read-only query reports preview / not_running / 0 active runners / dispatch disabled; zero writes were made. The Worker Wrangler config still contains a placeholder D1 binding. Billing Usage cannot be read with the current connection because `billing:read` is missing, so Workers Free entitlement/quota are NOT VERIFIED.
+
+## Safety and scope
+No D1 mutations, migrations, database creation, Worker deployment, secret access, credential configuration, provider calls, dispatch, merge, billing changes or production actions. Gemini agents were NOT RUN because controller and account/secret metadata gates were not established in this pass.
+
+## Remaining critical path
+1. Establish Workers Free entitlement and quota via authorized metadata-only evidence.
+2. Select an isolated Preview D1 binding/configuration; do not mutate or migrate the existing legacy DB.
+3. Configure owner OAuth and Turnstile via the authorized secret-setting path.
+4. Deploy protected Preview and run live authentication, API, persistence and browser E2E checks.
+
+Contour A is NOT ACCEPTED; Contour B remains BLOCKED.
