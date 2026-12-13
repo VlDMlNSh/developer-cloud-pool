@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-12 — Pass 327 D1 checkpoint adapter and exact-head CI
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
@@ -2254,3 +2254,37 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## Pass 319 — 2026-12-12 current verified snapshot
+
+- Canonical branch `Основной` HEAD observed: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Current snapshot: [PASS-319-CURRENT-SNAPSHOT.md](./PASS-319-CURRENT-SNAPSHOT.md).
+- Checkpoint: [2026-12-12-pass319-console-d1-status-hardening.md](../checkpoints/2026-12-12-pass319-console-d1-status-hardening.md).
+- PR #257 remains OPEN/DRAFT/UNMERGED at `ac090028793ea2bbf603d6f381ab07894dfc5699`; exact-head Pool Contract Validation and Isolated D1 Ledger Proof both SUCCESS; formal reviews absent.
+- PR #258 remains OPEN/DRAFT/UNMERGED at `20bba612b69892e558d099c88bf5a4452e1e82ed`, stacked on PR #257. Exact-head Pool Console Validation run `49013185237` SUCCESS. Formal reviews absent.
+- Pass 319 hardens `GET /api/status`: malformed D1 schema counts fail closed with HTTP 503; regression tests cover null, string, negative, fractional and NaN values.
+- PR #259 is CLOSED/UNMERGED/superseded; its implementation was applied directly to PR #258's working branch.
+- PR #260 carries this context/checkpoint update and remains OPEN/DRAFT until reviewed.
+- Owner-provided Cloudflare API evidence dated 2026-12-12 reports Workers Free, Observability limit and D1 usage. These details were not independently re-fetched during Pass 319. Full billing remains NOT VERIFIED; Containers remain excluded.
+- Gemini controller dispatch, Claude runtime, Worker deployment, hosted D1 migration/write, production changes and live task dispatch: NOT RUN.
+- Contour A remains IN PROGRESS / NOT ACCEPTED. Contour B remains BLOCKED.
+
+
+## Pass 327 — D1 checkpoint metadata adapter (2026-12-12)
+
+- PR #257 head: `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`; canonical base remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Added `proofs/d1-ledger/src/record-attempt-checkpoint.mjs` and `proofs/d1-ledger/test/checkpoint-adapter.test.ts`; documented contract in `proofs/d1-ledger/README.md`.
+- Adapter requires an injected artifact verifier for exact opaque ref + SHA-256, binds metadata to current running attempt/lease generation/input digest, checks trusted time before write, and resolves ambiguous outcomes only through D1 `first-primary` readback.
+- SQL migration 0020 remains the independent database enforcement for live lease, identity, generation, contiguous sequence and append-only rows.
+- Exact-head Isolated D1 Ledger Proof run `49015133306` SUCCESS; job `150761682683` SUCCESS. Pool Contract Validation run `49015133304` SUCCESS. The workflow checked out exact SHA `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`.
+- Reuse First: existing Cloudflare D1 Sessions API and pinned Workers Vitest/D1 harness; no added packages.
+- Synthetic verifier only. Production object-store verifier, upload/download, restore, retention, hosted D1, deployment and scheduler integration remain NOT VERIFIED / NOT RUN. Dispatch and execution remain false.
+- PR #257 remains OPEN / DRAFT / UNMERGED; independent reviews absent. PR #258 remains stacked and must be revalidated against the updated PR #257 base.
+- Contour A IN PROGRESS / NOT ACCEPTED. Contour B BLOCKED.
+
+
+### Pass 327 — stacked console dependency recheck
+- PR #257 final head is `47eda9f01909f8dbb522b84df4ecc9c6b894c9de` on canonical base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; exact-head D1 run `49015133306` and Pool Contract run `49015133304` both SUCCESS.
+- PR #258 remains OPEN/DRAFT/UNMERGED at `20bba612b69892e558d099c88bf5a4452e1e82ed`, still based on old integration SHA `ac090028793ea2bbf603d6f381ab07894dfc5699`. Compare current PR #257 head to PR #258 head: DIVERGED, 34 commits ahead / 7 behind. Its prior console CI was against the old base and does not qualify the updated integration result. Rebase/reconstruct PR #258 onto the current PR #257 head, then rerun exact-head and merge-result validation. Do not merge out of order.
+- PR #258 contains console checkpoint passes 321–326; the D1 checkpoint metadata adapter work in PR #257 is Pass 327. Avoid reusing pass numbers across parallel branches.
