@@ -226,6 +226,92 @@ describe("Pool Console owner authentication on Workers runtime", () => {
     expect(response.status).toBe(401);
   });
 
+  it("fails closed when the Cloudflare client identity header is absent or untrusted", async () => {
+    const fetchMock = stubSiteverify();
+    const response = await dispatch("/auth/github/start", {
+      method: "POST",
+      headers: {
+        Origin: ORIGIN,
+        "X-Forwarded-For": "198.51.100.40",
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: new URLSearchParams({ "cf-turnstile-response": "synthetic-token" }).toString()
+    });
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "CLIENT_IDENTITY_UNAVAILABLE" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("keeps browser security headers on success, redirects and error responses", async () => {
+    const assertHeaders = (response: Response) => {
+      expect(response.headers.get("Cache-Control")).toBe("no-store");
+      expect(response.headers.get("Content-Security-Policy")).toContain("default-src 'none'");
+      expect(response.headers.get("Content-Security-Policy")).toContain("frame-ancestors 'none'");
+      expect(response.headers.get("Strict-Transport-Security")).toBe("max-age=31536000");
+      expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
+      expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+      expect(response.headers.get("Permissions-Policy")).toContain("camera=()");
+    };
+    const login = await dispatch("/", { headers: { Cookie: SESSION_COOKIE + "=invalid" } });
+    const unauthenticated = await dispatch("/api/status");
+    const wrongMethod = await dispatch("/auth/github/start");
+    stubSiteverify();
+    const redirect = await dispatch("/auth/github/start", startRequest("synthetic-header-test-token"));
+    expect(login.status).toBe(200);
+    expect(unauthenticated.status).toBe(401);
+    expect(wrongMethod.status).toBe(405);
+    expect(redirect.status).toBe(302);
+    for (const response of [login, unauthenticated, wrongMethod, redirect]) assertHeaders(response);
+  });
+
+  it("bounds distributed OAuth-start saturation and recovers after the rolling window", async () => {
+    const now = Date.now();
+    for (let identity = 0; identity < 5; identity++) {
+      for (let attempt = 0; attempt < 10; attempt++) {
+        const suffix = identity * 10 + attempt + 1;
+        const admitted = await runInDurableObject(storeStub, async (store) =>
+          store.admitOAuthStartAttempt(
+            "198.51.100." + suffix,
+            await sha256Hex("turnstile-" + suffix),
+            await sha256Hex("oauth-state-" + suffix),
+            randomOpaqueToken(),
+            now + 120_000,
+            now + 600_000,
+            now
+          )
+        );
+        expect(admitted.allowed).toBe(true);
+      }
+    }
+    const ownerDenied = await runInDurableObject(storeStub, async (store) =>
+      store.admitOAuthStartAttempt(
+        "203.0.113.200",
+        await sha256Hex("owner-turnstile"),
+        await sha256Hex("owner-oauth-state"),
+        randomOpaqueToken(),
+        now + 120_000,
+        now + 600_000,
+        now
+      )
+    );
+    expect(ownerDenied.allowed).toBe(false);
+    expect(["state-capacity", "capacity", "rate-limit"]).toContain(ownerDenied.reason);
+
+    const recoveredAt = now + 600_001;
+    const recovered = await runInDurableObject(storeStub, async (store) =>
+      store.admitOAuthStartAttempt(
+        "203.0.113.200",
+        await sha256Hex("recovered-turnstile"),
+        await sha256Hex("recovered-oauth-state"),
+        randomOpaqueToken(),
+        recoveredAt + 120_000,
+        recoveredAt + 600_000,
+        recoveredAt
+      )
+    );
+    expect(recovered.allowed).toBe(true);
+  });
+
   it("consumes OAuth state exactly once in durable SQLite storage", async () => {
     const now = Date.now();
     const tokenHash = await sha256Hex("synthetic-turnstile-state-test");
