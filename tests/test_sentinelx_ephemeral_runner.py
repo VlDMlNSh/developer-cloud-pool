@@ -139,5 +139,26 @@ class SentinelXWorkflowContract(unittest.TestCase):
         self.assertNotIn('echo "$SENTINELX_ENROLL_CODE"', RUNNER_WORKFLOW)
 
 
+    def test_chrome_startup_diagnostic_is_bounded_private_and_sandboxed(self):
+        self.assertIn('find /opt/sentinelx-cloud-core/.agent-browser/browsers', RUNNER_WORKFLOW)
+        self.assertIn('--remote-debugging-address=127.0.0.1', RUNNER_WORKFLOW)
+        self.assertIn('--remote-debugging-port=0', RUNNER_WORKFLOW)
+        self.assertIn('--user-data-dir="$direct_profile"', RUNNER_WORKFLOW)
+        self.assertIn('timeout 12s sudo -u sentinelx env', RUNNER_WORKFLOW)
+        self.assertIn('TMPDIR=/run/sentinelx-agent-browser', RUNNER_WORKFLOW)
+        self.assertIn('XDG_RUNTIME_DIR=/run/sentinelx-agent-browser', RUNNER_WORKFLOW)
+        self.assertIn('timeout 15s sudo -u sentinelx env', RUNNER_WORKFLOW)
+        self.assertIn('exit=bounded_after_ready', RUNNER_WORKFLOW)
+        self.assertIn('DevToolsActivePort', RUNNER_WORKFLOW)
+        self.assertIn('Chrome direct probe:', RUNNER_WORKFLOW)
+        self.assertIn('Agent Browser open diagnostic:', RUNNER_WORKFLOW)
+        self.assertIn('crashpad_connection_reset', RUNNER_WORKFLOW)
+        self.assertIn('sandbox_initialization', RUNNER_WORKFLOW)
+        self.assertIn('unclassified', RUNNER_WORKFLOW)
+        self.assertNotIn('--no-sandbox', RUNNER_WORKFLOW)
+        self.assertNotIn('cat "$direct_stderr"', RUNNER_WORKFLOW)
+        self.assertNotIn('cat "$agent_open_log"', RUNNER_WORKFLOW)
+
+
 if __name__ == "__main__":
     unittest.main()
