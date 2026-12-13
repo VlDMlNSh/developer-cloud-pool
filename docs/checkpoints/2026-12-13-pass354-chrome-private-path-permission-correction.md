@@ -1,0 +1,21 @@
+# PASS354 checkpoint — Chrome private-path permission correction
+
+- Date: 2026-12-13
+- Status: PR #274 MERGED; exact-head CI VERIFIED 2/2; post-merge syntax/security validation SUCCESS; runtime after fix NOT RUN.
+- Default branch: `Основной` @ `7cc54f21918acdfd6f21b2cccaef9ac614645340`.
+- Runtime trigger evidence: run `49116453941` connected ephemeral SentinelX host `host_bf1a247051957570`, installed Agent Browser and passed doctor (9 pass, 1 warn, 0 fail), then failed at Chrome path discovery with Permission denied. Teardown succeeded.
+- PR #273 moved `find` to service identity but left executable validation under runner identity; DevToolsActivePort readiness check also read a mode-0700 service directory as runner.
+- PR #274 corrects both:
+  - `sudo -u sentinelx test -x "$chrome_bin"`
+  - `sudo -u sentinelx test -s "$direct_profile/DevToolsActivePort"`
+- Contract assertions added; no permission broadening, sandbox bypass, secret change, or policy relaxation.
+- PR #274 exact-head CI: run `49116886829` / job `151089078954` SUCCESS; run `49116886845` / job `151089078744` SUCCESS.
+- Post-merge validation: run `49116935196` / job `151089236904` SUCCESS.
+- Workflow blob `a6a302d2944c8573a3060ebee7ef144321ebac95`; test blob `4bb6cc91a609585d59c091f461bcfc7998e615f7`.
+- SentinelX Free inventory: 0 connected, 1 slot available, 6 offline ephemeral records, 3 disabled. No physical host active.
+- Previous one-time code was consumed by run `49116453941`; fresh value required in existing Actions secret `SENTINELX_ENROLL_CODE`. Connected GitHub tools cannot update Actions secrets or dispatch workflows.
+- Next: owner updates existing secret with fresh one-time code and dispatches once on `Основной`; inspect Chrome direct probe, Agent Browser open/snapshot/close, service health, capabilities and teardown.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: [PASS354 report](../reports/2026-12-13-pass354-chrome-private-path-permission-correction.md)
+- Workflow: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml
+- Canonical MediaHub map (reference only): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
