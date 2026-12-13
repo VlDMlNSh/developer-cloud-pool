@@ -64,9 +64,9 @@ describe("Pool Console owner authentication on Workers runtime", () => {
     const response = await dispatch("/", { headers: { Cookie: SESSION_COOKIE + "=invalid" } });
     const html = await response.text();
     expect(response.status).toBe(200);
-    expect(html).toContain('data-sitekey="synthetic-turnstile-sitekey"');
-    expect(html).toContain('data-action="oauth_start"');
-    expect(html).toContain('action="/auth/github/start"');
+    expect(html).toMatch(/data-sitekey=['\"]synthetic-turnstile-sitekey['\"]/);
+    expect(html).toMatch(/data-action=['\"]oauth_start['\"]/);
+    expect(html).toMatch(/action=['\"]\/auth\/github\/start['\"]/);
     expect(html).not.toContain("synthetic-turnstile-not-a-credential");
     expect(response.headers.get("Content-Security-Policy")).toContain("https://challenges.cloudflare.com");
   });
