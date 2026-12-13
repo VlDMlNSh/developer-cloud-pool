@@ -2741,3 +2741,21 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 - PASS351 report: [report](../reports/2026-12-13-pass351-chrome-startup-diagnostics.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass351-chrome-startup-diagnostics.md).
 - Runtime: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49114564860; merge: https://github.com/VlDMlNSh/developer-cloud-pool/commit/82e6be4d9caef60d20d5144ea2ac51b543e72a84.
 - Next: prepare diagnostic PR; no owner action required until diagnostic patch is ready for review.
+
+
+## PASS352 — Chrome startup differential diagnostics — 2026-12-13
+
+- Recovered latest project state from this Context Window and PASS351 report/checkpoint. Cloud Pool default branch `Основной` remains at target SHA `82e6be4d9caef60d20d5144ea2ac51b543e72a84`; PR #271 is MERGED.
+- Implemented PR #272: https://github.com/VlDMlNSh/developer-cloud-pool/pull/272. Branch `diag/chrome-direct-startup-probe`, base SHA `82e6be4d9caef60d20d5144ea2ac51b543e72a84`, exact head `686873d837b0bc6b10d2c7e05dfb9fd2a34ba93b`. PR OPEN / READY FOR REVIEW / UNMERGED / mergeable=true.
+- Workflow adds a direct Chrome launch as `sentinelx` with private mode-0700 profile, loopback-only DevTools, 12-second bound, matched HOME/TMPDIR/XDG_RUNTIME_DIR, and allowlisted stderr classification; compares with Agent Browser `open about:blank` under 15-second bound. Raw logs/profile are removed; no artifact upload; no `--no-sandbox`. Existing socket directory, doctor, read-only browser policies and unconditional teardown preserved.
+- Exact-head CI 2/2 SUCCESS: SentinelX run `49115491390` / job `151084714947` (13 tests); Pool Contract run `49115491372` / job `151084378187` (YAML syntax and pool invariants). Workflow blob `26e57cf971be67882cc0e62cec2db491136779fa`; test blob `e1596a03e9106871497d61c2139e93bb01dcd0ac`.
+- PR #272 has 0 review submissions and 0 review threads. Active ruleset `26550182` targets `refs/heads/Основной`, requires PR and resolved threads, 0 approvals, no bypass actors. PR was marked Ready for Review; no merge.
+- TDD disclosure: static contract test was committed before workflow implementation; GitHub CI only ran on final head, so the intermediate RED state was not observed. Final exact-head tests passed.
+- SentinelX inventory rechecked: Free plan, 0 connected, 1 active slot available, 5 offline enrolled ephemeral hosts, 3 disabled. No physical host or active runner. No new runtime dispatch; latest runtime remains `49114564860`, where Chrome startup failed before `DevToolsActivePort`, while install/doctor and teardown succeeded.
+- The one-time enrollment value used in run `49114564860` is consumed. No secret value was read or modified. A fresh value is needed only after PR #272 merge and before the next approved one-time runtime dispatch.
+- Gemini/Claude: NOT RUN. No paid fallback, production mutation, secret exposure, policy relaxation or Contour B work.
+- PASS352 report: [report](../reports/2026-12-13-pass352-chrome-differential-diagnostics.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass352-chrome-differential-diagnostics.md).
+- Current status: diagnostic implementation SUCCEEDED; exact-head CI VERIFIED; independent review NOT RUN; runtime differential NOT RUN; full browser lifecycle NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner reviews/merges PR #272. After merge, replace the existing `SENTINELX_ENROLL_CODE` value with a fresh one-time code and manually dispatch once; inspect direct Chrome vs Agent Browser result, complete open/snapshot/close, verify least-privilege capabilities and teardown.
+- PR #265 remains OPEN/DRAFT/UNMERGED and is still the documentation continuation PR.
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
