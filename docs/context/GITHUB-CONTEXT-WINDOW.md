@@ -1,3 +1,25 @@
+# CURRENT ENGINEERING SNAPSHOT — PASS 335 (2026-12-13)
+
+**Status:** VERIFIED — deterministic OAuth/Workers runtime test expansion. Cloud Console is NOT DEPLOYED. Contour A is NOT ACCEPTED; Contour B remains BLOCKED.
+
+- Canonical Cloud Pool branch `Основной`: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (recheck live before relying on this snapshot).
+- Console PR #263: OPEN / DRAFT / UNMERGED; branch `feat/pool-console-oauth-session-pass333-2026-12-13`; final tested HEAD `e24e9ae93658d337e57b78d663fcc083a94ca12f`; base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`.
+- Exact-head push CI [49074335075](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49074335075): SUCCESS. PR merge-result CI [49074338598](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49074338598): SUCCESS.
+- Tests: Node route/policy 16/16; Workers runtime/SQLite Durable Object 13/13; syntax and lockfile install SUCCESS. Intermediate run 49074276664 failed due test fixture session-capacity leakage; afterEach revocation fixed it and final-head CI passed.
+- Runtime tests now cover absent/untrusted Cloudflare client identity, browser security headers on success/redirect/error responses, distributed 5×10 OAuth-start saturation, owner denial and rolling-window recovery. Test uses a dedicated Durable Object name and revokes synthetic sessions after each test.
+- Issue #239 updated: person-based review is not a prerequisite for implementation, CI, protected Preview or automated qualification. Current qualification uses automated checks and immutable SHA evidence.
+- Cloudflare Worker Scripts: 0. workers.dev subdomain: `jarvis-developer-cloud-pool`.
+- Existing D1 `developer-cloud-pool-preview` (`c8c0e4c4-5bb6-4b28-968e-510645747bdf`) has 3 user tables (`pool_audit_events`, `pool_runtime_state`, `pool_schema_migrations`). Read-only schema query: `rows_written=0`, `changed_db=false`. This is the existing Pool runtime-state DB; do not bind or migrate it for Console.
+- Account Entitlements endpoint returned an empty list. Build-minute limit not reached, but Workers Free entitlement/runtime quota remain NOT VERIFIED. Billing Usage permission `billing:read` is unavailable.
+- Wrangler Console D1 binding still contains placeholder name/zero UUID. No isolated Console DB provisioned; no Worker deployed.
+- Live GitHub OAuth/Turnstile, hosted DO persistence, mobile/desktop E2E: NOT RUN / NOT VERIFIED. No secret values were read/configured.
+- Gemini dispatch: NOT RUN. Current MediaHub controller supports Agent 1–3 only; Agent 4 remains unsupported. No agent runs or artifacts claimed.
+- Reuse: existing Cloudflare Workers SQLite Durable Objects, Turnstile and pinned oauth4webapi 3.8.9 MIT; new runtime dependencies 0.
+- Reports: [Pass 335 report](../reports/2026-12-13-pass335-oauth-runtime-qualification.md); [Pass 335 checkpoint](../checkpoints/2026-12-13-pass335-oauth-runtime-qualification.md).
+- Next: PASS 336 — verify no-cost entitlement and resolve isolated Console Preview binding, without touching existing runtime-state D1 or deploying before entitlement is evidenced.
+
+---
+
 ## PASS 334 — runtime reconciliation and Console validation (2026-12-13)
 
 **Status:** VERIFIED for the bounded source-map cleanup and automated test scope. Cloud Pool remains IN PROGRESS / NOT ACCEPTED. No Worker deployment or dispatch occurred.
