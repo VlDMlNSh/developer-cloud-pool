@@ -1,7 +1,7 @@
 # CURRENT AUDIT UPDATE — PASS357 — 2026-12-13 19:31 Europe/Vilnius
 
 **Immutable canonical target:** `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f` (verified from Git ref API).
-**Documentation branch:** `docs/pass357-daily-audit-2026-12-13`; based directly on the immutable canonical target above. Published as [PR #278](https://github.com/VlDMlNSh/developer-cloud-pool/pull/278), OPEN/DRAFT/UNMERGED; head `890f0116cbe92970bec7177b8040fb4d50591d51`; 3 ahead / 0 behind; exact-head CI NOT VERIFIED; reviews 0. This branch is not canonical.
+**Documentation branch:** `docs/pass357-daily-audit-2026-12-13`; based directly on the immutable canonical target above. Published as [PR #278](https://github.com/VlDMlNSh/developer-cloud-pool/pull/278), OPEN/DRAFT/UNMERGED; head advanced during final read-back reconciliation; final branch SHA is recorded in the audit close-out; 3 ahead / 0 behind; exact-head CI NOT VERIFIED; reviews 0. This branch is not canonical.
 **Overall:** Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
 
 ## Current verified changes
@@ -28,7 +28,7 @@ No secrets, tokens, API keys or secret values were read. No variables or ruleset
 
 ## Documentation PR publication — Pass357
 
-- PR [#278](https://github.com/VlDMlNSh/developer-cloud-pool/pull/278) is OPEN / DRAFT / UNMERGED; base `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`; head `890f0116cbe92970bec7177b8040fb4d50591d51`.
+- PR [#278](https://github.com/VlDMlNSh/developer-cloud-pool/pull/278) is OPEN / DRAFT / UNMERGED; base `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`; head advanced during final read-back reconciliation; final branch SHA is recorded in the audit close-out.
 - Compare: 3 commits ahead, 0 behind; exactly three files changed (Context Window, dated report, checkpoint).
 - Exact-head pull_request workflow runs: none returned — CI NOT VERIFIED.
 - Independent reviews: 0.
