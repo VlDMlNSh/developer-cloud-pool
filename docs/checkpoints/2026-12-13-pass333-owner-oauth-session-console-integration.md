@@ -41,7 +41,7 @@ GitHub Actions Pool Console Validation exact-head and merge-result runs:
 
 - Final exact-head push run: `49071548315`, job `150946074502`, code HEAD `447b68798c31c31afd2b141ca79aa51ce4561421`: SUCCESS.
 - Final PR merge-result run: `49071550814`, job `150946077838`, merge SHA `42eb78c` over PR #262 base `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`: SUCCESS.
-- After strengthening the callback test to assert the exact persisted PKCE verifier, follow-up exact-head push run `49071548315` was superseded by final push run `49071548315`? No — final authoritative test run for SHA `447b68798c31c31afd2b141ca79aa51ce4561421` is `49071548315`; no test code changed after this SHA.
+- The final exact-head run includes the callback assertion that the exact PKCE verifier stored during OAuth initiation is sent to GitHub's token endpoint; the unauthorized-owner callback test also passes.
 - `npm run check`: SUCCESS.
 - Node suite: `16/16`, 0 failures.
 - Workers runtime / SQLite Durable Object suite: `10/10`, 0 failures.
