@@ -1,0 +1,22 @@
+# PASS 336 checkpoint — alternative Cloudflare free-tier evidence path
+
+- Date: 2026-12-13
+- Status: VERIFIED for API reconnaissance and documentation change only.
+- Working branch: `docs/pass336-free-tier-evidence-path-master-prompt-3-3`
+- Base SHA: `e8b36841718a5676d0b6bd5df8bd2ae5588628f8`
+- Cloudflare account metadata: API read succeeded; account type `standard` (not a Workers plan).
+- Workers account settings: API read succeeded; `default_usage_model=standard` (not proof of Free/Paid).
+- Worker Scripts: empty list, 0 deployed Workers.
+- Workers observability: 0 events in preceding 7 days. Observability events are not billable request counts or remaining quota.
+- Prior build-minute evidence: limit not reached; does not establish Workers Free entitlement.
+- Workers Free entitlement: NOT VERIFIED.
+- Actual runtime quota: NOT VERIFIED.
+- Official baseline: https://developers.cloudflare.com/workers/platform/limits/ (currently documents 100,000 requests/day, 10 ms CPU/request, 128 MB memory, 50 subrequests/invocation, 64 variables/Worker, 64 MiB Worker size, 100 Workers/account and 5 Cron Triggers/account; verify current page before deployment).
+- Dashboard UI route: NOT RUN; metered browser session did not start because its wallet balance was negative. No payment requested, no retry.
+- Billing Read is not a mandatory prerequisite. Use API evidence + official docs + dashboard UI only when an already-authorized, available browser route exists.
+- No deployment, resource creation, D1 mutation, billing change, plan upgrade, secret access or production action.
+- Added Master Prompt 3.3 and PASS336 report; Context Window updated on this working branch.
+- Tests: NOT RUN (docs-only).
+- Exact-head CI: NOT VERIFIED at checkpoint creation.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+- Next: PASS337 — implement fail-closed Wrangler/D1 preflight to reject placeholder and cross-purpose D1 bindings, after inspecting existing tests and config architecture.

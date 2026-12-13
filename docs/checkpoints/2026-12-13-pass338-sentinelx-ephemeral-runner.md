@@ -1,0 +1,21 @@
+# PASS338 checkpoint — SentinelX ephemeral GitHub-hosted runner
+
+- Date: 2026-12-13
+- Status: implementation SUCCEEDED; source-level security invariants VERIFIED; exact-head CI NOT VERIFIED; live enrollment/browser execution NOT RUN.
+- Canonical base `Основной`: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Feature branch: `ops/sentinelx-ephemeral-runner-pass338-2026-12-13`.
+- Feature HEAD: `5176bb5190c2931c0a1b9eaa466bd14565a80ffe`.
+- PR #266: OPEN / DRAFT / UNMERGED; [link](https://github.com/VlDMlNSh/developer-cloud-pool/pull/266).
+- New workflow: `.github/workflows/sentinelx-ephemeral-runner.yml`.
+- New tests: `tests/test_sentinelx_ephemeral_runner.py`.
+- New policies: `.agent-browser/free-web-surfing.json`, `.agent-browser/public-read-only-policy.json`.
+- REUSE: Agent Browser 0.45.0 from PR #246; SentinelX official Apache-2.0 installer/core. ADAPT: pin installer/helper/core revisions and restrictive pre-install config. BUILD: Actions bridge and static contract tests.
+- Installer commit: `918fa351cf1c487780e732f1ec50c49f8d0bcfa4`; core commit: `5ea199dfbfe8da1b11f1013c51dd628775ee98ce`.
+- Security: contents read-only, serialized, no persisted checkout credentials, one-time code step-scoped and masked, script_run disabled, strict exec with only agent-browser, no sudo grant, browser default-deny, six-minute remote-control window, 16-minute timeout, always cleanup.
+- Earlier-head evidence: workflow syntax/security validation run 49077046564 SUCCESS; contract run 49077046573 failed before test execution due unsupported setup-python `cache: false`. Source fix committed.
+- Latest-head CI lookup: zero checks/runs; NOT VERIFIED. Python unittest: NOT RUN. Source read-back assertions: 4/4 passed.
+- SentinelX live inventory: Free 1-slot, 0 connected, 1 available; one offline physical Mac mini and two disabled physical hosts. No physical host used. Capabilities unavailable because all agents offline.
+- No enrollment code minted, no Actions secret created, no host enrolled, no paid fallback, no deployment, no merge or production mutation.
+- Next: verify exact-head CI; only after workflow is integrated and ready, owner creates code directly in SentinelX and stores it in GitHub Actions secret `SENTINELX_ENROLL_CODE` without pasting it into chat; then dispatch and verify capabilities, remote browser smoke and teardown.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical MediaHub map (reference only; no Contour B work): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md

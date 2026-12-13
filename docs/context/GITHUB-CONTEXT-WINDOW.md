@@ -1,3 +1,161 @@
+# PASS355 CURRENT STATE — 2026-12-13
+
+- Latest user-dispatched runtime run [49120482984](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49120482984) ran on `Основной` at `7cc54f21918acdfd6f21b2cccaef9ac614645340`. Chrome 159 download/install succeeded; Agent Browser doctor returned 9 pass, 1 warn, 0 fail; direct Chrome and Agent Browser open both failed before DevTools with Crashpad connection reset / SIGTRAP exit 133. Teardown succeeded.
+- Latest SentinelX inventory after teardown: Free plan, 0 connected, 1 active slot available, 7 offline enrolled ephemeral records, 3 disabled. Latest host `host_32fef1a68c9ba865` is offline. No physical host active.
+- Root-cause hypothesis: the pinned SentinelX installer sets the `sentinelx` passwd home to `/opt/sentinelx-cloud-core`; workflow set HOME/TMPDIR/XDG_RUNTIME_DIR but did not explicitly provision writable XDG config/cache directories. Same Crashpad signature is documented in Chromium/Puppeteer container troubleshooting. This is a hypothesis pending runtime confirmation, not a proven root cause.
+- PR [#275](https://github.com/VlDMlNSh/developer-cloud-pool/pull/275) merged by squash. It creates private service-owned mode-0700 `/run/sentinelx-agent-browser/chrome-config` and `chrome-cache`, exports XDG_CONFIG_HOME/XDG_CACHE_HOME to both direct Chrome and Agent Browser, and adds static contract assertions.
+- PR #275 exact head `96103b9c99bbac37cd4ce17ea5b7c4211ef2e060`; merge/default branch HEAD `6beda1903ee9246f5928667afd0d686e09c21412`.
+- Exact-head CI 2/2 SUCCESS: SentinelX contract run `49121300546` / job `151102992520`; Pool Contract Validation run `49121300549` / job `151102992102`. Post-merge validation run `49121351226` / job `151103148651`: SUCCESS.
+- Governance: active ruleset `26550182` requires PR and resolved review threads, 0 approvals, no bypass actors. PR #275 had 0 review submissions and 0 review threads. No secrets read/written, no `--no-sandbox`, no privilege expansion, no production mutation.
+- Runtime after this XDG correction: NOT RUN. Workflow is `workflow_dispatch` only; current GitHub connector has no dispatch or Actions secret-write action. The one-time code used by run 49120482984 is consumed.
+- Current status: code SUCCEEDED; exact-head CI VERIFIED; post-merge validation VERIFIED; Chrome runtime NOT VERIFIED; browser open/snapshot/close NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- PASS355 report: [report](../reports/2026-12-13-pass355-chrome-crashpad-xdg-correction.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass355-chrome-crashpad-xdg-correction.md).
+- Next: one fresh one-time manual runtime dispatch on `Основной`; inspect Chrome launch, Agent Browser open/snapshot/close, SentinelX service/capabilities and teardown. Do not request repeated retries before analyzing that result.
+
+---
+
+# PASS354 CURRENT STATE — 2026-12-13
+
+- Runtime run [49116453941](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49116453941) reached SentinelX enrollment and Agent Browser installation; doctor exit 0 (9 pass, 1 warn, 0 fail). It then failed before Chrome startup because the runner identity could not traverse the private service browser cache. Teardown succeeded.
+- PR #273's initial fix moved Chrome `find` to `sentinelx` but left two private-path checks running as the GitHub runner. This residual identity mismatch was found during a pre-retry audit.
+- PR #274 corrected both checks to execute as `sentinelx`: executable validation and `DevToolsActivePort` readiness check. Added static contract assertions. No permission broadening, no `--no-sandbox`, no secrets/policy changes.
+- PR #274: https://github.com/VlDMlNSh/developer-cloud-pool/pull/274 — MERGED by squash under active ruleset. Merge/default branch HEAD: `7cc54f21918acdfd6f21b2cccaef9ac614645340`.
+- Exact-head PR CI 2/2 SUCCESS: SentinelX contract run `49116886829` / job `151089078954`; workflow syntax/security run `49116886845` / job `151089078744`.
+- Post-merge workflow syntax/security validation: run `49116935196` / job `151089236904` SUCCESS.
+- Current workflow blob `a6a302d2944c8573a3060ebee7ef144321ebac95`; test blob `4bb6cc91a609585d59c091f461bcfc7998e615f7`.
+- SentinelX inventory after teardown: Free plan, 0 connected, 1 slot available, 6 offline ephemeral records, 3 disabled. No physical host active.
+- Previous one-time enrollment code was consumed by run `49116453941`. Connected GitHub integration still has no Actions secret write or `workflow_dispatch` action. A fresh one-time value must replace the existing `SENTINELX_ENROLL_CODE` secret before the next manual dispatch. Never share it in chat.
+- No further code changes are planned before the next runtime result. Next: one manual dispatch on `Основной`; inspect Chrome direct probe, Agent Browser open/snapshot/close, SentinelX service health/capabilities and unconditional teardown.
+- Status: code path corrections VERIFIED by CI; browser runtime after PR #274 NOT RUN; full browser lifecycle NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- PASS354 report: [report](../reports/2026-12-13-pass354-chrome-private-path-permission-correction.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass354-chrome-private-path-permission-correction.md).
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+# PASS 338 FINAL DOCUMENTATION READ-BACK — 2026-12-13
+
+- PASS338 implementation PR #266: OPEN / DRAFT / UNMERGED; branch `ops/sentinelx-ephemeral-runner-pass338-2026-12-13`; feature HEAD `5176bb5190c2931c0a1b9eaa466bd14565a80ffe`; base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Added serialized SentinelX ephemeral GitHub-hosted runner workflow, least-privilege SentinelX config, Agent Browser 0.45.0 public-domain/default-deny policies and static contract tests.
+- REUSE Agent Browser from PR #246 and official SentinelX Apache-2.0 installer/core; ADAPT installer to pin helper and core commit; BUILD only the bridge workflow and tests.
+- Installer commit `918fa351cf1c487780e732f1ec50c49f8d0bcfa4`; core commit `5ea199dfbfe8da1b11f1013c51dd628775ee98ce`.
+- Exact-head CI for latest feature SHA: no check runs returned; CI NOT VERIFIED. Earlier workflow syntax/security validation run 49077046564 SUCCESS; earlier contract run 49077046573 failed before test execution because setup-python rejected `cache: false`. Source fix committed; latest Python test suite NOT RUN.
+- Source-level current-file checks: 4/4 passed. No enrollment code minted; no Actions secret configured; no host enrolled; no physical host used; no deployment/merge/production mutation.
+- SentinelX Free inventory: 0 connected, 1 slot available; one physical host offline, two disabled. Capabilities unavailable because no agents are online.
+- PASS338 report: [docs/reports/2026-12-13-pass338-sentinelx-ephemeral-runner.md](../reports/2026-12-13-pass338-sentinelx-ephemeral-runner.md).
+- PASS338 checkpoint: [docs/checkpoints/2026-12-13-pass338-sentinelx-ephemeral-runner.md](../checkpoints/2026-12-13-pass338-sentinelx-ephemeral-runner.md).
+- PR #266 must remain Draft/unmerged until exact-head CI and governance are verified. The manual enrollment workflow cannot be dispatched until it is integrated into the default branch. Owner secret action only after that point; the code must be created directly in SentinelX and entered into GitHub Actions secret `SENTINELX_ENROLL_CODE`, never pasted into chat.
+- Next: exact-head CI → governance/base verification → approved integration → owner secret action → one bounded SentinelX runner dispatch → live capabilities/allowlist → remote Agent Browser smoke → cleanup verification.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+---
+
+# PASS 337 FINAL DOCUMENTATION READ-BACK — 2026-12-13
+
+- Working PR #265 is OPEN / DRAFT / UNMERGED; branch docs/pass336-free-tier-evidence-path-master-prompt-3-3; branch HEAD immediately before this final Context Window write: 9e27f7b80e8d5d555a8a1ef1e5a79f840cc620b2. This write advances the branch HEAD; re-read PR metadata for the resulting exact SHA.
+- Master Prompt 3.4 blob: f52902115cfd23a566a75691525fef83cebf6256. ADR-002 blob: 65593c29d5842f126cb95a3232a19df364da0296.
+- PASS337 checkpoint blob: 016b56a3b8f1e8093150c68c51b3016d289aa40f. PASS337 report blob: 02c827f940a22205b520218685e40f3ee4ca0670.
+- PR #246 remains OPEN/DRAFT/UNMERGED at f95e34bd2839e455209f26122a18bf65fb8d5192, mergeable=false. Runner smoke run 48598807321 SUCCESS. This work reuses its Agent Browser 0.45.0 implementation; no rebuild.
+- SentinelX live inventory: Free 1-slot plan, 0 active / 1 available; one physical host offline, two disabled; no connected GitHub runner. Do not activate physical hosts.
+- SentinelX bridge remains NOT IMPLEMENTED / NOT RUN. One-time enrollment not minted. No secrets read or configured. PASS338 is the next execution task.
+- Exact-head docs CI for prior branch head 67d513358440a1bc7f5e76fcfee92a365778f5e5 had no push or pull_request runs; current final-head CI must be queried after this commit.
+- Canonical branch Основной was last observed at cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b; canonical Context Window remains stale until documentation PR chain is integrated. Do not describe this working copy as canonical.
+- TinyFish, Cloudflare Browser Run and physical compute are closed alternatives under current evidence; no repeat without new positive evidence.
+
+---
+
+# CURRENT ENGINEERING SNAPSHOT — PASS 337 FINAL RECONCILIATION (2026-12-13)
+
+**Last refreshed:** 2026-12-13. **Status:** VERIFIED for cross-chat context, documentation, Agent Browser lineage, SentinelX inventory and Issue #5 decision. SentinelX-enrolled runner bridge remains NOT IMPLEMENTED / NOT RUN. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+- **Persistent project context:** SentinelX ID sxc_Q4TBM19D; current revision will be recorded after this GitHub update. Every chat must resume this exact context and increment its revision; never create a second Cloud Pool context.
+- **Canonical repository:** branch Основной at last live read SHA cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b. The canonical Context Window is stale (blob a152cc900a59f43c5acc93db49289e1a51c38658, last refreshed 2026-11-08). The active working Context Window is this file on docs/pass336-free-tier-evidence-path-master-prompt-3-3; do not confuse it with canonical.
+- **Working documentation PR #265:** OPEN / DRAFT / UNMERGED; base PR #264's documentation branch; current HEAD before this snapshot update 67d513358440a1bc7f5e76fcfee92a365778f5e5. It contains Master Prompt 3.4, ADR-002, PASS337 checkpoint/report and Issue #5 update. Exact-head push/PR CI for this docs SHA: no runs returned; CI NOT VERIFIED. Do not merge or claim canonical integration.
+- **Master Prompt:** [3.4 — Cross-chat and SentinelX Runner](../governance/MASTER-PROMPT-3.4-CROSS-CHAT-AND-SENTINELX-RUNNER.md) is the active prompt. 3.3 is explicitly superseded. The mandatory continuity protocol requires reading this same Context Window and SentinelX context before every /next, checking the anti-repeat ledger, skipping completed investigations, and updating the same context ID after each pass.
+- **Agent Browser implementation already exists:** PR #246 OPEN / DRAFT / UNMERGED, branch ops/agent-browser-runner-setup-2026-12-10, HEAD f95e34bd2839e455209f26122a18bf65fb8d5192, base stale and GitHub reports mergeable=false. It pins Agent Browser 0.45.0 (Apache-2.0) on GitHub-hosted ubuntu-24.04, with curated public-domain allowlist and default-deny action policy. Exact-head push smoke run 48598807321 SUCCESS. Public browse run 48412354007 passed on older SHA 17091ae302eda13dbf02ca2c8a07ea1b27a07f6c, not latest-head proof. Workflow is not on default branch, so default-branch workflow_dispatch is not available yet.
+- **SentinelX live inventory rechecked:** Free plan, one active-host slot, 0 active / 1 available. One enrolled physical host is offline; two physical hosts are disabled. No GitHub runner is enrolled. Do not wake, re-enable, or use physical hosts. The target is a temporary SentinelX connection from the GitHub-hosted runner only.
+- **Approved runner model:** during one bounded Actions job, mint and consume a fresh one-time SentinelX enrollment code; connect the ephemeral runner, verify exact host identity, full capabilities and least-privilege allowlist, run bounded Agent Browser work, then let the job end and runner/host disconnect. No reusable host identity or credential persistence is assumed. The job must serialize access (concurrency=1), use minimal permissions, a strict timeout and no write token in the browser process.
+- **Credential handling:** do not mint the one-time enrollment code until the bridge workflow and static tests are ready. The code must not appear in chat, workflow inputs, command echo, logs, artifacts or caches. The only planned owner action is to place the freshly minted one-time code into the dedicated GitHub Actions secret if the GitHub connection cannot set that secret directly; ask only at that exact point. No reusable API key is requested.
+- **Anti-repeat decisions:** TinyFish is CLOSED for this project until positive wallet evidence changes (last attempt did not start; wallet balance negative). Do not retry, top up or request payment. Cloudflare Browser Run is not needed for this browser path and remains plan/usage NOT VERIFIED; do not create metered sessions. Billing Read is not a universal prerequisite; do not ask to reconnect Cloudflare for it. No physical host, local Mac mini, persistent VM or paid browser service is an alternative.
+- **Next mission PASS338:** implement the missing ephemeral GitHub Runner → SentinelX bootstrap/hold/teardown workflow on a fresh branch based on live Основной, reusing the Agent Browser policy rather than copying the stale PR #246 stack. Add static contract tests for masked one-time secret use, concurrency=1, minimal permissions, no secret echo/artifact/cache, host capability verification, bounded wait and cleanup. Run exact-head CI. Only after the workflow is ready, mint one one-time enrollment code and request the single owner secret-setting action if required.
+- **No action taken:** no enrollment code minted; no host enrolled; no physical host touched; no paid service used; no secret read; no Worker/D1 mutation; no deployment; no merge; no Production change.
+
+---
+
+## PASS 337 — cross-chat continuity and SentinelX runner reconciliation (historical snapshot)
+
+
+**Status:** VERIFIED — restored project history from the existing working Context Window, created the persistent cross-chat SentinelX context, reconciled Agent Browser/GitHub Runner/SentinelX architecture, updated Master Prompt 3.4 and Issue #5. SentinelX-enrolled GitHub Runner bridge remains NOT IMPLEMENTED / NOT RUN. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## Canonical state and cross-chat pointers
+
+- Cloud Pool default branch: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (live at PASS337 start).
+- Active documentation branch: `docs/pass336-free-tier-evidence-path-master-prompt-3-3`; PASS337 docs HEAD immediately before the final Context Window refresh: `e47eb36a201a52d64d2b11dce41b481925647fc9`.
+- Open documentation PR #265: [PR #265](https://github.com/VlDMlNSh/developer-cloud-pool/pull/265), OPEN/DRAFT/UNMERGED, stacked on PR #264. Do not call it merged or canonical.
+- Canonical Context Window on `Основной` was stale at PASS337 start: blob `a152cc900a59f43c5acc93db49289e1a51c38658`, Last refreshed 2026-11-08. Current active state is maintained in this working-branch copy until its PR chain is integrated.
+- **Persistent cross-chat SentinelX context:** `sxc_Q4TBM19D`, revision 1 at creation. Every new chat must resume this same ID, read this Context Window from the recorded working branch, and update the same context revision after work. Never create another parallel Cloud Pool context.
+- Master Prompt: [MASTER PROMPT 3.4](../governance/MASTER-PROMPT-3.4-CROSS-CHAT-AND-SENTINELX-RUNNER.md). Master Prompt 3.3 is marked superseded and retained as history.
+
+## Live PR and issue ledger
+
+- PR #263 Console OAuth: OPEN/DRAFT/UNMERGED; head `e24e9ae93658d337e57b78d663fcc083a94ca12f`; exact-head push run `49074335075` SUCCESS; merge-result run `49074338598` SUCCESS; Node 16/16 and Workers Runtime 13/13. Live OAuth/Turnstile and hosted E2E remain NOT VERIFIED.
+- PR #264 Automated Qualification Policy: OPEN/DRAFT/UNMERGED; head `e8b36841718a5676d0b6bd5df8bd2ae5588628f8`.
+- PR #265 Master Prompt 3.3/3.4 and PASS337 docs: OPEN/DRAFT/UNMERGED; active branch `docs/pass336-free-tier-evidence-path-master-prompt-3-3`; head `e47eb36a201a52d64d2b11dce41b481925647fc9` immediately before this Context Window refresh. Exact-head push and pull_request workflow lookups returned no runs; CI NOT VERIFIED.
+- PR #246 Agent Browser: OPEN/DRAFT/UNMERGED; branch `ops/agent-browser-runner-setup-2026-12-10`; head `f95e34bd2839e455209f26122a18bf65fb8d5192`; base stale; mergeable=false.
+- Issue #5 updated 2026-12-13 with the owner-directed transient SentinelX/GitHub-hosted-runner architecture. Issue remains OPEN.
+- Issue #239 remains OPEN for OAuth/security qualification gaps; its current override says person-based review is not a prerequisite.
+
+## Agent Browser / GitHub Runner / SentinelX decision
+
+- Reuse the existing Vercel Labs Agent Browser `0.45.0` (Apache-2.0) implementation in PR #246. Workflow `.github/workflows/agent-browser-public-web.yml`; policy files `.agent-browser/free-web-surfing.json` and `.agent-browser/public-read-only-policy.json`.
+- PR #246 exact-head runner smoke run `48598807321`: SUCCESS on the observed PR head. Public-page browse run `48412354007`: SUCCESS on older implementation SHA `17091ae302eda13dbf02ca2c8a07ea1b27a07f6c`, not latest-head proof.
+- Browser workflow is not yet on default branch `Основной`; manual `workflow_dispatch` is not available from the default branch until integration.
+- Browser policy is public-domain allowlist + default-deny actions, fresh ephemeral profile, no cookies/credentials, bounded output. It is not unrestricted or authenticated browsing. Prior Pass 273 sandbox evidence prohibits using Chromium `--no-sandbox`.
+- Owner direction: use SentinelX as a temporary control channel to the active GitHub-hosted runner, not as a physical host. SentinelX Free inventory: 1 active slot, 0 active, 1 available. Previously enrolled physical hosts are offline/disabled; do not wake or use them. No GitHub runner is currently enrolled.
+- A SentinelX enrollment code is one-time. The GitHub-hosted runner and its SentinelX connection end when the Actions job ends. A persistent/reusable host identity across jobs is NOT VERIFIED. Do not store host credentials in artifacts/caches or invent a renewal mechanism.
+- Bridge status: NOT IMPLEMENTED / NOT RUN. Next implementation must use one serialized workflow, a masked one-time GitHub Actions secret, exact host-online/capability/allowlist verification, bounded browser execution and teardown.
+- ADR: [ADR-002 Agent Browser + SentinelX ephemeral runner](../architecture/ADR-002-AGENT-BROWSER-SENTINELX-EPHEMERAL-RUNNER.md).
+
+## Anti-repeat ledger — do not reopen without new evidence
+
+| Route / issue | Verified result | Prohibited repeat | Reopen only when |
+|---|---|---|---|
+| TinyFish browser automation | Last attempt did not start because wallet balance was negative. | Do not retry, top up, or request payment. | A no-cost route is explicitly available and positively verified without using the metered wallet. |
+| Cloudflare Browser Run | Actual account plan and remaining usage are NOT VERIFIED; no session created. | Do not create sessions, call metered actions, or require Billing Read as a universal gate. | Authoritative no-cost entitlement and remaining quota evidence is newly available. |
+| Physical SentinelX hosts | Mac mini offline; two other enrolled hosts disabled. | Do not wake, re-enable, or target physical hardware for browser compute. | Owner explicitly changes the no-physical-hardware requirement. |
+| Agent Browser package/runtime discovery | Agent Browser 0.45.0 already pinned and runner smoke succeeded. | Do not re-research or rebuild the browser runtime. | A new upstream security advisory, compatibility break, or concrete defect appears. |
+| PR #246 as an integration vehicle | 110-commit/large stale-base draft; mergeable=false. | Do not continue stacking unrelated work on this stale branch. | A bounded, current-base reconciliation plan is available. |
+
+## PASS337 files and next mission
+
+- Added Master Prompt 3.4; marked 3.3 superseded.
+- Added ADR-002, PASS337 report and checkpoint.
+- Updated Issue #5 with the transient runner control decision.
+- Report: [PASS337 report](../reports/2026-12-13-pass337-cross-chat-sentinelx-runner-reconciliation.md).
+- Checkpoint: [PASS337 checkpoint](../checkpoints/2026-12-13-pass337-cross-chat-sentinelx-runner.md).
+- Tests: NOT RUN (docs/issue-only). Exact-head push and pull_request CI lookups for `e47eb36a201a52d64d2b11dce41b481925647fc9` returned no runs; CI NOT VERIFIED.
+- No secrets read, no enrollment code minted, no SentinelX host connected, no paid browser usage, no physical host used, no deployment/merge/production mutation.
+- **Next — PASS338:** implement a minimal current-base SentinelX-enrolled GitHub-hosted runner workflow. Use one-time enrollment code only after workflow is ready; ask for the single GitHub Actions secret action only then. Do not repeat browser OSS research or Cloudflare/TinyFish checks.
+
+---
+
+# CURRENT ENGINEERING SNAPSHOT — PASS 336 (2026-12-13)
+
+**Status:** VERIFIED for read-only Cloudflare API reconnaissance and Master Prompt 3.3 documentation. Workers Free entitlement and actual account runtime quota remain NOT VERIFIED. Cloud Console is NOT DEPLOYED. Contour A is NOT ACCEPTED; Contour B remains BLOCKED.
+
+- Working documentation branch: `docs/pass336-free-tier-evidence-path-master-prompt-3-3`; based on prior PASS335 docs branch SHA `e8b36841718a5676d0b6bd5df8bd2ae5588628f8`. This is not canonical and not merged.
+- Cloudflare read-only API: account metadata succeeded and reported account type `standard` (not a Workers plan); Workers account settings succeeded with `default_usage_model=standard` (not proof of Free/Paid); Worker Scripts list empty (0 deployed); Workers observability usage reported 0 events for preceding 7 days (not billable request count or remaining quota).
+- Previous build-minute signal (limit not reached) is only a build quota indicator, not proof of Workers Free.
+- **New evidence policy:** Billing Read is not a mandatory prerequisite. Use read-only account/Workers metadata, published official limits, and authenticated dashboard UI only through an already-available approved browser. If actual entitlement remains unknown, continue all repo-side work and do not provision potentially billable resources.
+- Official current baseline: https://developers.cloudflare.com/workers/platform/limits/ — currently documents Free 100,000 requests/day, 10 ms CPU/request, 128 MB memory, 50 subrequests/invocation, 64 variables/Worker, 64 MiB uncompressed Worker size, 100 Workers/account and 5 Cron Triggers/account. Verify current limits before any deployment; published limits are not account entitlement evidence.
+- Authenticated dashboard UI inspection was attempted via the available metered browser, but the run did not start because that browser wallet balance was negative. No payment requested, no retry, no dashboard action; UI evidence NOT RUN.
+- No Worker deployment, D1 provisioning/migration/write, billing/plan change, secret access, production action or paid fallback.
+- Existing `developer-cloud-pool-preview` D1 remains reserved for Pool runtime state and must not be bound to Console.
+- Added [Master Prompt 3.3](../governance/MASTER-PROMPT-3.3-CLOUD-DEVELOPMENT-POOL.md), [PASS336 report](../reports/2026-12-13-pass336-alternative-free-tier-evidence.md), and [PASS336 checkpoint](../checkpoints/2026-12-13-pass336-alternative-free-tier-evidence.md).
+- Tests: NOT RUN (docs-only). Exact-head CI: NOT VERIFIED at snapshot creation.
+- Next: PASS337 — inspect existing Wrangler validation/test structure and implement a fail-closed deployment preflight rejecting placeholder D1 IDs and preventing Console from reusing the Pool runtime-state D1. No provisioning/deployment until Free entitlement and isolated resource are evidenced.
+
+---
+
 # CURRENT ENGINEERING SNAPSHOT — PASS 335 (2026-12-13)
 
 **Status:** VERIFIED — deterministic OAuth/Workers runtime test expansion. Cloud Console is NOT DEPLOYED. Contour A is NOT ACCEPTED; Contour B remains BLOCKED.
@@ -2349,3 +2507,319 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 
 Canonical MediaHub map (Contour B remains blocked):
 https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## PASS339 — SentinelX workflow_dispatch trust-boundary hardening — 2026-12-13
+
+- Report: [2026-12-13-pass339-sentinelx-workflow-dispatch-hardening.md](../reports/2026-12-13-pass339-sentinelx-workflow-dispatch-hardening.md).
+- Checkpoint: [2026-12-13-pass339-sentinelx-workflow-dispatch-hardening.md](../checkpoints/2026-12-13-pass339-sentinelx-workflow-dispatch-hardening.md).
+- PR #266 working branch `ops/sentinelx-ephemeral-runner-pass338-2026-12-13`; exact feature HEAD `bf227e15b5038ff9c7d2f5db959fd09f5039bd60`; base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; OPEN / non-draft / UNMERGED; 13 ahead, 0 behind.
+- PASS339 found and closed a trust-boundary gap: `workflow_dispatch` can select a non-default branch. The SentinelX enrollment job now requires both the manual event and `github.ref == 'refs/heads/Основной'`; a static contract assertion enforces the condition.
+- Exact-head SentinelX run `49082352342`, job `150979988455`: SUCCESS; 8/8 tests. Enrollment job `150980060254` SKIPPED on PR event, as designed.
+- Exact-head Pool Contract run `49082352308`, job `150979988215`: SUCCESS; all workflow YAML parsed; `POOL_CONTRACT_VALIDATION=PASS`; `POOL_DISPATCH_ENABLED=false`.
+- Effective repository ruleset details NOT VERIFIED through the connected GitHub interface; no merge. No manual-review requirement is added: current automated qualification policy supersedes person-based review gates. Automated security role qualification remains NOT RUN.
+- SentinelX Free inventory revalidated: 0 active / 1 available; all three physical hosts disabled. No enrollment code, Actions secret, runner dispatch, host enrollment, Agent Browser smoke, paid fallback, deployment or production mutation.
+- Next: governed automated security qualification on the immutable feature head; then verify governance and normal integration gates. Do not create the one-time enrollment code until workflow is on the default branch and ready for a bounded dispatch.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+
+Canonical MediaHub map (reference only; Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS340 — SentinelX browser-only capability boundary hardening — 2026-12-13
+
+- Report: [2026-12-13-pass340-sentinelx-browser-only-hardening.md](../reports/2026-12-13-pass340-sentinelx-browser-only-hardening.md).
+- Checkpoint: [2026-12-13-pass340-sentinelx-browser-only-hardening.md](../checkpoints/2026-12-13-pass340-sentinelx-browser-only-hardening.md).
+- PR #266 final feature HEAD `d22db8021f6f3e114931da3736dd0b4b334d1b6d`, base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; OPEN/non-draft/UNMERGED; 16 ahead, 0 behind.
+- Reviewed pinned SentinelX Core `5ea199dfbfe8da1b11f1013c51dd628775ee98ce`: `allowed_commands` gates only `exec`; separate operation registry includes service/restart, script_run, edit/upload/file-export, filesystem, project snapshot, Git, audit and mutating file ops. The workflow now disables all non-browser operations except mandatory introspection and constrained exec; only `agent-browser` is allowed; `file_ops.paths: []`; no service-control grants.
+- Installer output log now uses `umask 077` and is deleted on success, failure and unconditional teardown.
+- Exact-head SentinelX CI run `49082970088`, job `150981935688`: SUCCESS, 10/10 tests; enrollment job `150981987047` SKIPPED on PR event.
+- Exact-head Pool Contract run `49082970093`, job `150981935832`: SUCCESS; all six workflow YAML parsed; `POOL_CONTRACT_VALIDATION=PASS`.
+- Final workflow blob `5372a1b5ba43a15dae59cf00da16f846c278b945`; test blob `1b7c47b5cb3f7d187b27dba01457ca33ff3b869f`.
+- Approved Gemini controller is in MediaHub OS and pinned to MediaHub main/fixed tasks. Safe no-secret probe run `49082761722` passed jobs `150981276310` and `150981297194`; readiness/dispatch jobs skipped. No Gemini child agents were dispatched. Three-role Cloud Pool PR review NOT RUN because this controller cannot target the Cloud Pool SHA.
+- Cloud Pool ruleset `26550182` active; required PR, 0 approving reviews, review-thread resolution; no bypass actors. PR #266 remains unmerged.
+- SentinelX Free 0 active / 1 available; all three physical hosts disabled. Actions secret presence NOT VERIFIED; no secret values read; no enrollment code, host enrollment, runner dispatch, remote capability verification, browser smoke, deployment or production mutation.
+- Next: obtain an approved independent review route for Cloud Pool PR #266 at exact SHA; then verify integration gates. Only after default-branch integration and readiness should the owner create the one-time enrollment code directly in GitHub Actions secret `SENTINELX_ENROLL_CODE`.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Canonical MediaHub map (reference only; Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS340 — PR-first qualification workflow — 2026-12-13
+
+- Current PR #266 head `d22db8021f6f3e114931da3736dd0b4b334d1b6d`; branch `ops/sentinelx-ephemeral-runner-pass338-2026-12-13`; base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; OPEN, non-draft, mergeable=true, UNMERGED; 16 ahead / 0 behind.
+- Exact-head SentinelX run `49082970088`, job `150981935688`: SUCCESS, 10/10 contract tests; enrollment job `150981987047` SKIPPED on PR event as intended.
+- Exact-head Pool Contract run `49082970093`, job `150981935832`: SUCCESS; YAML/security contract validation passed.
+- PASS340 hardened SentinelX to browser-only operation surface: all non-browser operations disabled except mandatory introspection and strict exec; only `agent-browser`; file paths empty; no service-control grants; installer log private and unconditionally removed.
+- Cloud Pool ruleset `26550182` active; PR required; 0 approving reviews required; review-thread resolution required. User preference: use GitHub PR links as the review/merge request interface; do not keep asking for separate independent-review/Gemini reviewer cycles. PR #266 is the owner-facing merge request. Continue CI, security contract tests, governance and provenance checks; do not claim independent review.
+- SentinelX Free 0 active / 1 available; all three physical hosts disabled. No enrollment code, Actions secret, host enrollment, runner dispatch, browser smoke, paid fallback, deployment or production mutation.
+- Next: owner reviews/merges PR #266. After merge, verify default-branch workflow and proceed with one bounded ephemeral runner dispatch. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## PASS341 — SentinelX PR checks fully green — 2026-12-13
+
+- PR #266 is MERGED into `Основной`; merge commit `bbf5e57cd70d8c00ca4499211202184cc75ff0de`.
+- Root cause of non-green merge UI: enrollment job was present in the PR workflow and intentionally SKIPPED.
+- PR #267 splits triggers: `.github/workflows/sentinelx-ephemeral-runner.yml` is PR-only; `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml` is manual-only (`workflow_dispatch`) and retains exact default-branch guard.
+- PR #267 current head `8df8218a4527971cdd4b66d10b26985d5491d484`; OPEN, non-draft, mergeable=true; 3 ahead / 0 behind.
+- Exact-head checks: 2/2 SUCCESS, zero skipped. SentinelX run `49083622335`, job `150983967100`; Pool Contract run `49083622328`, job `150983967080`.
+- Owner-facing merge request: https://github.com/VlDMlNSh/developer-cloud-pool/pull/267
+- SentinelX Free: 0 active / 1 available; all three physical hosts disabled. No enrollment code, Actions secret access, runner dispatch, host enrollment or deployment.
+- User requested PR links as merge surface; no repeated independent-review cycle. Active ruleset requires PR, zero approvals, resolved review threads.
+- Next: owner merges PR #267. Then verify workflow on default branch, prepare enrollment code and dispatch one bounded ephemeral runner. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Report: [PASS341](../reports/2026-12-13-pass341-sentinelx-green-pr-checks.md)
+Checkpoint: [PASS341 checkpoint](../checkpoints/2026-12-13-pass341-sentinelx-green-pr-checks.md)
+
+Canonical MediaHub map (reference only; Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+
+## PASS342 — PR #267 merged; manual runner workflow integrated — 2026-12-13
+
+- PR #267 is CLOSED and `merged=true`; merged at `2026-12-13T07:48:50Z`. The connector did not return a merge commit SHA (`merge_commit_sha=null`); do not infer one. PR head: `8df8218a4527971cdd4b66d10b26985d5491d484`.
+- Repository metadata confirms default branch `Основной`.
+- Read-back from `Основной` confirms:
+  - `.github/workflows/sentinelx-ephemeral-runner.yml` is PR-only, contract-only. Blob `38501441245f0d4f1ee336ec551ca3f4894e3570`.
+  - `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml` is manual-only (`workflow_dispatch`), runs contract tests then a runner job guarded by exact ref `refs/heads/Основной`; uses `SENTINELX_ENROLL_CODE`, masks it, pins Agent Browser 0.45.0 and upstream SentinelX installer/core, strict browser-only operation policy, empty file paths, and unconditional cleanup. Blob `076f26de0256b59deffe04ba38cd441f5b5cd01d`.
+- PR #267 exact-head CI remains verified from PASS341: 2/2 SUCCESS, zero skipped (SentinelX run `49083622335`, Pool Contract run `49083622328`). No post-merge push run was returned for PR head `8df8218a4527971cdd4b66d10b26985d5491d484`; post-merge CI is NOT VERIFIED.
+- SentinelX live inventory rechecked: Free plan, 0 active / 1 available; no connected hosts; three previously enrolled physical hosts remain disabled. No physical host used.
+- Actions secret existence cannot be inspected or changed through the available GitHub connector tools. `SENTINELX_ENROLL_CODE` presence is NOT VERIFIED. No enrollment code minted, no secret value read, no runner dispatched, no host enrolled.
+- Safe next gate: owner creates a short-lived one-time enrollment code in SentinelX Dashboard and stores it directly as GitHub repository Actions secret `SENTINELX_ENROLL_CODE` (never paste it into chat). After owner confirms secret creation, dispatch the manual workflow on `Основной` and perform one bounded runtime qualification. Do not dispatch while secret presence is unverified.
+- PR #265 remains OPEN/DRAFT on the documentation branch; these PASS342 docs are on that same working branch, not default `Основной`. Default-branch Context Window remains an older snapshot until the docs PR is integrated.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Evidence:
+- PR #267: https://github.com/VlDMlNSh/developer-cloud-pool/pull/267
+- PR #266: https://github.com/VlDMlNSh/developer-cloud-pool/pull/266
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS343B — Safe installer diagnostics and duplicated-tail correction — 2026-12-13
+
+- SentinelX context `sxc_Q4TBM19D` revision 18 resumed successfully. It is historical operational context only; live GitHub and host state were revalidated.
+- PR #268 remains OPEN / UNMERGED / non-draft on `fix/sentinelx-safe-installer-diagnostics-pass343`; current head `921511fb158dfacb2b4f68f215991ee095765757`; base branch `Основной`, base SHA `9c8f9672ff4b1ee3d13ef22a926fabdf466952d3`. Changed files remain the runner workflow and its static contract test.
+- Review found a duplicated workflow tail appended after the teardown step in the earlier PR revision. Removed the duplicate 2,460-character suffix and added assertions that browser install, bounded remote-control window, and teardown steps each occur exactly once, in order, and teardown is the final workflow content. Corrected the expected installer-log removal count to two actual paths (failure and unconditional teardown).
+- Exact-head PR checks on `921511fb158dfacb2b4f68f215991ee095765757`: Pool Contract Validation run `49086429046` SUCCESS (job `150992813545`); SentinelX Runner Contract run `49086429167` SUCCESS (job `150992814054`). Intermediate revision `79ba357c2b0a3fc6374d48979c91986cdfcf422b` had one failing test because the old cleanup-count assertion expected three occurrences; corrected and reran both checks successfully on the current head.
+- PR review submissions: 0. Formal independent/governance approval remains outstanding. Do not merge automatically. A factual PR comment was posted (comment ID `7668853997`) recording the discovered defect and correction.
+- GitHub connector capabilities rechecked: no workflow dispatch operation is exposed. Existing rerun actions cannot substitute for `POST /actions/workflows/{id}/dispatches`. No new runner workflow dispatch was performed.
+- SentinelX Free inventory: 0 connected hosts; 1 offline enrolled host (last connected during the earlier attempt), 3 disabled hosts. No active operational host was available. No host capabilities/allowlist smoke test or browser smoke test was performed. No secret values were read; Actions secret presence and one-time enrollment-code validity remain NOT VERIFIED. Do not reuse the previous enrollment code.
+- No production action, physical host operation, Gemini dispatch, Claude Code run, or paid/metered fallback. Gemini and Claude: NOT RUN.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next critical path: obtain formal review/owner governance disposition for PR #268; after merge, verify default-branch SHA and workflow blob, verify a fresh one-time enrollment code and Actions-secret presence without reading values, then dispatch only if an approved GitHub API dispatch operation becomes available. Otherwise record dispatch BLOCKED and request owner UI dispatch explicitly. Verify live host identity/capabilities/allowlist, Agent Browser smoke test, and cleanup before advancing.
+
+Evidence:
+- PR #268: https://github.com/VlDMlNSh/developer-cloud-pool/pull/268
+- Pool Contract Validation: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49086429046
+- SentinelX Runner Contract: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49086429167
+- PR comment: https://github.com/VlDMlNSh/developer-cloud-pool/pull/268#issuecomment-7668853997
+- PASS343B report: [2026-12-13-pass343b-sentinelx-safe-diagnostics.md](../reports/2026-12-13-pass343b-sentinelx-safe-diagnostics.md)
+- PASS343B checkpoint: [2026-12-13-pass343b-sentinelx-safe-diagnostics.md](../checkpoints/2026-12-13-pass343b-sentinelx-safe-diagnostics.md)
+
+Canonical MediaHub map (reference only; Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS344 — PR #268 merged; post-merge verification — 2026-12-13
+
+- Owner confirmed merge; GitHub API independently confirms PR #268 CLOSED with `merged=true`, merged at `2026-12-13T08:24:30Z`. Merge commit: `6ca79d8cf474a5bfb3cc109a86007d4135271651`; PR head `921511fb158dfacb2b4f68f215991ee095765757`; base `Основной` at prior base SHA `9c8f9672ff4b1ee3d13ef22a926fabdf466952d3`.
+- Read-back from default branch `Основной` confirms runner workflow blob `c7b91609ed4bef9c27cc9b134ee023fc3f0ba0c3` and test blob `b92a471574524b888f489982c42e40be07781239`; workflow includes manual-only `workflow_dispatch`, strict ref guard `refs/heads/Основной`, one-time secret presence check/mask, pinned Agent Browser 0.45.0 and SentinelX installer/core revisions, deny-by-default browser-only policy, 6-minute bounded window, and unconditional teardown. Static tests on default branch include exactly-once and ordering assertions.
+- PR exact-head checks remain SUCCESS: Pool Contract Validation `49086429046`; SentinelX Runner Contract `49086429167`. Post-merge push run on merge commit: Pool Contract Validation `49086888535` SUCCESS; job `150994303306` confirms YAML parse, worker dispatch disabled assertion, and pool security contracts. No post-merge SentinelX-specific workflow run returned. Combined commit status endpoint returned no status rows; do not infer more checks.
+- Current GitHub connector tool inventory rechecked: no `workflow_dispatch` operation or endpoint wrapper is available; rerunning old jobs is not a substitute. No workflow dispatch, enrollment, or provisioning was performed.
+- Live SentinelX inventory rechecked: Free plan, 0 connected hosts, 1 available slot, 1 offline enrolled host (`host_905dcd3e518982b5`, last connected 2026-12-13T08:05:06Z), and 3 disabled hosts. No host capabilities/allowlist or Agent Browser smoke test can be verified while no host is connected. Do not enable physical hosts without separate approval.
+- Actions secret presence and enrollment-code validity remain NOT VERIFIED. The workflow itself fails closed if `SENTINELX_ENROLL_CODE` is absent, but no secret metadata read operation is available. Previous enrollment attempts may have consumed the old code; require a fresh one-time code and owner confirmation before dispatch.
+- SentinelX operational context `sxc_Q4TBM19D` revision 18 was resumed and confirmed stale relative to GitHub; live facts above supersede it. A new revision records this PASS344 state.
+- No production action, physical host operation, paid/metered fallback, Gemini dispatch, or Claude Code run. Gemini and Claude: NOT RUN.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next critical path: owner creates a fresh one-time SentinelX enrollment code and stores it directly in GitHub Actions secret `SENTINELX_ENROLL_CODE` (never paste value into chat), then manually dispatches the existing workflow from default branch `Основной` because API dispatch is unavailable. After dispatch, verify run/job IDs, connected host ID/capabilities/allowlist, run approved read-only Agent Browser smoke test, and confirm unconditional cleanup. If dispatch remains unavailable to owner, stop and record BLOCKED; do not use alternate routes.
+
+Evidence:
+- PR #268 merged: https://github.com/VlDMlNSh/developer-cloud-pool/pull/268
+- Merge commit: https://github.com/VlDMlNSh/developer-cloud-pool/commit/6ca79d8cf474a5bfb3cc109a86007d4135271651
+- Post-merge Pool Contract Validation: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49086888535
+- PR exact-head Pool Contract Validation: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49086429046
+- PR exact-head SentinelX Runner Contract: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49086429167
+- PASS344 report: [2026-12-13-pass344-pr268-merge-verification.md](../reports/2026-12-13-pass344-pr268-merge-verification.md)
+- PASS344 checkpoint: [2026-12-13-pass344-pr268-merge-verification.md](../checkpoints/2026-12-13-pass344-pr268-merge-verification.md)
+
+Canonical MediaHub map (reference only; Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS345 — SentinelX runner diagnosis and browser service-path correction — 2026-12-13
+
+- Recovered and verified two owner-dispatched Actions runs. Run 49088054572: SentinelX installer succeeded; browser runtime failed with `env: agent-browser: No such file or directory` (exit 127) when invoked as the `sentinelx` service user; unconditional teardown succeeded. This proves the one-time enrollment code was accepted and consumed by that run.
+- Follow-up run 49088119446 failed at pinned installer line 520 during enrollment. The pinned upstream `enroll.py` at 918fa351cf1c487780e732f1ec50c49f8d0bcfa4 explicitly states enrollment codes work once and maps already-used/expired errors. The repeated code is therefore no longer valid; raw installer output remains withheld.
+- Opened PR #269: https://github.com/VlDMlNSh/developer-cloud-pool/pull/269; branch `fix/sentinelx-agent-browser-service-path`; base `Основной` at `6ca79d8cf474a5bfb3cc109a86007d4135271651`; head `7528191dc6cc3308adf4fa45b7ef3b3c6315269e`; OPEN/DRAFT/UNMERGED at last read.
+- PR #269 fixes the service-user browser PATH by resolving and invoking the absolute Agent Browser executable for install/doctor/close. Adds fixed allowlisted enrollment failure categories without exposing raw installer output or secrets.
+- Exact-head PR CI: SentinelX Runner Contract run 49088433966/job 150999204917 SUCCESS; Pool Contract Validation run 49088433965/job 150999204970 SUCCESS. Read-back confirmed changed workflow/test blobs a12195d571683dc3fbe28deeae97fb77949495a2 and 482ce08cf5cd5dfdf3376046bd9f95bdeb8de3fe.
+- SentinelX inventory rechecked: 0 connected hosts; Free plan, one available slot; offline and disabled inventory remains as separately reported by SentinelX. No physical host enabled.
+- No secret values read; no raw installer output printed; no paid fallback, production action, Gemini dispatch or Claude Code run.
+- Next: owner merges PR #269 after governance review. Then replace the consumed Actions enrollment code with a fresh one-time code and perform one bounded manual dispatch; verify host capabilities/allowlist, read-only browser smoke and teardown. Do not retry with the old code.
+- PR #269: https://github.com/VlDMlNSh/developer-cloud-pool/pull/269
+- PASS345 report: [report](../reports/2026-12-13-pass345-sentinelx-runner-diagnosis.md)
+- PASS345 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass345-sentinelx-runner-diagnosis.md)
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### PASS345 governance update
+
+- After both exact-head checks completed SUCCESS, PR #269 was changed from Draft to Ready for Review using GitHub's PR transition. It remains OPEN / UNMERGED, mergeable=true, head `7528191dc6cc3308adf4fa45b7ef3b3c6315269e`.
+- Owner-facing review/merge link: https://github.com/VlDMlNSh/developer-cloud-pool/pull/269
+- Do not dispatch again until PR #269 is merged and a fresh one-time enrollment code has replaced the consumed code.
+
+
+## PASS346 — PR #269 merged and post-merge verification — 2026-12-13
+
+- PR #269 MERGED into `Основной` at 2026-12-13T08:44:32Z; merge commit `c75baad16fbbbfb8ef082b5018827388213d9127`.
+- PR exact-head CI: SentinelX Runner Contract run 49088433966/job 150999204917 SUCCESS; Pool Contract Validation run 49088433965/job 150999204970 SUCCESS.
+- Post-merge Pool Contract Validation run 49088718282/job 151000108957 SUCCESS. No SentinelX runtime dispatch occurred as part of merge.
+- Default-branch readback confirmed workflow blob `a12195d571683dc3fbe28deeae97fb77949495a2`, test blob `482ce08cf5cd5dfdf3376046bd9f95bdeb8de3fe`; manual-only dispatch, strict default-branch guard, absolute Agent Browser path, safe allowlisted diagnostics, and unconditional teardown remain present.
+- SentinelX inventory: 0 connected; Free plan one slot available; 2 offline enrolled ephemeral hosts and 3 disabled hosts. Runtime capabilities/allowlist and browser smoke NOT VERIFIED.
+- Previous one-time enrollment code was consumed by successful install in run 49088054572. Connected GitHub toolset has no workflow-dispatch action. Owner must replace `SENTINELX_ENROLL_CODE` directly in Actions Secrets with a fresh one-time code and manually dispatch from `Основной`. Never share code in chat.
+- No secrets read, no physical host enabled, no paid fallback, no production mutation, Gemini/Claude NOT RUN.
+- Docs PR #265 remains OPEN/DRAFT/UNMERGED; PASS346 docs are on its docs branch.
+- Next: one bounded manual dispatch with fresh code; verify host capabilities/allowlist, read-only Agent Browser smoke and teardown; then independent Contour A qualification.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: [PASS346 report](../reports/2026-12-13-pass346-pr269-merge-verification.md)
+- Checkpoint: [PASS346 checkpoint](../checkpoints/2026-12-13-pass346-pr269-merge-verification.md)
+- PR #269: https://github.com/VlDMlNSh/developer-cloud-pool/pull/269
+- Merge commit: https://github.com/VlDMlNSh/developer-cloud-pool/commit/c75baad16fbbbfb8ef082b5018827388213d9127
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS347 — SentinelX runtime failure diagnosis and Agent Browser smoke hardening — 2026-12-13
+
+- Owner manually dispatched run [49111125545](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49111125545) on `Основной` @ `c75baad16fbbbfb8ef082b5018827388213d9127` after replacing the enrollment secret.
+- Static contract job `151070904954` SUCCESS. SentinelX enrollment and pinned install succeeded; Agent Browser 0.45.0 and Chrome 159 installed.
+- Browser runtime step failed because `agent-browser doctor` returned exit 1. Output was redirected to a private temp file and no artifact was retained; exact failing doctor check is NOT VERIFIED. Teardown succeeded; remote-control window skipped.
+- The one-time enrollment code was consumed; do not reuse. Inventory after teardown: 0 connected, Free 1 slot; new ephemeral host `host_bae3c4a5d183fe21` offline; two older ephemeral hosts offline; three disabled hosts.
+- Draft PR #270: https://github.com/VlDMlNSh/developer-cloud-pool/pull/270; branch `fix/sentinelx-agent-browser-doctor-smoke-diagnostics`; base SHA `c75baad16fbbbfb8ef082b5018827388213d9127`; head `112d1a2247cf2a79bda347bf104a967fdedc634b`.
+- PR #270 passes service-user config/action-policy explicitly, runs offline/quick JSON doctor and emits only failed check IDs/categories, then performs an explicit read-only about:blank open/snapshot/close smoke. Exact-head CI 2/2 SUCCESS: run `49111518621`/job `151072159242` and run `49111518665`/job `151072159343`. PR remains OPEN/DRAFT/UNMERGED; no runtime retry.
+- Next: review/merge PR #270; replace consumed one-time code with fresh value directly in Actions secret; manually dispatch once; verify connected host capabilities/allowlist, remote read-only browser smoke and teardown.
+- No secrets read, raw logs exposed, physical host activated, paid fallback, production mutation, Gemini/Claude run.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- PASS347 report: [report](../reports/2026-12-13-pass347-sentinelx-browser-runtime-diagnosis.md)
+- PASS347 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass347-sentinelx-browser-runtime-diagnosis.md)
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS348 — PR #270 governance and next runtime gate — 2026-12-13
+
+- Resumed persistent SentinelX context `sxc_Q4TBM19D`, revision 23. Live state revalidated.
+- Cloud Pool default branch `Основной` remains `c75baad16fbbbfb8ef082b5018827388213d9127`.
+- PR #270 is OPEN / READY FOR REVIEW / UNMERGED / mergeable=true; head `112d1a2247cf2a79bda347bf104a967fdedc634b`, base SHA `c75baad16fbbbfb8ef082b5018827388213d9127`.
+- Exact-head CI rechecked 2/2 SUCCESS: SentinelX Runner Contract run `49111518621`, job `151072159242`; Pool Contract Validation run `49111518665`, job `151072159343`.
+- PR review submissions: 0. Active ruleset `Основной — verified` requires PR, zero approving reviews, and resolved review threads. No required status checks in branch protection; ruleset active. Owner merge remains the next governance action.
+- PR #265 remains OPEN/DRAFT/UNMERGED; current head `15163361a69fd822d41d52f7af5285888d187960`.
+- SentinelX Free inventory: 0 connected, 1 active slot available; 3 offline enrolled ephemeral hosts; 3 disabled hosts. No physical host activated.
+- Clarification: Actions secret name `SENTINELX_ENROLL_CODE` is stable and should not be recreated. Its value is a one-time enrollment code and must be replaced with a fresh value for each new ephemeral runner enrollment. Never share the code in chat.
+- ADR-002 explicitly chooses ephemeral GitHub-hosted runners and prohibits persisting enrolled host credentials across jobs absent documented and verified SentinelX support. A persistent-worker redesign is NOT approved; do not pursue without ADR/governance change. This corrects the prior conversational suggestion to immediately design a persistent worker.
+- No workflow dispatch, secret access, enrollment code minting, host operation, production mutation, paid fallback, Gemini or Claude dispatch. Gemini/Claude NOT RUN.
+- Runtime Agent Browser qualification remains NOT VERIFIED; prior run `49111125545` failed at doctor with exact failing subcheck unknown; teardown succeeded.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner reviews/merges PR #270, replaces the existing secret value with a fresh one-time code, and manually dispatches the workflow on `Основной`. Then verify host identity/capabilities/allowlist, doctor, explicit local smoke, bounded remote read-only browser smoke, and teardown.
+- PR #270: https://github.com/VlDMlNSh/developer-cloud-pool/pull/270
+- Workflow: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml
+- PASS348 report: [report](../reports/2026-12-13-pass348-pr270-governance-and-next-runtime-gate.md)
+- PASS348 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass348-pr270-governance-and-next-runtime-gate.md)
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS349 — Agent Browser socket-directory permission fix — 2026-12-13
+
+- PR #270 merged by owner at merge commit `10113315ade4286dcf932911642af3d5ec4822a1`.
+- Runtime run `49112108068`: enrollment and pinned installation succeeded; Agent Browser doctor SUCCESS (8 pass, 1 warn, 0 fail); `open about:blank` failed with `Failed to create socket directory: Permission denied (os error 13)`; unconditional teardown SUCCESS.
+- The exact resolved socket path was not logged and remains NOT VERIFIED. Pinned Agent Browser 0.45.0 source confirms socket path priority: `AGENT_BROWSER_SOCKET_DIR`, then `XDG_RUNTIME_DIR/agent-browser`, then `$HOME/.agent-browser`, then temp directory. The failure establishes that the selected path was not writable by service identity `sentinelx`.
+- Reuse-first: use the upstream-supported `AGENT_BROWSER_SOCKET_DIR` override; no upstream fork or new dependency.
+- PR #271: https://github.com/VlDMlNSh/developer-cloud-pool/pull/271; branch `fix/sentinelx-agent-browser-socket-dir`; base SHA `10113315ade4286dcf932911642af3d5ec4822a1`; head SHA `d397ce43e10768453f04058bbd816f4cf9b41516`.
+- Patch creates `/run/sentinelx-agent-browser` owned by `sentinelx:sentinelx`, mode 0700; passes `AGENT_BROWSER_SOCKET_DIR` consistently to doctor/open/snapshot/close and teardown; removes runtime directory during unconditional cleanup. Static assertions added.
+- Exact-head CI 2/2 SUCCESS: SentinelX run `49112375722`, job `151074901533`; Pool Contract Validation run `49112375725`, job `151074901512`.
+- PR #271 OPEN / READY FOR REVIEW / UNMERGED / mergeable=true; review submissions 0. Owner merge required.
+- SentinelX Free inventory after runtime: 0 connected, 1 slot available, 4 offline enrolled ephemeral hosts, 3 disabled.
+- No secret read/write, no enrollment code minted, no new runtime dispatch, no physical host activation, no paid fallback, no production action, Gemini/Claude NOT RUN.
+- Runtime browser qualification NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner merges PR #271; then one bounded runtime retry with fresh one-time value in the existing `SENTINELX_ENROLL_CODE` secret. Do not make further code changes without fresh failure evidence.
+- PASS349 report: [report](../reports/2026-12-13-pass349-agent-browser-socket-directory-fix.md)
+- PASS349 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass349-agent-browser-socket-directory-fix.md)
+- Workflow: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS350 — live state reconciliation and PR #271 governance gate — 2026-12-13
+
+- Live SentinelX context `sxc_Q4TBM19D` resumed at revision 25; refreshed Free inventory: 0 connected, 1 available slot, 4 offline enrolled ephemeral hosts, 3 disabled hosts.
+- Repository default branch is `Основной` (not `main`); current default HEAD `10113315ade4286dcf932911642af3d5ec4822a1`. The top-level metadata in this context file is historical; the PASS349/PASS350 entries below are the current evidence.
+- Active ruleset `26550182` targets `refs/heads/Основной`: PR required, resolved review threads required, 0 approvals, no bypass actors. Branch protection endpoint itself reports disabled; ruleset is the effective governance source observed.
+- PR #271 remains OPEN / READY FOR REVIEW / UNMERGED / mergeable=true, head `d397ce43e10768453f04058bbd816f4cf9b41516`, base `10113315ade4286dcf932911642af3d5ec4822a1`, reviews 0.
+- Exact-head CI 2/2 SUCCESS: SentinelX run `49112375722` / job `151074901533`; Pool Contract run `49112375725` / job `151074901512`. Static security tests and workflow/security invariants passed.
+- No runtime dispatch after PR #271 was found. Last runtime run `49112108068` predates PR #271; enrollment/install passed up to browser install failure, teardown passed, remote-control step skipped. Runtime fix NOT VERIFIED.
+- PR #265 remains OPEN / DRAFT / UNMERGED; its head is `a724a2bf37972ab9ddfe8953a528b8783a1ab422`, base is the qualification-policy branch, and PASS349 docs remain unpublished to default branch.
+- Connected GitHub tools provide read-only Actions inspection but no workflow_dispatch or secrets metadata/write action. No secret values were read or modified. No runtime retry, host activation, merge or production mutation occurred.
+- Reuse First: retain PR #271's upstream-supported `AGENT_BROWSER_SOCKET_DIR` fix; no further code/workaround is justified absent fresh runtime failure evidence.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner reviews/merges PR #271, replaces the existing `SENTINELX_ENROLL_CODE` secret value with a fresh one-time code and manually dispatches the existing workflow on `Основной`; then verify enrollment, host identity/capabilities/allowlist, doctor, explicit socket directory, open, snapshot, close, teardown and zero remaining active ephemeral hosts.
+- PASS350 report: [report](../reports/2026-12-13-pass350-live-state-reconciliation.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass350-live-state-reconciliation.md).
+- PR #271: https://github.com/VlDMlNSh/developer-cloud-pool/pull/271; workflow: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml.
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS351 — Chrome startup failure after socket fix — 2026-12-13
+- PR #271 merged at 13:18:19Z; merge/runtime target SHA `82e6be4d9caef60d20d5144ea2ac51b543e72a84`.
+- Post-merge manual runtime run `49114564860`: contract job `151081797027` SUCCESS; runner job `151081846495` FAILURE.
+- Chrome 159.0.8154.59 downloaded and installed successfully; Agent Browser doctor exit 0, pass 9, warn 1, fail 0. Previous socket-directory permission failure is absent.
+- New failure is Chrome process startup: exits before writing `DevToolsActivePort`; stderr includes Crashpad `recvmsg: Connection reset by peer (104)`. Snapshot/close were not reached; teardown succeeded; remote-control step skipped.
+- Root cause is not yet proven. Do not apply `--no-sandbox` or another workaround without evidence. Next diagnostic PR should compare direct Chrome launch as `sentinelx` with Agent Browser launch using same private profile/temp environment, loopback-only DevTools, bounded wait and sanitized stderr/exit capture.
+- SentinelX inventory after teardown: Free plan, 0 connected, 1 active slot available, 5 offline enrolled ephemeral records (latest host `host_df724b1367919ad0`), 3 disabled. No active runner remains.
+- PR #271 MERGED. Socket directory fix VERIFIED at doctor/permission layer; Chrome binary install SUCCEEDED; Chrome startup FAILED; full browser lifecycle NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- PASS351 report: [report](../reports/2026-12-13-pass351-chrome-startup-diagnostics.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass351-chrome-startup-diagnostics.md).
+- Runtime: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49114564860; merge: https://github.com/VlDMlNSh/developer-cloud-pool/commit/82e6be4d9caef60d20d5144ea2ac51b543e72a84.
+- Next: prepare diagnostic PR; no owner action required until diagnostic patch is ready for review.
+
+
+## PASS352 — Chrome startup differential diagnostics — 2026-12-13
+
+- Recovered latest project state from this Context Window and PASS351 report/checkpoint. Cloud Pool default branch `Основной` remains at target SHA `82e6be4d9caef60d20d5144ea2ac51b543e72a84`; PR #271 is MERGED.
+- Implemented PR #272: https://github.com/VlDMlNSh/developer-cloud-pool/pull/272. Branch `diag/chrome-direct-startup-probe`, base SHA `82e6be4d9caef60d20d5144ea2ac51b543e72a84`, exact head `686873d837b0bc6b10d2c7e05dfb9fd2a34ba93b`. PR OPEN / READY FOR REVIEW / UNMERGED / mergeable=true.
+- Workflow adds a direct Chrome launch as `sentinelx` with private mode-0700 profile, loopback-only DevTools, 12-second bound, matched HOME/TMPDIR/XDG_RUNTIME_DIR, and allowlisted stderr classification; compares with Agent Browser `open about:blank` under 15-second bound. Raw logs/profile are removed; no artifact upload; no `--no-sandbox`. Existing socket directory, doctor, read-only browser policies and unconditional teardown preserved.
+- Exact-head CI 2/2 SUCCESS: SentinelX run `49115491390` / job `151084714947` (13 tests); Pool Contract run `49115491372` / job `151084378187` (YAML syntax and pool invariants).
+- `bash -n` on the extracted Chrome diagnostic run block: PASS. Workflow blob `26e57cf971be67882cc0e62cec2db491136779fa`; test blob `e1596a03e9106871497d61c2139e93bb01dcd0ac`.
+- PR #272 has 0 review submissions and 0 review threads. Active ruleset `26550182` targets `refs/heads/Основной`, requires PR and resolved threads, 0 approvals, no bypass actors. PR was marked Ready for Review; no merge.
+- TDD disclosure: static contract test was committed before workflow implementation; GitHub CI only ran on final head, so the intermediate RED state was not observed. Final exact-head tests passed.
+- SentinelX inventory rechecked: Free plan, 0 connected, 1 active slot available, 5 offline enrolled ephemeral hosts, 3 disabled. No physical host or active runner. No new runtime dispatch; latest runtime remains `49114564860`, where Chrome startup failed before `DevToolsActivePort`, while install/doctor and teardown succeeded.
+- The one-time enrollment value used in run `49114564860` is consumed. No secret value was read or modified. A fresh value is needed only after PR #272 merge and before the next approved one-time runtime dispatch.
+- Gemini/Claude: NOT RUN. No paid fallback, production mutation, secret exposure, policy relaxation or Contour B work.
+- PASS352 report: [report](../reports/2026-12-13-pass352-chrome-differential-diagnostics.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass352-chrome-differential-diagnostics.md).
+- Current status: diagnostic implementation SUCCEEDED; exact-head CI VERIFIED; independent review NOT RUN; runtime differential NOT RUN; full browser lifecycle NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner reviews/merges PR #272. After merge, replace the existing `SENTINELX_ENROLL_CODE` value with a fresh one-time code and manually dispatch once; inspect direct Chrome vs Agent Browser result, complete open/snapshot/close, verify least-privilege capabilities and teardown.
+- PR #265 remains OPEN/DRAFT/UNMERGED and is still the documentation continuation PR.
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS352 post-merge / dispatch gate — 2026-12-13
+
+- PR #272 merged under active ruleset by squash. Merge commit and current `Основной` HEAD: `a729826030ca26718918e0226c84748c215f9d46`.
+- Post-merge Pool Contract Validation run `49116186497` / job `151086871092`: SUCCESS. No SentinelX runtime job was started by merge; SentinelX workflow trigger is `workflow_dispatch` only.
+- Tool capability recheck: connected GitHub actions provide read/fetch, job/run inspection and reruns, but no workflow_dispatch action and no Actions secret write/metadata action. No safe API path exists in this session to start a new enrollment with a fresh code. Metered TinyFish automation was not used due free-tier requirement.
+- Previous one-time enrollment code is consumed. No secret value read or written, no new code generated, no host activated. Runtime diagnostic remains NOT RUN.
+- Owner action: generate fresh one-time SentinelX code; replace existing Actions secret `SENTINELX_ENROLL_CODE` without sharing it; dispatch once on `Основной` at https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml.
+- PASS352 report/checkpoint updated in this docs branch. PR #265 remains OPEN/DRAFT/UNMERGED.
+- Status: diagnostic implementation SUCCEEDED; post-merge CI VERIFIED; runtime differential NOT RUN; full browser lifecycle NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## PASS356 — Chrome sandbox root cause and scoped AppArmor fix — 2026-12-13
+
+- Default branch `Основной` final HEAD: `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- Correction: runtime run #15 [49120482984](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49120482984) used SHA `7cc54f21918acdfd6f21b2cccaef9ac614645340`, before PR #275's XDG correction merged at `6beda1903ee9246f5928667afd0d686e09c21412`. It did not test that correction.
+- Root cause VERIFIED using secret-free GitHub-hosted Ubuntu 24.04 integration test under the same `sentinelx` identity/HOME/XDG/socket layout: Chrome reported `No usable sandbox!`; AppArmor restricted unprivileged user namespaces. Crashpad messages were secondary.
+- Reuse-first: kept Agent Browser 0.45.0 and Chrome for Testing. Final approach stages Chrome root-owned/read-only at `/opt/sentinelx-browser`, loads a path-scoped AppArmor profile granting `userns` only to `/opt/sentinelx-browser/chrome-*/chrome`, and uses `AGENT_BROWSER_EXECUTABLE_PATH`. Chrome internal sandbox remains enabled. No `--no-sandbox`, no global AppArmor sysctl change, no SUID helper, no SentinelX sudo grant.
+- Smoke PR #276 exact head `441c22a0e209988a83deec31e49e93e228c58005`; run [49122907982](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49122907982): SUCCESS. Full doctor 8 pass / 1 warn / 0 fail; launch + about:blank 2.76s; open/snapshot/URL/close PASS; cleanup PASS.
+- PR #276 merged at `6b20143896bd7d81f215cccc8131fdcd11185101`; post-merge Pool Contract Validation [49123404988](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49123404988): SUCCESS.
+- PR #277 merged at `cfd948133ed52717de0ad82404dba6a405f7961f`; exact-head CI: [49123428432](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49123428432) and [49123428476](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49123428476), both SUCCESS. Post-merge validation [49123543866](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49123543866): SUCCESS. Opt-in smoke job was skipped on push; browser lifecycle evidence is from PR #276 smoke run.
+- Active ruleset `26550182` targets `refs/heads/Основной`, requires PR and resolved threads, 0 approvals, no bypass. PRs #276/#277 had 0 reviews and 0 review threads. Classic branch protection API returned 403: NOT VERIFIED; active ruleset was independently verified.
+- Gemini/Claude: NOT RUN. No secret values read/written, no new enrollment code, no SentinelX runtime dispatch, no physical host activation, no paid fallback.
+- Chrome 159.0.8154.59 observed; Agent Browser 0.45.0 is pinned, but Chrome version is still installer-resolved rather than explicitly pinned.
+- Current status: sandbox root cause VERIFIED; GitHub-hosted browser lifecycle VERIFIED; production workflow patch MERGED and CI VERIFIED; actual SentinelX runtime after final merge NOT RUN / NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner creates a fresh one-time SentinelX enrollment code, replaces existing Actions secret `SENTINELX_ENROLL_CODE` without sharing it, then dispatches once on `Основной`. Inspect Chrome startup, Agent Browser open/snapshot/close, remote-control access, capability boundaries and teardown. No repeated run until the first result is analyzed.
+- PASS356 report: [report](../reports/2026-12-13-pass356-chrome-sandbox-root-cause-and-apparmor-fix.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass356-chrome-sandbox-root-cause-and-apparmor-fix.md).
+- PR #265 remains OPEN/DRAFT/UNMERGED and is still the docs continuation PR.
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
