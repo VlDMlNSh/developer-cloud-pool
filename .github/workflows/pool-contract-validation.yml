@@ -129,3 +129,5 @@ jobs:
           echo "Browser lifecycle: open=PASS snapshot=PASS url=about:blank"
           sudo -u sentinelx env "${browser_env[@]}" \
             "$AGENT_BROWSER_BIN" close
+
+# The browser-smoke job is explicitly enabled by the PR body marker.
