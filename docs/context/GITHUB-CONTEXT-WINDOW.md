@@ -2710,3 +2710,21 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 - PASS349 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass349-agent-browser-socket-directory-fix.md)
 - Workflow: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml
 - Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS350 — live state reconciliation and PR #271 governance gate — 2026-12-13
+
+- Live SentinelX context `sxc_Q4TBM19D` resumed at revision 25; refreshed Free inventory: 0 connected, 1 available slot, 4 offline enrolled ephemeral hosts, 3 disabled hosts.
+- Repository default branch is `Основной` (not `main`); current default HEAD `10113315ade4286dcf932911642af3d5ec4822a1`. The top-level metadata in this context file is historical; the PASS349/PASS350 entries below are the current evidence.
+- Active ruleset `26550182` targets `refs/heads/Основной`: PR required, resolved review threads required, 0 approvals, no bypass actors. Branch protection endpoint itself reports disabled; ruleset is the effective governance source observed.
+- PR #271 remains OPEN / READY FOR REVIEW / UNMERGED / mergeable=true, head `d397ce43e10768453f04058bbd816f4cf9b41516`, base `10113315ade4286dcf932911642af3d5ec4822a1`, reviews 0.
+- Exact-head CI 2/2 SUCCESS: SentinelX run `49112375722` / job `151074901533`; Pool Contract run `49112375725` / job `151074901512`. Static security tests and workflow/security invariants passed.
+- No runtime dispatch after PR #271 was found. Last runtime run `49112108068` predates PR #271; enrollment/install passed up to browser install failure, teardown passed, remote-control step skipped. Runtime fix NOT VERIFIED.
+- PR #265 remains OPEN / DRAFT / UNMERGED; its head is `a724a2bf37972ab9ddfe8953a528b8783a1ab422`, base is the qualification-policy branch, and PASS349 docs remain unpublished to default branch.
+- Connected GitHub tools provide read-only Actions inspection but no workflow_dispatch or secrets metadata/write action. No secret values were read or modified. No runtime retry, host activation, merge or production mutation occurred.
+- Reuse First: retain PR #271's upstream-supported `AGENT_BROWSER_SOCKET_DIR` fix; no further code/workaround is justified absent fresh runtime failure evidence.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner reviews/merges PR #271, replaces the existing `SENTINELX_ENROLL_CODE` secret value with a fresh one-time code and manually dispatches the existing workflow on `Основной`; then verify enrollment, host identity/capabilities/allowlist, doctor, explicit socket directory, open, snapshot, close, teardown and zero remaining active ephemeral hosts.
+- PASS350 report: [report](../reports/2026-12-13-pass350-live-state-reconciliation.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass350-live-state-reconciliation.md).
+- PR #271: https://github.com/VlDMlNSh/developer-cloud-pool/pull/271; workflow: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml.
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
