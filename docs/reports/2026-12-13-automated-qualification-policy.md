@@ -22,7 +22,7 @@ No runtime code, secrets, credentials, dispatch, repository rulesets, billing, p
 
 ## Evidence
 
-Context Window policy commit: `f6048e7e4cf0b2fc4d3feed02ab73845da747c90`; Context Window blob: `35af750fdc6cc410af561350d01301dc2981c097`. Policy blob after wording refinement: pending final read-back. Checkpoint and report updated after PR creation. PR #264 head before this evidence refresh: `8bd5cfd083dbed25a789a2ca6dae758ceb8064c0`; final head will be re-read after these documentation commits. PR #264 exact-head workflow lookup returned no runs; CI is NOT VERIFIED.
+Context Window policy commit: `f6048e7e4cf0b2fc4d3feed02ab73845da747c90`; Context Window blob: `35af750fdc6cc410af561350d01301dc2981c097`. Policy blob: `b4ecb5ee9f0bfbefe7329e40f4e2505e60d31135`. Context Window latest blob before this report update: `6714b320a255727c59302a848887aeb8a5d16e92`. Checkpoint blob before this report update: `d052fc6c1be4652317b11125fe9efee3682de2a2`. PR #264: OPEN / DRAFT, base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`, head before this report update `c8a732cd65ecaaffdedb7ff43d62dcb726150688` is the Context Window commit; re-read live PR head. Exact-head workflow lookup returned no runs; CI is NOT VERIFIED.
 
 ## Status
 
