@@ -37,36 +37,36 @@ class SentinelXWorkflowContract(unittest.TestCase):
 
     def test_sentinelx_is_browser_only_and_filesystem_tools_are_disabled(self):
         expected_disabled = (
-            "          disabled_ops:\\n"
-            "            - script_run\\n"
-            "            - service\\n"
-            "            - restart\\n"
-            "            - edit\\n"
-            "            - edit_upload_init\\n"
-            "            - edit_upload_file\\n"
-            "            - edit_upload_complete\\n"
-            "            - upload_file\\n"
-            "            - upload_init\\n"
-            "            - upload_chunk\\n"
-            "            - upload_complete\\n"
-            "            - file_export_init\\n"
-            "            - file_export_chunk\\n"
-            "            - file_export_complete\\n"
-            "            - read\\n"
-            "            - list\\n"
-            "            - search\\n"
-            "            - project_snapshot\\n"
-            "            - git\\n"
-            "            - read_audit\\n"
-            "            - move\\n"
-            "            - copy\\n"
-            "            - delete\\n"
-            "            - chmod\\n"
-            "            - chown\\n"
+            "          disabled_ops:\n"
+            "            - script_run\n"
+            "            - service\n"
+            "            - restart\n"
+            "            - edit\n"
+            "            - edit_upload_init\n"
+            "            - edit_upload_file\n"
+            "            - edit_upload_complete\n"
+            "            - upload_file\n"
+            "            - upload_init\n"
+            "            - upload_chunk\n"
+            "            - upload_complete\n"
+            "            - file_export_init\n"
+            "            - file_export_chunk\n"
+            "            - file_export_complete\n"
+            "            - read\n"
+            "            - list\n"
+            "            - search\n"
+            "            - project_snapshot\n"
+            "            - git\n"
+            "            - read_audit\n"
+            "            - move\n"
+            "            - copy\n"
+            "            - delete\n"
+            "            - chmod\n"
+            "            - chown\n"
         )
         self.assertIn(expected_disabled, WORKFLOW)
-        self.assertIn("          file_ops:\\n            paths: []", WORKFLOW)
-        self.assertIn("          exec_mode: strict\\n          allowed_commands:\\n            - agent-browser", WORKFLOW)
+        self.assertIn("          file_ops:\n            paths: []", WORKFLOW)
+        self.assertIn("          exec_mode: strict\n          allowed_commands:\n            - agent-browser", WORKFLOW)
         self.assertNotIn("          services:", WORKFLOW)
 
     def test_installer_log_is_private_and_removed(self):
