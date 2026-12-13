@@ -41,7 +41,7 @@ test("serves the Turnstile login form with safe headers and public sitekey only"
   assertSecurityHeaders(response);
   const html = await response.text();
   assert.match(html, /Cloud Development Pool/);
-  assert.match(html, /data-sitekey="synthetic-sitekey"/);
+  assert.match(html, /data-sitekey=['\"]synthetic-sitekey['\"]/);
   assert.doesNotMatch(html, /synthetic-turnstile-not-a-credential/);
 });
 test("public health endpoint keeps dispatch disabled", async () => {
