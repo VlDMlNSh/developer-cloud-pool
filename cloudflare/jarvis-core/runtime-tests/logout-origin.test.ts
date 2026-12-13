@@ -4,7 +4,6 @@ import { runInDurableObject } from "cloudflare:test";
 import { AuthStore } from "../src/server.ts";
 
 const namespace = env.AUTH_STORE as DurableObjectNamespace<AuthStore>;
-const sessionToken = "synthetic-session-token-012345678901234567890";
 const ownerId = "12345";
 const origin = "https://jarvis.example.test";
 
@@ -19,16 +18,17 @@ async function tokenHash(value: string) {
 
 async function createSession() {
   const stub = authStore();
+  const sessionToken = crypto.randomUUID().replace(/-/g, "").padEnd(43, "x").slice(0, 43);
   const hash = await tokenHash(sessionToken);
   const now = Date.now();
   const created = await runInDurableObject(stub, (instance) =>
     instance.createSession(hash, ownerId, "pool-owner", now, now + 60 * 60 * 1000)
   );
   expect(created).toBe(true);
-  return { stub, hash };
+  return { stub, hash, sessionToken };
 }
 
-function logoutRequest(requestOrigin: string) {
+function logoutRequest(requestOrigin: string, sessionToken: string) {
   return new Request("https://jarvis.example.test/auth/logout", {
     method: "POST",
     headers: {
@@ -40,10 +40,10 @@ function logoutRequest(requestOrigin: string) {
 
 describe("logout Origin enforcement on the Workers runtime", () => {
   it("rejects cross-origin logout without clearing the cookie or revoking the session", async () => {
-    const { stub, hash } = await createSession();
+    const { stub, hash, sessionToken } = await createSession();
 
     const response = await (await import("../src/server.ts")).default.fetch(
-      logoutRequest("https://attacker.example.test"),
+      logoutRequest("https://attacker.example.test", sessionToken),
       env
     );
 
@@ -57,7 +57,7 @@ describe("logout Origin enforcement on the Workers runtime", () => {
     const { stub, hash } = await createSession();
 
     const response = await (await import("../src/server.ts")).default.fetch(
-      logoutRequest(origin),
+      logoutRequest(origin, sessionToken),
       env
     );
 
