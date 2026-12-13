@@ -205,6 +205,8 @@ jobs:
             AGENT_BROWSER_CONFIG=/opt/sentinelx-cloud-core/.agent-browser/free-web-surfing.json
             AGENT_BROWSER_ACTION_POLICY=/opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json
             AGENT_BROWSER_SOCKET_DIR=/run/sentinelx-agent-browser
+            TMPDIR=/run/sentinelx-agent-browser
+            XDG_RUNTIME_DIR=/run/sentinelx-agent-browser
           )
           sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" install
 
@@ -307,7 +309,11 @@ jobs:
           if [[ "$direct_ready" != true ]]; then
             direct_category="$(diagnostic_category "$direct_stderr")"
           fi
-          echo "Chrome direct probe: active_port=$direct_ready exit=$direct_rc stderr_category=$direct_category"
+          direct_exit="$direct_rc"
+          if [[ "$direct_ready" == true && "$direct_rc" -eq 124 ]]; then
+            direct_exit=bounded_after_ready
+          fi
+          echo "Chrome direct probe: active_port=$direct_ready exit=$direct_exit stderr_category=$direct_category"
 
           set +e
           timeout 15s sudo -u sentinelx env "${browser_env[@]}" \
