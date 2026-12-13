@@ -255,7 +255,7 @@ jobs:
           install -d -m 0700 "$diagnostic_dir"
           trap 'rm -rf "$diagnostic_dir"; sudo rm -rf "$direct_profile"' EXIT
           chrome_bin="$(sudo -u sentinelx find /opt/sentinelx-cloud-core/.agent-browser/browsers -type f -name chrome -perm /111 -print -quit)"
-          if [[ -z "$chrome_bin" || ! -x "$chrome_bin" ]]; then
+          if [[ -z "$chrome_bin" ]] || ! sudo -u sentinelx test -x "$chrome_bin"; then
             echo "Chrome direct probe: binary_not_found"
             exit 1
           fi
@@ -293,7 +293,7 @@ jobs:
           direct_pid=$!
           direct_ready=false
           for attempt in $(seq 1 22); do
-            if [[ -s "$direct_profile/DevToolsActivePort" ]]; then
+            if sudo -u sentinelx test -s "$direct_profile/DevToolsActivePort"; then
               direct_ready=true
               break
             fi
