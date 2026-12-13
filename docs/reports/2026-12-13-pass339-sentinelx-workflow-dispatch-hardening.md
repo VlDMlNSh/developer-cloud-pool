@@ -67,3 +67,15 @@ Correction:
 ## Next mission
 
 Run the approved automated qualification roles against immutable head `bf227e15b5038ff9c7d2f5db959fd09f5039bd60` only through the governed controller after its gates are verified. Do not mint or enter an enrollment code until the workflow is on the default branch and ready for the first bounded dispatch. Keep Contour B blocked.
+
+
+## PASS340 — browser-only SentinelX operation-surface hardening
+
+- Current PR head supersedes PASS339: `d22db8021f6f3e114931da3736dd0b4b334d1b6d`; PR #266 is OPEN, non-draft, mergeable=true, UNMERGED; 16 commits ahead / 0 behind.
+- Pinned SentinelX Core policy inspection found `allowed_commands` restricts only `exec`, not other operation families. Workflow now disables all registered non-browser operations except required introspection and constrained exec; `file_ops.paths: []`; no service-control grants.
+- Installer output is created with `umask 077`, removed after success/failure and again during unconditional teardown.
+- Two contract tests added. Exact-head SentinelX run `49082970088`, job `150981935688`: SUCCESS; 10/10 tests. Enrollment job `150981987047`: SKIPPED on PR event by design.
+- Exact-head Pool Contract run `49082970093`, job `150981935832`: SUCCESS; YAML and security invariants PASS.
+- SentinelX live enrollment/capability/browser smoke/cleanup NOT RUN. All physical hosts disabled; Free plan 0 active / 1 available. No enrollment code or Actions secret touched.
+- Governance: Cloud Pool ruleset `26550182` is active; PR required; 0 approving reviews required; review-thread resolution applies. PR #266 is already non-draft and is the owner-facing merge request. User explicitly requested PR links as the review/approval surface and does not want a separate independent-review loop. Accordingly, do not dispatch a separate Gemini reviewer for this PR; present the PR link and evidence. Keep CI, security contract tests, ruleset and provenance checks mandatory.
+- Next: owner may review/merge PR #266 through GitHub when ready. Do not merge on the owner's behalf. After merge, verify default-branch workflow and then prepare the first bounded ephemeral-runner dispatch.
