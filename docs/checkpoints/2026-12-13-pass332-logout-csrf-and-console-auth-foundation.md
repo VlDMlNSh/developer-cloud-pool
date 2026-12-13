@@ -45,7 +45,7 @@ Status: VERIFIED for legacy OAuth logout remediation on its old merge-result and
 - Added Workers runtime regressions for cross-origin and missing-Origin logout; both prove no Set-Cookie.
 - Initial workerd runtime harness failure due unsupported 2026-12-12 date was corrected in the test-only Miniflare config.
 - Initial red regression on the unimplemented route returned 405 rather than expected 403; implementation now returns 403 for invalid/missing Origin.
-- Successful exact candidate push run `49070284022`, job `150942018448`, checked out exact SHA `c656408f3d825ec0e6517446ff545553357fcb8e`: existing Console suite 8/8; new Workers runtime suite 2/2; syntax validation PASS. This run predates this checkpoint/documentation update and does not qualify later docs SHA until rerun.
+- Successful exact candidate push run `49070284022`, job `150942018448`, checked out exact SHA `c656408f3d825ec0e6517446ff545553357fcb8e`: existing Console suite 8/8; new Workers runtime suite 2/2; syntax validation PASS. The documentation-updated head `cb70bc809c86c6161b6b12a81cee10ab8c54f8c0` was then validated by exact-head push run `49070462512`, job `150942586236`, SUCCESS, and PR merge-result run `49070466784`, job `150942599780`, SUCCESS on merge-result `7f437fd...` against PR #261 head `e925322d0b00bf9cabfbf8a5fb44a2d15d5b6014`. Both logs checked out the expected immutable revisions and reported Console 8/8, Workers runtime 2/2, syntax PASS.
 - Draft PR #262: https://github.com/VlDMlNSh/developer-cloud-pool/pull/262
 - PR #262 is stacked on PR #261; PR #261 is stacked on PR #257. No merge or deploy.
 
