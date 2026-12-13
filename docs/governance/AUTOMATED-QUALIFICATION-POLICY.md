@@ -22,7 +22,7 @@ Do not pause a task, request a reviewer, or add a person-based gate merely becau
 
 ## 2. Automated verification responsibilities
 
-Use the available independent verification channels:
+Use the available automated verification channels:
 
 1. **Agent 1 — Research & Implementation:** research, design and implementation.
 2. **Agent 2 — Testing & Quality Engineering:** test design, execution, regression and contract validation.
@@ -46,7 +46,7 @@ A result may be marked VERIFIED or QUALIFIED only when the corresponding automat
 - Preview URL and runtime/E2E evidence when deployed;
 - unresolved defects, risks and explicit NOT VERIFIED items.
 
-Automated checks must be genuinely executed. Do not fabricate agent independence, account separation, provider availability, successful runs, or runtime results. Preserve fail-closed behavior where a security or authority boundary is not proven.
+Automated checks must be genuinely executed. Do not fabricate distinct agent identities, account separation, provider availability, successful runs, or runtime results. Preserve fail-closed behavior where a security or authority boundary is not proven.
 
 ## 4. Governance boundaries
 
