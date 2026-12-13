@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-12-13:** Use [MASTER PROMPT 3.4](./MASTER-PROMPT-3.4-CROSS-CHAT-AND-SENTINELX-RUNNER.md). Version 3.3 is retained as historical policy and must not be used to start a new engineering session.
+
 # MASTER PROMPT 3.3 — CLOUD DEVELOPMENT POOL
 ## Autonomous delivery, evidence-first quota verification, and zero-stall execution
 
