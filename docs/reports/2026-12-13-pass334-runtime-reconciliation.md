@@ -26,4 +26,6 @@ No D1 mutations, migrations, database creation, Worker deployment, secret access
 3. Configure owner OAuth and Turnstile via the authorized secret-setting path.
 4. Deploy protected Preview and run live authentication, API, persistence and browser E2E checks.
 
+PR #263 remains OPEN / DRAFT / UNMERGED. Its current branch HEAD is `2de5b39f6fd36ca44259b518bde48f4cf170b935`; this is documentation-only after code/test SHA `520122757ddac29d4a62e9a4338b158f16d60502`. The PR body and Pass 333 checkpoint were aligned with automated security qualification; the old person-based review prerequisite was removed from the current PR description. The code SHA's push and merge-result CI remain SUCCESS.
+
 Contour A is NOT ACCEPTED; Contour B remains BLOCKED.
