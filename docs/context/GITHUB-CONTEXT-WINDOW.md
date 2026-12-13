@@ -8,7 +8,7 @@ Default branch: `Основной`
 Observed canonical default HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (verified as PR #257 base and PR #261 ancestor)
 Current Context Window branch: `integration/pass328-console-reconstruction-2026-12-13` (unmerged PR #261 candidate)
 Current implementation evidence head: `29942a2dcbf26d598e13754ffaac1fabc628ae42` (PR #261, unmerged)
-This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+This Context Window is maintained on the unmerged integration candidate branch and is NOT merged into the canonical default branch. Do not represent this working branch as default/canonical production code.
 
 ---
 
