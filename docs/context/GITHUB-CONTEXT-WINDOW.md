@@ -2728,3 +2728,16 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 - PASS350 report: [report](../reports/2026-12-13-pass350-live-state-reconciliation.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass350-live-state-reconciliation.md).
 - PR #271: https://github.com/VlDMlNSh/developer-cloud-pool/pull/271; workflow: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml.
 - Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS351 — Chrome startup failure after socket fix — 2026-12-13
+- PR #271 merged at 13:18:19Z; merge/runtime target SHA `82e6be4d9caef60d20d5144ea2ac51b543e72a84`.
+- Post-merge manual runtime run `49114564860`: contract job `151081797027` SUCCESS; runner job `151081846495` FAILURE.
+- Chrome 159.0.8154.59 downloaded and installed successfully; Agent Browser doctor exit 0, pass 9, warn 1, fail 0. Previous socket-directory permission failure is absent.
+- New failure is Chrome process startup: exits before writing `DevToolsActivePort`; stderr includes Crashpad `recvmsg: Connection reset by peer (104)`. Snapshot/close were not reached; teardown succeeded; remote-control step skipped.
+- Root cause is not yet proven. Do not apply `--no-sandbox` or another workaround without evidence. Next diagnostic PR should compare direct Chrome launch as `sentinelx` with Agent Browser launch using same private profile/temp environment, loopback-only DevTools, bounded wait and sanitized stderr/exit capture.
+- SentinelX inventory after teardown: Free plan, 0 connected, 1 active slot available, 5 offline enrolled ephemeral records (latest host `host_df724b1367919ad0`), 3 disabled. No active runner remains.
+- PR #271 MERGED. Socket directory fix VERIFIED at doctor/permission layer; Chrome binary install SUCCEEDED; Chrome startup FAILED; full browser lifecycle NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- PASS351 report: [report](../reports/2026-12-13-pass351-chrome-startup-diagnostics.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass351-chrome-startup-diagnostics.md).
+- Runtime: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49114564860; merge: https://github.com/VlDMlNSh/developer-cloud-pool/commit/82e6be4d9caef60d20d5144ea2ac51b543e72a84.
+- Next: prepare diagnostic PR; no owner action required until diagnostic patch is ready for review.
