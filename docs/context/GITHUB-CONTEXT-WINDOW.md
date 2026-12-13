@@ -2269,3 +2269,14 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## Documentation governance correction — 2026-12-13
+
+- Authoritative policy: [Automated Engineering Qualification Policy](../governance/AUTOMATED-QUALIFICATION-POLICY.md).
+- Documentation PR #264: https://github.com/VlDMlNSh/developer-cloud-pool/pull/264 — OPEN / DRAFT; base `Основной` at `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Working branch: `docs/automated-qualification-policy-2026-12-13`. At this checkpoint, PR head was `bb4fbdabfee5f32ae7c9458d6b4d83deda5ac262`; re-read the live head before relying on it.
+- Four documentation files changed: policy, Context Window, checkpoint and engineering report. No runtime, secrets, dispatch, repository rulesets, billing, production or Contour B changes.
+- Context Window was swept for obsolete forward-looking review-gate wording; occurrences of the former phrase were normalized to automated qualification/cross-validation language. Historical facts remain in archived source documents, but the Context Window now explicitly marks old forward-looking gates as superseded.
+- Exact-head PR workflow lookup returned no runs at the recorded head. CI: NOT VERIFIED. Do not claim CI success.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
