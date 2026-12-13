@@ -2626,3 +2626,10 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 - PASS345 report: [report](../reports/2026-12-13-pass345-sentinelx-runner-diagnosis.md)
 - PASS345 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass345-sentinelx-runner-diagnosis.md)
 - Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### PASS345 governance update
+
+- After both exact-head checks completed SUCCESS, PR #269 was changed from Draft to Ready for Review using GitHub's PR transition. It remains OPEN / UNMERGED, mergeable=true, head `7528191dc6cc3308adf4fa45b7ef3b3c6315269e`.
+- Owner-facing review/merge link: https://github.com/VlDMlNSh/developer-cloud-pool/pull/269
+- Do not dispatch again until PR #269 is merged and a fresh one-time enrollment code has replaced the consumed code.
