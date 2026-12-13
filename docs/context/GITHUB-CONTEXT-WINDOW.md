@@ -7,7 +7,7 @@ Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed canonical default HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (verified as PR #257 base and PR #261 ancestor)
 Current Context Window branch: `integration/pass328-console-reconstruction-2026-12-13` (unmerged PR #261 candidate)
-Current PR #261 head: `d953c5d62a51394887a579da476e853e735acf12` (Console integration candidate, unmerged)
+PR #261 Pass 329 Console candidate baseline: `d953c5d62a51394887a579da476e853e735acf12` (subsequent Pass 330 documentation commits are recorded later in this Context Window)
 This Context Window is maintained on the unmerged integration candidate branch and is NOT merged into the canonical default branch. Do not represent this working branch as default/canonical production code.
 
 ---
