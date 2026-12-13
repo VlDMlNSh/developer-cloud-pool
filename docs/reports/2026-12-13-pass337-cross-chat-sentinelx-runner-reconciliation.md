@@ -98,3 +98,13 @@ Implement a minimal, current-base GitHub Actions workflow for a temporary Sentin
 7. Only then mint a one-time enrollment code and request the owner to place it in the dedicated GitHub Actions secret for a single bounded run.
 
 No merge or production deployment without the applicable governance gates. Contour B remains prohibited.
+
+
+## Final live reconciliation — 2026-12-13
+
+- Re-read Master Prompt 3.4, ADR-002, Context Window, checkpoint and Issue #5 from the active docs branch.
+- Active Context Window blob after the update: `a2888875b41c1a51b33ef97e0a0bf5c2e08f4f63`; working PR #265 head at this read: `afdd0d5beb7aac2b0289497e199f79ace634639a` (OPEN/DRAFT/UNMERGED). Exact-head docs CI: NOT VERIFIED; no runs returned for push or pull_request.
+- SentinelX inventory live recheck: Free, 1 active slot / 0 active / 1 available; one physical host offline, two disabled; no connected GitHub runner. Physical hosts were not used.
+- PR #246 live recheck: OPEN/DRAFT/UNMERGED, head `f95e34bd2839e455209f26122a18bf65fb8d5192`, mergeable=false; push smoke `48598807321` SUCCESS. Public browsing run remains older-SHA evidence only.
+- No code, workflow, secret, enrollment, infrastructure or runtime changes in this reconciliation. No enrollment code minted and no owner action required yet.
+- The documentation change is on a working branch only; neither PR #265 nor PR #246 is merged. Contour A remains NOT ACCEPTED.
