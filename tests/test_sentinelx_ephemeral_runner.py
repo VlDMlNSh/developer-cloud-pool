@@ -76,7 +76,12 @@ class SentinelXWorkflowContract(unittest.TestCase):
 
     def test_installer_log_is_private_and_removed(self):
         self.assertIn("          umask 077", RUNNER_WORKFLOW)
-        self.assertGreaterEqual(RUNNER_WORKFLOW.count('rm -f "$RUNNER_TEMP/sentinelx-install.log"'), 3)
+        self.assertEqual(RUNNER_WORKFLOW.count('rm -f "$RUNNER_TEMP/sentinelx-install.log"'), 2)
+        self.assertIn("SentinelX installer diagnostic:", RUNNER_WORKFLOW)
+        self.assertIn("SentinelX installer command basename:", RUNNER_WORKFLOW)
+        self.assertIn('exit "$install_rc"', RUNNER_WORKFLOW)
+        self.assertNotIn('cat "$RUNNER_TEMP/sentinelx-install.log"', RUNNER_WORKFLOW)
+        self.assertNotIn('tail -n', RUNNER_WORKFLOW)
 
     def test_sentinelx_is_least_privilege(self):
         self.assertRegex(RUNNER_WORKFLOW, r"disabled_ops:\s+- script_run")
@@ -94,6 +99,11 @@ class SentinelXWorkflowContract(unittest.TestCase):
         self.assertIn("systemctl disable --now sentinelx-cloud-core.service", RUNNER_WORKFLOW)
         self.assertIn("rm -rf /opt/sentinelx-cloud-core /etc/sentinelx", RUNNER_WORKFLOW)
         self.assertIn("userdel sentinelx", RUNNER_WORKFLOW)
+        self.assertEqual(RUNNER_WORKFLOW.count("      - name: Install browser runtime for the SentinelX service identity"), 1)
+        self.assertEqual(RUNNER_WORKFLOW.count("      - name: Open bounded remote-control window"), 1)
+        self.assertEqual(RUNNER_WORKFLOW.count("      - name: Tear down SentinelX host and browser state"), 1)
+        self.assertLess(RUNNER_WORKFLOW.index("      - name: Open bounded remote-control window"), RUNNER_WORKFLOW.index("      - name: Tear down SentinelX host and browser state"))
+        self.assertTrue(RUNNER_WORKFLOW.rstrip().endswith('echo "Ephemeral SentinelX identity, service, and browser profile cleanup attempted."'))
 
     def test_browser_policy_is_default_deny_and_read_focused(self):
         self.assertIn('"default": "deny"', ACTIONS)
