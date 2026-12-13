@@ -2652,3 +2652,19 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 - PR #269: https://github.com/VlDMlNSh/developer-cloud-pool/pull/269
 - Merge commit: https://github.com/VlDMlNSh/developer-cloud-pool/commit/c75baad16fbbbfb8ef082b5018827388213d9127
 - Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS347 — SentinelX runtime failure diagnosis and Agent Browser smoke hardening — 2026-12-13
+
+- Owner manually dispatched run [49111125545](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49111125545) on `Основной` @ `c75baad16fbbbfb8ef082b5018827388213d9127` after replacing the enrollment secret.
+- Static contract job `151070904954` SUCCESS. SentinelX enrollment and pinned install succeeded; Agent Browser 0.45.0 and Chrome 159 installed.
+- Browser runtime step failed because `agent-browser doctor` returned exit 1. Output was redirected to a private temp file and no artifact was retained; exact failing doctor check is NOT VERIFIED. Teardown succeeded; remote-control window skipped.
+- The one-time enrollment code was consumed; do not reuse. Inventory after teardown: 0 connected, Free 1 slot; new ephemeral host `host_bae3c4a5d183fe21` offline; two older ephemeral hosts offline; three disabled hosts.
+- Draft PR #270: https://github.com/VlDMlNSh/developer-cloud-pool/pull/270; branch `fix/sentinelx-agent-browser-doctor-smoke-diagnostics`; base SHA `c75baad16fbbbfb8ef082b5018827388213d9127`; head `112d1a2247cf2a79bda347bf104a967fdedc634b`.
+- PR #270 passes service-user config/action-policy explicitly, runs offline/quick JSON doctor and emits only failed check IDs/categories, then performs an explicit read-only about:blank open/snapshot/close smoke. Exact-head CI 2/2 SUCCESS: run `49111518621`/job `151072159242` and run `49111518665`/job `151072159343`. PR remains OPEN/DRAFT/UNMERGED; no runtime retry.
+- Next: review/merge PR #270; replace consumed one-time code with fresh value directly in Actions secret; manually dispatch once; verify connected host capabilities/allowlist, remote read-only browser smoke and teardown.
+- No secrets read, raw logs exposed, physical host activated, paid fallback, production mutation, Gemini/Claude run.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- PASS347 report: [report](../reports/2026-12-13-pass347-sentinelx-browser-runtime-diagnosis.md)
+- PASS347 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass347-sentinelx-browser-runtime-diagnosis.md)
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
