@@ -99,9 +99,10 @@ jobs:
 
           cleanup() {
             sudo -u sentinelx env "${browser_env[@]}" "$AGENT_BROWSER_BIN" close >/dev/null 2>&1 || true
+            sudo apparmor_parser -R /etc/apparmor.d/agent-browser-chrome >/dev/null 2>&1 || true
+            sudo rm -f /etc/apparmor.d/agent-browser-chrome
             sudo userdel sentinelx >/dev/null 2>&1 || true
-            sudo rm -f /usr/local/sbin/sentinelx-chrome-sandbox
-            sudo rm -rf /opt/sentinelx-cloud-core /run/sentinelx-agent-browser
+            sudo rm -rf /opt/sentinelx-browser /opt/sentinelx-cloud-core /run/sentinelx-agent-browser
           }
           trap cleanup EXIT
 
@@ -115,20 +116,26 @@ jobs:
           sudo -u sentinelx test -x "$chrome_bin"
 
           # Ubuntu 24.04 restricts unprivileged user namespaces via AppArmor.
-          # Use Chromium's documented SUID sandbox helper instead of disabling
-          # Chrome's sandbox. Keep the helper root-owned and outside the
-          # service user's writable HOME.
-          chrome_sandbox="$(sudo -u sentinelx find \
-            /opt/sentinelx-cloud-core/.agent-browser/browsers \
-            -type f -name chrome_sandbox -perm /111 -print -quit)"
-          if [[ -z "$chrome_sandbox" ]]; then
-            echo "Chrome sandbox helper: missing"
-            exit 1
-          fi
-          sudo install -o root -g root -m 4755 \
-            "$chrome_sandbox" /usr/local/sbin/sentinelx-chrome-sandbox
-          test "$(stat -c '%U:%G:%a' /usr/local/sbin/sentinelx-chrome-sandbox)" = "root:root:4755"
-          browser_env+=(CHROME_DEVEL_SANDBOX=/usr/local/sbin/sentinelx-chrome-sandbox)
+          # Allow userns only for a root-owned, non-writable Chrome executable;
+          # do not disable AppArmor globally or Chrome's internal sandbox.
+          chrome_dir="$(dirname "$chrome_bin")"
+          sudo install -d -o root -g root -m 0755 /opt/sentinelx-browser
+          sudo cp -a "$chrome_dir" /opt/sentinelx-browser/
+          sudo chown -R root:root /opt/sentinelx-browser
+          sudo chmod -R a-w /opt/sentinelx-browser
+          root_chrome_bin="/opt/sentinelx-browser/$(basename "$chrome_dir")/chrome"
+          test -x "$root_chrome_bin"
+
+          sudo tee /etc/apparmor.d/agent-browser-chrome >/dev/null <<'APPARMOR'
+          abi <abi/4.0>,
+          include <tunables/global>
+
+          /opt/sentinelx-browser/chrome-*/chrome flags=(unconfined) {
+            userns,
+          }
+          APPARMOR
+          sudo apparmor_parser -r /etc/apparmor.d/agent-browser-chrome
+          browser_env+=(AGENT_BROWSER_EXECUTABLE_PATH="$root_chrome_bin")
 
           # Full doctor includes the real browser launch probe; --quick is
           # intentionally omitted because it skips that probe.
