@@ -196,10 +196,15 @@ jobs:
             /opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json
           agent_browser_bin="$(command -v agent-browser)"
           test -x "$agent_browser_bin"
+          # Agent Browser 0.45.0 defaults its daemon socket directory to
+          # ~/.agent-browser; keep the service user's socket state in a private,
+          # explicitly owned runtime directory instead.
+          sudo install -d -o sentinelx -g sentinelx -m 0700 /run/sentinelx-agent-browser
           browser_env=(
             HOME=/opt/sentinelx-cloud-core
             AGENT_BROWSER_CONFIG=/opt/sentinelx-cloud-core/.agent-browser/free-web-surfing.json
             AGENT_BROWSER_ACTION_POLICY=/opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json
+            AGENT_BROWSER_SOCKET_DIR=/run/sentinelx-agent-browser
           )
           sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" install
 
@@ -260,11 +265,14 @@ jobs:
           if id sentinelx >/dev/null 2>&1; then
             agent_browser_bin="$(command -v agent-browser || true)"
             if [[ -n "$agent_browser_bin" && -x "$agent_browser_bin" ]]; then
-              sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" close >/dev/null 2>&1
+              sudo -u sentinelx env \
+                HOME=/opt/sentinelx-cloud-core \
+                AGENT_BROWSER_SOCKET_DIR=/run/sentinelx-agent-browser \
+                "$agent_browser_bin" close >/dev/null 2>&1
             fi
           fi
           sudo systemctl disable --now sentinelx-cloud-core.service >/dev/null 2>&1
-          sudo rm -rf /opt/sentinelx-cloud-core /etc/sentinelx /etc/systemd/system/sentinelx-cloud-core.service /var/lib/sentinelx /etc/sudoers.d/sentinelx
+          sudo rm -rf /opt/sentinelx-cloud-core /etc/sentinelx /etc/systemd/system/sentinelx-cloud-core.service /var/lib/sentinelx /etc/sudoers.d/sentinelx /run/sentinelx-agent-browser
           sudo userdel sentinelx >/dev/null 2>&1
           sudo systemctl daemon-reload >/dev/null 2>&1
           echo "Ephemeral SentinelX identity, service, and browser profile cleanup attempted."
