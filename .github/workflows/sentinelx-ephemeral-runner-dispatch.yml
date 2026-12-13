@@ -243,7 +243,86 @@ jobs:
           PY
           rm -f "$doctor_log"
 
-          sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" open about:blank
+          # Compare the installed Chrome binary with Agent Browser under the
+          # same unprivileged service identity. Keep raw diagnostics private.
+          diagnostic_dir="$RUNNER_TEMP/sentinelx-chrome-diagnostics"
+          direct_profile=/run/sentinelx-agent-browser/chrome-direct-profile
+          direct_stdout="$diagnostic_dir/direct.stdout"
+          direct_stderr="$diagnostic_dir/direct.stderr"
+          agent_open_log="$diagnostic_dir/agent-browser-open.log"
+          install -d -m 0700 "$diagnostic_dir"
+          trap 'rm -rf "$diagnostic_dir"; sudo rm -rf "$direct_profile"' EXIT
+          chrome_bin="$(find /opt/sentinelx-cloud-core/.agent-browser/browsers -type f -name chrome -perm /111 -print -quit)"
+          if [[ -z "$chrome_bin" || ! -x "$chrome_bin" ]]; then
+            echo "Chrome direct probe: binary_not_found"
+            exit 1
+          fi
+          sudo install -d -o sentinelx -g sentinelx -m 0700 "$direct_profile"
+
+          diagnostic_category() {
+            local log_file="$1"
+            if grep -Fq 'recvmsg: Connection reset by peer' "$log_file"; then
+              echo crashpad_connection_reset
+            elif grep -Eqi 'No usable sandbox|Failed to move to new namespace|sandbox.*(denied|failed)' "$log_file"; then
+              echo sandbox_initialization
+            elif grep -Eqi 'Permission denied|Read-only file system' "$log_file"; then
+              echo filesystem_permission
+            elif grep -Fq 'DevToolsActivePort' "$log_file"; then
+              echo devtools_active_port
+            else
+              echo unclassified
+            fi
+          }
+
+          set +e
+          timeout 12s sudo -u sentinelx env \
+            HOME=/opt/sentinelx-cloud-core \
+            TMPDIR=/run/sentinelx-agent-browser \
+            XDG_RUNTIME_DIR=/run/sentinelx-agent-browser \
+            "$chrome_bin" \
+            --headless=new \
+            --disable-gpu \
+            --no-first-run \
+            --no-default-browser-check \
+            --remote-debugging-address=127.0.0.1 \
+            --remote-debugging-port=0 \
+            --user-data-dir="$direct_profile" \
+            about:blank >"$direct_stdout" 2>"$direct_stderr" &
+          direct_pid=$!
+          direct_ready=false
+          for attempt in $(seq 1 22); do
+            if [[ -s "$direct_profile/DevToolsActivePort" ]]; then
+              direct_ready=true
+              break
+            fi
+            if ! kill -0 "$direct_pid" 2>/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          wait "$direct_pid"
+          direct_rc=$?
+          set -e
+          direct_category=none
+          if [[ "$direct_ready" != true ]]; then
+            direct_category="$(diagnostic_category "$direct_stderr")"
+          fi
+          echo "Chrome direct probe: active_port=$direct_ready exit=$direct_rc stderr_category=$direct_category"
+
+          set +e
+          timeout 15s sudo -u sentinelx env "${browser_env[@]}" \
+            "$agent_browser_bin" open about:blank >"$agent_open_log" 2>&1
+          agent_open_rc=$?
+          set -e
+          agent_category=none
+          if [[ "$agent_open_rc" -ne 0 ]]; then
+            agent_category="$(diagnostic_category "$agent_open_log")"
+          fi
+          echo "Agent Browser open diagnostic: exit=$agent_open_rc stderr_category=$agent_category"
+          if [[ "$agent_open_rc" -ne 0 ]]; then
+            exit "$agent_open_rc"
+          fi
+
           sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" snapshot >/dev/null
           sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" close
           sudo systemctl is-active --quiet sentinelx-cloud-core.service
