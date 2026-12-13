@@ -6,6 +6,7 @@
 - PR #272: OPEN / READY FOR REVIEW / UNMERGED / mergeable=true; branch `diag/chrome-direct-startup-probe`; exact head `686873d837b0bc6b10d2c7e05dfb9fd2a34ba93b`.
 - Changes: direct Chrome probe as `sentinelx`, private profile, loopback-only DevTools, 12-second bound; compare with Agent Browser open bounded to 15 seconds; match HOME/TMPDIR/XDG_RUNTIME_DIR; sanitized allowlisted diagnostic categories; no `--no-sandbox`; raw logs and profile removed.
 - Exact-head CI: SentinelX run `49115491390` / job `151084714947` SUCCESS (13 tests); Pool Contract run `49115491372` / job `151084378187` SUCCESS (YAML + pool invariants).
+- `bash -n` on the extracted Chrome diagnostic run block: PASS.
 - Files read back: workflow blob `26e57cf971be67882cc0e62cec2db491136779fa`; test blob `e1596a03e9106871497d61c2139e93bb01dcd0ac`.
 - Governance: active ruleset `26550182`; PR required, resolved review threads required, 0 approvals, no bypass actors. PR #272 has 0 reviews and 0 review threads.
 - SentinelX inventory: Free plan, 0 connected, 1 slot available, 5 offline enrolled ephemeral records, 3 disabled. No host activation.
