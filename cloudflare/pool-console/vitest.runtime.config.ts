@@ -7,6 +7,9 @@ export default defineConfig({
     cloudflareTest({
       wrangler: { configPath: "./wrangler.jsonc" },
       miniflare: {
+        // The reused, pinned 1.4.7 integration embeds workerd through 2026-10-26.
+        // Production Wrangler remains on 2026-12-12; the auth APIs covered here predate that target.
+        compatibilityDate: "2026-10-26",
         bindings: {
           PUBLIC_ORIGIN: "https://pool-console.test",
           GITHUB_OAUTH_CLIENT_ID: "synthetic-oauth-client",
