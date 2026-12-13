@@ -127,7 +127,7 @@ Issues #1, #22 and #26 remain OPEN. Issue #22's stored body is historical and do
 
 ## Documentation PR publication — Pass357
 
-- PR [#278](https://github.com/VlDMlNSh/developer-cloud-pool/pull/278) is OPEN / DRAFT / UNMERGED; base `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`; head `890f0116cbe92970bec7177b8040fb4d50591d51`.
+- PR [#278](https://github.com/VlDMlNSh/developer-cloud-pool/pull/278) is OPEN / DRAFT / UNMERGED; base `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`; head advanced during final read-back reconciliation; final branch SHA is recorded in the audit close-out.
 - Compare: 3 commits ahead, 0 behind; exactly three files changed (Context Window, dated report, checkpoint).
 - Exact-head pull_request workflow runs: none returned — CI NOT VERIFIED.
 - Independent reviews: 0.
