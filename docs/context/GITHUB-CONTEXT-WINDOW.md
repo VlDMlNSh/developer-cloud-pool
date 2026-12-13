@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-13 — Pass 328 Console reconstruction and exact-head / merge-result CI
+Last refreshed: 2026-12-13 — Pass 329 graphite Console UI and exact-head / merge-result CI
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
+Observed canonical default HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (verified as PR #257 base and PR #261 ancestor)
+Current Context Window branch: `integration/pass328-console-reconstruction-2026-12-13` (unmerged PR #261 candidate)
+Current implementation evidence head: `29942a2dcbf26d598e13754ffaac1fabc628ae42` (PR #261, unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ---
@@ -2440,3 +2440,21 @@ Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh
 - Final read-back before this evidence checkpoint: PR #261 compare against `47eda9f01909f8dbb522b84df4ecc9c6b894c9de` = 3 commits ahead / 0 behind, 15 changed files. PR #261 reports `mergeable=true`, `mergeable_state=clean`, remains OPEN / DRAFT / UNMERGED, and has 0 formal reviews.
 - PR #258 remains CLOSED / UNMERGED / superseded. PR #257 remains OPEN / DRAFT / UNMERGED at `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`; PR #260 remains OPEN / DRAFT / UNMERGED at its last observed head `47c70549a1e960a33d615212c6afdc1bed0fc346`.
 - Active ruleset `26550182` has PR requirement, deletion/non-fast-forward restrictions and review-thread resolution, but zero mandatory approving reviews. Branch-protection read remains NOT VERIFIED (403 for this integration). Independent security review is NOT RUN.
+
+
+## Pass 329 — Console graphite UI alignment and mobile accessibility (2026-12-13)
+
+- Target branch: `integration/pass328-console-reconstruction-2026-12-13`; pre-pass target SHA `b168dc05d8403b78f6f81930858096e8ad087c9f`, based on Pass 327 D1 integration SHA `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`.
+- Updated `cloudflare/pool-console/src/worker.mjs` to replace the earlier navy/blue/green inline CSS with the approved graphite tokens: background `#111111`, surface `#1B1B1B`, elevated panel `#292929`, border `#414141`, secondary `#777777`, muted `#B0B0B0`, primary `#D5D5D5`, highlight `#F2F2F2`. Added responsive width/spacing and visible keyboard focus styling.
+- Added a deterministic regression case in `cloudflare/pool-console/test/worker.test.mjs` for all eight tokens, viewport meta, responsive sizing, focus state and absence of the legacy saturated palette.
+- Reuse First: retained the existing inline CSS, Worker Request/Response APIs and built-in Node `node:test`; no framework, package, provider SDK or third-party dependency added.
+- Final implementation SHA: `29942a2dcbf26d598e13754ffaac1fabc628ae42`; Worker/test files re-read from that branch head. The existing read-only route surface, D1 schema-count query, response headers, `dispatchEnabled=false`, zero UUID Wrangler placeholder and deployment gates are unchanged.
+- Exact-head push workflow `49067169733`, job `150932104008`: SUCCESS; checkout exact candidate SHA; `npm run check` PASS; test suite 8/8, zero failures.
+- PR merge-result workflow `49067171043`, job `150932099103`: SUCCESS; checkout merge-result `b558495409435dabfe7c40505283135cba1d24e2` (base `47eda9f01909f8dbb522b84df4ecc9c6b894c9de` + candidate); `npm run check` PASS; test suite 8/8, zero failures.
+- PR #261 remains OPEN / DRAFT / UNMERGED, current head `29942a2dcbf26d598e13754ffaac1fabc628ae42`, base `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`; formal reviews 0, review threads 0. No merge or deployment.
+- No new D1 / Pool Contract run was triggered by this UI-only pass; previous runs `49015133306` and `49015133304` apply to unchanged D1 source on the base SHA and are not restated as fresh integration evidence. Branch-protection details remain NOT VERIFIED; internal independent review is NOT RUN.
+- Not implemented by this pass: authenticated session, live Experience API, task listing/evidence API, task admission, executor routing, durable scheduler/recovery, quotas, stateful workspace, object-store artifact integration, browser E2E and deployed preview.
+- No secrets, hosted D1 data or billing details were read; no D1 writes/migrations, Worker deploy, provider calls, Gemini/Claude dispatch, production changes or merge.
+- Status: Console graphite UI change VERIFIED at source/CI level only; Contour A IN PROGRESS / NOT ACCEPTED; Contour B BLOCKED.
+
+Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
