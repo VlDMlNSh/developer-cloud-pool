@@ -1,3 +1,19 @@
+# PASS355 CURRENT STATE — 2026-12-13
+
+- Latest user-dispatched runtime run [49120482984](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49120482984) ran on `Основной` at `7cc54f21918acdfd6f21b2cccaef9ac614645340`. Chrome 159 download/install succeeded; Agent Browser doctor returned 9 pass, 1 warn, 0 fail; direct Chrome and Agent Browser open both failed before DevTools with Crashpad connection reset / SIGTRAP exit 133. Teardown succeeded.
+- Latest SentinelX inventory after teardown: Free plan, 0 connected, 1 active slot available, 7 offline enrolled ephemeral records, 3 disabled. Latest host `host_32fef1a68c9ba865` is offline. No physical host active.
+- Root-cause hypothesis: the pinned SentinelX installer sets the `sentinelx` passwd home to `/opt/sentinelx-cloud-core`; workflow set HOME/TMPDIR/XDG_RUNTIME_DIR but did not explicitly provision writable XDG config/cache directories. Same Crashpad signature is documented in Chromium/Puppeteer container troubleshooting. This is a hypothesis pending runtime confirmation, not a proven root cause.
+- PR [#275](https://github.com/VlDMlNSh/developer-cloud-pool/pull/275) merged by squash. It creates private service-owned mode-0700 `/run/sentinelx-agent-browser/chrome-config` and `chrome-cache`, exports XDG_CONFIG_HOME/XDG_CACHE_HOME to both direct Chrome and Agent Browser, and adds static contract assertions.
+- PR #275 exact head `96103b9c99bbac37cd4ce17ea5b7c4211ef2e060`; merge/default branch HEAD `6beda1903ee9246f5928667afd0d686e09c21412`.
+- Exact-head CI 2/2 SUCCESS: SentinelX contract run `49121300546` / job `151102992520`; Pool Contract Validation run `49121300549` / job `151102992102`. Post-merge validation run `49121351226` / job `151103148651`: SUCCESS.
+- Governance: active ruleset `26550182` requires PR and resolved review threads, 0 approvals, no bypass actors. PR #275 had 0 review submissions and 0 review threads. No secrets read/written, no `--no-sandbox`, no privilege expansion, no production mutation.
+- Runtime after this XDG correction: NOT RUN. Workflow is `workflow_dispatch` only; current GitHub connector has no dispatch or Actions secret-write action. The one-time code used by run 49120482984 is consumed.
+- Current status: code SUCCEEDED; exact-head CI VERIFIED; post-merge validation VERIFIED; Chrome runtime NOT VERIFIED; browser open/snapshot/close NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- PASS355 report: [report](../reports/2026-12-13-pass355-chrome-crashpad-xdg-correction.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass355-chrome-crashpad-xdg-correction.md).
+- Next: one fresh one-time manual runtime dispatch on `Основной`; inspect Chrome launch, Agent Browser open/snapshot/close, SentinelX service/capabilities and teardown. Do not request repeated retries before analyzing that result.
+
+---
+
 # PASS354 CURRENT STATE — 2026-12-13
 
 - Runtime run [49116453941](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49116453941) reached SentinelX enrollment and Agent Browser installation; doctor exit 0 (9 pass, 1 warn, 0 fail). It then failed before Chrome startup because the runner identity could not traverse the private service browser cache. Teardown succeeded.
