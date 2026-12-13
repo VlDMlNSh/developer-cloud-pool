@@ -39,10 +39,6 @@ jobs:
     needs: contract
     runs-on: ubuntu-24.04
     timeout-minutes: 16
-    env:
-      SENTINELX_ENROLL_CODE: ${{ secrets.SENTINELX_ENROLL_CODE }}
-      SENTINELX_ENROLL_MODE: paste
-      SENTINELX_SKIP_SUDO: "1"
     steps:
       - name: Checkout browser policy
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -57,6 +53,8 @@ jobs:
           package-manager-cache: false
 
       - name: Validate and mask one-time enrollment secret
+        env:
+          SENTINELX_ENROLL_CODE: ${{ secrets.SENTINELX_ENROLL_CODE }}
         shell: bash
         run: |
           set -euo pipefail
@@ -91,6 +89,10 @@ jobs:
           sudo chmod 0644 /etc/sentinelx/config.yaml
 
       - name: Install SentinelX from pinned upstream revisions
+        env:
+          SENTINELX_ENROLL_CODE: ${{ secrets.SENTINELX_ENROLL_CODE }}
+          SENTINELX_ENROLL_MODE: paste
+          SENTINELX_SKIP_SUDO: "1"
         shell: bash
         run: |
           set -euo pipefail
@@ -102,6 +104,11 @@ jobs:
           sed -i \
             's#https://raw.githubusercontent.com/pensados/sentinelx-cloud-installer/main/enroll.py#https://raw.githubusercontent.com/pensados/sentinelx-cloud-installer/918fa351cf1c487780e732f1ec50c49f8d0bcfa4/enroll.py#' \
             "$installer"
+          grep -Fq 'https://raw.githubusercontent.com/pensados/sentinelx-cloud-installer/918fa351cf1c487780e732f1ec50c49f8d0bcfa4/enroll.py' "$installer"
+          if grep -Fq 'https://raw.githubusercontent.com/pensados/sentinelx-cloud-installer/main/enroll.py' "$installer"; then
+            echo "Enrollment helper was not pinned; refusing to continue." >&2
+            exit 1
+          fi
           # The upstream installer uses --branch; patch its clone to checkout
           # the exact audited core commit supplied below.
           python3 - "$installer" <<'PY'
