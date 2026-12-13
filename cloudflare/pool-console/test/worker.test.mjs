@@ -24,6 +24,27 @@ test("serves a responsive console shell with restrictive security headers", asyn
   assert.match(html, /execution disabled/);
 });
 
+test("uses the approved graphite design tokens and mobile-responsive layout", async () => {
+  const response = await worker.fetch(request("/"), {});
+  const html = await response.text();
+  assert.match(html, /name="viewport" content="width=device-width,initial-scale=1"/);
+  for (const token of [
+    "--pool-bg: #111111",
+    "--pool-surface: #1B1B1B",
+    "--pool-panel: #292929",
+    "--pool-border: #414141",
+    "--pool-secondary: #777777",
+    "--pool-muted: #B0B0B0",
+    "--pool-text: #D5D5D5",
+    "--pool-highlight: #F2F2F2"
+  ]) {
+    assert.ok(html.includes(token), `missing design token: ${token}`);
+  }
+  assert.match(html, /width: min\(48rem, calc\(100% - 2\.5rem\)\)/);
+  assert.match(html, /a:focus-visible/);
+  assert.doesNotMatch(html, /#(?:10151d|182231|344154|edf2f7|8bc5ff|b7e4c7)\b/i);
+});
+
 test("health endpoint is available and explicitly keeps dispatch disabled", async () => {
   const response = await worker.fetch(request("/health"), {});
   assert.equal(response.status, 200);
