@@ -4,6 +4,11 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "check": "node --check src/worker.mjs && node --check test/worker.test.mjs"
+    "check": "node --check src/worker.mjs && node --check test/worker.test.mjs",
+    "test:runtime": "vitest run --config vitest.runtime.config.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.4.7",
+    "vitest": "4.1.12"
   }
 }

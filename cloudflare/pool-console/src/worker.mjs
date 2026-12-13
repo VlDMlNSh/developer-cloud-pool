@@ -92,6 +92,26 @@ const consolePage = `<!doctype html>
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/auth/logout") {
+      if (request.method !== "POST") {
+        return json({ error: "METHOD_NOT_ALLOWED" }, 405);
+      }
+      let expectedOrigin = "";
+      try {
+        const configuredOrigin = new URL(env?.PUBLIC_ORIGIN ?? "");
+        if (configuredOrigin.protocol === "https:" && configuredOrigin.origin === env.PUBLIC_ORIGIN) {
+          expectedOrigin = configuredOrigin.origin;
+        }
+      } catch {
+        // Missing or malformed origin configuration fails closed.
+      }
+      if (!expectedOrigin || request.headers.get("Origin") !== expectedOrigin) {
+        return json({ error: "CSRF_ORIGIN_REJECTED" }, 403);
+      }
+      // Authentication/session revocation is deliberately not enabled in this slice.
+      return json({ error: "AUTHENTICATION_NOT_CONFIGURED" }, 503);
+    }
+
     if (request.method !== "GET" && request.method !== "HEAD") {
       return json({ error: "METHOD_NOT_ALLOWED" }, 405);
     }
