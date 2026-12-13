@@ -2633,3 +2633,22 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 - After both exact-head checks completed SUCCESS, PR #269 was changed from Draft to Ready for Review using GitHub's PR transition. It remains OPEN / UNMERGED, mergeable=true, head `7528191dc6cc3308adf4fa45b7ef3b3c6315269e`.
 - Owner-facing review/merge link: https://github.com/VlDMlNSh/developer-cloud-pool/pull/269
 - Do not dispatch again until PR #269 is merged and a fresh one-time enrollment code has replaced the consumed code.
+
+
+## PASS346 — PR #269 merged and post-merge verification — 2026-12-13
+
+- PR #269 MERGED into `Основной` at 2026-12-13T08:44:32Z; merge commit `c75baad16fbbbfb8ef082b5018827388213d9127`.
+- PR exact-head CI: SentinelX Runner Contract run 49088433966/job 150999204917 SUCCESS; Pool Contract Validation run 49088433965/job 150999204970 SUCCESS.
+- Post-merge Pool Contract Validation run 49088718282/job 151000108957 SUCCESS. No SentinelX runtime dispatch occurred as part of merge.
+- Default-branch readback confirmed workflow blob `a12195d571683dc3fbe28deeae97fb77949495a2`, test blob `482ce08cf5cd5dfdf3376046bd9f95bdeb8de3fe`; manual-only dispatch, strict default-branch guard, absolute Agent Browser path, safe allowlisted diagnostics, and unconditional teardown remain present.
+- SentinelX inventory: 0 connected; Free plan one slot available; 2 offline enrolled ephemeral hosts and 3 disabled hosts. Runtime capabilities/allowlist and browser smoke NOT VERIFIED.
+- Previous one-time enrollment code was consumed by successful install in run 49088054572. Connected GitHub toolset has no workflow-dispatch action. Owner must replace `SENTINELX_ENROLL_CODE` directly in Actions Secrets with a fresh one-time code and manually dispatch from `Основной`. Never share code in chat.
+- No secrets read, no physical host enabled, no paid fallback, no production mutation, Gemini/Claude NOT RUN.
+- Docs PR #265 remains OPEN/DRAFT/UNMERGED; PASS346 docs are on its docs branch.
+- Next: one bounded manual dispatch with fresh code; verify host capabilities/allowlist, read-only Agent Browser smoke and teardown; then independent Contour A qualification.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: [PASS346 report](../reports/2026-12-13-pass346-pr269-merge-verification.md)
+- Checkpoint: [PASS346 checkpoint](../checkpoints/2026-12-13-pass346-pr269-merge-verification.md)
+- PR #269: https://github.com/VlDMlNSh/developer-cloud-pool/pull/269
+- Merge commit: https://github.com/VlDMlNSh/developer-cloud-pool/commit/c75baad16fbbbfb8ef082b5018827388213d9127
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
