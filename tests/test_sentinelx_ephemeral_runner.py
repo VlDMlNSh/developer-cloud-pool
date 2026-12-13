@@ -115,9 +115,13 @@ class SentinelXWorkflowContract(unittest.TestCase):
 
     def test_agent_browser_uses_absolute_executable_for_service_user(self):
         self.assertIn('agent_browser_bin="$(command -v agent-browser)"', RUNNER_WORKFLOW)
-        self.assertIn('sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" install', RUNNER_WORKFLOW)
-        self.assertIn('sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" doctor', RUNNER_WORKFLOW)
-        self.assertIn('sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core "$agent_browser_bin" close', RUNNER_WORKFLOW)
+        self.assertIn('AGENT_BROWSER_CONFIG=/opt/sentinelx-cloud-core/.agent-browser/free-web-surfing.json', RUNNER_WORKFLOW)
+        self.assertIn('AGENT_BROWSER_ACTION_POLICY=/opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json', RUNNER_WORKFLOW)
+        self.assertIn('"$agent_browser_bin" doctor --offline --quick --json', RUNNER_WORKFLOW)
+        self.assertIn('Agent Browser doctor failed check:', RUNNER_WORKFLOW)
+        self.assertIn('"$agent_browser_bin" open about:blank', RUNNER_WORKFLOW)
+        self.assertIn('"$agent_browser_bin" snapshot >/dev/null', RUNNER_WORKFLOW)
+        self.assertIn('"$agent_browser_bin" close', RUNNER_WORKFLOW)
         self.assertNotIn('sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser ', RUNNER_WORKFLOW)
 
     def test_installer_failure_category_is_allowlisted_and_non_sensitive(self):
