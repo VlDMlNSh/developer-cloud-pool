@@ -23,14 +23,58 @@ const consolePage = `<!doctype html>
   <meta name="referrer" content="no-referrer">
   <title>Cloud Development Pool</title>
   <style>
-    :root { color-scheme: dark; font: 16px system-ui, sans-serif; }
-    body { max-width: 48rem; margin: 10vh auto; padding: 0 1.25rem; background: #10151d; color: #edf2f7; }
-    main { border: 1px solid #344154; border-radius: 1rem; padding: 1.5rem; background: #182231; }
-    h1 { margin-top: 0; font-size: clamp(1.5rem, 5vw, 2.25rem); }
-    p { line-height: 1.55; color: #c4cfdd; }
-    a { color: #8bc5ff; }
-    code { color: #b7e4c7; }
-    .state { display: inline-block; border: 1px solid #53745f; border-radius: 999px; padding: .2rem .65rem; color: #b7e4c7; }
+    :root {
+      color-scheme: dark;
+      font: 16px/1.5 system-ui, sans-serif;
+      --pool-bg: #111111;
+      --pool-surface: #1B1B1B;
+      --pool-panel: #292929;
+      --pool-border: #414141;
+      --pool-secondary: #777777;
+      --pool-muted: #B0B0B0;
+      --pool-text: #D5D5D5;
+      --pool-highlight: #F2F2F2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      width: min(48rem, calc(100% - 2.5rem));
+      margin: clamp(1.5rem, 10vh, 5rem) auto;
+      background: var(--pool-bg);
+      color: var(--pool-text);
+    }
+    main {
+      border: 1px solid var(--pool-border);
+      border-radius: .75rem;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      background: var(--pool-surface);
+    }
+    h1 {
+      margin-top: 0;
+      color: var(--pool-highlight);
+      font-size: clamp(1.5rem, 5vw, 2.25rem);
+      line-height: 1.15;
+    }
+    p { line-height: 1.6; color: var(--pool-muted); }
+    a {
+      color: var(--pool-highlight);
+      text-underline-offset: .18em;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible {
+      outline: 2px solid var(--pool-text);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+    code { color: var(--pool-highlight); }
+    .state {
+      display: inline-flex;
+      border: 1px solid var(--pool-secondary);
+      border-radius: 999px;
+      padding: .2rem .65rem;
+      background: var(--pool-panel);
+      color: var(--pool-text);
+      font-size: .875rem;
+    }
   </style>
 </head>
 <body>
