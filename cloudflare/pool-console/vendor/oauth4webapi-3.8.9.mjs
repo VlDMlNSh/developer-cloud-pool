@@ -2527,4 +2527,3 @@ async function getResponseJsonBody(response, check = assertApplicationJson) {
 export const _nopkce = nopkce;
 export const _nodiscoverycheck = Symbol();
 export const _expectedIssuer = Symbol();
-//# sourceMappingURL=index.js.map
