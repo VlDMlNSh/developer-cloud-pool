@@ -265,11 +265,12 @@ describe("Pool Console owner authentication on Workers runtime", () => {
   });
 
   it("bounds distributed OAuth-start saturation and recovers after the rolling window", async () => {
+    const rateStoreStub = namespace.get(namespace.idFromName("pool-console-oauth-rate-limit-qualification"));
     const now = Date.now();
     for (let identity = 0; identity < 5; identity++) {
       for (let attempt = 0; attempt < 10; attempt++) {
         const suffix = identity * 10 + attempt + 1;
-        const admitted = await runInDurableObject(storeStub, async (store) =>
+        const admitted = await runInDurableObject(rateStoreStub, async (store) =>
           store.admitOAuthStartAttempt(
             "198.51.100." + suffix,
             await sha256Hex("turnstile-" + suffix),
@@ -283,7 +284,7 @@ describe("Pool Console owner authentication on Workers runtime", () => {
         expect(admitted.allowed).toBe(true);
       }
     }
-    const ownerDenied = await runInDurableObject(storeStub, async (store) =>
+    const ownerDenied = await runInDurableObject(rateStoreStub, async (store) =>
       store.admitOAuthStartAttempt(
         "203.0.113.200",
         await sha256Hex("owner-turnstile"),
@@ -298,7 +299,7 @@ describe("Pool Console owner authentication on Workers runtime", () => {
     expect(["state-capacity", "capacity", "rate-limit"]).toContain(ownerDenied.reason);
 
     const recoveredAt = now + 600_001;
-    const recovered = await runInDurableObject(storeStub, async (store) =>
+    const recovered = await runInDurableObject(rateStoreStub, async (store) =>
       store.admitOAuthStartAttempt(
         "203.0.113.200",
         await sha256Hex("recovered-turnstile"),
