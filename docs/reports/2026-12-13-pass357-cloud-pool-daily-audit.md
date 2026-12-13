@@ -121,7 +121,17 @@ Issues #1, #22 and #26 remain OPEN. Issue #22's stored body is historical and do
 | Merge | 0 |
 | Independent reviews on #276/#277/#263 | 0 |
 | Documentation files updated on working branch | 3 |
-| Read-back verification | Pending final fetch |
+| Read-back verification | VERIFIED, 3/3 files |
+
+
+
+## Documentation PR publication — Pass357
+
+- PR [#278](https://github.com/VlDMlNSh/developer-cloud-pool/pull/278) is OPEN / DRAFT / UNMERGED; base `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`; head `890f0116cbe92970bec7177b8040fb4d50591d51`.
+- Compare: 3 commits ahead, 0 behind; exactly three files changed (Context Window, dated report, checkpoint).
+- Exact-head pull_request workflow runs: none returned — CI NOT VERIFIED.
+- Independent reviews: 0.
+- The branch is a documentation-only working branch. Do not treat it as canonical or merge without exact-head CI, required governance and independent acceptance.
 
 ## 9. Blockers and next step
 
