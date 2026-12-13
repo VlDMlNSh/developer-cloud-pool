@@ -2668,3 +2668,25 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 - PASS347 report: [report](../reports/2026-12-13-pass347-sentinelx-browser-runtime-diagnosis.md)
 - PASS347 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass347-sentinelx-browser-runtime-diagnosis.md)
 - Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS348 — PR #270 governance and next runtime gate — 2026-12-13
+
+- Resumed persistent SentinelX context `sxc_Q4TBM19D`, revision 23. Live state revalidated.
+- Cloud Pool default branch `Основной` remains `c75baad16fbbbfb8ef082b5018827388213d9127`.
+- PR #270 is OPEN / READY FOR REVIEW / UNMERGED / mergeable=true; head `112d1a2247cf2a79bda347bf104a967fdedc634b`, base SHA `c75baad16fbbbfb8ef082b5018827388213d9127`.
+- Exact-head CI rechecked 2/2 SUCCESS: SentinelX Runner Contract run `49111518621`, job `151072159242`; Pool Contract Validation run `49111518665`, job `151072159343`.
+- PR review submissions: 0. Active ruleset `Основной — verified` requires PR, zero approving reviews, and resolved review threads. No required status checks in branch protection; ruleset active. Owner merge remains the next governance action.
+- PR #265 remains OPEN/DRAFT/UNMERGED; current head `15163361a69fd822d41d52f7af5285888d187960`.
+- SentinelX Free inventory: 0 connected, 1 active slot available; 3 offline enrolled ephemeral hosts; 3 disabled hosts. No physical host activated.
+- Clarification: Actions secret name `SENTINELX_ENROLL_CODE` is stable and should not be recreated. Its value is a one-time enrollment code and must be replaced with a fresh value for each new ephemeral runner enrollment. Never share the code in chat.
+- ADR-002 explicitly chooses ephemeral GitHub-hosted runners and prohibits persisting enrolled host credentials across jobs absent documented and verified SentinelX support. A persistent-worker redesign is NOT approved; do not pursue without ADR/governance change. This corrects the prior conversational suggestion to immediately design a persistent worker.
+- No workflow dispatch, secret access, enrollment code minting, host operation, production mutation, paid fallback, Gemini or Claude dispatch. Gemini/Claude NOT RUN.
+- Runtime Agent Browser qualification remains NOT VERIFIED; prior run `49111125545` failed at doctor with exact failing subcheck unknown; teardown succeeded.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner reviews/merges PR #270, replaces the existing secret value with a fresh one-time code, and manually dispatches the workflow on `Основной`. Then verify host identity/capabilities/allowlist, doctor, explicit local smoke, bounded remote read-only browser smoke, and teardown.
+- PR #270: https://github.com/VlDMlNSh/developer-cloud-pool/pull/270
+- Workflow: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml
+- PASS348 report: [report](../reports/2026-12-13-pass348-pr270-governance-and-next-runtime-gate.md)
+- PASS348 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass348-pr270-governance-and-next-runtime-gate.md)
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
