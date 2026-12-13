@@ -16,13 +16,16 @@ class SentinelXWorkflowContract(unittest.TestCase):
         self.assertNotIn("workflow_dispatch:", WORKFLOW)
         self.assertIn("workflow_dispatch:", RUNNER_WORKFLOW)
         self.assertNotIn("pull_request:", RUNNER_WORKFLOW)
-        self.assertIn("if: github.ref == 'refs/heads/Основной'", RUNNER_WORKFLOW)
+        self.assertIn("if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/Основной'", RUNNER_WORKFLOW)
 
     def test_minimal_permissions_and_serialized_execution(self):
         self.assertIn("permissions:\n  contents: read", WORKFLOW)
-        self.assertIn("group: sentinelx-ephemeral-runner", WORKFLOW)
+        self.assertIn("permissions:\n  contents: read", RUNNER_WORKFLOW)
+        self.assertIn("group: sentinelx-ephemeral-runner-contract", WORKFLOW)
+        self.assertIn("group: sentinelx-ephemeral-runner", RUNNER_WORKFLOW)
         self.assertIn("cancel-in-progress: false", WORKFLOW)
-        self.assertIn("timeout-minutes: 16", WORKFLOW)
+        self.assertIn("cancel-in-progress: false", RUNNER_WORKFLOW)
+        self.assertIn("timeout-minutes: 16", RUNNER_WORKFLOW)
 
     def test_one_time_code_is_secret_only_and_masked(self):
         self.assertIn("secrets.SENTINELX_ENROLL_CODE", RUNNER_WORKFLOW)
