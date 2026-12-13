@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-13 — Pass 331 OAuth lineage reconciliation and logout CSRF review
+Last refreshed: 2026-12-13 — Pass 332 logout CSRF remediation and current-Console auth foundation
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed canonical default HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (verified as PR #257 base and PR #261 ancestor)
@@ -2492,6 +2492,22 @@ Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh
 - Pass 331 checkpoint: [OAuth lineage and logout CSRF review](../checkpoints/2026-12-13-pass331-oauth-lineage-and-logout-csrf-review.md). Checkpoint commit `ecc1b47e86fa1e841200fddf43c13f0b0d54f7f5`.
 - Pass 331 application code changes: 0; tests executed in this pass: 0 (source review and CI evidence inspection only); actual engineering time NOT MEASURED. Lineage/security finding VERIFIED; current-base auth integration BLOCKED pending clean reconstruction and regression coverage. Contour A IN PROGRESS / NOT ACCEPTED; Contour B BLOCKED.
 - Next: build a clean current-Console OAuth/Turnstile/AuthStore integration, fix the rejected-Origin cookie side effect, add Workers runtime regressions, and run exact-head plus merge-result checks before any independent security review.
+
+
+
+## Pass 332 — logout CSRF remediation and current-Console auth foundation (2026-12-13)
+
+- Current branch lineage: canonical `Основной` remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; PR #257 head `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`; PR #261 head `e925322d0b00bf9cabfbf8a5fb44a2d15d5b6014`; new PR #262 branch `feat/pool-console-owner-auth-pass332-2026-12-13` is stacked on PR #261. All remain unmerged.
+- Legacy OAuth PR #252 head advanced to `6c5979bbc46843e45e5af10297006abb1212d0ea`: invalid/missing Origin logout now returns 403 without Set-Cookie. Added Workers runtime tests: cross-origin logout leaves session active and has no cookie mutation; same-origin logout revokes session and expires cookie. Existing HTTP test updated.
+- PR #252 merge-result CI run `49069923608`, job `150940855557`, SUCCESS on old PR #248 base: runtime 28/28, contract 42/42, production/full dependency audits 0 vulnerabilities, lint/typecheck/build PASS. This does not qualify the diverged old OAuth stack for current canonical integration or independent review.
+- Current Console branch PR #262 reuses pinned `@cloudflare/vitest-plugin 1.4.7` / Vitest 4.1.12 with synthetic-only local bindings. Test-only Miniflare compatibility date is 2026-10-26 because pinned workerd does not support 2026-12-12; production Wrangler compatibility date is unchanged.
+- Current Console Worker now has a fail-closed `POST /auth/logout` boundary: non-POST 405; invalid/missing Origin or malformed configured HTTPS origin 403 without Set-Cookie; same-origin returns 503 AUTHENTICATION_NOT_CONFIGURED because session revocation is not implemented. Runtime regressions cover cross-origin and missing-Origin no-cookie behavior.
+- Exact candidate run `49070284022`, job `150942018448`, SUCCESS on exact pre-checkpoint SHA `c656408f3d825ec0e6517446ff545553357fcb8e`: Console node suite 8/8, Workers runtime 2/2, syntax validation PASS. The Pass 332 checkpoint and this Context Window update are later documentation commits and require the new final SHA CI run before final evidence.
+- PR #262: https://github.com/VlDMlNSh/developer-cloud-pool/pull/262. It is Draft and stacked on PR #261; no merge or deployment. The PR contains only the runtime harness and fail-closed logout Origin boundary; full OAuth/PKCE, Turnstile verification, durable AuthStore, sessions, authenticated Console/API and browser E2E are NOT IMPLEMENTED.
+- Current D1 status endpoint remains read-only. No task intake, D1 mutation/migration, provider routing, execution dispatch, secrets, real OAuth credentials, Turnstile tokens, hosted D1 data, billing changes or Cloudflare deployment were used.
+- Pass 332 checkpoint: [logout CSRF remediation and current-Console auth foundation](../checkpoints/2026-12-13-pass332-logout-csrf-and-console-auth-foundation.md). Checkpoint commit `aa05429bc93ded9f851dab393612f32227ffa3bf`.
+- Pass 332 actual engineering time NOT MEASURED. Legacy OAuth narrow fix VERIFIED on old-base merge-result; current Console logout boundary VERIFIED at pre-checkpoint candidate test scope; complete current-Console authentication NOT IMPLEMENTED. Contour A IN PROGRESS / NOT ACCEPTED; Contour B BLOCKED.
+- Next: implement owner AuthStore, GitHub OAuth Code + PKCE, Turnstile verification/admission and session gate on the clean PR #262 branch. Keep D1 read-only, no task mutation/dispatch, and obtain independent security review before qualification.
 
 
 Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
