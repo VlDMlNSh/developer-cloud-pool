@@ -77,6 +77,11 @@ class SentinelXWorkflowContract(unittest.TestCase):
     def test_installer_log_is_private_and_removed(self):
         self.assertIn("          umask 077", RUNNER_WORKFLOW)
         self.assertGreaterEqual(RUNNER_WORKFLOW.count('rm -f "$RUNNER_TEMP/sentinelx-install.log"'), 3)
+        self.assertIn("SentinelX installer diagnostic:", RUNNER_WORKFLOW)
+        self.assertIn("SentinelX installer command basename:", RUNNER_WORKFLOW)
+        self.assertIn('exit "$install_rc"', RUNNER_WORKFLOW)
+        self.assertNotIn('cat "$RUNNER_TEMP/sentinelx-install.log"', RUNNER_WORKFLOW)
+        self.assertNotIn('tail -n', RUNNER_WORKFLOW)
 
     def test_sentinelx_is_least_privilege(self):
         self.assertRegex(RUNNER_WORKFLOW, r"disabled_ops:\s+- script_run")
