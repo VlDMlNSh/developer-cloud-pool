@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Static security contract tests for the ephemeral SentinelX runner workflow."""
 from pathlib import Path
-import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,9 +35,9 @@ class SentinelXWorkflowContract(unittest.TestCase):
             self.assertNotIn(forbidden, WORKFLOW)
 
     def test_sentinelx_is_least_privilege(self):
-        self.assertIn("disabled_ops:\n  - script_run", WORKFLOW)
+        self.assertRegex(WORKFLOW, r"disabled_ops:\s+- script_run")
         self.assertIn("exec_mode: strict", WORKFLOW)
-        self.assertIn("allowed_commands:\n  - agent-browser", WORKFLOW)
+        self.assertRegex(WORKFLOW, r"allowed_commands:\s+- agent-browser")
         self.assertNotIn("SENTINELX_ENABLE_SUDO", WORKFLOW)
 
     def test_installer_and_agent_revisions_are_pinned(self):
