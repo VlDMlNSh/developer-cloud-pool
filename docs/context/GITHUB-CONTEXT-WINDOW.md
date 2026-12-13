@@ -1,3 +1,21 @@
+# PASS354 CURRENT STATE — 2026-12-13
+
+- Runtime run [49116453941](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49116453941) reached SentinelX enrollment and Agent Browser installation; doctor exit 0 (9 pass, 1 warn, 0 fail). It then failed before Chrome startup because the runner identity could not traverse the private service browser cache. Teardown succeeded.
+- PR #273's initial fix moved Chrome `find` to `sentinelx` but left two private-path checks running as the GitHub runner. This residual identity mismatch was found during a pre-retry audit.
+- PR #274 corrected both checks to execute as `sentinelx`: executable validation and `DevToolsActivePort` readiness check. Added static contract assertions. No permission broadening, no `--no-sandbox`, no secrets/policy changes.
+- PR #274: https://github.com/VlDMlNSh/developer-cloud-pool/pull/274 — MERGED by squash under active ruleset. Merge/default branch HEAD: `7cc54f21918acdfd6f21b2cccaef9ac614645340`.
+- Exact-head PR CI 2/2 SUCCESS: SentinelX contract run `49116886829` / job `151089078954`; workflow syntax/security run `49116886845` / job `151089078744`.
+- Post-merge workflow syntax/security validation: run `49116935196` / job `151089236904` SUCCESS.
+- Current workflow blob `a6a302d2944c8573a3060ebee7ef144321ebac95`; test blob `4bb6cc91a609585d59c091f461bcfc7998e615f7`.
+- SentinelX inventory after teardown: Free plan, 0 connected, 1 slot available, 6 offline ephemeral records, 3 disabled. No physical host active.
+- Previous one-time enrollment code was consumed by run `49116453941`. Connected GitHub integration still has no Actions secret write or `workflow_dispatch` action. A fresh one-time value must replace the existing `SENTINELX_ENROLL_CODE` secret before the next manual dispatch. Never share it in chat.
+- No further code changes are planned before the next runtime result. Next: one manual dispatch on `Основной`; inspect Chrome direct probe, Agent Browser open/snapshot/close, SentinelX service health/capabilities and unconditional teardown.
+- Status: code path corrections VERIFIED by CI; browser runtime after PR #274 NOT RUN; full browser lifecycle NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- PASS354 report: [report](../reports/2026-12-13-pass354-chrome-private-path-permission-correction.md); checkpoint: [checkpoint](../checkpoints/2026-12-13-pass354-chrome-private-path-permission-correction.md).
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 # PASS 338 FINAL DOCUMENTATION READ-BACK — 2026-12-13
 
 - PASS338 implementation PR #266: OPEN / DRAFT / UNMERGED; branch `ops/sentinelx-ephemeral-runner-pass338-2026-12-13`; feature HEAD `5176bb5190c2931c0a1b9eaa466bd14565a80ffe`; base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
