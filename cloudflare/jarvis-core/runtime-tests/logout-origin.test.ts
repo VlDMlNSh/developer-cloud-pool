@@ -54,7 +54,7 @@ describe("logout Origin enforcement on the Workers runtime", () => {
   });
 
   it("allows same-origin logout to revoke the session and expire its cookie", async () => {
-    const { stub, hash } = await createSession();
+    const { stub, hash, sessionToken } = await createSession();
 
     const response = await (await import("../src/server.ts")).default.fetch(
       logoutRequest(origin, sessionToken),
