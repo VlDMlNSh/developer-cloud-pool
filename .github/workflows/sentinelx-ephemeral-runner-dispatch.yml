@@ -267,6 +267,32 @@ jobs:
             echo "Chrome direct probe: binary_not_found"
             exit 1
           fi
+
+          # Ubuntu 24.04/AppArmor blocks unprivileged user namespaces for
+          # downloaded Chrome builds. Keep Chrome's internal sandbox enabled:
+          # stage the executable root-owned/read-only and grant userns only
+          # to this exact binary path via a dedicated AppArmor profile.
+          chrome_dir="$(dirname "$chrome_bin")"
+          sudo install -d -o root -g root -m 0755 /opt/sentinelx-browser
+          sudo cp -a "$chrome_dir" /opt/sentinelx-browser/
+          sudo chown -R root:root /opt/sentinelx-browser
+          sudo chmod -R a-w /opt/sentinelx-browser
+          root_chrome_bin="/opt/sentinelx-browser/$(basename "$chrome_dir")/chrome"
+          if [[ ! -x "$root_chrome_bin" ]] || [[ "$(stat -c '%U:%G' "$root_chrome_bin")" != "root:root" ]] || sudo -u sentinelx test -w "$root_chrome_bin"; then
+            echo "Chrome staged executable: ownership_or_permissions_invalid"
+            exit 1
+          fi
+          sudo tee /etc/apparmor.d/agent-browser-chrome >/dev/null <<'APPARMOR'
+          abi <abi/4.0>,
+          include <tunables/global>
+
+          /opt/sentinelx-browser/chrome-*/chrome flags=(unconfined) {
+            userns,
+          }
+          APPARMOR
+          sudo apparmor_parser -r /etc/apparmor.d/agent-browser-chrome
+          chrome_bin="$root_chrome_bin"
+          browser_env+=(AGENT_BROWSER_EXECUTABLE_PATH="$chrome_bin")
           sudo install -d -o sentinelx -g sentinelx -m 0700 "$direct_profile"
 
           diagnostic_category() {
@@ -367,7 +393,9 @@ jobs:
             fi
           fi
           sudo systemctl disable --now sentinelx-cloud-core.service >/dev/null 2>&1
-          sudo rm -rf /opt/sentinelx-cloud-core /etc/sentinelx /etc/systemd/system/sentinelx-cloud-core.service /var/lib/sentinelx /etc/sudoers.d/sentinelx /run/sentinelx-agent-browser
+          sudo apparmor_parser -R /etc/apparmor.d/agent-browser-chrome >/dev/null 2>&1
+          sudo rm -f /etc/apparmor.d/agent-browser-chrome
+          sudo rm -rf /opt/sentinelx-browser /opt/sentinelx-cloud-core /etc/sentinelx /etc/systemd/system/sentinelx-cloud-core.service /var/lib/sentinelx /etc/sudoers.d/sentinelx /run/sentinelx-agent-browser
           sudo userdel sentinelx >/dev/null 2>&1
           sudo systemctl daemon-reload >/dev/null 2>&1
           echo "Ephemeral SentinelX identity, service, and browser profile cleanup attempted."
