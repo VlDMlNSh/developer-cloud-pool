@@ -17,3 +17,12 @@
 - Workflow: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml
 - Context Window: ../context/GITHUB-CONTEXT-WINDOW.md
 - Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Post-merge update
+
+- PR #272 merged by squash: `a729826030ca26718918e0226c84748c215f9d46`; `Основной` HEAD is this merge commit.
+- Post-merge Pool Contract Validation run `49116186497` / job `151086871092`: SUCCESS.
+- No SentinelX runtime dispatch occurred. Its workflow has only `workflow_dispatch`; connected GitHub tools expose no dispatch or Actions secret write capability. No paid TinyFish automation was used.
+- Existing one-time enrollment code is consumed. Owner must replace existing Actions secret `SENTINELX_ENROLL_CODE` with a fresh one-time code and click Run workflow once on branch `Основной`: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml. Never share the code in chat.
+- Runtime differential NOT RUN; browser lifecycle NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
