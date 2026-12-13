@@ -20,7 +20,7 @@
 
 The log proves that installation and the offline doctor pass; Chrome itself crashes before DevTools. This is not a download, socket-permission, or browser-policy failure.
 
-The pinned SentinelX installer creates the system account with `useradd --system --home-dir "$INSTALL_DIR"`; the workflow had explicitly set `HOME`, `TMPDIR`, and `XDG_RUNTIME_DIR`, but had not explicitly created writable XDG config/cache directories. Chromium/Puppeteer documentation and reported Linux container failures identify missing or unwritable XDG config/cache paths as a cause of the exact Crashpad `--database is required` / SIGTRAP signature. This is a strongly supported remediation hypothesis, not a proven runtime root cause until the next run.
+The pinned SentinelX installer creates the system account with `useradd --system --home-dir "$INSTALL_DIR"`; the workflow had explicitly set `HOME`, `TMPDIR`, and `XDG_RUNTIME_DIR`, but had not explicitly created writable XDG config/cache directories. Chromium/Puppeteer documentation and reported Linux container failures identify missing or unwritable XDG config/cache paths alongside the same Crashpad startup failure family. The workflow intentionally withholds raw stderr; the observable runtime evidence is the allowlisted `crashpad_connection_reset` category and SIGTRAP exit 133. The `--database is required` text appears in related public reports, but was not exposed in this run's logs. This is a strongly supported remediation hypothesis, not a proven runtime root cause until the next run.
 
 References:
 - [Puppeteer troubleshooting — running in read-only containers](https://pptr.dev/troubleshooting#running-in-docker): writable XDG config/cache paths and writable profile paths are required.
