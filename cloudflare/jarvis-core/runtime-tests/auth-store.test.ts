@@ -15,26 +15,53 @@ function newStore() {
   return stub;
 }
 
+function stateHashFor(value: string) {
+  return Array.from(new TextEncoder().encode(value))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("")
+    .padEnd(64, "0")
+    .slice(0, 64);
+}
+
+async function admitState(
+  stub: DurableObjectStub<AuthStore>,
+  clientIp: string,
+  fingerprint: string,
+  stateHash: string,
+  now: number
+) {
+  const stateFingerprint = stateHashFor(stateHash);
+  return runInDurableObject(stub, (instance) =>
+    instance.admitOAuthStartAttempt(
+      clientIp,
+      fingerprint,
+      now + 5 * 60 * 1000,
+      stateFingerprint,
+      "v".repeat(43),
+      now + 10 * 60 * 1000,
+      now
+    )
+  );
+}
+
 describe("AuthStore on the Workers Durable Objects runtime", () => {
   it("persists OAuth state across isolate eviction and consumes it once", async () => {
     const stub = newStore();
     const now = Date.now();
 
-    const created = await runInDurableObject(stub, (instance) =>
-      instance.createOAuthState("state-hash", "pkce-verifier", now + 600_000, now)
-    );
-    expect(created).toBe(true);
+    const created = await admitState(stub, "198.51.100.40", "1".repeat(64), "state-hash", now);
+    expect(created.allowed).toBe(true);
 
     await evictDurableObject(stub);
 
     const consumed = await runInDurableObject(stub, (instance) =>
-      instance.consumeOAuthState("state-hash", now + 1)
+      instance.consumeOAuthState(stateHashFor("state-hash"), now + 1)
     );
     const replay = await runInDurableObject(stub, (instance) =>
-      instance.consumeOAuthState("state-hash", now + 2)
+      instance.consumeOAuthState(stateHashFor("state-hash"), now + 2)
     );
 
-    expect(consumed).toBe("pkce-verifier");
+    expect(consumed).toBe("v".repeat(43));
     expect(replay).toBeNull();
   });
 
@@ -42,19 +69,18 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     const stub = newStore();
     const now = Date.now();
 
-    await runInDurableObject(stub, (instance) =>
-      instance.createOAuthState("concurrent-state", "single-use-verifier", now + 600_000, now)
-    );
+    const created = await admitState(stub, "198.51.100.41", "2".repeat(64), "concurrent-state", now);
+    expect(created.allowed).toBe(true);
 
     const results = await Promise.all(
       Array.from({ length: 8 }, () =>
         runInDurableObject(stub, (instance) =>
-          instance.consumeOAuthState("concurrent-state", now + 1)
+          instance.consumeOAuthState(stateHashFor("concurrent-state"), now + 1)
         )
       )
     );
 
-    expect(results.filter((value) => value === "single-use-verifier")).toHaveLength(1);
+    expect(results.filter((value) => value === "v".repeat(43))).toHaveLength(1);
     expect(results.filter((value) => value === null)).toHaveLength(7);
   });
 
@@ -239,7 +265,67 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
   });
 
 
-  it("enforces the combined global admission capacity and expiry", async () => {
+
+  it("does not consume Turnstile or rate quota when legacy OAuth states fill capacity", async () => {
+    const stub = newStore();
+    const now = Date.now();
+
+    await runInDurableObject(stub, (instance) => {
+      const storage = (instance as unknown as {
+        ctx: {
+          storage: {
+            sql: {
+              exec: (query: string, ...values: (string | number)[]) => unknown
+            }
+          }
+        }
+      }).ctx.storage.sql;
+      for (let index = 0; index < 50; index += 1) {
+        storage.exec(
+          "INSERT INTO oauth_states (state_hash, code_verifier, expires_at) VALUES (?, ?, ?)",
+          index.toString(16).padStart(64, "0"),
+          "v".repeat(43),
+          now + 10 * 60 * 1000
+        );
+      }
+    });
+
+    const deniedFingerprint = "f".repeat(64);
+    const denied = await runInDurableObject(stub, (instance) =>
+      instance.admitOAuthStartAttempt(
+        "198.51.100.99",
+        deniedFingerprint,
+        now + 5 * 60 * 1000,
+        "e".repeat(64),
+        "v".repeat(43),
+        now + 10 * 60 * 1000,
+        now
+      )
+    );
+    expect(denied).toMatchObject({
+      allowed: false,
+      reason: "state-capacity",
+      scope: "global"
+    });
+
+    await runInDurableObject(stub, (instance) =>
+      instance.consumeOAuthState("0".repeat(64), now + 1)
+    );
+    const retried = await runInDurableObject(stub, (instance) =>
+      instance.admitOAuthStartAttempt(
+        "198.51.100.99",
+        deniedFingerprint,
+        now + 5 * 60 * 1000,
+        "e".repeat(64),
+        "v".repeat(43),
+        now + 10 * 60 * 1000,
+        now + 1
+      )
+    );
+    expect(retried).toMatchObject({ allowed: true, reason: null });
+  });
+
+  it("enforces the combined OAuth-state admission capacity and expiry", async () => {
     const stub = newStore();
     const now = Date.now();
     const admitted = [];
@@ -273,7 +359,7 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
     );
     expect(blocked).toMatchObject({
       allowed: false,
-      reason: "capacity",
+      reason: "state-capacity",
       scope: "global"
     });
 
@@ -281,8 +367,8 @@ describe("AuthStore on the Workers Durable Objects runtime", () => {
       instance.admitOAuthStartAttempt(
         "198.51.100.200",
         "e".repeat(64),
-        now + OAUTH_START_WINDOW_MS + 5 * 60 * 1000 + 1,
-        now + OAUTH_START_WINDOW_MS + 1
+        now + 10 * 60 * 1000 + 5 * 60 * 1000 + 1,
+        now + 10 * 60 * 1000 + 1
       )
     );
     expect(recovered).toMatchObject({ allowed: true, reason: null, scope: null });

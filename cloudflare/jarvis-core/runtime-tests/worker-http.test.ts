@@ -291,11 +291,7 @@ describe("Jarvis Worker HTTP routes on the Workers runtime", () => {
 
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ error: "CSRF_ORIGIN_REJECTED" });
-    const cookie = response.headers.get("Set-Cookie") ?? "";
-    expect(cookie).toContain("__Host-jarvis_session=;");
-    expect(cookie).toContain("Max-Age=0");
-    expect(cookie).toContain("Secure");
-    expect(cookie).toContain("HttpOnly");
+    expect(response.headers.get("Set-Cookie")).toBeNull();
     expectSecurityHeaders(response);
   });
 
