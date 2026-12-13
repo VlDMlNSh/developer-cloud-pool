@@ -32,4 +32,4 @@ Documentation-only change. Validate by reading back every changed file from the 
 
 ## Next
 
-Read back the policy, Context Window, checkpoint and report; inspect the diff; create a draft PR targeting `Основной`; record exact-head CI. Do not add a manual reviewer task or owner action.
+PR #264 is OPEN / DRAFT: https://github.com/VlDMlNSh/developer-cloud-pool/pull/264. Exact-head workflow lookup returned no runs (CI NOT VERIFIED). Next: inspect why no workflow run is associated with the PR head, then continue the Contour A runtime critical path. No manual reviewer task or owner action.
