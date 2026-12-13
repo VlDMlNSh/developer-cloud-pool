@@ -56,6 +56,10 @@ Issue [#239](https://github.com/VlDMlNSh/developer-cloud-pool/issues/239) was up
 
 PR #263 description now records final code SHA and exact-head/merge-result CI. PR remains Draft and unmerged.
 
+## GitHub governance evidence
+
+Active ruleset `26550182` (`Основной — verified`) applies to canonical `refs/heads/Основной`: PR required, zero required approving reviews, no code-owner/last-push approval, review-thread resolution required, and no bypass actors. Branch-protection endpoint returned 403 to this integration; ruleset details were readable. PR #263 targets the Pass 332 feature branch, not canonical. No merge was attempted.
+
 ## Reuse and technology decision
 
 - REUSE: Cloudflare Workers SQLite Durable Objects, Turnstile, existing pinned `oauth4webapi 3.8.9` (MIT).
