@@ -1,7 +1,7 @@
 # Pass 328 — Cloud Pool Console reconstruction on Pass 327 base
 
 Date: 2026-12-13
-Status at initial publication: RUNNING — Git tree reconstructed; exact-head CI and final read-back pending.
+Status: VERIFIED for reconstruction and Console exact-head / merge-result CI. Contour A remains NOT ACCEPTED.
 
 ## Immutable inputs
 

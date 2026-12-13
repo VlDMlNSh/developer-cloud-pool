@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-13 — Pass 328 Console reconstruction on updated Pass 327 base
+Last refreshed: 2026-12-13 — Pass 328 Console reconstruction and exact-head / merge-result CI
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
@@ -2421,3 +2421,14 @@ Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh
 - Candidate branch: `integration/pass328-console-reconstruction-2026-12-13`; PR #261 is the reconstruction review surface. The source PR #258 remains open until the replacement candidate is verified.
 - CI, diff read-back and final candidate SHA are recorded from the new branch/PR after GitHub publication. Reviews, merge, hosted D1 writes, deployment and production changes are not implied by this reconstruction.
 - Contour A remains IN PROGRESS / NOT ACCEPTED. Contour B remains BLOCKED.
+
+### Pass 328 — verified Console reconstruction
+
+- The Console migration ceiling correction is now applied in `proofs/d1-ledger/README.md`: ordinary D1 suite range is `0001–0020`; Pass 327 authenticated checkpoint-adapter documentation is retained.
+- Reconstructed candidate implementation/README SHA: `32120940335298ed5b4a66327219ec33692f1b9a`, parent `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`. Candidate branch: `integration/pass328-console-reconstruction-2026-12-13`; PR #261 remains OPEN / DRAFT / UNMERGED.
+- Console exact-head CI: push run `49066557522`, job `150930138682`, SUCCESS; job log checked out the exact candidate SHA `32120940335298ed5b4a66327219ec33692f1b9a`; `npm run check` reports 7 passed / 0 failed.
+- Console merge-result CI: PR run `49066560319`, job `150930146758`, SUCCESS; job log checked out merge-result `d6c3af2e4f2dea3d300ac9ea7680ea7fac05e823`, combining the candidate with base `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`; 7 passed / 0 failed.
+- D1 source/migration/adapter code is unchanged from the tested parent SHA; PR #257 exact-head Isolated D1 Ledger Proof `49015133306` and Pool Contract Validation `49015133304` were SUCCESS on `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`. No separate D1 or Pool Contract workflow run was returned for PR #261; this pass does not claim a new D1 integration run.
+- PR #258 was CLOSED / UNMERGED as a stale-base duplicate after its implementation and Passes 321–326 were verified present in PR #261. Its replacement remains a Draft pending independent review.
+- Formal reviews on PR #261: 0. Active repository ruleset `26550182` is read back; it requires PR/thread resolution but 0 approving reviews. Branch-protection endpoint returned 403 to the connected integration, so branch-protection details are NOT VERIFIED. Project-level independent review remains outstanding.
+- No hosted D1 write/migration, Worker deployment, secret access, provider call, executor dispatch, Gemini/Claude run, production mutation or merge occurred. Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
