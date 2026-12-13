@@ -1,3 +1,59 @@
+# CURRENT ENGINEERING SNAPSHOT — PASS 337 (2026-12-13)
+
+**Status:** VERIFIED — restored project history from the existing working Context Window, created the persistent cross-chat SentinelX context, reconciled Agent Browser/GitHub Runner/SentinelX architecture, updated Master Prompt 3.4 and Issue #5. SentinelX-enrolled GitHub Runner bridge remains NOT IMPLEMENTED / NOT RUN. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## Canonical state and cross-chat pointers
+
+- Cloud Pool default branch: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (live at PASS337 start).
+- Active documentation branch: `docs/pass336-free-tier-evidence-path-master-prompt-3-3`; PASS337 docs HEAD before this Context Window update: `67d513358440a1bc7f5e76fcfee92a365778f5e5`.
+- Open documentation PR #265: [PR #265](https://github.com/VlDMlNSh/developer-cloud-pool/pull/265), OPEN/DRAFT/UNMERGED, stacked on PR #264. Do not call it merged or canonical.
+- Canonical Context Window on `Основной` was stale at PASS337 start: blob `a152cc900a59f43c5acc93db49289e1a51c38658`, Last refreshed 2026-11-08. Current active state is maintained in this working-branch copy until its PR chain is integrated.
+- **Persistent cross-chat SentinelX context:** `sxc_Q4TBM19D`, revision 1 at creation. Every new chat must resume this same ID, read this Context Window from the recorded working branch, and update the same context revision after work. Never create another parallel Cloud Pool context.
+- Master Prompt: [MASTER PROMPT 3.4](../governance/MASTER-PROMPT-3.4-CROSS-CHAT-AND-SENTINELX-RUNNER.md). Master Prompt 3.3 is marked superseded and retained as history.
+
+## Live PR and issue ledger
+
+- PR #263 Console OAuth: OPEN/DRAFT/UNMERGED; head `e24e9ae93658d337e57b78d663fcc083a94ca12f`; exact-head push run `49074335075` SUCCESS; merge-result run `49074338598` SUCCESS; Node 16/16 and Workers Runtime 13/13. Live OAuth/Turnstile and hosted E2E remain NOT VERIFIED.
+- PR #264 Automated Qualification Policy: OPEN/DRAFT/UNMERGED; head `e8b36841718a5676d0b6bd5df8bd2ae5588628f8`.
+- PR #265 Master Prompt 3.3/3.4 and PASS337 docs: OPEN/DRAFT/UNMERGED; active branch `docs/pass336-free-tier-evidence-path-master-prompt-3-3`; head at PASS337 pre-context commit `67d513358440a1bc7f5e76fcfee92a365778f5e5`. Exact-head CI is NOT VERIFIED until queried for the final commit.
+- PR #246 Agent Browser: OPEN/DRAFT/UNMERGED; branch `ops/agent-browser-runner-setup-2026-12-10`; head `f95e34bd2839e455209f26122a18bf65fb8d5192`; base stale; mergeable=false.
+- Issue #5 updated 2026-12-13 with the owner-directed transient SentinelX/GitHub-hosted-runner architecture. Issue remains OPEN.
+- Issue #239 remains OPEN for OAuth/security qualification gaps; its current override says person-based review is not a prerequisite.
+
+## Agent Browser / GitHub Runner / SentinelX decision
+
+- Reuse the existing Vercel Labs Agent Browser `0.45.0` (Apache-2.0) implementation in PR #246. Workflow `.github/workflows/agent-browser-public-web.yml`; policy files `.agent-browser/free-web-surfing.json` and `.agent-browser/public-read-only-policy.json`.
+- PR #246 exact-head runner smoke run `48598807321`: SUCCESS on the observed PR head. Public-page browse run `48412354007`: SUCCESS on older implementation SHA `17091ae302eda13dbf02ca2c8a07ea1b27a07f6c`, not latest-head proof.
+- Browser workflow is not yet on default branch `Основной`; manual `workflow_dispatch` is not available from the default branch until integration.
+- Browser policy is public-domain allowlist + default-deny actions, fresh ephemeral profile, no cookies/credentials, bounded output. It is not unrestricted or authenticated browsing. Prior Pass 273 sandbox evidence prohibits using Chromium `--no-sandbox`.
+- Owner direction: use SentinelX as a temporary control channel to the active GitHub-hosted runner, not as a physical host. SentinelX Free inventory: 1 active slot, 0 active, 1 available. Previously enrolled physical hosts are offline/disabled; do not wake or use them. No GitHub runner is currently enrolled.
+- A SentinelX enrollment code is one-time. The GitHub-hosted runner and its SentinelX connection end when the Actions job ends. A persistent/reusable host identity across jobs is NOT VERIFIED. Do not store host credentials in artifacts/caches or invent a renewal mechanism.
+- Bridge status: NOT IMPLEMENTED / NOT RUN. Next implementation must use one serialized workflow, a masked one-time GitHub Actions secret, exact host-online/capability/allowlist verification, bounded browser execution and teardown.
+- ADR: [ADR-002 Agent Browser + SentinelX ephemeral runner](../architecture/ADR-002-AGENT-BROWSER-SENTINELX-EPHEMERAL-RUNNER.md).
+
+## Anti-repeat ledger — do not reopen without new evidence
+
+| Route / issue | Verified result | Prohibited repeat | Reopen only when |
+|---|---|---|---|
+| TinyFish browser automation | Last attempt did not start because wallet balance was negative. | Do not retry, top up, or request payment. | A no-cost route is explicitly available and positively verified without using the metered wallet. |
+| Cloudflare Browser Run | Actual account plan and remaining usage are NOT VERIFIED; no session created. | Do not create sessions, call metered actions, or require Billing Read as a universal gate. | Authoritative no-cost entitlement and remaining quota evidence is newly available. |
+| Physical SentinelX hosts | Mac mini offline; two other enrolled hosts disabled. | Do not wake, re-enable, or target physical hardware for browser compute. | Owner explicitly changes the no-physical-hardware requirement. |
+| Agent Browser package/runtime discovery | Agent Browser 0.45.0 already pinned and runner smoke succeeded. | Do not re-research or rebuild the browser runtime. | A new upstream security advisory, compatibility break, or concrete defect appears. |
+| PR #246 as an integration vehicle | 110-commit/large stale-base draft; mergeable=false. | Do not continue stacking unrelated work on this stale branch. | A bounded, current-base reconciliation plan is available. |
+
+## PASS337 files and next mission
+
+- Added Master Prompt 3.4; marked 3.3 superseded.
+- Added ADR-002, PASS337 report and checkpoint.
+- Updated Issue #5 with the transient runner control decision.
+- Report: [PASS337 report](../reports/2026-12-13-pass337-cross-chat-sentinelx-runner-reconciliation.md).
+- Checkpoint: [PASS337 checkpoint](../checkpoints/2026-12-13-pass337-cross-chat-sentinelx-runner.md).
+- Tests: NOT RUN (docs/issue-only). Exact-head CI: NOT VERIFIED for final documentation SHA.
+- No secrets read, no enrollment code minted, no SentinelX host connected, no paid browser usage, no physical host used, no deployment/merge/production mutation.
+- **Next — PASS338:** implement a minimal current-base SentinelX-enrolled GitHub-hosted runner workflow. Use one-time enrollment code only after workflow is ready; ask for the single GitHub Actions secret action only then. Do not repeat browser OSS research or Cloudflare/TinyFish checks.
+
+---
+
 # CURRENT ENGINEERING SNAPSHOT — PASS 336 (2026-12-13)
 
 **Status:** VERIFIED for read-only Cloudflare API reconnaissance and Master Prompt 3.3 documentation. Workers Free entitlement and actual account runtime quota remain NOT VERIFIED. Cloud Console is NOT DEPLOYED. Contour A is NOT ACCEPTED; Contour B remains BLOCKED.
