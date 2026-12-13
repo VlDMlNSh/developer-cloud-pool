@@ -80,6 +80,41 @@ class ChildEnvironmentPolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(EnvironmentPolicyError, "accessible"):
             build_child_environment(self.source())
 
+    def test_runtime_loader_interpreter_and_credential_variables_are_not_forwarded(self) -> None:
+        source = self.source()
+        forbidden = {
+            "LD_PRELOAD": "/tmp/injected.so",
+            "LD_LIBRARY_PATH": "/tmp/untrusted-libraries",
+            "LD_AUDIT": "/tmp/audit.so",
+            "PYTHONPATH": "/tmp/untrusted-python",
+            "PYTHONHOME": "/tmp/untrusted-python-home",
+            "PYTHONSTARTUP": "/tmp/python-startup.py",
+            "NODE_OPTIONS": "--require /tmp/preload.js",
+            "NODE_PATH": "/tmp/untrusted-node-modules",
+            "BASH_ENV": "/tmp/bash-env",
+            "ENV": "/tmp/shell-env",
+            "GIT_CONFIG_GLOBAL": "/tmp/gitconfig",
+            "GIT_CONFIG_SYSTEM": "/tmp/gitconfig-system",
+            "GIT_ASKPASS": "/tmp/git-askpass",
+            "SSH_AUTH_SOCK": "/tmp/ssh-agent.sock",
+            "AWS_ACCESS_KEY_ID": "synthetic-access-key",
+            "AWS_SECRET_ACCESS_KEY": "synthetic-secret-key",
+            "CLOUDSDK_AUTH_ACCESS_TOKEN": "synthetic-cloud-token",
+            "KUBECONFIG": "/tmp/kubeconfig",
+            "ANTHROPIC_API_KEY": "synthetic-anthropic-key",
+            "OPENAI_API_KEY": "synthetic-openai-key",
+            "GITHUB_TOKEN": "synthetic-github-token",
+            "GH_TOKEN": "synthetic-gh-token",
+        }
+        source.update(forbidden)
+
+        child = build_child_environment(source)
+
+        for key in forbidden:
+            with self.subTest(key=key):
+                self.assertNotIn(key, child)
+        self.assertTrue(set(child).issubset(ALLOWED_ENV_KEYS))
+
     def test_control_characters_are_rejected(self) -> None:
         with self.assertRaisesRegex(EnvironmentPolicyError, "invalid value"):
             build_child_environment(self.source(LANG="C.UTF-8\nGITHUB_TOKEN=leak"))
