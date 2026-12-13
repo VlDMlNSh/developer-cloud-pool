@@ -267,6 +267,24 @@ jobs:
             echo "Chrome direct probe: binary_not_found"
             exit 1
           fi
+
+          # Ubuntu 24.04 restricts unprivileged user namespaces via AppArmor.
+          # Keep Chrome's sandbox enabled by installing the upstream SUID
+          # helper root-owned and outside the service user's writable HOME.
+          chrome_sandbox="$(sudo -u sentinelx find \
+            /opt/sentinelx-cloud-core/.agent-browser/browsers \
+            -type f -name chrome_sandbox -perm /111 -print -quit)"
+          if [[ -z "$chrome_sandbox" ]]; then
+            echo "Chrome sandbox helper: missing"
+            exit 1
+          fi
+          sudo install -o root -g root -m 4755 \
+            "$chrome_sandbox" /usr/local/sbin/sentinelx-chrome-sandbox
+          if [[ "$(stat -c '%U:%G:%a' /usr/local/sbin/sentinelx-chrome-sandbox)" != "root:root:4755" ]]; then
+            echo "Chrome sandbox helper: ownership_or_mode_invalid"
+            exit 1
+          fi
+          browser_env+=(CHROME_DEVEL_SANDBOX=/usr/local/sbin/sentinelx-chrome-sandbox)
           sudo install -d -o sentinelx -g sentinelx -m 0700 "$direct_profile"
 
           diagnostic_category() {
@@ -289,6 +307,7 @@ jobs:
             HOME=/opt/sentinelx-cloud-core \
             XDG_CONFIG_HOME=/run/sentinelx-agent-browser/chrome-config \
             XDG_CACHE_HOME=/run/sentinelx-agent-browser/chrome-cache \
+            CHROME_DEVEL_SANDBOX=/usr/local/sbin/sentinelx-chrome-sandbox \
             TMPDIR=/run/sentinelx-agent-browser \
             XDG_RUNTIME_DIR=/run/sentinelx-agent-browser \
             "$chrome_bin" \
@@ -367,6 +386,7 @@ jobs:
             fi
           fi
           sudo systemctl disable --now sentinelx-cloud-core.service >/dev/null 2>&1
+          sudo rm -f /usr/local/sbin/sentinelx-chrome-sandbox
           sudo rm -rf /opt/sentinelx-cloud-core /etc/sentinelx /etc/systemd/system/sentinelx-cloud-core.service /var/lib/sentinelx /etc/sudoers.d/sentinelx /run/sentinelx-agent-browser
           sudo userdel sentinelx >/dev/null 2>&1
           sudo systemctl daemon-reload >/dev/null 2>&1
