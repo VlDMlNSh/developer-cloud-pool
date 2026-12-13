@@ -1,3 +1,21 @@
+# CURRENT ENGINEERING SNAPSHOT — PASS 336 (2026-12-13)
+
+**Status:** VERIFIED for read-only Cloudflare API reconnaissance and Master Prompt 3.3 documentation. Workers Free entitlement and actual account runtime quota remain NOT VERIFIED. Cloud Console is NOT DEPLOYED. Contour A is NOT ACCEPTED; Contour B remains BLOCKED.
+
+- Working documentation branch: `docs/pass336-free-tier-evidence-path-master-prompt-3-3`; based on prior PASS335 docs branch SHA `e8b36841718a5676d0b6bd5df8bd2ae5588628f8`. This is not canonical and not merged.
+- Cloudflare read-only API: account metadata succeeded and reported account type `standard` (not a Workers plan); Workers account settings succeeded with `default_usage_model=standard` (not proof of Free/Paid); Worker Scripts list empty (0 deployed); Workers observability usage reported 0 events for preceding 7 days (not billable request count or remaining quota).
+- Previous build-minute signal (limit not reached) is only a build quota indicator, not proof of Workers Free.
+- **New evidence policy:** Billing Read is not a mandatory prerequisite. Use read-only account/Workers metadata, published official limits, and authenticated dashboard UI only through an already-available approved browser. If actual entitlement remains unknown, continue all repo-side work and do not provision potentially billable resources.
+- Official current baseline: https://developers.cloudflare.com/workers/platform/limits/ — currently documents Free 100,000 requests/day, 10 ms CPU/request, 128 MB memory, 50 subrequests/invocation, 64 variables/Worker, 64 MiB uncompressed Worker size, 100 Workers/account and 5 Cron Triggers/account. Verify current limits before any deployment; published limits are not account entitlement evidence.
+- Authenticated dashboard UI inspection was attempted via the available metered browser, but the run did not start because that browser wallet balance was negative. No payment requested, no retry, no dashboard action; UI evidence NOT RUN.
+- No Worker deployment, D1 provisioning/migration/write, billing/plan change, secret access, production action or paid fallback.
+- Existing `developer-cloud-pool-preview` D1 remains reserved for Pool runtime state and must not be bound to Console.
+- Added [Master Prompt 3.3](../governance/MASTER-PROMPT-3.3-CLOUD-DEVELOPMENT-POOL.md), [PASS336 report](../reports/2026-12-13-pass336-alternative-free-tier-evidence.md), and [PASS336 checkpoint](../checkpoints/2026-12-13-pass336-alternative-free-tier-evidence.md).
+- Tests: NOT RUN (docs-only). Exact-head CI: NOT VERIFIED at snapshot creation.
+- Next: PASS337 — inspect existing Wrangler validation/test structure and implement a fail-closed deployment preflight rejecting placeholder D1 IDs and preventing Console from reusing the Pool runtime-state D1. No provisioning/deployment until Free entitlement and isolated resource are evidenced.
+
+---
+
 # CURRENT ENGINEERING SNAPSHOT — PASS 335 (2026-12-13)
 
 **Status:** VERIFIED — deterministic OAuth/Workers runtime test expansion. Cloud Console is NOT DEPLOYED. Contour A is NOT ACCEPTED; Contour B remains BLOCKED.
