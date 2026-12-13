@@ -2690,3 +2690,23 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 - PASS348 report: [report](../reports/2026-12-13-pass348-pr270-governance-and-next-runtime-gate.md)
 - PASS348 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass348-pr270-governance-and-next-runtime-gate.md)
 - Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS349 — Agent Browser socket-directory permission fix — 2026-12-13
+
+- PR #270 merged by owner at merge commit `10113315ade4286dcf932911642af3d5ec4822a1`.
+- Runtime run `49112108068`: enrollment and pinned installation succeeded; Agent Browser doctor SUCCESS (8 pass, 1 warn, 0 fail); `open about:blank` failed with `Failed to create socket directory: Permission denied (os error 13)`; unconditional teardown SUCCESS.
+- The exact resolved socket path was not logged and remains NOT VERIFIED. Pinned Agent Browser 0.45.0 source confirms socket path priority: `AGENT_BROWSER_SOCKET_DIR`, then `XDG_RUNTIME_DIR/agent-browser`, then `$HOME/.agent-browser`, then temp directory. The failure establishes that the selected path was not writable by service identity `sentinelx`.
+- Reuse-first: use the upstream-supported `AGENT_BROWSER_SOCKET_DIR` override; no upstream fork or new dependency.
+- PR #271: https://github.com/VlDMlNSh/developer-cloud-pool/pull/271; branch `fix/sentinelx-agent-browser-socket-dir`; base SHA `10113315ade4286dcf932911642af3d5ec4822a1`; head SHA `d397ce43e10768453f04058bbd816f4cf9b41516`.
+- Patch creates `/run/sentinelx-agent-browser` owned by `sentinelx:sentinelx`, mode 0700; passes `AGENT_BROWSER_SOCKET_DIR` consistently to doctor/open/snapshot/close and teardown; removes runtime directory during unconditional cleanup. Static assertions added.
+- Exact-head CI 2/2 SUCCESS: SentinelX run `49112375722`, job `151074901533`; Pool Contract Validation run `49112375725`, job `151074901512`.
+- PR #271 OPEN / READY FOR REVIEW / UNMERGED / mergeable=true; review submissions 0. Owner merge required.
+- SentinelX Free inventory after runtime: 0 connected, 1 slot available, 4 offline enrolled ephemeral hosts, 3 disabled.
+- No secret read/write, no enrollment code minted, no new runtime dispatch, no physical host activation, no paid fallback, no production action, Gemini/Claude NOT RUN.
+- Runtime browser qualification NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner merges PR #271; then one bounded runtime retry with fresh one-time value in the existing `SENTINELX_ENROLL_CODE` secret. Do not make further code changes without fresh failure evidence.
+- PASS349 report: [report](../reports/2026-12-13-pass349-agent-browser-socket-directory-fix.md)
+- PASS349 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass349-agent-browser-socket-directory-fix.md)
+- Workflow: https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml
+- Canonical MediaHub map (Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
