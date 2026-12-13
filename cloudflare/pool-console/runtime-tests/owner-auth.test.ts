@@ -9,7 +9,7 @@ describe("owner logout CSRF boundary", () => {
         Origin: "https://attacker.example",
         Cookie: "__Host-pool_console_session=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
       }
-    }), {});
+    }), { PUBLIC_ORIGIN: "https://pool-console.test" });
 
     expect(response.status).toBe(403);
     expect(response.headers.has("Set-Cookie")).toBe(false);
