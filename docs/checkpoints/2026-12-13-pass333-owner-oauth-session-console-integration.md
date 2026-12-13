@@ -56,7 +56,7 @@ The Worker Wrangler `compatibility_date` remains `2026-12-12`. The test-only Min
 - The successful CI exercises mocked Turnstile Siteverify, OAuth initiation/replay, a full mocked GitHub token exchange/profile callback, exact persisted PKCE verifier sent to the token endpoint, authorized session issuance and hashed-session readback, rejection of an unauthorized numeric owner ID, DO SQLite session persistence/revocation, missing/cross-origin logout, protected route behavior and the existing read-only D1 query using a fake binding.
 - A mocked OAuth callback round-trip is covered, including GitHub token exchange, profile scope/owner checks and session issuance. Live GitHub OAuth, live Turnstile, configured OAuth App, configured secrets, deployed Durable Object, browser/iPhone/desktop E2E and real Cloudflare resource entitlement/quota are NOT VERIFIED.
 - Browser/device layout QA is NOT RUN. The UI retains the graphite palette and responsive viewport styling.
-- Independent security review is NOT RUN. Formal review of the exact final SHA is required before qualification or merge.
+- Automated security qualification on the exact final SHA is NOT RUN. This is a pending evidence item, not a person-based gate; continue implementation and permitted Preview work while automated checks are prepared.
 - The Cloudflare D1 UUID in Wrangler remains all-zero placeholder. No hosted D1 schema/data was accessed or mutated.
 - PR #263 is OPEN / DRAFT / UNMERGED, current documentation head `b524c28ddd7add3a452efe24af83b023aa27d710`, final tested code head `447b68798c31c31afd2b141ca79aa51ce4561421`, base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`. Exact-head push and merge-result CI are SUCCESS. PR #255/#257/#261/#262 remain separate OPEN/DRAFT candidates; none is merged.
 - Branch protection detail remains NOT VERIFIED; active ruleset #26550182 requires PR/thread resolution but zero required approvals. No merge is authorized by the presence of passing CI.
@@ -75,6 +75,6 @@ The Worker Wrangler `compatibility_date` remains `2026-12-12`. The test-only Min
 - Actual engineering time: NOT MEASURED.
 - Status: local auth/session foundation VERIFIED at automated-test scope; production authentication and full Contour A NOT ACCEPTED.
 
-Next concrete step: obtain independent security review on PR #263's final SHA; then, only with explicit preview authorization and configured owner credentials, qualify live OAuth/Turnstile and browser-based sign-in in a protected preview. Do not merge or deploy during these gates.
+Next concrete step: complete automated security qualification on PR #263's exact code SHA; separately resolve the verified free-tier, isolated Preview binding and owner OAuth/Turnstile configuration prerequisites, then qualify live sign-in and browser E2E in a protected Preview. Do not merge or deploy to Production.
 
 Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
