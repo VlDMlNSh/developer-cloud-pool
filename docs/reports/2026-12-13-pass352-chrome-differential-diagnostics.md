@@ -68,3 +68,14 @@ Owner reviews and merges PR #272 under the active ruleset. After merge, prepare 
 - Active ruleset: https://github.com/VlDMlNSh/developer-cloud-pool/rules/26550182
 - Context Window: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass336-free-tier-evidence-path-master-prompt-3-3/docs/context/GITHUB-CONTEXT-WINDOW.md
 - Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Post-PASS352 merge and dispatch capability check
+
+- PR #272 was merged by squash under the active ruleset (no bypass) as commit `a729826030ca26718918e0226c84748c215f9d46`; default branch `Основной` now points to that SHA.
+- Post-merge Pool Contract Validation run [49116186497](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49116186497), job `151086871092`: SUCCESS. This was the only push-triggered workflow; the SentinelX runner workflow is explicitly `workflow_dispatch` only and did not auto-run.
+- Current connected GitHub tool inventory has read/fetch, workflow log/job inspection and rerun actions, but no workflow_dispatch action and no repository Actions secret write/metadata action. Therefore I cannot initiate a new dispatch or refresh `SENTINELX_ENROLL_CODE` through the connected API. I did not use the metered TinyFish browser automation or any paid fallback.
+- The previous one-time enrollment code remains consumed. Runtime differential probe is implemented and merged, but runtime is NOT RUN. No new enrollment code was generated, no secret was read/written, and no runner host was activated.
+- Required owner operation (one short GitHub UI sequence): generate a fresh one-time SentinelX enrollment code; replace the value of the existing Actions secret `SENTINELX_ENROLL_CODE` without sharing it in chat; open the [SentinelX Ephemeral GitHub Runner Dispatch workflow](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml), select branch `Основной`, click Run workflow once. This is the only blocker to obtaining today's live runtime result from this integration.
+- Post-merge default HEAD: `a729826030ca26718918e0226c84748c215f9d46`; PR #272 merged. PR #265 remains OPEN/DRAFT/UNMERGED (documentation continuation branch).
+- Status remains: Chrome diagnostic implementation SUCCEEDED; post-merge CI VERIFIED; runtime differential NOT RUN; full browser lifecycle NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
