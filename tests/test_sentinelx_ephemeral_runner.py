@@ -140,7 +140,7 @@ class SentinelXWorkflowContract(unittest.TestCase):
 
 
     def test_chrome_startup_diagnostic_is_bounded_private_and_sandboxed(self):
-        self.assertIn('find /opt/sentinelx-cloud-core/.agent-browser/browsers', RUNNER_WORKFLOW)
+        self.assertIn('sudo -u sentinelx find /opt/sentinelx-cloud-core/.agent-browser/browsers', RUNNER_WORKFLOW)
         self.assertIn('--remote-debugging-address=127.0.0.1', RUNNER_WORKFLOW)
         self.assertIn('--remote-debugging-port=0', RUNNER_WORKFLOW)
         self.assertIn('--user-data-dir="$direct_profile"', RUNNER_WORKFLOW)
