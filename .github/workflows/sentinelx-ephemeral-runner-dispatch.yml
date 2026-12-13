@@ -144,9 +144,67 @@ jobs:
           umask 077
           sudo --preserve-env=SENTINELX_ENROLL_CODE,SENTINELX_ENROLL_MODE,SENTINELX_SKIP_SUDO,SENTINELX_CORE_REF \
             bash "$installer" >"$RUNNER_TEMP/sentinelx-install.log" 2>&1 || {
+              install_rc=$?
+              if [[ -s "$RUNNER_TEMP/sentinelx-install.log" ]]; then
+                failure_line="$(grep -m1 -E '^\\[X\\] Install FAILED \\(exit=[0-9]+\\) at line [0-9]+
+          rm -f "$RUNNER_TEMP/sentinelx-install.log"
+          sudo test -s /etc/sentinelx/identity.json
+          sudo systemctl is-active --quiet sentinelx-cloud-core.service
+
+      - name: Install browser runtime for the SentinelX service identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo install -d -o sentinelx -g sentinelx -m 0755 /opt/sentinelx-cloud-core/.agent-browser
+          sudo install -o sentinelx -g sentinelx -m 0644 \
+            .agent-browser/free-web-surfing.json \
+            /opt/sentinelx-cloud-core/.agent-browser/free-web-surfing.json
+          sudo install -o sentinelx -g sentinelx -m 0644 \
+            .agent-browser/public-read-only-policy.json \
+            /opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json
+          sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser install
+          sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser doctor \
+            >"$RUNNER_TEMP/sentinelx-agent-browser-doctor.log" 2>&1
+          sudo systemctl is-active --quiet sentinelx-cloud-core.service
+
+      - name: Open bounded remote-control window
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "SentinelX ephemeral host is available for remote capability verification and Agent Browser smoke testing."
+          echo "The workflow will hold the runner for up to 6 minutes, then clean it up."
+          sleep 360
+
+      - name: Tear down SentinelX host and browser state
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          rm -f "$RUNNER_TEMP/sentinelx-install.log"
+          if id sentinelx >/dev/null 2>&1; then
+            sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser close >/dev/null 2>&1
+          fi
+          sudo systemctl disable --now sentinelx-cloud-core.service >/dev/null 2>&1
+          sudo rm -rf /opt/sentinelx-cloud-core /etc/sentinelx /etc/systemd/system/sentinelx-cloud-core.service /var/lib/sentinelx /etc/sudoers.d/sentinelx
+          sudo userdel sentinelx >/dev/null 2>&1
+          sudo systemctl daemon-reload >/dev/null 2>&1
+          echo "Ephemeral SentinelX identity, service, and browser profile cleanup attempted."
+ "$RUNNER_TEMP/sentinelx-install.log" || true)"
+                last_command="$(sed -n 's/^    Last command: //p' "$RUNNER_TEMP/sentinelx-install.log" | head -n 1)"
+                if [[ "$failure_line" =~ ^\\[X\\]\\ Install\\ FAILED\\ \\(exit=([0-9]+)\\)\\ at\\ line\\ ([0-9]+)$ ]]; then
+                  echo "SentinelX installer diagnostic: exit=${BASH_REMATCH[1]} line=${BASH_REMATCH[2]}" >&2
+                fi
+                if [[ -n "$last_command" ]]; then
+                  command_name="${last_command%% *}"
+                  command_name="${command_name##*/}"
+                  if [[ "$command_name" =~ ^[A-Za-z0-9._+-]+$ ]]; then
+                    echo "SentinelX installer command basename: $command_name" >&2
+                  fi
+                fi
+              fi
               rm -f "$RUNNER_TEMP/sentinelx-install.log"
-              echo "SentinelX installation failed; installer output is withheld to prevent credential disclosure." >&2
-              exit 1
+              echo "SentinelX installation failed (wrapper exit=$install_rc); full installer output withheld." >&2
+              exit "$install_rc"
             }
           rm -f "$RUNNER_TEMP/sentinelx-install.log"
           sudo test -s /etc/sentinelx/identity.json
