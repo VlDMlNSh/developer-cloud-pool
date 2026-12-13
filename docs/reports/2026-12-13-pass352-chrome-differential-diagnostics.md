@@ -30,6 +30,7 @@ One bounded engineering pass to isolate the Chrome startup failure observed afte
 
 - SentinelX Runner Contract exact-head run [49115491390](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49115491390), job `151084714947`: SUCCESS; 13 tests passed.
 - Pool Contract Validation exact-head run [49115491372](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49115491372), job `151084378187`: SUCCESS; YAML syntax and pool security invariants passed.
+- `bash -n` on the extracted Chrome diagnostic run block: PASS.
 - GitHub read-back verified workflow blob `26e57cf971be67882cc0e62cec2db491136779fa` and test blob `e1596a03e9106871497d61c2139e93bb01dcd0ac`.
 - Static checks confirm loopback-only DevTools, bounded launches, matched temp/runtime environment, private profile, allowlisted diagnostics and absence of `--no-sandbox`.
 - TDD note: the static contract test was committed before workflow implementation; GitHub CI only ran against the completed PR head, so the intermediate RED state was not observed. Final exact-head tests are green.
