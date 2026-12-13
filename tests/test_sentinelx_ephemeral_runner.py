@@ -11,6 +11,7 @@ ACTIONS = (ROOT / ".agent-browser/public-read-only-policy.json").read_text()
 
 class SentinelXWorkflowContract(unittest.TestCase):
     def test_only_manual_dispatch_runs_host_job(self):
+        self.assertIn("if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/Основной'", WORKFLOW)
         self.assertIn("workflow_dispatch:", WORKFLOW)
         self.assertIn("pull_request:", WORKFLOW)
         self.assertIn("if: github.event_name == 'workflow_dispatch'", WORKFLOW)
