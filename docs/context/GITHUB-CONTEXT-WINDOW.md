@@ -5,7 +5,7 @@
 ## Canonical state and cross-chat pointers
 
 - Cloud Pool default branch: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (live at PASS337 start).
-- Active documentation branch: `docs/pass336-free-tier-evidence-path-master-prompt-3-3`; PASS337 docs HEAD before this Context Window update: `67d513358440a1bc7f5e76fcfee92a365778f5e5`.
+- Active documentation branch: `docs/pass336-free-tier-evidence-path-master-prompt-3-3`; PASS337 docs HEAD immediately before the final Context Window refresh: `e47eb36a201a52d64d2b11dce41b481925647fc9`.
 - Open documentation PR #265: [PR #265](https://github.com/VlDMlNSh/developer-cloud-pool/pull/265), OPEN/DRAFT/UNMERGED, stacked on PR #264. Do not call it merged or canonical.
 - Canonical Context Window on `Основной` was stale at PASS337 start: blob `a152cc900a59f43c5acc93db49289e1a51c38658`, Last refreshed 2026-11-08. Current active state is maintained in this working-branch copy until its PR chain is integrated.
 - **Persistent cross-chat SentinelX context:** `sxc_Q4TBM19D`, revision 1 at creation. Every new chat must resume this same ID, read this Context Window from the recorded working branch, and update the same context revision after work. Never create another parallel Cloud Pool context.
@@ -15,7 +15,7 @@
 
 - PR #263 Console OAuth: OPEN/DRAFT/UNMERGED; head `e24e9ae93658d337e57b78d663fcc083a94ca12f`; exact-head push run `49074335075` SUCCESS; merge-result run `49074338598` SUCCESS; Node 16/16 and Workers Runtime 13/13. Live OAuth/Turnstile and hosted E2E remain NOT VERIFIED.
 - PR #264 Automated Qualification Policy: OPEN/DRAFT/UNMERGED; head `e8b36841718a5676d0b6bd5df8bd2ae5588628f8`.
-- PR #265 Master Prompt 3.3/3.4 and PASS337 docs: OPEN/DRAFT/UNMERGED; active branch `docs/pass336-free-tier-evidence-path-master-prompt-3-3`; head at PASS337 pre-context commit `67d513358440a1bc7f5e76fcfee92a365778f5e5`. Exact-head CI is NOT VERIFIED until queried for the final commit.
+- PR #265 Master Prompt 3.3/3.4 and PASS337 docs: OPEN/DRAFT/UNMERGED; active branch `docs/pass336-free-tier-evidence-path-master-prompt-3-3`; head `e47eb36a201a52d64d2b11dce41b481925647fc9` immediately before this Context Window refresh. Exact-head push and pull_request workflow lookups returned no runs; CI NOT VERIFIED.
 - PR #246 Agent Browser: OPEN/DRAFT/UNMERGED; branch `ops/agent-browser-runner-setup-2026-12-10`; head `f95e34bd2839e455209f26122a18bf65fb8d5192`; base stale; mergeable=false.
 - Issue #5 updated 2026-12-13 with the owner-directed transient SentinelX/GitHub-hosted-runner architecture. Issue remains OPEN.
 - Issue #239 remains OPEN for OAuth/security qualification gaps; its current override says person-based review is not a prerequisite.
@@ -48,7 +48,7 @@
 - Updated Issue #5 with the transient runner control decision.
 - Report: [PASS337 report](../reports/2026-12-13-pass337-cross-chat-sentinelx-runner-reconciliation.md).
 - Checkpoint: [PASS337 checkpoint](../checkpoints/2026-12-13-pass337-cross-chat-sentinelx-runner.md).
-- Tests: NOT RUN (docs/issue-only). Exact-head CI: NOT VERIFIED for final documentation SHA.
+- Tests: NOT RUN (docs/issue-only). Exact-head push and pull_request CI lookups for `e47eb36a201a52d64d2b11dce41b481925647fc9` returned no runs; CI NOT VERIFIED.
 - No secrets read, no enrollment code minted, no SentinelX host connected, no paid browser usage, no physical host used, no deployment/merge/production mutation.
 - **Next — PASS338:** implement a minimal current-base SentinelX-enrolled GitHub-hosted runner workflow. Use one-time enrollment code only after workflow is ready; ask for the single GitHub Actions secret action only then. Do not repeat browser OSS research or Cloudflare/TinyFish checks.
 
