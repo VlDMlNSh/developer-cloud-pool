@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-13 — Pass 330 FCC child-environment regression and executor revalidation
+Last refreshed: 2026-12-13 — Pass 331 OAuth lineage reconciliation and logout CSRF review
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed canonical default HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (verified as PR #257 base and PR #261 ancestor)
@@ -2476,5 +2476,22 @@ Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh
 - Status: child environment regression VERIFIED; isolated official CLI → FCC → mock-provider path VERIFIED at test scope; end-to-end Cloud Pool task execution NOT VERIFIED; Contour A IN PROGRESS / NOT ACCEPTED; Contour B BLOCKED.
 - Next: reconcile the OAuth/session branch ancestry into a current-base Experience/API candidate, review auth/Turnstile/rate-limit composition, and connect only the read-only Console after exact-head tests. Keep task mutations and executor dispatch disabled.
 - Checkpoint: [Pass 330 FCC environment injection coverage](../checkpoints/2026-12-13-pass330-fcc-environment-injection-coverage.md).
+
+
+## Pass 331 — OAuth lineage reconciliation and logout CSRF source review (2026-12-13)
+
+- Canonical Contour A head remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`. Current Console integration is PR #261, branch `integration/pass328-console-reconstruction-2026-12-13`, pre-documentation head `231c3d724f3c7cdd59f6a8b1f43927afb46234e0`, based on PR #257 head `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`. The branch is unmerged and must not be presented as canonical or deployed.
+- OAuth chain PR #236 → #240 → #241 → #243 → #248 → #252 remains OPEN / DRAFT / UNMERGED. Current PR #252 head is `56c6cb0368d06abeb89b3f7eb2cb484c538295ef`. Comparison to canonical returns DIVERGED: 167 ahead / 8 behind; merge base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; 48 changed files. Direct merge/rebase of the whole stack is rejected; reconstruct only the minimal auth/session component on the current Console base.
+- Reuse First: `oauth4webapi 3.8.9` is the old stack's MIT-licensed, zero-runtime-dependency OAuth protocol implementation candidate. Reuse current Durable Objects/SQLite, existing Console Worker and Node test approach; do not transplant the old AIChat/Agents SDK chat UI or Workers AI route into the Console. Workers AI free entitlement/quota remains NOT VERIFIED.
+- Historical #252 merge-result CI run `48792481781`, job `150008919388`, SUCCESS on merge-result `393ae97da2a47c0deb3df87426c01da56f9fa541` against old base `c0d5c67b0041b7cdc57d1208968ee70da046e310`: Workers runtime 26/26, contract 42/42, complete/production dependency audits 0 advisories, Oxlint/TypeScript/Wrangler types/build passed. This is not current-base CI, browser E2E, hosted DO verification, live OAuth, or independent review.
+- Static review found that old-stack `logout()` responds 403 on missing/wrong Origin but still sends `Set-Cookie: __Host-jarvis_session=; Max-Age=0`. The rejected CSRF request therefore still instructs a session-cookie deletion; browser-level forced-logout reproduction remains NOT RUN. The finding and required negative/positive runtime tests were recorded in [PR #252 comment](https://github.com/VlDMlNSh/developer-cloud-pool/pull/252#issuecomment-7666274395) and [Issue #239 comment](https://github.com/VlDMlNSh/developer-cloud-pool/issues/239#issuecomment-7666277643). Issue #239 remains OPEN.
+- The connected GitHub identity is the PR author, so GitHub refused a formal REQUEST_CHANGES review on PR #252. The finding was recorded as a PR conversation comment, not an independent review.
+- PR #236 has one COMMENTED review, not an approval; PR #240/#241/#243/#248/#252 have 0 formal reviews. PR #255/#257/#261 also have 0 formal reviews.
+- Active ruleset #26550182 re-read: targets `refs/heads/Основной`, blocks deletion/non-fast-forward, requires PR and review-thread resolution, has 0 required approvals and no bypass actors. Branch-protection read remains NOT VERIFIED (403 for connected integration).
+- Current Console remains static graphite UI, public health and a read-only D1 schema-count endpoint; owner OAuth/session is NOT IMPLEMENTED in that Console. No task API, mutations, dispatch, D1 hosted writes, deployment, secret reads, provider calls or paid fallback occurred.
+- Pass 331 checkpoint: [OAuth lineage and logout CSRF review](../checkpoints/2026-12-13-pass331-oauth-lineage-and-logout-csrf-review.md). Checkpoint commit `ecc1b47e86fa1e841200fddf43c13f0b0d54f7f5`.
+- Pass 331 application code changes: 0; tests executed in this pass: 0 (source review and CI evidence inspection only); actual engineering time NOT MEASURED. Lineage/security finding VERIFIED; current-base auth integration BLOCKED pending clean reconstruction and regression coverage. Contour A IN PROGRESS / NOT ACCEPTED; Contour B BLOCKED.
+- Next: build a clean current-Console OAuth/Turnstile/AuthStore integration, fix the rejected-Origin cookie side effect, add Workers runtime regressions, and run exact-head plus merge-result checks before any independent security review.
+
 
 Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
