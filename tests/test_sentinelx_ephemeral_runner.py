@@ -97,7 +97,7 @@ class SentinelXWorkflowContract(unittest.TestCase):
     def test_cleanup_is_unconditional_and_tears_down_identity(self):
         self.assertIn("if: always()", RUNNER_WORKFLOW)
         self.assertIn("systemctl disable --now sentinelx-cloud-core.service", RUNNER_WORKFLOW)
-        self.assertIn("rm -rf /opt/sentinelx-cloud-core /etc/sentinelx", RUNNER_WORKFLOW)
+        self.assertIn("rm -rf /opt/sentinelx-browser /opt/sentinelx-cloud-core /etc/sentinelx", RUNNER_WORKFLOW)
         self.assertIn("userdel sentinelx", RUNNER_WORKFLOW)
         self.assertEqual(RUNNER_WORKFLOW.count("      - name: Install browser runtime for the SentinelX service identity"), 1)
         self.assertEqual(RUNNER_WORKFLOW.count("      - name: Open bounded remote-control window"), 1)
