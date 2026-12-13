@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-13 — Pass 329 graphite Console UI and exact-head / merge-result CI
+Last refreshed: 2026-12-13 — Pass 330 FCC child-environment regression and executor revalidation
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed canonical default HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (verified as PR #257 base and PR #261 ancestor)
 Current Context Window branch: `integration/pass328-console-reconstruction-2026-12-13` (unmerged PR #261 candidate)
-Current implementation evidence head: `29942a2dcbf26d598e13754ffaac1fabc628ae42` (PR #261, unmerged)
+Current PR #261 head: `d953c5d62a51394887a579da476e853e735acf12` (Console integration candidate, unmerged)
 This Context Window is maintained on the unmerged integration candidate branch and is NOT merged into the canonical default branch. Do not represent this working branch as default/canonical production code.
 
 ---
@@ -2456,5 +2456,25 @@ Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh
 - Not implemented by this pass: authenticated session, live Experience API, task listing/evidence API, task admission, executor routing, durable scheduler/recovery, quotas, stateful workspace, object-store artifact integration, browser E2E and deployed preview.
 - No secrets, hosted D1 data or billing details were read; no D1 writes/migrations, Worker deploy, provider calls, Gemini/Claude dispatch, production changes or merge.
 - Status: Console graphite UI change VERIFIED at source/CI level only; Contour A IN PROGRESS / NOT ACCEPTED; Contour B BLOCKED.
+
+Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 330 — FCC child-environment injection regression and executor revalidation (2026-12-13)
+
+- Target: PR #255 branch `integration/pass306-fcc-current-canonical-2026-12-12`, based directly on canonical `Основной` SHA `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; pre-pass branch HEAD `231caa7ae67b3fe5d06e2100307c35c5212b5dd2`.
+- Added one adversarial regression test to `scripts/cloud_pool/test_exec_allowlist.py` at commit / PR head `8ce80c11eb06b37ffd3c6a97dbe2b4767c6f7e7c`. It injects 22 synthetic dynamic-loader, interpreter startup, Git/SSH, cloud and provider/repository credential-shaped environment variables and asserts none are copied into the child environment. Runtime allowlist code was unchanged.
+- Reuse First: existing `build_child_environment` policy and PR #255 FCC workflow retained; Python standard library `unittest` only; no new dependencies or external OSS.
+- Exact PR-head FCC workflow `49067697469`, job `150933805231`: SUCCESS. Job checked out exact SHA `8ce80c11eb06b37ffd3c6a97dbe2b4767c6f7e7c`; allowlist suite reported 12 tests / OK. Pinned Python 3.14.10 and FCC install passed; official Claude Code signed release manifest and installed binary SHA-256 verification passed; official CLI invoked through FCC against loopback local mock provider; sanitized evidence asserts one mock-provider request, external provider calls false, real credentials false, secret values emitted false.
+- Pool Contract Validation `49067697569`, job `150933805609`: SUCCESS; workflow syntax, action SHA pins, disabled dispatch and legacy worker/supervisor fail-closed checks passed.
+- Sanitized artifact `16657180149`, 742 bytes, expires 2026-12-20T04:40:07Z; ZIP SHA-256 `cc6cb44f0e9d3b76312a0dfb50e06e6f1127c2ba5ba389fe7369da6550a7b5f3`.
+- PR #255 remains OPEN / DRAFT / UNMERGED, current head `8ce80c11eb06b37ffd3c6a97dbe2b4767c6f7e7c`, base canonical `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`, 18 ahead / 0 behind, mergeable=true; formal reviews 0, review threads 0. No merge or deployment.
+- FCC remains pinned at `eb92e4c07af0d6ad8881dce1cd958c3d072c27c5`, AGPL-3.0-only; legal/release gate remains outstanding. The mock flow does not verify provider quota/account identity, production network isolation, task intake, D1 lease/recovery, durable state, or Console routing. Independent security review is NOT RUN.
+- OAuth/session stack PRs #236 → #240 → #241 → #243 → #248 → #252 remain OPEN / DRAFT on stacked ancestry rooted at older PR #236 base `8a1cb8e0cda62efbaaf58e8d45d00c813cd73ecd`; PR #236 reports mergeable=false. They are NOT integrated into the current Console or canonical branch. Authentication for Issue #22 remains NOT IMPLEMENTED in the current read-only Console shell.
+- PR #261 remains OPEN / DRAFT / UNMERGED; current head before this Pass 330 documentation update `d953c5d62a51394887a579da476e853e735acf12`, base PR #257 head `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`. Pass 329 Console graphite UI source/CI evidence remains as documented above.
+- No secret values were read. No live external provider request, task dispatch, merge, Worker deploy, billing change, production mutation or paid fallback occurred. Dispatch remains false.
+- Status: child environment regression VERIFIED; isolated official CLI → FCC → mock-provider path VERIFIED at test scope; end-to-end Cloud Pool task execution NOT VERIFIED; Contour A IN PROGRESS / NOT ACCEPTED; Contour B BLOCKED.
+- Next: reconcile the OAuth/session branch ancestry into a current-base Experience/API candidate, review auth/Turnstile/rate-limit composition, and connect only the read-only Console after exact-head tests. Keep task mutations and executor dispatch disabled.
+- Checkpoint: [Pass 330 FCC environment injection coverage](../checkpoints/2026-12-13-pass330-fcc-environment-injection-coverage.md).
 
 Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
