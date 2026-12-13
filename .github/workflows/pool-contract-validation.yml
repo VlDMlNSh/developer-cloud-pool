@@ -100,6 +100,7 @@ jobs:
           cleanup() {
             sudo -u sentinelx env "${browser_env[@]}" "$AGENT_BROWSER_BIN" close >/dev/null 2>&1 || true
             sudo userdel sentinelx >/dev/null 2>&1 || true
+            sudo rm -f /usr/local/sbin/sentinelx-chrome-sandbox
             sudo rm -rf /opt/sentinelx-cloud-core /run/sentinelx-agent-browser
           }
           trap cleanup EXIT
@@ -112,6 +113,22 @@ jobs:
             -type f -name chrome -perm /111 -print -quit)"
           test -n "$chrome_bin"
           sudo -u sentinelx test -x "$chrome_bin"
+
+          # Ubuntu 24.04 restricts unprivileged user namespaces via AppArmor.
+          # Use Chromium's documented SUID sandbox helper instead of disabling
+          # Chrome's sandbox. Keep the helper root-owned and outside the
+          # service user's writable HOME.
+          chrome_sandbox="$(sudo -u sentinelx find \
+            /opt/sentinelx-cloud-core/.agent-browser/browsers \
+            -type f -name chrome_sandbox -perm /111 -print -quit)"
+          if [[ -z "$chrome_sandbox" ]]; then
+            echo "Chrome sandbox helper: missing"
+            exit 1
+          fi
+          sudo install -o root -g root -m 4755 \
+            "$chrome_sandbox" /usr/local/sbin/sentinelx-chrome-sandbox
+          test "$(stat -c '%U:%G:%a' /usr/local/sbin/sentinelx-chrome-sandbox)" = "root:root:4755"
+          browser_env+=(CHROME_DEVEL_SANDBOX=/usr/local/sbin/sentinelx-chrome-sandbox)
 
           # Full doctor includes the real browser launch probe; --quick is
           # intentionally omitted because it skips that probe.
