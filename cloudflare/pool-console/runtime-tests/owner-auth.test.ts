@@ -210,8 +210,8 @@ describe("Pool Console owner authentication on Workers runtime", () => {
   });
 
   it("rejects a GitHub identity that does not match the configured immutable owner ID", async () => {
-    const { state } = await seedOAuthState();
-    stubGitHub({ id: 54321, login: "different-user" }, (await seedOAuthState()).verifier);
+    const { state, verifier } = await seedOAuthState();
+    stubGitHub({ id: 54321, login: "different-user" }, verifier);
     const callback = await dispatch("/auth/github/callback?code=synthetic-github-code&state=" + encodeURIComponent(state), {
       headers: { Cookie: OAUTH_STATE_COOKIE + "=" + state }
     });
