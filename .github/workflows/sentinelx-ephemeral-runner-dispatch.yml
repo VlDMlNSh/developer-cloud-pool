@@ -254,7 +254,7 @@ jobs:
           agent_open_log="$diagnostic_dir/agent-browser-open.log"
           install -d -m 0700 "$diagnostic_dir"
           trap 'rm -rf "$diagnostic_dir"; sudo rm -rf "$direct_profile"' EXIT
-          chrome_bin="$(find /opt/sentinelx-cloud-core/.agent-browser/browsers -type f -name chrome -perm /111 -print -quit)"
+          chrome_bin="$(sudo -u sentinelx find /opt/sentinelx-cloud-core/.agent-browser/browsers -type f -name chrome -perm /111 -print -quit)"
           if [[ -z "$chrome_bin" || ! -x "$chrome_bin" ]]; then
             echo "Chrome direct probe: binary_not_found"
             exit 1
