@@ -14,7 +14,12 @@ let sessionToken: string;
 let sessionHash: string;
 let storeStub: DurableObjectStub<OwnerAuthStore>;
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(async () => {
+  if (storeStub && sessionHash) {
+    await runInDurableObject(storeStub, (store) => store.revokeSession(sessionHash, Date.now()));
+  }
+  vi.unstubAllGlobals();
+});
 
 async function seedSession() {
   sessionToken = randomOpaqueToken();
