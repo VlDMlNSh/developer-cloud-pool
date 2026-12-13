@@ -99,6 +99,11 @@ class SentinelXWorkflowContract(unittest.TestCase):
         self.assertIn("systemctl disable --now sentinelx-cloud-core.service", RUNNER_WORKFLOW)
         self.assertIn("rm -rf /opt/sentinelx-cloud-core /etc/sentinelx", RUNNER_WORKFLOW)
         self.assertIn("userdel sentinelx", RUNNER_WORKFLOW)
+        self.assertEqual(RUNNER_WORKFLOW.count("      - name: Install browser runtime for the SentinelX service identity"), 1)
+        self.assertEqual(RUNNER_WORKFLOW.count("      - name: Open bounded remote-control window"), 1)
+        self.assertEqual(RUNNER_WORKFLOW.count("      - name: Tear down SentinelX host and browser state"), 1)
+        self.assertLess(RUNNER_WORKFLOW.index("      - name: Open bounded remote-control window"), RUNNER_WORKFLOW.index("      - name: Tear down SentinelX host and browser state"))
+        self.assertTrue(RUNNER_WORKFLOW.rstrip().endswith('echo "Ephemeral SentinelX identity, service, and browser profile cleanup attempted."'))
 
     def test_browser_policy_is_default_deny_and_read_focused(self):
         self.assertIn('"default": "deny"', ACTIONS)
