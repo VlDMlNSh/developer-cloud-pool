@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "cloud-pool-console",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "POOL_DB",
+      "database_name": "REPLACE_WITH_APPROVED_POOL_D1_DATABASE",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}
