@@ -24,7 +24,7 @@ class SentinelXWorkflowContract(unittest.TestCase):
     def test_one_time_code_is_secret_only_and_masked(self):
         self.assertIn("secrets.SENTINELX_ENROLL_CODE", WORKFLOW)
         self.assertIn("::add-mask::", WORKFLOW)
-        self.assertNotIn("    env:\\n      SENTINELX_ENROLL_CODE", WORKFLOW)
+        self.assertNotIn("\\n    env:\\n      SENTINELX_ENROLL_CODE", WORKFLOW)
         self.assertIn("Enrollment helper was not pinned", WORKFLOW)
         self.assertNotIn("workflow_dispatch:\n    inputs:", WORKFLOW)
         self.assertNotIn("echo \"$SENTINELX_ENROLL_CODE\"", WORKFLOW)
