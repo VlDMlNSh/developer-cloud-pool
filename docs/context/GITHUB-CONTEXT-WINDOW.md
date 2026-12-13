@@ -2584,3 +2584,29 @@ Evidence:
 
 Canonical MediaHub map (reference only; Contour B remains blocked):
 https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS344 — PR #268 merged; post-merge verification — 2026-12-13
+
+- Owner confirmed merge; GitHub API independently confirms PR #268 CLOSED with `merged=true`, merged at `2026-12-13T08:24:30Z`. Merge commit: `6ca79d8cf474a5bfb3cc109a86007d4135271651`; PR head `921511fb158dfacb2b4f68f215991ee095765757`; base `Основной` at prior base SHA `9c8f9672ff4b1ee3d13ef22a926fabdf466952d3`.
+- Read-back from default branch `Основной` confirms runner workflow blob `c7b91609ed4bef9c27cc9b134ee023fc3f0ba0c3` and test blob `b92a471574524b888f489982c42e40be07781239`; workflow includes manual-only `workflow_dispatch`, strict ref guard `refs/heads/Основной`, one-time secret presence check/mask, pinned Agent Browser 0.45.0 and SentinelX installer/core revisions, deny-by-default browser-only policy, 6-minute bounded window, and unconditional teardown. Static tests on default branch include exactly-once and ordering assertions.
+- PR exact-head checks remain SUCCESS: Pool Contract Validation `49086429046`; SentinelX Runner Contract `49086429167`. Post-merge push run on merge commit: Pool Contract Validation `49086888535` SUCCESS; job `150994303306` confirms YAML parse, worker dispatch disabled assertion, and pool security contracts. No post-merge SentinelX-specific workflow run returned. Combined commit status endpoint returned no status rows; do not infer more checks.
+- Current GitHub connector tool inventory rechecked: no `workflow_dispatch` operation or endpoint wrapper is available; rerunning old jobs is not a substitute. No workflow dispatch, enrollment, or provisioning was performed.
+- Live SentinelX inventory rechecked: Free plan, 0 connected hosts, 1 available slot, 1 offline enrolled host (`host_905dcd3e518982b5`, last connected 2026-12-13T08:05:06Z), and 3 disabled hosts. No host capabilities/allowlist or Agent Browser smoke test can be verified while no host is connected. Do not enable physical hosts without separate approval.
+- Actions secret presence and enrollment-code validity remain NOT VERIFIED. The workflow itself fails closed if `SENTINELX_ENROLL_CODE` is absent, but no secret metadata read operation is available. Previous enrollment attempts may have consumed the old code; require a fresh one-time code and owner confirmation before dispatch.
+- SentinelX operational context `sxc_Q4TBM19D` revision 18 was resumed and confirmed stale relative to GitHub; live facts above supersede it. A new revision records this PASS344 state.
+- No production action, physical host operation, paid/metered fallback, Gemini dispatch, or Claude Code run. Gemini and Claude: NOT RUN.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next critical path: owner creates a fresh one-time SentinelX enrollment code and stores it directly in GitHub Actions secret `SENTINELX_ENROLL_CODE` (never paste value into chat), then manually dispatches the existing workflow from default branch `Основной` because API dispatch is unavailable. After dispatch, verify run/job IDs, connected host ID/capabilities/allowlist, run approved read-only Agent Browser smoke test, and confirm unconditional cleanup. If dispatch remains unavailable to owner, stop and record BLOCKED; do not use alternate routes.
+
+Evidence:
+- PR #268 merged: https://github.com/VlDMlNSh/developer-cloud-pool/pull/268
+- Merge commit: https://github.com/VlDMlNSh/developer-cloud-pool/commit/6ca79d8cf474a5bfb3cc109a86007d4135271651
+- Post-merge Pool Contract Validation: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49086888535
+- PR exact-head Pool Contract Validation: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49086429046
+- PR exact-head SentinelX Runner Contract: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49086429167
+- PASS344 report: [2026-12-13-pass344-pr268-merge-verification.md](../reports/2026-12-13-pass344-pr268-merge-verification.md)
+- PASS344 checkpoint: [2026-12-13-pass344-pr268-merge-verification.md](../checkpoints/2026-12-13-pass344-pr268-merge-verification.md)
+
+Canonical MediaHub map (reference only; Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
