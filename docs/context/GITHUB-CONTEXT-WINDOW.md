@@ -1,3 +1,35 @@
+# CURRENT AUDIT UPDATE — PASS357 — 2026-12-13 19:31 Europe/Vilnius
+
+**Immutable canonical target:** `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f` (verified from Git ref API).
+**Documentation branch:** `docs/pass357-daily-audit-2026-12-13`; based directly on the immutable canonical target above. This branch is not canonical and is not merged.
+**Overall:** Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED.
+
+## Current verified changes
+
+- PR #275 merged: XDG config/cache directories were isolated for the SentinelX service identity. Its earlier runtime run #49120482984 predates this merge and is not evidence against the XDG fix.
+- PR #276 merged at `6b20143896bd7d81f215cccc8131fdcd11185101`. Exact-head run [49122907982](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49122907982) passed on `441c22a0e209988a83deec31e49e93e228c58005`: isolated SentinelX-equivalent service identity, scoped AppArmor userns grant for root-owned Chrome, Agent Browser open/snapshot/URL/close, and cleanup. This is an ephemeral GitHub-hosted CI smoke, not a live SentinelX enrollment or production deployment.
+- PR #277 merged at canonical HEAD `cfd948133ed52717de0ad82404dba6a405f7961f`. Exact-head runs [49123428432](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49123428432) and [49123428476](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49123428476) succeeded; post-merge run [49123543866](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49123543866) succeeded. The change scopes AppArmor user-namespace access to the staged Chrome executable; Chrome's internal sandbox remains enabled. No `--no-sandbox`.
+- PRs #276/#277 had zero submitted reviews and zero review threads. The active ruleset allows zero approvals; this does not meet the owner's independent-acceptance requirement.
+- PR #263 (owner OAuth + durable session candidate) remains OPEN/DRAFT/UNMERGED, head `e24e9ae93658d337e57b78d663fcc083a94ca12f`. Exact PR run [49074338598](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49074338598) succeeded; recorded tests: Node route/policy 16/16 and Workers runtime/DO 13/13. Live OAuth, Turnstile, hosted DO persistence, real browser E2E and deployment remain NOT VERIFIED / NOT RUN.
+- PR #261/#262/#263 are a stacked, unmerged Console chain. Passing tests do not establish an accessible authenticated production UI.
+- PR #266 introduced the ephemeral SentinelX runner workflow. Its PR CI ran static contract validation successfully; the enrollment job was SKIPPED. PR #267 split manual enrollment into a separate workflow. No manual dispatch was performed in this audit.
+- SentinelX read-only inventory at audit time: Free plan, one active slot, zero active hosts, one slot available, seven enrolled ephemeral hosts offline, three hosts disabled (including the Mac mini and mh-dev-01/mh-dev-02). No connected runner. SentinelX conversation context status: inactive / no context bound.
+- The latest recorded live SentinelX runtime attempt, run [49120482984](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49120482984), predates PR #275 and therefore did not exercise the final XDG/AppArmor chain. The final live SentinelX enrollment/runtime after PR #277 is NOT RUN / NOT VERIFIED. The next documented step requires a fresh one-time enrollment code and manual workflow dispatch; neither is performed here.
+- Current default ruleset [#26550182](https://github.com/VlDMlNSh/developer-cloud-pool/rules/26550182): active on `refs/heads/Основной`; PR required; deletion and non-fast-forward restricted; review-thread resolution required; approving review count 0; bypass actors empty; current-user bypass never. This permits PR merges without independent approval, which is weaker than the requested acceptance standard.
+- PRs #24/#25/#30/#31 remain OPEN/DRAFT/UNMERGED with zero reviews. Exact-head PR CI: #24 two SUCCESS runs; #25 two SUCCESS runs; #30 no run (NOT VERIFIED); #31 one SUCCESS run. #24 and #25 are 214 commits behind canonical; #30 and #31 are respectively 1 and 2 commits behind their prototype base.
+- GitHub read-adapter path-segments branch `fix/github-read-adapter-path-segments-2026-11-06` is at `dee17350864cb49e8c5dd41cf61859d77d3affca`; compare with canonical is 38 ahead / 214 behind (diverged). No exact-head PR workflow run was returned. Status NOT VERIFIED; do not merge or treat as current-base qualified.
+- Issues #1, #22, #26 and #239 remain OPEN. Issue #239 records the current automated qualification policy and the PR #263 security evidence, but live ingress topology, OAuth/Turnstile, hosted persistence and full security qualification remain outstanding.
+
+## Safety and execution state
+
+No secrets, tokens, API keys or secret values were read. No variables or rulesets were changed. No workflow was dispatched, no agent/DSH/Resource Probe/provider call was made, no deployment or production mutation occurred, and no Contour B work was started.
+
+## Required next gate
+
+Do not repeat SentinelX runtime attempts automatically. The owner must create a fresh one-time enrollment code and replace the Actions secret through the authorized UI, then explicitly dispatch the manual workflow once. Afterward inspect browser lifecycle, remote-control capabilities, host isolation and unconditional teardown. Separately complete live OAuth/Turnstile/DO and mobile-browser qualification, independent security/acceptance review, and current-base integration of the Console chain.
+
+---
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
