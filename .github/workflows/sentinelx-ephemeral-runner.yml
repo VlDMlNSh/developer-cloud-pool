@@ -1,0 +1,165 @@
+name: SentinelX Ephemeral GitHub Runner
+
+on:
+  pull_request:
+    paths:
+      - ".agent-browser/**"
+      - ".github/workflows/sentinelx-ephemeral-runner.yml"
+      - "tests/test_sentinelx_ephemeral_runner.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sentinelx-ephemeral-runner
+  cancel-in-progress: false
+
+jobs:
+  contract:
+    name: Validate ephemeral runner security contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: "3.12"
+          cache: false
+      - name: Run static security contract tests
+        run: python3 tests/test_sentinelx_ephemeral_runner.py
+
+  sentinelx-runner:
+    name: Enroll temporary GitHub-hosted runner into SentinelX
+    if: github.event_name == 'workflow_dispatch'
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      SENTINELX_ENROLL_CODE: ${{ secrets.SENTINELX_ENROLL_CODE }}
+      SENTINELX_ENROLL_MODE: paste
+      SENTINELX_SKIP_SUDO: "1"
+    steps:
+      - name: Checkout browser policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up pinned Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          check-latest: false
+          package-manager-cache: false
+
+      - name: Validate and mask one-time enrollment secret
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${SENTINELX_ENROLL_CODE:-}" ]]; then
+            echo "Required Actions secret SENTINELX_ENROLL_CODE is missing." >&2
+            exit 1
+          fi
+          printf '::add-mask::%s\n' "$SENTINELX_ENROLL_CODE"
+
+      - name: Install pinned Agent Browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global --no-audit --no-fund agent-browser@0.45.0
+          agent-browser install --with-deps
+
+      - name: Stage deny-by-default SentinelX policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo install -d -m 0755 /etc/sentinelx
+          sudo tee /etc/sentinelx/config.yaml >/dev/null <<'YAML'
+          disabled_ops:
+            - script_run
+          exec_mode: strict
+          allowed_commands:
+            - agent-browser
+          services:
+            sentinelx-cloud-core:
+              actions: [status, is-active]
+          YAML
+          sudo chmod 0644 /etc/sentinelx/config.yaml
+
+      - name: Install SentinelX from pinned upstream revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$RUNNER_TEMP/sentinelx-install.sh"
+          curl --fail --silent --show-error --location \
+            "https://raw.githubusercontent.com/pensados/sentinelx-cloud-installer/918fa351cf1c487780e732f1ec50c49f8d0bcfa4/install.sh" \
+            --output "$installer"
+          # Pin the helper URL too; the upstream installer otherwise fetches main.
+          sed -i \
+            's#https://raw.githubusercontent.com/pensados/sentinelx-cloud-installer/main/enroll.py#https://raw.githubusercontent.com/pensados/sentinelx-cloud-installer/918fa351cf1c487780e732f1ec50c49f8d0bcfa4/enroll.py#' \
+            "$installer"
+          # The upstream installer uses --branch; patch its clone to checkout
+          # the exact audited core commit supplied below.
+          python3 - "$installer" <<'PY'
+          from pathlib import Path
+          import sys
+          path = Path(sys.argv[1])
+          source = path.read_text()
+          old = 'if ! git clone --quiet --depth 1 --branch "$ref" "$repo" "$stage" >&2; then'
+          new = ('if ! git clone --quiet --depth 1 --no-checkout "$repo" "$stage" >&2 '
+                 '|| ! git -C "$stage" checkout --quiet --detach "$ref" >&2; then')
+          if source.count(old) != 1:
+              raise SystemExit("Unexpected upstream installer clone contract; refusing to continue.")
+          path.write_text(source.replace(old, new))
+          PY
+          export SENTINELX_CORE_REF="5ea199dfbfe8da1b11f1013c51dd628775ee98ce"
+          # Preserve the secret in the process environment, never in argv or logs.
+          sudo --preserve-env=SENTINELX_ENROLL_CODE,SENTINELX_ENROLL_MODE,SENTINELX_SKIP_SUDO,SENTINELX_CORE_REF \
+            bash "$installer" >"$RUNNER_TEMP/sentinelx-install.log" 2>&1 || {
+              echo "SentinelX installation failed; installer output is withheld to prevent credential disclosure." >&2
+              exit 1
+            }
+          sudo test -s /etc/sentinelx/identity.json
+          sudo systemctl is-active --quiet sentinelx-cloud-core.service
+
+      - name: Install browser runtime for the SentinelX service identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo install -d -o sentinelx -g sentinelx -m 0755 /opt/sentinelx-cloud-core/.agent-browser
+          sudo install -o sentinelx -g sentinelx -m 0644 \
+            .agent-browser/free-web-surfing.json \
+            /opt/sentinelx-cloud-core/.agent-browser/free-web-surfing.json
+          sudo install -o sentinelx -g sentinelx -m 0644 \
+            .agent-browser/public-read-only-policy.json \
+            /opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json
+          sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser install
+          sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser doctor \
+            >"$RUNNER_TEMP/sentinelx-agent-browser-doctor.log" 2>&1
+          sudo systemctl is-active --quiet sentinelx-cloud-core.service
+
+      - name: Open bounded remote-control window
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "SentinelX ephemeral host is available for remote capability verification and Agent Browser smoke testing."
+          echo "The workflow will hold the runner for up to 6 minutes, then clean it up."
+          sleep 360
+
+      - name: Tear down SentinelX host and browser state
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          if id sentinelx >/dev/null 2>&1; then
+            sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser close >/dev/null 2>&1
+          fi
+          sudo systemctl disable --now sentinelx-cloud-core.service >/dev/null 2>&1
+          sudo rm -rf /opt/sentinelx-cloud-core /etc/sentinelx /etc/systemd/system/sentinelx-cloud-core.service /var/lib/sentinelx /etc/sudoers.d/sentinelx
+          sudo userdel sentinelx >/dev/null 2>&1
+          sudo systemctl daemon-reload >/dev/null 2>&1
+          echo "Ephemeral SentinelX identity, service, and browser profile cleanup attempted."
