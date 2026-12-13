@@ -3,7 +3,7 @@
 **Status:** VERIFIED for the bounded source-map cleanup and automated test scope. Cloud Pool remains IN PROGRESS / NOT ACCEPTED. No Worker deployment or dispatch occurred.
 
 - Canonical Cloud Pool branch: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (latest observed canonical commit).
-- Console implementation PR #263: OPEN / DRAFT / UNMERGED; branch `feat/pool-console-oauth-session-pass333-2026-12-13`; head `520122757ddac29d4a62e9a4338b158f16d60502`; base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`.
+- Console implementation PR #263: OPEN / DRAFT / UNMERGED; branch `feat/pool-console-oauth-session-pass333-2026-12-13`; current branch HEAD `2de5b39f6fd36ca44259b518bde48f4cf170b935` (documentation-only commit after tested code SHA `520122757ddac29d4a62e9a4338b158f16d60502`); base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`. Exact code SHA CI remains SUCCESS on runs `49073561430` and `49073565299`.
 - Exact-head push CI: run `49073561430`, SUCCESS. PR merge-result CI: run `49073565299`, SUCCESS. Both ran Pool Console Validation. Job `150952387030`: lockfile install, syntax check, Node route suite 16/16 and Workers Runtime / Durable Object suite 10/10 all succeeded.
 - Source-only cleanup: removed a dangling `//# sourceMappingURL=index.js.map` reference from the vendored oauth4webapi 3.8.9 module. Exact-head logs confirm the missing-source-map warning is gone. Two benign test harness warnings remain about calling `.text()` on form-encoded request bodies; GitHub Actions also reports the pinned checkout action's Node 20 deprecation.
 - Reuse: REUSE/ADAPT Cloudflare Workers + SQLite Durable Objects and vendored oauth4webapi 3.8.9 (MIT); no new runtime dependency or service.
