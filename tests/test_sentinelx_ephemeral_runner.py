@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Static security contract tests for the ephemeral SentinelX runner workflow."""
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = (ROOT / ".github/workflows/sentinelx-ephemeral-runner.yml").read_text()
+POLICY = (ROOT / ".agent-browser/free-web-surfing.json").read_text()
+ACTIONS = (ROOT / ".agent-browser/public-read-only-policy.json").read_text()
+
+
+class SentinelXWorkflowContract(unittest.TestCase):
+    def test_only_manual_dispatch_runs_host_job(self):
+        self.assertIn("if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/Основной'", WORKFLOW)
+        self.assertIn("workflow_dispatch:", WORKFLOW)
+        self.assertIn("pull_request:", WORKFLOW)
+        self.assertIn("if: github.event_name == 'workflow_dispatch'", WORKFLOW)
+
+    def test_minimal_permissions_and_serialized_execution(self):
+        self.assertIn("permissions:\n  contents: read", WORKFLOW)
+        self.assertIn("group: sentinelx-ephemeral-runner", WORKFLOW)
+        self.assertIn("cancel-in-progress: false", WORKFLOW)
+        self.assertIn("timeout-minutes: 16", WORKFLOW)
+
+    def test_one_time_code_is_secret_only_and_masked(self):
+        self.assertIn("secrets.SENTINELX_ENROLL_CODE", WORKFLOW)
+        self.assertIn("::add-mask::", WORKFLOW)
+        self.assertNotIn("\n    env:\n      SENTINELX_ENROLL_CODE", WORKFLOW)
+        self.assertIn("Enrollment helper was not pinned", WORKFLOW)
+        self.assertNotIn("workflow_dispatch:\n    inputs:", WORKFLOW)
+        self.assertNotIn("echo \"$SENTINELX_ENROLL_CODE\"", WORKFLOW)
+        self.assertNotIn("printf '%s' \"$SENTINELX_ENROLL_CODE\"", WORKFLOW)
+
+    def test_no_secret_persistence_or_artifact_upload(self):
+        for forbidden in ("upload-artifact", "actions/cache", "SENTINELX_ENROLL_CODE >>", "GITHUB_OUTPUT"):
+            self.assertNotIn(forbidden, WORKFLOW)
+
+    def test_sentinelx_is_browser_only_and_filesystem_tools_are_disabled(self):
+        expected_disabled = (
+            "          disabled_ops:\n"
+            "            - script_run\n"
+            "            - service\n"
+            "            - restart\n"
+            "            - edit\n"
+            "            - edit_upload_init\n"
+            "            - edit_upload_file\n"
+            "            - edit_upload_complete\n"
+            "            - upload_file\n"
+            "            - upload_init\n"
+            "            - upload_chunk\n"
+            "            - upload_complete\n"
+            "            - file_export_init\n"
+            "            - file_export_chunk\n"
+            "            - file_export_complete\n"
+            "            - read\n"
+            "            - list\n"
+            "            - search\n"
+            "            - project_snapshot\n"
+            "            - git\n"
+            "            - read_audit\n"
+            "            - move\n"
+            "            - copy\n"
+            "            - delete\n"
+            "            - chmod\n"
+            "            - chown\n"
+        )
+        self.assertIn(expected_disabled, WORKFLOW)
+        self.assertIn("          file_ops:\n            paths: []", WORKFLOW)
+        self.assertIn("          exec_mode: strict\n          allowed_commands:\n            - agent-browser", WORKFLOW)
+        self.assertNotIn("          services:", WORKFLOW)
+
+    def test_installer_log_is_private_and_removed(self):
+        self.assertIn("          umask 077", WORKFLOW)
+        self.assertGreaterEqual(WORKFLOW.count('rm -f "$RUNNER_TEMP/sentinelx-install.log"'), 3)
+
+    def test_sentinelx_is_least_privilege(self):
+        self.assertRegex(WORKFLOW, r"disabled_ops:\s+- script_run")
+        self.assertIn("exec_mode: strict", WORKFLOW)
+        self.assertRegex(WORKFLOW, r"allowed_commands:\s+- agent-browser")
+        self.assertNotIn("SENTINELX_ENABLE_SUDO", WORKFLOW)
+
+    def test_installer_and_agent_revisions_are_pinned(self):
+        self.assertIn("918fa351cf1c487780e732f1ec50c49f8d0bcfa4", WORKFLOW)
+        self.assertIn("5ea199dfbfe8da1b11f1013c51dd628775ee98ce", WORKFLOW)
+        self.assertIn("agent-browser@0.45.0", WORKFLOW)
+
+    def test_cleanup_is_unconditional_and_tears_down_identity(self):
+        self.assertIn("if: always()", WORKFLOW)
+        self.assertIn("systemctl disable --now sentinelx-cloud-core.service", WORKFLOW)
+        self.assertIn("rm -rf /opt/sentinelx-cloud-core /etc/sentinelx", WORKFLOW)
+        self.assertIn("userdel sentinelx", WORKFLOW)
+
+    def test_browser_policy_is_default_deny_and_read_focused(self):
+        self.assertIn('"default": "deny"', ACTIONS)
+        self.assertIn('"allow": [\n    "navigate",\n    "snapshot"', ACTIONS)
+        self.assertIn('"contentBoundaries": true', POLICY)
+        self.assertIn('"maxOutput": 30000', POLICY)
+        self.assertIn('"actionPolicy": "/opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json"', POLICY)
+
+
+if __name__ == "__main__":
+    unittest.main()
