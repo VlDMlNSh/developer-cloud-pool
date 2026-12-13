@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/pool-console-minimal-worker-2026-12-12
+      - integration/pass328-console-reconstruction-2026-12-13
     paths:
       - "cloudflare/pool-console/**"
       - ".github/workflows/pool-console-validation.yml"

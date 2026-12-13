@@ -17,7 +17,7 @@ Status at initial publication: RUNNING — Git tree reconstructed; exact-head CI
 Reconstruct the read-only Cloud Pool Console on top of the latest D1 ledger candidate without force-pushing the source branch.
 
 - Reuse the 12 non-overlapping Console, validation workflow and Pass 321–326 checkpoint blobs directly from the source PR.
-- Preserve the updated target-base `proofs/d1-ledger/README.md`. The Console branch's one-line migration-ceiling update to 0020 is already present in the newer Pass 327 README, which additionally documents the authenticated fenced checkpoint adapter.
+- Merge the Console branch's one-line migration-ceiling correction (`0001–0019` to `0001–0020`) into the target-base `proofs/d1-ledger/README.md`, retaining the Pass 327 authenticated fenced checkpoint adapter section.
 - Compose `docs/context/GITHUB-CONTEXT-WINDOW.md` from the Pass 327 context candidate plus the complete Console Pass 321–326 history. The resulting chronology keeps the historical pass numbers unchanged.
 - Add this checkpoint and a replacement draft PR for review.
 - No new runtime or development dependencies are introduced.
@@ -40,6 +40,6 @@ Decision: REUSE.
 
 ## Validation
 
-At publication: exact-head workflows and PR diff read-back pending. Final CI run IDs, candidate SHA, changed-file inventory and review state must be recorded after GitHub reports their results.
+Initial merge-result validation: Pool Console Validation run `49066442235`, job `150929767311`, SUCCESS on merge-result SHA `b236c16f91759ef7484f7bff91fc5d9d24bec297`; `npm run check` / Node test runner reported 7 passed, 0 failed. This was merge-result validation, not exact-head validation. Exact-head push validation is pending after adding the reconstruction branch to the push trigger. The D1 README correction will also request the relevant D1 workflow.
 
 Acceptance boundary: this is integration reconstruction and source-level validation only. It does not qualify authenticated UI, live routing, durable task execution, quota enforcement, session persistence or Contour A acceptance.
