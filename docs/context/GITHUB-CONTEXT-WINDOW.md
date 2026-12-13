@@ -13,6 +13,7 @@
 - Cloudflare Billing Usage read returned 403 because this connection lacks `billing:read`; Workers Free entitlement/quota is NOT VERIFIED. No Worker deployed.
 - Live GitHub OAuth, Turnstile, deployed Durable Object persistence, browser/mobile/desktop E2E and authenticated Preview remain NOT RUN / NOT VERIFIED. OAuth/Turnstile credential values were not read or configured.
 - Gemini dispatch: NOT RUN; controller contract, role/account separation, and secret/variable metadata gates were not established in this pass. No agent run IDs or artifacts are claimed.
+- Controller contract re-read from MediaHub OS `main`: `.github/workflows/gemini-batch-dispatch-controller.yml`, blob `7799f0fc713c5bd772ce6820df40a926a83445c8`. Its `agents` mode currently dispatches exactly three child workflows (Agent 1 implementation, Agent 2 tests, Agent 3 security); no Agent 4 child is defined. The four-agent requirement is therefore NOT VERIFIED / not supported by this controller revision. No dispatch occurred; batch-enabled variable and secret-presence metadata were not verified.
 - PR #264 automated qualification policy: OPEN / DRAFT / UNMERGED; head at start of this documentation update `af61d733e0a627f94071080a2d8f0db15934b001`; base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`. Exact-head CI for its prior head was not present.
 - No production action, merge, billing change, secret access, D1 write/migration, or dispatch occurred.
 
