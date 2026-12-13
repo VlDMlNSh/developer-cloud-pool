@@ -28,7 +28,7 @@ Date: 2026-12-13
 - Hosted Durable Object persistence: NOT RUN.
 - Browser, mobile and desktop E2E: NOT RUN.
 - Protected Preview deployment: NOT RUN.
-- Gemini agents: NOT RUN; controller and account/secret metadata gates were not established.
+- Gemini agents: NOT RUN; MediaHub main controller blob `7799f0fc713c5bd772ce6820df40a926a83445c8` dispatches only Agent 1–3; Agent 4 is not implemented in this controller. Batch-enabled variable and secret-presence metadata were not verified.
 - No secrets were read, no resources created, no deployment, merge or production action occurred.
 
 ## Status
