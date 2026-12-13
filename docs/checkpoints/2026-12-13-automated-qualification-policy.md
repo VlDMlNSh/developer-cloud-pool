@@ -23,9 +23,9 @@ Documentation-only change. Validate by reading back every changed file from the 
 
 ## Status
 
-- Documentation authoring: SUCCEEDED when committed.
-- Read-back verification: pending.
-- CI: pending PR creation and exact-head workflow observation.
+- Documentation authoring: SUCCEEDED.
+- Read-back verification: VERIFIED for policy, Context Window, checkpoint and report; exact blob SHAs recorded in the pass evidence.
+- CI: NOT VERIFIED at report time; check exact-head PR workflows separately.
 - Runtime deployment: NOT RUN (out of scope).
 - Contour A: NOT ACCEPTED.
 - Contour B: BLOCKED pending Contour A acceptance.
