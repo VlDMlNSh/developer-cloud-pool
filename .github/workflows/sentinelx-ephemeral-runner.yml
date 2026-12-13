@@ -78,12 +78,35 @@ jobs:
           sudo tee /etc/sentinelx/config.yaml >/dev/null <<'YAML'
           disabled_ops:
             - script_run
+            - service
+            - restart
+            - edit
+            - edit_upload_init
+            - edit_upload_file
+            - edit_upload_complete
+            - upload_file
+            - upload_init
+            - upload_chunk
+            - upload_complete
+            - file_export_init
+            - file_export_chunk
+            - file_export_complete
+            - read
+            - list
+            - search
+            - project_snapshot
+            - git
+            - read_audit
+            - move
+            - copy
+            - delete
+            - chmod
+            - chown
           exec_mode: strict
           allowed_commands:
             - agent-browser
-          services:
-            sentinelx-cloud-core:
-              actions: [status, is-active]
+          file_ops:
+            paths: []
           YAML
           sudo chmod 0644 /etc/sentinelx/config.yaml
 
@@ -124,11 +147,14 @@ jobs:
           PY
           export SENTINELX_CORE_REF="5ea199dfbfe8da1b11f1013c51dd628775ee98ce"
           # Preserve the secret in the process environment, never in argv or logs.
+          umask 077
           sudo --preserve-env=SENTINELX_ENROLL_CODE,SENTINELX_ENROLL_MODE,SENTINELX_SKIP_SUDO,SENTINELX_CORE_REF \
             bash "$installer" >"$RUNNER_TEMP/sentinelx-install.log" 2>&1 || {
+              rm -f "$RUNNER_TEMP/sentinelx-install.log"
               echo "SentinelX installation failed; installer output is withheld to prevent credential disclosure." >&2
               exit 1
             }
+          rm -f "$RUNNER_TEMP/sentinelx-install.log"
           sudo test -s /etc/sentinelx/identity.json
           sudo systemctl is-active --quiet sentinelx-cloud-core.service
 
@@ -161,6 +187,7 @@ jobs:
         shell: bash
         run: |
           set +e
+          rm -f "$RUNNER_TEMP/sentinelx-install.log"
           if id sentinelx >/dev/null 2>&1; then
             sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser close >/dev/null 2>&1
           fi
