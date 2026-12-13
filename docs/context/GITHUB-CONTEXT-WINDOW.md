@@ -2520,3 +2520,22 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 - Cloud Pool ruleset `26550182` active; PR required; 0 approving reviews required; review-thread resolution required. User preference: use GitHub PR links as the review/merge request interface; do not keep asking for separate independent-review/Gemini reviewer cycles. PR #266 is the owner-facing merge request. Continue CI, security contract tests, governance and provenance checks; do not claim independent review.
 - SentinelX Free 0 active / 1 available; all three physical hosts disabled. No enrollment code, Actions secret, host enrollment, runner dispatch, browser smoke, paid fallback, deployment or production mutation.
 - Next: owner reviews/merges PR #266. After merge, verify default-branch workflow and proceed with one bounded ephemeral runner dispatch. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## PASS341 — SentinelX PR checks fully green — 2026-12-13
+
+- PR #266 is MERGED into `Основной`; merge commit `bbf5e57cd70d8c00ca4499211202184cc75ff0de`.
+- Root cause of non-green merge UI: enrollment job was present in the PR workflow and intentionally SKIPPED.
+- PR #267 splits triggers: `.github/workflows/sentinelx-ephemeral-runner.yml` is PR-only; `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml` is manual-only (`workflow_dispatch`) and retains exact default-branch guard.
+- PR #267 current head `8df8218a4527971cdd4b66d10b26985d5491d484`; OPEN, non-draft, mergeable=true; 3 ahead / 0 behind.
+- Exact-head checks: 2/2 SUCCESS, zero skipped. SentinelX run `49083622335`, job `150983967100`; Pool Contract run `49083622328`, job `150983967080`.
+- Owner-facing merge request: https://github.com/VlDMlNSh/developer-cloud-pool/pull/267
+- SentinelX Free: 0 active / 1 available; all three physical hosts disabled. No enrollment code, Actions secret access, runner dispatch, host enrollment or deployment.
+- User requested PR links as merge surface; no repeated independent-review cycle. Active ruleset requires PR, zero approvals, resolved review threads.
+- Next: owner merges PR #267. Then verify workflow on default branch, prepare enrollment code and dispatch one bounded ephemeral runner. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Report: [PASS341](../reports/2026-12-13-pass341-sentinelx-green-pr-checks.md)
+Checkpoint: [PASS341 checkpoint](../checkpoints/2026-12-13-pass341-sentinelx-green-pr-checks.md)
+
+Canonical MediaHub map (reference only; Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
