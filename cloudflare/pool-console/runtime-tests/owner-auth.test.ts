@@ -126,6 +126,99 @@ describe("Pool Console owner authentication on Workers runtime", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  async function seedOAuthState() {
+    const state = oauth.generateRandomState();
+    const verifier = oauth.generateRandomCodeVerifier();
+    const now = Date.now();
+    const tokenHash = await sha256Hex(randomOpaqueToken());
+    const stateHash = await sha256Hex(state);
+    const admitted = await runInDurableObject(storeStub, (store) =>
+      store.admitOAuthStartAttempt(
+        "198.51.100.55",
+        tokenHash,
+        stateHash,
+        verifier,
+        now + 60_000,
+        now + 120_000,
+        now
+      )
+    );
+    expect(admitted.allowed).toBe(true);
+    return { state, verifier };
+  }
+
+  function stubGitHub(profile: { id: number; login: string }) {
+    const fetchMock = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+      const request = input instanceof Request ? input : new Request(input, init);
+      const url = new URL(request.url);
+      if (url.origin === "https://github.com" && url.pathname === "/login/oauth/access_token") {
+        expect(request.method).toBe("POST");
+        const form = new URLSearchParams(await request.clone().text());
+        expect(form.get("client_id")).toBe("synthetic-oauth-client");
+        expect(form.get("client_secret")).toBe("synthetic-not-a-credential");
+        expect(form.get("code")).toBe("synthetic-github-code");
+        expect(form.get("code_verifier")).toBeTruthy();
+        return new Response(JSON.stringify({
+          access_token: "synthetic-github-access-token",
+          token_type: "bearer",
+          scope: "read:user"
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (url.origin === "https://api.github.com" && url.pathname === "/user") {
+        expect(request.method).toBe("GET");
+        expect(request.headers.get("Authorization")).toBe("Bearer synthetic-github-access-token");
+        return new Response(JSON.stringify(profile), {
+          status: 200,
+          headers: {
+            "Content-Type": "application/json",
+            "X-OAuth-Scopes": "read:user"
+          }
+        });
+      }
+      throw new Error("unexpected external request: " + url.origin + url.pathname);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    return fetchMock;
+  }
+
+  it("completes a mocked GitHub OAuth callback and persists only a hashed owner session", async () => {
+    const { state, verifier } = await seedOAuthState();
+    const fetchMock = stubGitHub({ id: 12345, login: "pool-console-owner" });
+    const callback = await dispatch("/auth/github/callback?code=synthetic-github-code&state=" + encodeURIComponent(state), {
+      headers: { Cookie: OAUTH_STATE_COOKIE + "=" + state }
+    });
+
+    expect(callback.status).toBe(303);
+    expect(callback.headers.get("Location")).toBe(ORIGIN + "/");
+    const setCookie = callback.headers.get("Set-Cookie") ?? "";
+    expect(setCookie).toContain(OAUTH_STATE_COOKIE + "=;");
+    const match = setCookie.match(/__Host-pool_console_session=([A-Za-z0-9_-]{43})/);
+    expect(match?.[1]).toBeTruthy();
+    expect(setCookie).toContain("HttpOnly");
+    expect(setCookie).toContain("Secure");
+    expect(setCookie).toContain("SameSite=Lax");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    const row = await runInDurableObject(storeStub, (store) =>
+      store.getSession(await sha256Hex(match![1]), Date.now())
+    );
+    expect(row).toMatchObject({ owner_id: OWNER_ID, owner_login: "pool-console-owner" });
+    expect(row).not.toHaveProperty("access_token");
+    expect(verifier).toBeTruthy();
+  });
+
+  it("rejects a GitHub identity that does not match the configured immutable owner ID", async () => {
+    const { state } = await seedOAuthState();
+    stubGitHub({ id: 54321, login: "different-user" });
+    const callback = await dispatch("/auth/github/callback?code=synthetic-github-code&state=" + encodeURIComponent(state), {
+      headers: { Cookie: OAUTH_STATE_COOKIE + "=" + state }
+    });
+    expect(callback.status).toBe(403);
+    expect(await callback.json()).toEqual({ error: "GITHUB_OWNER_NOT_ALLOWED" });
+    expect(callback.headers.get("Set-Cookie")).toContain(OAUTH_STATE_COOKIE + "=;");
+    expect(callback.headers.get("Set-Cookie") ?? "").not.toContain(SESSION_COOKIE + "=");
+  });
+
   it("requires an owner session before returning D1 status", async () => {
     const response = await worker.fetch(new Request(ORIGIN + "/api/status"), runtimeEnv);
     expect(response.status).toBe(401);
