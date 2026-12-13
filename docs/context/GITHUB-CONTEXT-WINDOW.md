@@ -2280,3 +2280,24 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Context Window was swept for obsolete forward-looking review-gate wording; occurrences of the former phrase were normalized to automated qualification/cross-validation language. Historical facts remain in archived source documents, but the Context Window now explicitly marks old forward-looking gates as superseded.
 - Exact-head PR workflow lookup returned no runs at the recorded head. CI: NOT VERIFIED. Do not claim CI success.
 - Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+
+
+## Pass 334 — Console Preview readiness reconciliation — 2026-12-13
+
+- Canonical `Основной` HEAD re-read: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Console candidate PR #263: OPEN / DRAFT / UNMERGED; candidate branch head `45a604b9f843af680deaaef80627c9cde5ed2337`; tested implementation SHA `447b68798c31c31afd2b141ca79aa51ce4561421`.
+- Exact implementation push CI run 49071548315 SUCCESS; merge-result run 49071550814 SUCCESS (merge result `42eb78c1a1319006f4cc72c8ced468b7b73f7abc)); updated PR head run 49071873838 SUCCESS.
+- Inspected merge-result job logs: syntax validation PASS; Node tests 16/16; Workers runtime / Durable Object tests 10/10. Runtime tests use synthetic credentials and local workerd; hosted OAuth, Turnstile, persistence and browser E2E remain NOT RUN.
+- Cloudflare readback: 0 deployed Worker scripts; existing workers.dev subdomain `jarvis-developer-cloud-pool`; existing D1 `developer-cloud-pool-preview` contains `pool_audit_events`, `pool_runtime_state`, `pool_schema_migrations` and Cloudflare-managed `_cf_KV`.
+- Candidate Wrangler config still contains zero UUID D1 placeholder. Candidate README explicitly prohibits reusing the existing preview DB or applying isolated D1 proof migrations to it.
+- Subscription listing empty is not sufficient proof of Workers Free entitlement. Free entitlement and relevant quotas: NOT VERIFIED.
+- No D1 writes/migrations, database creation, Worker deployment, secret access, live OAuth/Turnstile, model calls, dispatch, merge or Production changes.
+- Gemini/Claude agent runs: NOT RUN in this pass.
+- Pass checkpoint: [2026-12-13-pass334-preview-readiness.md](../checkpoints/2026-12-13-pass334-preview-readiness.md).
+- Pass report: [2026-12-13-pass334-preview-readiness.md](../reports/2026-12-13-pass334-preview-readiness.md).
+- PR #264 remains OPEN / DRAFT / UNMERGED; this pass updates only its documentation working branch.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: verify Workers Free entitlement and quotas; implement deployment preflight; resolve an isolated non-production D1 binding without touching the existing database; then exact-head CI and protected Preview runtime verification.
+
+Canonical MediaHub map (Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
