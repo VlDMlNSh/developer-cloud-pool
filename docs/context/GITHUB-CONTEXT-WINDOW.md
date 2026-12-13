@@ -1,3 +1,20 @@
+# PASS 338 FINAL DOCUMENTATION READ-BACK — 2026-12-13
+
+- PASS338 implementation PR #266: OPEN / DRAFT / UNMERGED; branch `ops/sentinelx-ephemeral-runner-pass338-2026-12-13`; feature HEAD `5176bb5190c2931c0a1b9eaa466bd14565a80ffe`; base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Added serialized SentinelX ephemeral GitHub-hosted runner workflow, least-privilege SentinelX config, Agent Browser 0.45.0 public-domain/default-deny policies and static contract tests.
+- REUSE Agent Browser from PR #246 and official SentinelX Apache-2.0 installer/core; ADAPT installer to pin helper and core commit; BUILD only the bridge workflow and tests.
+- Installer commit `918fa351cf1c487780e732f1ec50c49f8d0bcfa4`; core commit `5ea199dfbfe8da1b11f1013c51dd628775ee98ce`.
+- Exact-head CI for latest feature SHA: no check runs returned; CI NOT VERIFIED. Earlier workflow syntax/security validation run 49077046564 SUCCESS; earlier contract run 49077046573 failed before test execution because setup-python rejected `cache: false`. Source fix committed; latest Python test suite NOT RUN.
+- Source-level current-file checks: 4/4 passed. No enrollment code minted; no Actions secret configured; no host enrolled; no physical host used; no deployment/merge/production mutation.
+- SentinelX Free inventory: 0 connected, 1 slot available; one physical host offline, two disabled. Capabilities unavailable because no agents are online.
+- PASS338 report: [docs/reports/2026-12-13-pass338-sentinelx-ephemeral-runner.md](../reports/2026-12-13-pass338-sentinelx-ephemeral-runner.md).
+- PASS338 checkpoint: [docs/checkpoints/2026-12-13-pass338-sentinelx-ephemeral-runner.md](../checkpoints/2026-12-13-pass338-sentinelx-ephemeral-runner.md).
+- PR #266 must remain Draft/unmerged until exact-head CI and governance are verified. The manual enrollment workflow cannot be dispatched until it is integrated into the default branch. Owner secret action only after that point; the code must be created directly in SentinelX and entered into GitHub Actions secret `SENTINELX_ENROLL_CODE`, never pasted into chat.
+- Next: exact-head CI → governance/base verification → approved integration → owner secret action → one bounded SentinelX runner dispatch → live capabilities/allowlist → remote Agent Browser smoke → cleanup verification.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+---
+
 # PASS 337 FINAL DOCUMENTATION READ-BACK — 2026-12-13
 
 - Working PR #265 is OPEN / DRAFT / UNMERGED; branch docs/pass336-free-tier-evidence-path-master-prompt-3-3; branch HEAD immediately before this final Context Window write: 9e27f7b80e8d5d555a8a1ef1e5a79f840cc620b2. This write advances the branch HEAD; re-read PR metadata for the resulting exact SHA.
