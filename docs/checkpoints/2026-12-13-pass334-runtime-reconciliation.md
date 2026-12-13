@@ -21,7 +21,7 @@ Date: 2026-12-13
 - Read-only status: preview / not_running / 0 active runners / dispatch disabled.
 - D1 query performed 0 writes and changed_db=false.
 - Wrangler's D1 placeholder remains unresolved.
-- Billing Usage endpoint returned 403 for missing `billing:read`; Workers Free entitlement and quota remain NOT VERIFIED.
+- Billing Usage endpoint returned 403 for missing `billing:read`; Account Entitlements returned an empty list. Workers build-minute limits are available (`has_reached_build_minutes_limit=false`, refresh 2026-12-31), but this does not establish Workers Free entitlement or runtime quota; those remain NOT VERIFIED.
 
 ## Qualification limits
 - Live OAuth / Turnstile: NOT RUN.
