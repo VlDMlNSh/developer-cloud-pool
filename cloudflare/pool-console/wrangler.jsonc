@@ -10,5 +10,21 @@
       "database_name": "REPLACE_WITH_APPROVED_POOL_D1_DATABASE",
       "database_id": "00000000-0000-0000-0000-000000000000"
     }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "OWNER_AUTH",
+        "class_name": "OwnerAuthStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "OwnerAuthStore"
+      ]
+    }
   ]
 }

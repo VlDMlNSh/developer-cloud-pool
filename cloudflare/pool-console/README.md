@@ -58,3 +58,14 @@ Therefore:
 - The current Worker is still a static/read-only shell. Its schema-count endpoint does not validate ledger compatibility or authorize any task operation.
 
 No hosted database writes, migration, database creation or Worker deployment occurred during this inspection.
+
+
+## Owner authentication candidate (Pass 333)
+
+- GitHub OAuth Code + PKCE, requesting only `read:user`, with strict immutable numeric owner-ID allowlisting.
+- Server-side SQLite Durable Object stores single-use OAuth state, hashed Turnstile replay fingerprints, rate-limit events, and hashed session-token records. The browser receives only an opaque `__Host-pool_console_session` cookie (Secure, HttpOnly, SameSite=Lax, Path=/; 8-hour maximum).
+- Turnstile Siteverify is server-side, fixed to Cloudflare's endpoint, and validates configured hostname and action. The local DO atomically admits state/PKCE, token replay fingerprint and rate-limit event.
+- Invalid/missing Origin logout returns 403 with no Set-Cookie and no session mutation. Same-origin logout revokes server-side state and expires the cookie.
+- `/api/status` requires a valid owner session. The D1 query remains read-only. Task admission, D1 writes/migrations, executor dispatch, shell, provider/model calls and production changes remain disabled.
+- Required future configuration names: `PUBLIC_ORIGIN`, `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`, `GITHUB_ALLOWED_USER_ID`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`. No values are in source and no values were read or configured during the implementation.
+- Current evidence is synthetic/local-runtime only; live OAuth, real Turnstile, hosted DO persistence, device/browser E2E and deployment remain NOT VERIFIED / NOT RUN.

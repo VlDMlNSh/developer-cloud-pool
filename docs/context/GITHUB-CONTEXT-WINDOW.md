@@ -2,13 +2,13 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-13 — Pass 332 logout CSRF remediation and current-Console auth foundation
+Last refreshed: 2026-12-13 — Pass 333 owner OAuth callback and PR merge-result verification
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed canonical default HEAD: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (verified as PR #257 base and PR #261 ancestor)
-Current Context Window branch: `integration/pass328-console-reconstruction-2026-12-13` (unmerged PR #261 candidate)
+Current Context Window branch: `feat/pool-console-oauth-session-pass333-2026-12-13` (unmerged child candidate based on PR #262)
 PR #261 Pass 329 Console candidate baseline: `d953c5d62a51394887a579da476e853e735acf12` (subsequent Pass 330 documentation commits are recorded later in this Context Window)
-This Context Window is maintained on the unmerged integration candidate branch and is NOT merged into the canonical default branch. Do not represent this working branch as default/canonical production code.
+This Context Window is maintained on the unmerged Pass 333 child candidate and is NOT merged into the canonical default branch. Do not represent this working branch as default/canonical production code.
 
 ---
 
@@ -2508,6 +2508,26 @@ Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh
 - Pass 332 checkpoint: [logout CSRF remediation and current-Console auth foundation](../checkpoints/2026-12-13-pass332-logout-csrf-and-console-auth-foundation.md). Checkpoint commit `aa05429bc93ded9f851dab393612f32227ffa3bf`.
 - Pass 332 actual engineering time NOT MEASURED. Legacy OAuth narrow fix VERIFIED on old-base merge-result; current Console logout boundary VERIFIED at pre-checkpoint candidate test scope; complete current-Console authentication NOT IMPLEMENTED. Contour A IN PROGRESS / NOT ACCEPTED; Contour B BLOCKED.
 - Next: implement owner AuthStore, GitHub OAuth Code + PKCE, Turnstile verification/admission and session gate on the clean PR #262 branch. Keep D1 read-only, no task mutation/dispatch, and obtain independent security review before qualification.
+
+
+## Pass 333 — owner OAuth and durable session integration (2026-12-13)
+
+- Clean child branch: `feat/pool-console-oauth-session-pass333-2026-12-13`, based on PR #262 head `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`. PR #262 is OPEN / DRAFT / UNMERGED on PR #261 head `e925322d0b00bf9cabfbf8a5fb44a2d15d5b6014`; canonical remains `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
+- Pass 333 child PR #263: OPEN / DRAFT / UNMERGED; base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`; final tested code head `447b68798c31c31afd2b141ca79aa51ce4561421`. The branch also contains later documentation-only updates; they do not alter the tested runtime sources.
+- Added auth policy/crypto/Origin/scope/rate/Turnstile helpers, SQLite Durable Object `OwnerAuthStore` + `OWNER_AUTH` migration, a split Node-testable Worker core and Wrangler entrypoint, and MIT-licensed `oauth4webapi 3.8.9` vendor files.
+- Worker implements owner GitHub OAuth Code + PKCE (scope only `read:user`), exact configured numeric owner ID check, Turnstile server verification and atomic local replay/rate/state admission, hashed session tokens, eight-hour `__Host-pool_console_session` cookie, session revocation and protected `/api/status`. D1 query remains read-only; public health explicitly keeps dispatch disabled.
+- Rejected-Origin logout has no cookie or session side effect; same-origin logout revokes the session and expires the cookie. This resolves the static Pass 331 finding at code/test scope; a browser-driven reproduction is still NOT RUN.
+- Exact-head push run `49071548315`, job `150946074502`, checked code HEAD `447b68798c31c31afd2b141ca79aa51ce4561421`: SUCCESS.
+- PR merge-result run `49071550814`, job `150946077838`, checked merge SHA `42eb78c` over PR #262 base `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`: SUCCESS.
+- Both runs: `npm run check` PASS; Node suite 16/16; Workers runtime + SQLite Durable Object suite 10/10; pinned lockfile install PASS.
+- Runtime coverage includes mocked GitHub token exchange/profile lookup, exact persisted PKCE verifier sent to the token endpoint, authorized session issuance and hashed-session readback; unauthorized numeric owner ID rejection; mocked Siteverify success/rejection; replay/state admission; CSRF-safe logout; persisted DO session revocation; owner-protected read-only D1 status.
+- Reuse First: existing Cloudflare SQLite Durable Objects, current Pool Console Worker, existing D1 Vitest setup, Node built-in test runner, and MIT oauth4webapi 3.8.9. No new dependencies or paid resources.
+- Test runtime caveat: pinned Vitest plugin 1.4.7 workerd runs at compatibility date 2026-10-26; production Wrangler config remains 2026-12-12. This is not a full exact-date runtime replica.
+- Live OAuth App configuration/sign-in, live Turnstile, real credentials, hosted D.O. persistence, device/browser E2E, Workers Free entitlement/quota and deployment remain NOT VERIFIED / NOT RUN.
+- No secret values, provider calls, hosted D1 writes/migrations, billing changes, deployment, dispatch, merge or production mutation. Independent security review NOT RUN. Branch protection detail NOT VERIFIED.
+- Pass 333 checkpoint: [owner OAuth and durable session integration](../checkpoints/2026-12-13-pass333-owner-oauth-session-console-integration.md).
+- Contour A remains IN PROGRESS / NOT ACCEPTED; Contour B remains BLOCKED.
+
 
 
 Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
