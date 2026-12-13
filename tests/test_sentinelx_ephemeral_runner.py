@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static security contract tests for the ephemeral SentinelX runner workflow."""
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
