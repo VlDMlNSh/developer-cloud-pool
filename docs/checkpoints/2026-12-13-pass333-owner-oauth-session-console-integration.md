@@ -9,7 +9,7 @@ Status: VERIFIED at exact-head automated-test scope. Full live authentication, d
 - Canonical Contour A base: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`.
 - Console integration base: PR #261 @ `e925322d0b00bf9cabfbf8a5fb44a2d15d5b6014`, based on PR #257 head `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`.
 - Pass 332 prerequisite: PR #262 head `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`, based on PR #261; OPEN / DRAFT / UNMERGED.
-- Pass 333 working branch: `feat/pool-console-oauth-session-pass333-2026-12-13`; final exact-head target `17a7db13b571afcce3862358759b51f0b4da4ebe`.
+- Pass 333 working branch: `feat/pool-console-oauth-session-pass333-2026-12-13`; final code/test HEAD `447b68798c31c31afd2b141ca79aa51ce4561421`.
 - Pass 333 first implementation commit: `139e2713348b46f0d44b601cf21d1056f2d538eb`; Worker integration commit: `46c896224f3ae4eea79827a434d6ed377d983dfc`; exact-head CI candidate: `17a7db13b571afcce3862358759b51f0b4da4ebe`.
 
 ## Scope and implementation
@@ -24,7 +24,7 @@ A bounded vertical slice to complete the owner-authentication foundation on a cl
 - Protected `/api/status` behind a valid owner session. Its D1 query remains read-only. Public `/health` continues to report `dispatchEnabled=false`. No task submission, provider routing, workflow dispatch, arbitrary shell or external side effects were introduced.
 - Corrected the Pass 331 logout CSRF side effect: missing or invalid Origin returns 403 without `Set-Cookie` and without server-side revocation. Same-origin logout revokes the stored session and expires the cookie.
 - Turnstile Siteverify uses the fixed endpoint `https://challenges.cloudflare.com/turnstile/v0/siteverify`, bounded token input, expected hostname/action and local one-use replay fingerprint. OAuth state, PKCE verifier, Turnstile fingerprint and rate event are admitted in one D.O. SQLite transaction.
-- No secret values or live OAuth/Turnstile credentials were read or configured. Tests use synthetic values and mocked Siteverify only.
+- No secret values or live OAuth/Turnstile credentials were read or configured. Tests use synthetic values and mocked Turnstile Siteverify and GitHub token/profile responses only.
 
 ## Reuse First
 
@@ -39,13 +39,11 @@ Decision: REUSE / ADAPT.
 
 GitHub Actions Pool Console Validation push run:
 
-- Run: `49071085361`
-- Job: `150944576501`
-- Candidate HEAD checked out: `17a7db13b571afcce3862358759b51f0b4da4ebe`
-- Outcome: SUCCESS.
+- Exact-head push run: `49071548315`, job `150946074502`, code HEAD `447b68798c31c31afd2b141ca79aa51ce4561421`: SUCCESS.
+- PR merge-result run: `49071550814`, job `150946077838`, merge SHA `42eb78c` over PR #262 base `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`: SUCCESS.
 - `npm run check`: SUCCESS.
 - Node suite: `16/16`, 0 failures.
-- Workers runtime / SQLite Durable Object suite: `8/8`, 0 failures.
+- Workers runtime / SQLite Durable Object suite: `10/10`, 0 failures.
 - Exact lockfile install: SUCCESS.
 - No dependency audit ran in this workflow; do not infer a fresh audit from this CI.
 
@@ -54,11 +52,11 @@ The Worker Wrangler `compatibility_date` remains `2026-12-12`. The test-only Min
 ## Qualification limits / remaining blockers
 
 - The successful CI exercises mocked Turnstile Siteverify, OAuth initiation, replay rejection, DO SQLite session persistence/revocation, missing/cross-origin logout, protected route behavior and the existing read-only D1 query using a fake binding.
-- A successful OAuth callback through mocked GitHub token exchange/profile is NOT RUN in this pass. Live GitHub OAuth, live Turnstile, configured OAuth App, configured secrets, deployed Durable Object, browser/iPhone/desktop E2E and real Cloudflare resource entitlement/quota are NOT VERIFIED.
+- A mocked OAuth callback round-trip is covered, including GitHub token exchange, profile scope/owner checks and session issuance. Live GitHub OAuth, live Turnstile, configured OAuth App, configured secrets, deployed Durable Object, browser/iPhone/desktop E2E and real Cloudflare resource entitlement/quota are NOT VERIFIED.
 - Browser/device layout QA is NOT RUN. The UI retains the graphite palette and responsive viewport styling.
 - Independent security review is NOT RUN. Formal review of the exact final SHA is required before qualification or merge.
 - The Cloudflare D1 UUID in Wrangler remains all-zero placeholder. No hosted D1 schema/data was accessed or mutated.
-- PR #262 remains the fail-closed logout boundary prerequisite on PR #261; do not merge. PR #257/#261, PR #255 and PR #262 remain separate OPEN/DRAFT candidates. Pass 333 child PR creation and merge-result CI are the next gates.
+- PR #263 is OPEN / DRAFT / UNMERGED, head `447b68798c31c31afd2b141ca79aa51ce4561421`, base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`. Exact-head push and merge-result CI are SUCCESS. PR #255/#257/#261/#262 remain separate OPEN/DRAFT candidates; none is merged.
 - Branch protection detail remains NOT VERIFIED; active ruleset #26550182 requires PR/thread resolution but zero required approvals. No merge is authorized by the presence of passing CI.
 - Contour A is IN PROGRESS / NOT ACCEPTED. Contour B is BLOCKED.
 
@@ -74,6 +72,6 @@ The Worker Wrangler `compatibility_date` remains `2026-12-12`. The test-only Min
 - Actual engineering time: NOT MEASURED.
 - Status: local auth/session foundation VERIFIED at automated-test scope; production authentication and full Contour A NOT ACCEPTED.
 
-Next concrete step: open a Draft child PR targeting PR #262, obtain exact merge-result CI, request independent security review on the final SHA, and then qualify the OAuth callback and browser-based sign-in in a separately authorized protected preview. Do not merge or deploy during these gates.
+Next concrete step: obtain independent security review on PR #263's final SHA; then, only with explicit preview authorization and configured owner credentials, qualify live OAuth/Turnstile and browser-based sign-in in a protected preview. Do not merge or deploy during these gates.
 
 Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
