@@ -2490,3 +2490,23 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 Canonical MediaHub map (reference only; Contour B remains blocked):
 https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
+
+## PASS340 — SentinelX browser-only capability boundary hardening — 2026-12-13
+
+- Report: [2026-12-13-pass340-sentinelx-browser-only-hardening.md](../reports/2026-12-13-pass340-sentinelx-browser-only-hardening.md).
+- Checkpoint: [2026-12-13-pass340-sentinelx-browser-only-hardening.md](../checkpoints/2026-12-13-pass340-sentinelx-browser-only-hardening.md).
+- PR #266 final feature HEAD `d22db8021f6f3e114931da3736dd0b4b334d1b6d`, base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; OPEN/non-draft/UNMERGED; 16 ahead, 0 behind.
+- Reviewed pinned SentinelX Core `5ea199dfbfe8da1b11f1013c51dd628775ee98ce`: `allowed_commands` gates only `exec`; separate operation registry includes service/restart, script_run, edit/upload/file-export, filesystem, project snapshot, Git, audit and mutating file ops. The workflow now disables all non-browser operations except mandatory introspection and constrained exec; only `agent-browser` is allowed; `file_ops.paths: []`; no service-control grants.
+- Installer output log now uses `umask 077` and is deleted on success, failure and unconditional teardown.
+- Exact-head SentinelX CI run `49082970088`, job `150981935688`: SUCCESS, 10/10 tests; enrollment job `150981987047` SKIPPED on PR event.
+- Exact-head Pool Contract run `49082970093`, job `150981935832`: SUCCESS; all six workflow YAML parsed; `POOL_CONTRACT_VALIDATION=PASS`.
+- Final workflow blob `5372a1b5ba43a15dae59cf00da16f846c278b945`; test blob `1b7c47b5cb3f7d187b27dba01457ca33ff3b869f`.
+- Approved Gemini controller is in MediaHub OS and pinned to MediaHub main/fixed tasks. Safe no-secret probe run `49082761722` passed jobs `150981276310` and `150981297194`; readiness/dispatch jobs skipped. No Gemini child agents were dispatched. Three-role Cloud Pool PR review NOT RUN because this controller cannot target the Cloud Pool SHA.
+- Cloud Pool ruleset `26550182` active; required PR, 0 approving reviews, review-thread resolution; no bypass actors. PR #266 remains unmerged.
+- SentinelX Free 0 active / 1 available; all three physical hosts disabled. Actions secret presence NOT VERIFIED; no secret values read; no enrollment code, host enrollment, runner dispatch, remote capability verification, browser smoke, deployment or production mutation.
+- Next: obtain an approved independent review route for Cloud Pool PR #266 at exact SHA; then verify integration gates. Only after default-branch integration and readiness should the owner create the one-time enrollment code directly in GitHub Actions secret `SENTINELX_ENROLL_CODE`.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Canonical MediaHub map (reference only; Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
