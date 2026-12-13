@@ -199,8 +199,9 @@ describe("Pool Console owner authentication on Workers runtime", () => {
     expect(setCookie).toContain("SameSite=Lax");
     expect(fetchMock).toHaveBeenCalledTimes(2);
 
+    const sessionTokenHash = await sha256Hex(match![1]);
     const row = await runInDurableObject(storeStub, (store) =>
-      store.getSession(await sha256Hex(match![1]), Date.now())
+      store.getSession(sessionTokenHash, Date.now())
     );
     expect(row).toMatchObject({ owner_id: OWNER_ID, owner_login: "pool-console-owner" });
     expect(row).not.toHaveProperty("access_token");
