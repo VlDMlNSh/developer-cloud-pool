@@ -4,6 +4,7 @@
 - Status: VERIFIED for deterministic runtime/CI expansion only.
 - Target code SHA: `e24e9ae93658d337e57b78d663fcc083a94ca12f`
 - PR #263: OPEN / DRAFT / UNMERGED.
+- Canonical ruleset `26550182`: PR required, zero required approvals, review-thread resolution required, no bypass actors. Branch-protection endpoint returned 403; ruleset detail was readable. PR #263 is based on PR #262 feature branch; no merge attempted.
 - Push CI: [49074335075](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49074335075) SUCCESS.
 - Merge-result CI: [49074338598](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49074338598) SUCCESS.
 - Node route/policy tests: 16/16.
