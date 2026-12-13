@@ -2510,3 +2510,13 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 Canonical MediaHub map (reference only; Contour B remains blocked):
 https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
+
+## PASS340 — PR-first qualification workflow — 2026-12-13
+
+- Current PR #266 head `d22db8021f6f3e114931da3736dd0b4b334d1b6d`; branch `ops/sentinelx-ephemeral-runner-pass338-2026-12-13`; base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; OPEN, non-draft, mergeable=true, UNMERGED; 16 ahead / 0 behind.
+- Exact-head SentinelX run `49082970088`, job `150981935688`: SUCCESS, 10/10 contract tests; enrollment job `150981987047` SKIPPED on PR event as intended.
+- Exact-head Pool Contract run `49082970093`, job `150981935832`: SUCCESS; YAML/security contract validation passed.
+- PASS340 hardened SentinelX to browser-only operation surface: all non-browser operations disabled except mandatory introspection and strict exec; only `agent-browser`; file paths empty; no service-control grants; installer log private and unconditionally removed.
+- Cloud Pool ruleset `26550182` active; PR required; 0 approving reviews required; review-thread resolution required. User preference: use GitHub PR links as the review/merge request interface; do not keep asking for separate independent-review/Gemini reviewer cycles. PR #266 is the owner-facing merge request. Continue CI, security contract tests, governance and provenance checks; do not claim independent review.
+- SentinelX Free 0 active / 1 available; all three physical hosts disabled. No enrollment code, Actions secret, host enrollment, runner dispatch, browser smoke, paid fallback, deployment or production mutation.
+- Next: owner reviews/merges PR #266. After merge, verify default-branch workflow and proceed with one bounded ephemeral runner dispatch. Contour A NOT ACCEPTED; Contour B BLOCKED.
