@@ -2432,3 +2432,11 @@ Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh
 - PR #258 was CLOSED / UNMERGED as a stale-base duplicate after its implementation and Passes 321–326 were verified present in PR #261. Its replacement remains a Draft pending independent review.
 - Formal reviews on PR #261: 0. Active repository ruleset `26550182` is read back; it requires PR/thread resolution but 0 approving reviews. Branch-protection endpoint returned 403 to the connected integration, so branch-protection details are NOT VERIFIED. Project-level independent review remains outstanding.
 - No hosted D1 write/migration, Worker deployment, secret access, provider call, executor dispatch, Gemini/Claude run, production mutation or merge occurred. Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+
+### Pass 328 — final documentation-head evidence
+
+- Documentation/evidence commit `0e312f328615a73467d3d711537de52b43b7ed23` was validated directly by push run `49066707425`, job `150930630539`, SUCCESS; job log checked out the exact SHA and reported 7 passed / 0 failed.
+- The corresponding pull_request run `49066710329`, job `150930639583`, SUCCESS; log checked out merge-result `118e8c57796e1987a0affdf80ac4fc786a555b7d` and reported 7 passed / 0 failed.
+- Final read-back before this evidence checkpoint: PR #261 compare against `47eda9f01909f8dbb522b84df4ecc9c6b894c9de` = 3 commits ahead / 0 behind, 15 changed files. PR #261 reports `mergeable=true`, `mergeable_state=clean`, remains OPEN / DRAFT / UNMERGED, and has 0 formal reviews.
+- PR #258 remains CLOSED / UNMERGED / superseded. PR #257 remains OPEN / DRAFT / UNMERGED at `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`; PR #260 remains OPEN / DRAFT / UNMERGED at its last observed head `47c70549a1e960a33d615212c6afdc1bed0fc346`.
+- Active ruleset `26550182` has PR requirement, deletion/non-fast-forward restrictions and review-thread resolution, but zero mandatory approving reviews. Branch-protection read remains NOT VERIFIED (403 for this integration). Independent security review is NOT RUN.
