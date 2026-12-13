@@ -148,7 +148,7 @@ describe("Pool Console owner authentication on Workers runtime", () => {
     return { state, verifier };
   }
 
-  function stubGitHub(profile: { id: number; login: string }) {
+  function stubGitHub(profile: { id: number; login: string }, expectedVerifier: string) {
     const fetchMock = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
       const request = input instanceof Request ? input : new Request(input, init);
       const url = new URL(request.url);
@@ -158,7 +158,7 @@ describe("Pool Console owner authentication on Workers runtime", () => {
         expect(form.get("client_id")).toBe("synthetic-oauth-client");
         expect(form.get("client_secret")).toBe("synthetic-not-a-credential");
         expect(form.get("code")).toBe("synthetic-github-code");
-        expect(form.get("code_verifier")).toBeTruthy();
+        expect(form.get("code_verifier")).toBe(expectedVerifier);
         return new Response(JSON.stringify({
           access_token: "synthetic-github-access-token",
           token_type: "bearer",
@@ -184,7 +184,7 @@ describe("Pool Console owner authentication on Workers runtime", () => {
 
   it("completes a mocked GitHub OAuth callback and persists only a hashed owner session", async () => {
     const { state, verifier } = await seedOAuthState();
-    const fetchMock = stubGitHub({ id: 12345, login: "pool-console-owner" });
+    const fetchMock = stubGitHub({ id: 12345, login: "pool-console-owner" }, verifier);
     const callback = await dispatch("/auth/github/callback?code=synthetic-github-code&state=" + encodeURIComponent(state), {
       headers: { Cookie: OAUTH_STATE_COOKIE + "=" + state }
     });
@@ -211,7 +211,7 @@ describe("Pool Console owner authentication on Workers runtime", () => {
 
   it("rejects a GitHub identity that does not match the configured immutable owner ID", async () => {
     const { state } = await seedOAuthState();
-    stubGitHub({ id: 54321, login: "different-user" });
+    stubGitHub({ id: 54321, login: "different-user" }, (await seedOAuthState()).verifier);
     const callback = await dispatch("/auth/github/callback?code=synthetic-github-code&state=" + encodeURIComponent(state), {
       headers: { Cookie: OAUTH_STATE_COOKIE + "=" + state }
     });
