@@ -44,6 +44,20 @@ test("serves the Turnstile login form with safe headers and public sitekey only"
   assert.match(html, /data-sitekey=['\"]synthetic-sitekey['\"]/);
   assert.doesNotMatch(html, /synthetic-turnstile-not-a-credential/);
 });
+test("retains the approved responsive graphite console design for owner sessions", async () => {
+  const response = await worker.fetch(request("/", "GET", { Cookie: ownerCookie() }), ownerEnv());
+  assert.equal(response.status, 200);
+  assertSecurityHeaders(response);
+  const html = await response.text();
+  assert.match(html, /name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'/);
+  for (const token of ["#111111", "#1B1B1B", "#292929", "#414141", "#777777", "#B0B0B0", "#D5D5D5", "#F2F2F2"]) {
+    assert.ok(html.includes(token), `missing graphite token: ${token}`);
+  }
+  assert.match(html, /width:min\(48rem,calc\(100% - 2\.5rem\)\)/);
+  assert.match(html, /button:focus-visible/);
+  assert.match(html, /action='\/auth\/logout'/);
+});
+
 test("public health endpoint keeps dispatch disabled", async () => {
   const response = await worker.fetch(request("/health"), { PUBLIC_ORIGIN: ORIGIN });
   assert.equal(response.status, 200);
