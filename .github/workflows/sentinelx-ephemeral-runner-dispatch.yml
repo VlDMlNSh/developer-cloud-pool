@@ -200,8 +200,16 @@ jobs:
           # ~/.agent-browser; keep the service user's socket state in a private,
           # explicitly owned runtime directory instead.
           sudo install -d -o sentinelx -g sentinelx -m 0700 /run/sentinelx-agent-browser
+          # Chrome resolves Crashpad config/cache locations through XDG. Keep
+          # both writable and private for the non-login service account rather
+          # than relying on implicit HOME defaults.
+          sudo install -d -o sentinelx -g sentinelx -m 0700 \
+            /run/sentinelx-agent-browser/chrome-config \
+            /run/sentinelx-agent-browser/chrome-cache
           browser_env=(
             HOME=/opt/sentinelx-cloud-core
+            XDG_CONFIG_HOME=/run/sentinelx-agent-browser/chrome-config
+            XDG_CACHE_HOME=/run/sentinelx-agent-browser/chrome-cache
             AGENT_BROWSER_CONFIG=/opt/sentinelx-cloud-core/.agent-browser/free-web-surfing.json
             AGENT_BROWSER_ACTION_POLICY=/opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json
             AGENT_BROWSER_SOCKET_DIR=/run/sentinelx-agent-browser
@@ -279,6 +287,8 @@ jobs:
           set +e
           timeout 12s sudo -u sentinelx env \
             HOME=/opt/sentinelx-cloud-core \
+            XDG_CONFIG_HOME=/run/sentinelx-agent-browser/chrome-config \
+            XDG_CACHE_HOME=/run/sentinelx-agent-browser/chrome-cache \
             TMPDIR=/run/sentinelx-agent-browser \
             XDG_RUNTIME_DIR=/run/sentinelx-agent-browser \
             "$chrome_bin" \
