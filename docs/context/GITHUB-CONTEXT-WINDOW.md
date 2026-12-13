@@ -2254,3 +2254,37 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## Pass 312 — FCC / Claude Code executor ported to current canonical base — 2026-12-12
+
+- Current canonical base at branch creation: `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; branch `integration/pass306-fcc-current-canonical-2026-12-12` was created directly from this exact SHA after a fresh GitHub default-branch read.
+- Ported the no-secret FCC executor slice from PR #253 onto this clean base: pinned FCC source/lockfile hashes, official Claude Code signed APT release-manifest and binary checksum verification, loopback-only FCC server, synthetic local OpenAI-compatible mock provider, fresh isolated HOME, explicit child environment allowlist, and sanitized evidence artifact only.
+- Original PR #253 head `404b5cbbdf5e94acb845c1de71da114b35518439`: exact-head FCC integration run `48819378982` SUCCESS (job `150103785816`); contract validation `48819378933` SUCCESS (job `150103744502`). The integration job steps, including signed CLI install, invocation via `fcc-claude`, and sanitized artifact upload, all SUCCESS. Artifact `16539748506`, 742 bytes, retention until 2026-12-18.
+- The previous PR #253 is OPEN/DRAFT/UNMERGED and mergeable=false against stale base `c0ab6a2e610901e3f070c59e895897416416c9a1`; it was not merged. This port uses a new branch rooted at current canonical instead of rebasing/force-pushing the existing PR.
+- New current-base PR #255: OPEN / DRAFT / UNMERGED; exact head `661b5aa12997ae52f50b48e5bf3ca23163b225d7`; base canonical `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; 8 commits ahead / 0 behind; mergeable=true at read-back.
+- Exact-head Pool Contract Validation run `48949202054` SUCCESS / job `150552123836`; FCC integration run `48949202059` SUCCESS / job `150552123467`. The latter verified signed Claude Code CLI installation, actual invocation via FCC to the loopback mock provider, and sanitized artifact upload.
+- Artifact `16606216217`, 742 bytes, SHA-256 `84ba6a37bbba6adbde28d093a6da59d471683fbdd9c27894685d2719f43c271c`; retention until 2026-12-19.
+- Formal reviews: 0; independent security review NOT RUN.
+- FCC upstream remains pinned to `eb92e4c07af0d6ad8881dce1cd958c3d072c27c5`, license AGPL-3.0-only. No new runtime dependency was introduced.
+- No live provider/API call, real provider credential, secret read, dispatch, merge, deployment or production mutation. The mock integration does not prove free-tier eligibility, provider account identity/quota, persistent task state, Jarvis UI, cancellation/recovery or mobile/desktop E2E.
+- Status: executor mock integration VERIFIED on original PR #253; current-base port VERIFIED / exact-head CI SUCCESS; independent security review NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Related: PR #253 https://github.com/VlDMlNSh/developer-cloud-pool/pull/253; Cloud Pool recovery PR #254 https://github.com/VlDMlNSh/developer-cloud-pool/pull/254; Jarvis qualification Issue #172 https://github.com/VlDMlNSh/developer-cloud-pool/issues/172; security gaps Issue #239 https://github.com/VlDMlNSh/developer-cloud-pool/issues/239.
+- Next: obtain independent security review of PR #255; verify FCC AGPL-3.0-only release implications and continue Jarvis task-state/UI integration only after security boundaries are reviewed. Do not run live provider canary before account/quota/terms gates.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## Pass 313 — FCC child environment policy regression tests — 2026-12-12
+
+- Added scripts/cloud_pool/test_exec_allowlist.py: 11 adversarial unittest cases for the existing child-process environment allowlist; no runtime behavior or dependency changes.
+- Added the test to the FCC integration workflow before tool installation and included the test path in its trigger filter.
+- Reuse First: Python standard library is sufficient for this narrow environment/path/mode policy; no third-party dependency added.
+- Code/workflow commit `b29c91d405586a18c4b721c72267d543012d5146`; test blob `43b95216205b1b09e553ed64323e9fe33d6228aa`; workflow blob `c89ba17dcae030ef126e94d8f2afb81852dbd734`.
+- Local unittest: 11 passed / 0 failed. Exact-head Pool Contract run `48954151918` SUCCESS; FCC integration run `48954151996` SUCCESS; new allowlist test step SUCCESS.
+- No real provider credentials, external provider calls, secret reads, dispatch, merge, deployment or production mutation.
+- Independent security review NOT RUN; FCC AGPL-3.0-only legal/release review remains open; durable task state, cancellation/recovery and UI continuity NOT VERIFIED.
+- PR #255 remains OPEN/DRAFT/UNMERGED. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Report: docs/reports/2026-12-12-pass313-fcc-child-environment-tests.md.
+- Next: independent security review of PR #255 and continue durable task-state/runner lifecycle qualification under Issue #172, with dispatch disabled.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md

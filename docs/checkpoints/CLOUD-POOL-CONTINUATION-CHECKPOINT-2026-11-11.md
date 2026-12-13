@@ -360,3 +360,46 @@ The earlier note that PR #434 was the pending HMAC syntax fix is superseded by c
 - Next step: genuine storage-backed repository-wide lease with monotonic fencing, expiry and crash recovery for Issue #96 under Issue #94; dispatch remains disabled until exact-head CI, governance, trusted-main no-secret probe and independent review pass.
 - Detailed report: ../reports/2026-11-16-next-gemini-ci-gate-and-dispatch-correlation.md
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+## Pass 306 — real Claude Code CLI / FCC loopback bridge — 2026-12-11
+
+- PR #253 remains DRAFT / OPEN / UNMERGED on `feat/pass305-real-fcc-launcher-mock-provider-2026-12-11`; canonical base SHA `c0ab6a2e610901e3f070c59e895897416416c9a1`.
+- Installed official Claude Code APT package `2.1.332-1` on ephemeral GitHub-hosted Ubuntu 24.04. Verified Anthropic release signing-key fingerprint, detached release-manifest signature and installed executable checksum against the signed `linux-x64` manifest.
+- Real Claude Code CLI headless invocation through real FCC `fcc-claude` returned exactly `bridge-ok`. FCC proxy bound to loopback; one local mock-provider request authenticated with synthetic credentials; no real provider inference, no real provider credentials, no secret values emitted.
+- Exact code head `f11fe67957ccb017d04fe8943b536523e78d537a`: FCC integration run `48818961200` SUCCESS / job `150102301194` SUCCESS; contract run `48818961148` SUCCESS.
+- Artifact `16540184615`, 742 bytes, SHA-256 `388770ca1f7171b56ca69b8b29835f0360c0d491b820e44f71c6514abe5fc902`: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/48818961200/artifacts/16540184615
+- Detailed evidence: `docs/reports/2026-12-11-pass306-real-claude-code-fcc.md`.
+- FCC AGPL-3.0-only legal/release gate remains open. PR has no formal review; no merge or deployment.
+- **VERIFIED:** real CLI through FCC to local mock. **NOT RUN:** live provider/account/quota check. **NOT VERIFIED:** Jarvis task intake, actual repository task execution, persistent state/recovery, authenticated UI and mobile/desktop E2E. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: independently establish free API eligibility and terms for one existing provider credential without reading its value; then only an explicitly authorized bounded canary. Reconcile Jarvis OAuth/task intake before wiring the executor.
+
+
+## Pass 312 — current-canonical FCC executor port — 2026-12-12
+
+- PR #255: https://github.com/VlDMlNSh/developer-cloud-pool/pull/255; OPEN / DRAFT / UNMERGED; exact head before final docs refresh `661b5aa12997ae52f50b48e5bf3ca23163b225d7`; base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b); 8 commits ahead / 0 behind; mergeable=true at read-back.
+- Exact-head Pool Contract Validation run `48949202054` SUCCESS / job `150552123836`.
+- Exact-head FCC integration run `48949202059` SUCCESS / job `150552123467`; actual official signed Claude Code CLI invoked via FCC to local loopback mock provider; sanitized evidence artifact upload succeeded.
+- Artifact `16606216217`, 742 bytes, SHA-256 `84ba6a37bbba6adbde28d093a6da59d471683fbdd9c27894685d2719f43c271c`; retention until 2026-12-19.
+- Ported implementation is source-derived from PR #253, but now has current canonical ancestry. PR #253 remains separate, stale-base, open/draft/unmerged.
+- No live provider/API call, real provider credentials, secret read, dispatch, merge or deployment. FCC AGPL-3.0-only legal/release gate remains open.
+- Independent security review NOT RUN; provider account identity, terms and free quota NOT VERIFIED; durable task state, UI and cancellation/recovery remain NOT VERIFIED.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Next: independent security review of PR #255; then integrate executor with qualified task state and Jarvis UI, preserving dispatch disabled until authorization and recovery gates pass.
+
+
+## Pass 313 — FCC child environment policy regression tests — 2026-12-12
+
+- Added scripts/cloud_pool/test_exec_allowlist.py: 11 adversarial unittest cases for the existing child-process environment allowlist; no runtime behavior or dependency changes.
+- Added the test to the FCC integration workflow before tool installation and included the test path in its trigger filter.
+- Reuse First: Python standard library is sufficient for this narrow environment/path/mode policy; no third-party dependency added.
+- Code/workflow commit `b29c91d405586a18c4b721c72267d543012d5146`; test blob `43b95216205b1b09e553ed64323e9fe33d6228aa`; workflow blob `c89ba17dcae030ef126e94d8f2afb81852dbd734`.
+- Local unittest: 11 passed / 0 failed. Exact-head Pool Contract run `48954151918` SUCCESS; FCC integration run `48954151996` SUCCESS; new allowlist test step SUCCESS.
+- No real provider credentials, external provider calls, secret reads, dispatch, merge, deployment or production mutation.
+- Independent security review NOT RUN; FCC AGPL-3.0-only legal/release review remains open; durable task state, cancellation/recovery and UI continuity NOT VERIFIED.
+- PR #255 remains OPEN/DRAFT/UNMERGED. Contour A BLOCKED / NOT ACCEPTED; Contour B BLOCKED.
+- Report: docs/reports/2026-12-12-pass313-fcc-child-environment-tests.md.
+- Next: independent security review of PR #255 and continue durable task-state/runner lifecycle qualification under Issue #172, with dispatch disabled.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
