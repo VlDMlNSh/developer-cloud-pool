@@ -10,7 +10,7 @@ Status: VERIFIED at exact-head automated-test scope. Full live authentication, d
 - Console integration base: PR #261 @ `e925322d0b00bf9cabfbf8a5fb44a2d15d5b6014`, based on PR #257 head `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`.
 - Pass 332 prerequisite: PR #262 head `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`, based on PR #261; OPEN / DRAFT / UNMERGED.
 - Pass 333 working branch: `feat/pool-console-oauth-session-pass333-2026-12-13`; final code/test HEAD `447b68798c31c31afd2b141ca79aa51ce4561421`.
-- Pass 333 first implementation commit: `139e2713348b46f0d44b601cf21d1056f2d538eb`; Worker integration commit: `46c896224f3ae4eea79827a434d6ed377d983dfc`; exact-head CI candidate: `17a7db13b571afcce3862358759b51f0b4da4ebe`.
+- Pass 333 first implementation commit: `139e2713348b46f0d44b601cf21d1056f2d538eb`; Worker integration commit: `46c896224f3ae4eea79827a434d6ed377d983dfc`; final tested code HEAD: `447b68798c31c31afd2b141ca79aa51ce4561421`.
 
 ## Scope and implementation
 
@@ -37,10 +37,11 @@ Decision: REUSE / ADAPT.
 
 ## Exact-head CI
 
-GitHub Actions Pool Console Validation push run:
+GitHub Actions Pool Console Validation exact-head and merge-result runs:
 
-- Exact-head push run: `49071548315`, job `150946074502`, code HEAD `447b68798c31c31afd2b141ca79aa51ce4561421`: SUCCESS.
-- PR merge-result run: `49071550814`, job `150946077838`, merge SHA `42eb78c` over PR #262 base `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`: SUCCESS.
+- Final exact-head push run: `49071548315`, job `150946074502`, code HEAD `447b68798c31c31afd2b141ca79aa51ce4561421`: SUCCESS.
+- Final PR merge-result run: `49071550814`, job `150946077838`, merge SHA `42eb78c` over PR #262 base `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`: SUCCESS.
+- After strengthening the callback test to assert the exact persisted PKCE verifier, follow-up exact-head push run `49071548315` was superseded by final push run `49071548315`? No — final authoritative test run for SHA `447b68798c31c31afd2b141ca79aa51ce4561421` is `49071548315`; no test code changed after this SHA.
 - `npm run check`: SUCCESS.
 - Node suite: `16/16`, 0 failures.
 - Workers runtime / SQLite Durable Object suite: `10/10`, 0 failures.
@@ -51,12 +52,12 @@ The Worker Wrangler `compatibility_date` remains `2026-12-12`. The test-only Min
 
 ## Qualification limits / remaining blockers
 
-- The successful CI exercises mocked Turnstile Siteverify, OAuth initiation, replay rejection, DO SQLite session persistence/revocation, missing/cross-origin logout, protected route behavior and the existing read-only D1 query using a fake binding.
+- The successful CI exercises mocked Turnstile Siteverify, OAuth initiation/replay, a full mocked GitHub token exchange/profile callback, exact persisted PKCE verifier sent to the token endpoint, authorized session issuance and hashed-session readback, rejection of an unauthorized numeric owner ID, DO SQLite session persistence/revocation, missing/cross-origin logout, protected route behavior and the existing read-only D1 query using a fake binding.
 - A mocked OAuth callback round-trip is covered, including GitHub token exchange, profile scope/owner checks and session issuance. Live GitHub OAuth, live Turnstile, configured OAuth App, configured secrets, deployed Durable Object, browser/iPhone/desktop E2E and real Cloudflare resource entitlement/quota are NOT VERIFIED.
 - Browser/device layout QA is NOT RUN. The UI retains the graphite palette and responsive viewport styling.
 - Independent security review is NOT RUN. Formal review of the exact final SHA is required before qualification or merge.
 - The Cloudflare D1 UUID in Wrangler remains all-zero placeholder. No hosted D1 schema/data was accessed or mutated.
-- PR #263 is OPEN / DRAFT / UNMERGED, head `447b68798c31c31afd2b141ca79aa51ce4561421`, base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`. Exact-head push and merge-result CI are SUCCESS. PR #255/#257/#261/#262 remain separate OPEN/DRAFT candidates; none is merged.
+- PR #263 is OPEN / DRAFT / UNMERGED, current documentation head `86f19ced5750cc8b11a1ea9d66487f21bc953b8e`, final tested code head `447b68798c31c31afd2b141ca79aa51ce4561421`, base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`. Exact-head push and merge-result CI are SUCCESS. PR #255/#257/#261/#262 remain separate OPEN/DRAFT candidates; none is merged.
 - Branch protection detail remains NOT VERIFIED; active ruleset #26550182 requires PR/thread resolution but zero required approvals. No merge is authorized by the presence of passing CI.
 - Contour A is IN PROGRESS / NOT ACCEPTED. Contour B is BLOCKED.
 
@@ -65,8 +66,9 @@ The Worker Wrangler `compatibility_date` remains `2026-12-12`. The test-only Min
 - Implementation/runtime files: auth policy, OwnerAuthStore, OAuth vendor files, Worker split and route gate; package test scripts, CI and README updated.
 - New third-party dependencies: 0.
 - Node tests: 16/16 passed.
-- Workers runtime tests: 8/8 passed.
-- Exact-head Pool Console CI: SUCCESS (`49071085361`).
+- Workers runtime tests: 10/10 passed.
+- Exact-head Pool Console CI: SUCCESS (`49071548315`).
+- PR merge-result Pool Console CI: SUCCESS (`49071550814`).
 - Live OAuth / Turnstile / hosted D.O. / browser E2E: NOT RUN.
 - Independent security review: NOT RUN.
 - Actual engineering time: NOT MEASURED.
