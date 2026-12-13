@@ -2559,3 +2559,28 @@ Evidence:
 - PR #267: https://github.com/VlDMlNSh/developer-cloud-pool/pull/267
 - PR #266: https://github.com/VlDMlNSh/developer-cloud-pool/pull/266
 - Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS343B — Safe installer diagnostics and duplicated-tail correction — 2026-12-13
+
+- SentinelX context `sxc_Q4TBM19D` revision 18 resumed successfully. It is historical operational context only; live GitHub and host state were revalidated.
+- PR #268 remains OPEN / UNMERGED / non-draft on `fix/sentinelx-safe-installer-diagnostics-pass343`; current head `921511fb158dfacb2b4f68f215991ee095765757`; base branch `Основной`, base SHA `9c8f9672ff4b1ee3d13ef22a926fabdf466952d3`. Changed files remain the runner workflow and its static contract test.
+- Review found a duplicated workflow tail appended after the teardown step in the earlier PR revision. Removed the duplicate 2,460-character suffix and added assertions that browser install, bounded remote-control window, and teardown steps each occur exactly once, in order, and teardown is the final workflow content. Corrected the expected installer-log removal count to two actual paths (failure and unconditional teardown).
+- Exact-head PR checks on `921511fb158dfacb2b4f68f215991ee095765757`: Pool Contract Validation run `49086429046` SUCCESS (job `150992813545`); SentinelX Runner Contract run `49086429167` SUCCESS (job `150992814054`). Intermediate revision `79ba357c2b0a3fc6374d48979c91986cdfcf422b` had one failing test because the old cleanup-count assertion expected three occurrences; corrected and reran both checks successfully on the current head.
+- PR review submissions: 0. Formal independent/governance approval remains outstanding. Do not merge automatically. A factual PR comment was posted (comment ID `7668853997`) recording the discovered defect and correction.
+- GitHub connector capabilities rechecked: no workflow dispatch operation is exposed. Existing rerun actions cannot substitute for `POST /actions/workflows/{id}/dispatches`. No new runner workflow dispatch was performed.
+- SentinelX Free inventory: 0 connected hosts; 1 offline enrolled host (last connected during the earlier attempt), 3 disabled hosts. No active operational host was available. No host capabilities/allowlist smoke test or browser smoke test was performed. No secret values were read; Actions secret presence and one-time enrollment-code validity remain NOT VERIFIED. Do not reuse the previous enrollment code.
+- No production action, physical host operation, Gemini dispatch, Claude Code run, or paid/metered fallback. Gemini and Claude: NOT RUN.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next critical path: obtain formal review/owner governance disposition for PR #268; after merge, verify default-branch SHA and workflow blob, verify a fresh one-time enrollment code and Actions-secret presence without reading values, then dispatch only if an approved GitHub API dispatch operation becomes available. Otherwise record dispatch BLOCKED and request owner UI dispatch explicitly. Verify live host identity/capabilities/allowlist, Agent Browser smoke test, and cleanup before advancing.
+
+Evidence:
+- PR #268: https://github.com/VlDMlNSh/developer-cloud-pool/pull/268
+- Pool Contract Validation: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49086429046
+- SentinelX Runner Contract: https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49086429167
+- PR comment: https://github.com/VlDMlNSh/developer-cloud-pool/pull/268#issuecomment-7668853997
+- PASS343B report: [2026-12-13-pass343b-sentinelx-safe-diagnostics.md](../reports/2026-12-13-pass343b-sentinelx-safe-diagnostics.md)
+- PASS343B checkpoint: [2026-12-13-pass343b-sentinelx-safe-diagnostics.md](../checkpoints/2026-12-13-pass343b-sentinelx-safe-diagnostics.md)
+
+Canonical MediaHub map (reference only; Contour B remains blocked):
+https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
