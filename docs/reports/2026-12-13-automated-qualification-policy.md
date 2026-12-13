@@ -22,7 +22,7 @@ No runtime code, secrets, credentials, dispatch, repository rulesets, billing, p
 
 ## Evidence
 
-Final documentation commit: `f6048e7e4cf0b2fc4d3feed02ab73845da747c90`. Context Window blob: `35af750fdc6cc410af561350d01301dc2981c097`. Policy blob: `b7c4fed90854b2cfd7d44359f0fa777da0eacbd2`. Checkpoint blob: `1f6487eafa445d3e0912e4b7d325963f8e5e21ce`. Report blob: `9063998085fcd4c58c5dfa221cff3c1330038080`. All four files were read back from the working branch. Exact-head CI is recorded separately after PR creation.
+Context Window policy commit: `f6048e7e4cf0b2fc4d3feed02ab73845da747c90`; Context Window blob: `35af750fdc6cc410af561350d01301dc2981c097`. Policy blob after wording refinement: pending final read-back. Checkpoint and report updated after PR creation. PR #264 head before this evidence refresh: `8bd5cfd083dbed25a789a2ca6dae758ceb8064c0`; final head will be re-read after these documentation commits. PR #264 exact-head workflow lookup returned no runs; CI is NOT VERIFIED.
 
 ## Status
 
