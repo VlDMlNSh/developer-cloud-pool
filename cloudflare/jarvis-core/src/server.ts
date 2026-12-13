@@ -725,7 +725,7 @@ async function currentSession(request: Request, env: JarvisEnv) {
 async function logout(request: Request, env: JarvisEnv): Promise<Response> {
   const config = getOAuthConfiguration(request, env);
   if (!config || !isExactHttpsOrigin(request.headers.get("Origin") ?? "", config.origin)) {
-    return jsonError(403, "CSRF_ORIGIN_REJECTED", [clearSecureCookie(SESSION_COOKIE)]);
+    return jsonError(403, "CSRF_ORIGIN_REJECTED");
   }
   const token = cookieValue(request.headers.get("Cookie"), SESSION_COOKIE);
   if (token && env.AUTH_STORE) {
