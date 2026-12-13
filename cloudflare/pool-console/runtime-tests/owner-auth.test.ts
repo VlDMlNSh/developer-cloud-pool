@@ -4,6 +4,7 @@ import { runInDurableObject } from "cloudflare:test";
 import worker from "../src/worker-core.mjs";
 import { OwnerAuthStore } from "../src/owner-auth-store.mjs";
 import { OAUTH_STATE_COOKIE, SESSION_COOKIE, randomOpaqueToken, sha256Hex } from "../src/auth-policy.mjs";
+import * as oauth from "../vendor/oauth4webapi-3.8.9.mjs";
 
 const ORIGIN = "https://pool-console.test";
 const OWNER_ID = "12345";
