@@ -2760,3 +2760,14 @@ https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-2026101
 - Next: owner reviews/merges PR #272. After merge, replace the existing `SENTINELX_ENROLL_CODE` value with a fresh one-time code and manually dispatch once; inspect direct Chrome vs Agent Browser result, complete open/snapshot/close, verify least-privilege capabilities and teardown.
 - PR #265 remains OPEN/DRAFT/UNMERGED and is still the documentation continuation PR.
 - Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS352 post-merge / dispatch gate — 2026-12-13
+
+- PR #272 merged under active ruleset by squash. Merge commit and current `Основной` HEAD: `a729826030ca26718918e0226c84748c215f9d46`.
+- Post-merge Pool Contract Validation run `49116186497` / job `151086871092`: SUCCESS. No SentinelX runtime job was started by merge; SentinelX workflow trigger is `workflow_dispatch` only.
+- Tool capability recheck: connected GitHub actions provide read/fetch, job/run inspection and reruns, but no workflow_dispatch action and no Actions secret write/metadata action. No safe API path exists in this session to start a new enrollment with a fresh code. Metered TinyFish automation was not used due free-tier requirement.
+- Previous one-time enrollment code is consumed. No secret value read or written, no new code generated, no host activated. Runtime diagnostic remains NOT RUN.
+- Owner action: generate fresh one-time SentinelX code; replace existing Actions secret `SENTINELX_ENROLL_CODE` without sharing it; dispatch once on `Основной` at https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml.
+- PASS352 report/checkpoint updated in this docs branch. PR #265 remains OPEN/DRAFT/UNMERGED.
+- Status: diagnostic implementation SUCCEEDED; post-merge CI VERIFIED; runtime differential NOT RUN; full browser lifecycle NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
