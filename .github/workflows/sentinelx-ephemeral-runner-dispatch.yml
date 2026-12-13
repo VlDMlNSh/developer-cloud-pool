@@ -148,9 +148,9 @@ jobs:
               if [[ -s "$RUNNER_TEMP/sentinelx-install.log" ]]; then
                 failure_line="$(grep -m1 '^\[X\] Install FAILED (exit=' "$RUNNER_TEMP/sentinelx-install.log" || true)"
                 if [[ "$failure_line" == *") at line "* ]]; then
-                  failure_meta="${failure_line#*[exit=}"
-                  failure_code="${failure_meta%%)*}"
-                  failure_line_no="${failure_meta#*) at line }"
+                  failure_code="${failure_line#*exit=}"
+                  failure_code="${failure_code%%)*}"
+                  failure_line_no="${failure_line##*line }"
                   if [[ "$failure_code" =~ ^[0-9]+$ && "$failure_line_no" =~ ^[0-9]+$ ]]; then
                     echo "SentinelX installer diagnostic: exit=$failure_code line=$failure_line_no" >&2
                   fi
