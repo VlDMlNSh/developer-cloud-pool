@@ -1,3 +1,27 @@
+## PASS 334 — runtime reconciliation and Console validation (2026-12-13)
+
+**Status:** VERIFIED for the bounded source-map cleanup and automated test scope. Cloud Pool remains IN PROGRESS / NOT ACCEPTED. No Worker deployment or dispatch occurred.
+
+- Canonical Cloud Pool branch: `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b` (latest observed canonical commit).
+- Console implementation PR #263: OPEN / DRAFT / UNMERGED; branch `feat/pool-console-oauth-session-pass333-2026-12-13`; head `520122757ddac29d4a62e9a4338b158f16d60502`; base PR #262 @ `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`.
+- Exact-head push CI: run `49073561430`, SUCCESS. PR merge-result CI: run `49073565299`, SUCCESS. Both ran Pool Console Validation. Job `150952387030`: lockfile install, syntax check, Node route suite 16/16 and Workers Runtime / Durable Object suite 10/10 all succeeded.
+- Source-only cleanup: removed a dangling `//# sourceMappingURL=index.js.map` reference from the vendored oauth4webapi 3.8.9 module. Exact-head logs confirm the missing-source-map warning is gone. Two benign test harness warnings remain about calling `.text()` on form-encoded request bodies; GitHub Actions also reports the pinned checkout action's Node 20 deprecation.
+- Reuse: REUSE/ADAPT Cloudflare Workers + SQLite Durable Objects and vendored oauth4webapi 3.8.9 (MIT); no new runtime dependency or service.
+- Cloudflare read-only inventory: account suffix `536a`; Worker Scripts list is empty; Workers subdomain is `jarvis-developer-cloud-pool`. Existing D1 `developer-cloud-pool-preview`, UUID `c8c0e4c4-5bb6-4b28-968e-510645747bdf`, is an existing preview/runtime-state DB, not a new isolated Console database.
+- Read-only D1 query returned `stage=preview`, `pool_status=not_running`, `active_runners=0`, `dispatch_enabled=0`, `source_sha=133a6f27714bbf2eb79fd285ef5b54da58ec6638`; `rows_written=0`, `changed_db=false`.
+- Wrangler still has the all-zero D1 UUID and placeholder database name. The existing D1's legacy preview schema is not approved as a replacement binding. Do not migrate or mutate it.
+- Cloudflare Billing Usage read returned 403 because this connection lacks `billing:read`; Workers Free entitlement/quota is NOT VERIFIED. No Worker deployed.
+- Live GitHub OAuth, Turnstile, deployed Durable Object persistence, browser/mobile/desktop E2E and authenticated Preview remain NOT RUN / NOT VERIFIED. OAuth/Turnstile credential values were not read or configured.
+- Gemini dispatch: NOT RUN; controller contract, role/account separation, and secret/variable metadata gates were not established in this pass. No agent run IDs or artifacts are claimed.
+- PR #264 automated qualification policy: OPEN / DRAFT / UNMERGED; head at start of this documentation update `af61d733e0a627f94071080a2d8f0db15934b001`; base `Основной` @ `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`. Exact-head CI for its prior head was not present.
+- No production action, merge, billing change, secret access, D1 write/migration, or dispatch occurred.
+
+**Next critical path:** resolve the free-tier entitlement evidence and the isolated Preview binding/configuration without modifying the existing legacy D1; then configure owner OAuth/Turnstile only through the authorized secret-setting path and deploy a protected Preview. Re-check the current Cloudflare plan/usage and GitHub governance before deployment.
+
+**Metrics:** implementation time NOT MEASURED; no throughput baseline; active deployed workers 0; active runners 0; tests 26/26 pass on exact tested SHA; source-map warning removed. Contour B remains BLOCKED until Contour A ACCEPTED.
+
+---
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
