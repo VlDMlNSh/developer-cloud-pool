@@ -2610,3 +2610,19 @@ Evidence:
 
 Canonical MediaHub map (reference only; Contour B remains blocked):
 https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS345 — SentinelX runner diagnosis and browser service-path correction — 2026-12-13
+
+- Recovered and verified two owner-dispatched Actions runs. Run 49088054572: SentinelX installer succeeded; browser runtime failed with `env: agent-browser: No such file or directory` (exit 127) when invoked as the `sentinelx` service user; unconditional teardown succeeded. This proves the one-time enrollment code was accepted and consumed by that run.
+- Follow-up run 49088119446 failed at pinned installer line 520 during enrollment. The pinned upstream `enroll.py` at 918fa351cf1c487780e732f1ec50c49f8d0bcfa4 explicitly states enrollment codes work once and maps already-used/expired errors. The repeated code is therefore no longer valid; raw installer output remains withheld.
+- Opened PR #269: https://github.com/VlDMlNSh/developer-cloud-pool/pull/269; branch `fix/sentinelx-agent-browser-service-path`; base `Основной` at `6ca79d8cf474a5bfb3cc109a86007d4135271651`; head `7528191dc6cc3308adf4fa45b7ef3b3c6315269e`; OPEN/DRAFT/UNMERGED at last read.
+- PR #269 fixes the service-user browser PATH by resolving and invoking the absolute Agent Browser executable for install/doctor/close. Adds fixed allowlisted enrollment failure categories without exposing raw installer output or secrets.
+- Exact-head PR CI: SentinelX Runner Contract run 49088433966/job 150999204917 SUCCESS; Pool Contract Validation run 49088433965/job 150999204970 SUCCESS. Read-back confirmed changed workflow/test blobs a12195d571683dc3fbe28deeae97fb77949495a2 and 482ce08cf5cd5dfdf3376046bd9f95bdeb8de3fe.
+- SentinelX inventory rechecked: 0 connected hosts; Free plan, one available slot; offline and disabled inventory remains as separately reported by SentinelX. No physical host enabled.
+- No secret values read; no raw installer output printed; no paid fallback, production action, Gemini dispatch or Claude Code run.
+- Next: owner merges PR #269 after governance review. Then replace the consumed Actions enrollment code with a fresh one-time code and perform one bounded manual dispatch; verify host capabilities/allowlist, read-only browser smoke and teardown. Do not retry with the old code.
+- PR #269: https://github.com/VlDMlNSh/developer-cloud-pool/pull/269
+- PASS345 report: [report](../reports/2026-12-13-pass345-sentinelx-runner-diagnosis.md)
+- PASS345 checkpoint: [checkpoint](../checkpoints/2026-12-13-pass345-sentinelx-runner-diagnosis.md)
+- Canonical MediaHub map (reference only; Contour B remains blocked): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
