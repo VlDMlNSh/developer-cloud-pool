@@ -18,7 +18,7 @@ A dangling source-map reference in the vendored oauth4webapi 3.8.9 module genera
 The Cloudflare account contains no deployed Worker Scripts. The existing `developer-cloud-pool-preview` D1 database is a legacy preview/runtime-state DB, not an isolated Console DB. A read-only query reports preview / not_running / 0 active runners / dispatch disabled; zero writes were made. The Worker Wrangler config still contains a placeholder D1 binding. Billing Usage cannot be read with the current connection because `billing:read` is missing, so Workers Free entitlement/quota are NOT VERIFIED.
 
 ## Safety and scope
-No D1 mutations, migrations, database creation, Worker deployment, secret access, credential configuration, provider calls, dispatch, merge, billing changes or production actions. Gemini agents were NOT RUN because controller and account/secret metadata gates were not established in this pass.
+No D1 mutations, migrations, database creation, Worker deployment, secret access, credential configuration, provider calls, dispatch, merge, billing changes or production actions. Gemini agents were NOT RUN. The MediaHub main controller (blob `7799f0fc713c5bd772ce6820df40a926a83445c8`) currently defines only three dispatch children (Agents 1–3); Agent 4 is not implemented. Batch-enabled variable and secret-presence metadata were not verified.
 
 ## Remaining critical path
 1. Establish Workers Free entitlement and quota via authorized metadata-only evidence.
