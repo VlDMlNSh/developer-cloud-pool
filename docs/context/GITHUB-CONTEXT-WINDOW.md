@@ -1,3 +1,37 @@
+# CURRENT AUDIT UPDATE — PASS358 — 2026-12-14 19:39 Europe/Vilnius
+
+**Immutable canonical target:** `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`, confirmed by latest commit search (latest commit timestamp 2026-12-13T14:46:53Z). Repository metadata confirms default branch `Основной`.
+**Working documentation branch:** `docs/pass358-daily-audit-2026-12-14`, created directly from that canonical SHA. It is not canonical and is not merged.
+**Overall:** audit VERIFIED for available GitHub reads; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+
+## Pass358 findings
+
+- No canonical commit newer than `cfd948133ed52717de0ad82404dba6a405f7961f` appeared in the latest-commit search. This is a bounded search result, not a full refs enumeration.
+- Canonical Context Window on default branch is stale: blob `a152cc900a59f43c5acc93db49289e1a51c38658`, last refreshed 2026-11-08, and its embedded HEAD is historical. Pass357 working-branch Context Window has a current Pass357 addendum but its retained historical body remains stale.
+- Pass357 report/checkpoint were read from `docs/pass357-daily-audit-2026-12-13`; PR #278 remains OPEN/DRAFT/UNMERGED, base `cfd9481...`, head `458ea4b732f35554c41a40c507d8fecaa4c94c09`, 9 ahead / 0 behind. Exact-head pull_request runs returned empty (NOT VERIFIED); reviews 0. Diff is documentation-only: the report, checkpoint and Context Window.
+- Issue #22 remains OPEN. Its current body requires a real authenticated desktop/iPhone web console, live authorized API data, provenance, read-only views, browser/mobile QA and security qualification. Prototypes and synthetic CI do not meet that bar.
+- Issue #26 remains OPEN and explicitly NOT IMPLEMENTED / NOT QUALIFIED. Its 24-slot inventory is not proof of configured secrets, account separation, free quota, route health or provider eligibility. No credential values were accessed.
+- Governance Issue #1 remains OPEN; its detailed ruleset/variable evidence is historical. The Pass357 read-back of ruleset #26550182 reported active enforcement, PR required, zero approvals, no bypass and thread resolution. No fresh ruleset read endpoint was available in this pass; current live configuration is NOT VERIFIED.
+- Newer operational scope in Issue #5 (updated 2026-12-13): GitHub-hosted ephemeral runner only, owner-requested transient SentinelX remote-control channel, one active Free slot, fresh one-time enrollment code per runner, no persistent browser host. The issue itself records 0 connected hosts and says the bridge/runtime is not yet qualified. This pass did not inspect credential values or run enrollment.
+- PR #267 is MERGED; it separates PR-only static contract validation from a distinct manual-only SentinelX enrollment workflow gated to the default branch. The workflow's presence is not evidence that it has been dispatched or that a runner enrolled. Dispatch remains NOT RUN by explicit safety boundary.
+- Issue #239 and PR #263 record synthetic OAuth/Workers/DO test evidence, but live OAuth, Turnstile, Cloudflare ingress, hosted persistence, mobile/desktop browser E2E and full security qualification remain NOT VERIFIED / NOT RUN.
+- PR #278 exact-head CI and all requested independent reviews remain absent. Reviews on PRs #24, #25, #30, #31 and #278 were empty. Treat as NOT VERIFIED / none recorded.
+- The GitHub branch search returned a paginated first page (100 branches; cursor present). Full branch inventory and all ahead/behind relationships are NOT VERIFIED. Adapter path-segments branch was not independently re-read this pass; retain Pass357's divergent/stale finding as historical pending a fresh targeted compare.
+
+## Safety / execution
+
+No secrets, tokens, API keys or values read. No variables/rulesets changed. No workflow dispatch, agent, DSH, Resource Probe, provider/model call, deployment, runtime mutation or Contour B work. No source/runtime code changed.
+
+## Pass358 documentation evidence
+
+This documentation-only branch is based on immutable canonical SHA `cfd948133ed52717de0ad82404dba6a405f7961f`. It contains this Context Window refresh plus a dated report and checkpoint. Exact commit/blob SHAs are recorded in the pass close-out after read-back. The branch is not canonical; no merge is proposed.
+
+## Next concrete step
+
+Reconcile PR #278's three-file documentation change with this new Pass358 branch, obtain exact-head CI and complete the repository's approved automated security/governance qualification path. Separately, only after owner-controlled fresh enrollment material is configured, the owner may authorize one manual SentinelX runtime verification; this automation does not dispatch it. Do not treat successful synthetic CI as runtime acceptance.
+
+---
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
