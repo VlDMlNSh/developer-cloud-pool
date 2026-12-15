@@ -2254,3 +2254,26 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+---
+
+## Pass 359 live reconciliation — 2026-12-15 (working documentation branch)
+
+Immutable canonical target reviewed: `cfd948133ed52717de0ad82404dba6a405f7961f`. This addendum is a dated observation, not a claim that canonical files have changed.
+
+- Canonical default branch remains `Основной`; HEAD `cfd948133ed52717de0ad82404dba6a405f7961f`, timestamp 2026-12-13T14:46:53Z.
+- This Context Window's original top-level snapshot is stale (last refreshed 2026-11-08; records obsolete HEAD `197ba98d...`). Use the Pass 359 report for the current audit snapshot and reconcile the historical sections before relying on them.
+- Latest canonical report/checkpoint discovered in docs directories: Pass 310 dated 2026-12-12; it concerns MediaHub Agent 4 hardening and is not the latest Cloud Pool audit.
+- Issues #1/#22/#26 remain OPEN.
+- PR #24/#25/#30/#31 remain OPEN/DRAFT/UNMERGED with empty formal review collections; their bases are historical.
+- PR #257/#263/#264/#278 remain OPEN/DRAFT/UNMERGED with no formal reviews. PR #278 has 9 documentation commits and three changed documentation files; exact-head Actions query returned no runs.
+- Active ruleset 26550182: selector `refs/heads/Основной`; PR required; required approving reviews 0; thread resolution required; no bypass actors; current-user bypass never.
+- Adapter path-segments branch head `dee17350864cb49e8c5dd41cf61859d77d3affca`; compare to canonical is diverged, ahead 38 / behind 214.
+- Scheduled workflow `Pool Supervisor (retired heartbeat)` run 49489681826 completed SUCCESS on canonical HEAD. This does not establish worker runtime; inspect the retired workflow's implementation/trigger before interpreting it.
+- Historical SentinelX dispatch run 49120482984 failed. No fresh enrollment/runtime verification performed.
+- Authenticated web UI, hosted durable state, SentinelX live executor, provider isolation/routing/quotas and independent acceptance remain NOT VERIFIED / NOT QUALIFIED.
+- No secret values were accessed; no dispatch, DSH, Resource Probe, provider/model calls, enrollment, deployment or production changes.
+- Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
+
+See [Pass 359 report](../reports/2026-12-15-pass359-cloud-pool-daily-audit.md) and [checkpoint](../checkpoints/2026-12-15-pass359-cloud-pool-daily-audit.md). This reconciliation is published on a documentation-only working branch and is not canonical until normal review/integration.
