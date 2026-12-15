@@ -17,3 +17,5 @@
 - No secret reads, dispatch, DSH, Resource Probe, provider/model calls, enrollment, deployment or production mutation.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Report: ../reports/2026-12-15-pass359-cloud-pool-daily-audit.md
+
+- Follow-up: scheduled legacy Supervisor workflow runs every five minutes as a read-only retirement guard; it does not dispatch. Run 49489681826 SUCCESS. PR #278 exact-head CI remains NOT VERIFIED.
