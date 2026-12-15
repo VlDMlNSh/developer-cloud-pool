@@ -61,3 +61,14 @@ Scope: read-only GitHub audit plus documentation-only continuation. No runtime/s
 
 ## Next bounded step
 Review the legacy Supervisor workflow implementation and its schedule/retirement guard without running it; reconcile the old Context Window's current-state section against canonical refs; then qualify documentation PR exact-head CI and obtain independent review. Keep all dispatch/deployment/provider/runtime operations disabled.
+
+
+### Pass 359 follow-up verification — scheduled legacy supervisor
+
+- Inspected `.github/workflows/pool-supervisor.yml` at canonical target `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- The workflow is not disabled: it has a scheduled cron every five minutes and is named `Pool Supervisor (legacy dispatch retired)`.
+- Its only job is read-only, `contents: read`, checks `scripts/pool-supervisor.mjs` syntax and runs that script with the Actions variable supplied as environment input. No workflow_dispatch trigger is declared.
+- Exact scheduled run `49489681826` on canonical HEAD succeeded; job `Verify legacy dispatch remains retired`, step `Enforce retired legacy dispatch state` SUCCESS.
+- Interpretation: this is an active scheduled retirement guard/heartbeat, not evidence of worker dispatch or execution. It should remain distinct from the separate manual SentinelX enrollment workflow.
+- PR #278 exact-head Actions query for `458ea4b732f35554c41a40c507d8fecaa4c94c09` returned an empty run list; CI NOT VERIFIED. Reviews remain empty.
+- Documentation branch ref read-back: `docs/pass359-daily-audit-2026-12-15` -> `cbc6a4ffc481d4d1fc8d250a58f790c4c0ce98f4` before this follow-up amendment.
