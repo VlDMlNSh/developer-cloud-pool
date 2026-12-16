@@ -14,3 +14,8 @@
 - Ruleset 26550182: historical issue evidence only; live ruleset read NOT VERIFIED.
 - No secrets read, dispatches, provider calls, deployments or runtime/security mutations.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+
+
+### Evidence correction — canonical post-merge job-level read-back
+
+The post-merge Pool Contract run 49123543866 completed SUCCESS, but its job list shows `Chrome lifecycle as isolated SentinelX service user` as SKIPPED; only `Validate workflow syntax and security invariants` completed SUCCESS. Therefore this run does not re-execute the browser lifecycle. The positive browser lifecycle evidence remains the earlier PR #276 run 49122907982. Real SentinelX enrollment/remote control remains NOT RUN / NOT VERIFIED.
