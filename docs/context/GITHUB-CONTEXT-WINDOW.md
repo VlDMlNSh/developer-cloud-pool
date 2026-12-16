@@ -2254,3 +2254,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+---
+
+## Pass 360 — daily Cloud Pool audit — 2026-12-16
+
+Canonical snapshot: `cfd948133ed52717de0ad82404dba6a405f7961f` on default branch `Основной`. Working continuation: `docs/pass360-daily-audit-2026-12-16`; documentation only, not canonical.
+
+- Repository metadata confirms default branch. Latest ten-commit search sample returned `cfd948133ed52717de0ad82404dba6a405f7961f` first.
+- Issues #1/#5/#22/#26 remain OPEN. Issue #5's 2026-12-16 addendum confirms PRs #266/#267/#276/#277 merged, while real SentinelX enrollment, remote transport, live browser and real-host teardown remain NOT RUN / NOT VERIFIED.
+- PR #24/#25/#30/#31 remain OPEN/DRAFT with zero formal reviews. Exact-head runs: #24 two SUCCESS; #25 two SUCCESS; #30 empty result / NOT VERIFIED; #31 one SUCCESS. Their base lineage is stale or stacked.
+- PR #263 OPEN/DRAFT: exact-head run 49074338598 SUCCESS; reviews 0. This does not prove live OAuth, hosted persistence or browser E2E.
+- PR #278 OPEN/DRAFT at `2caae2d3c4c110f59ec3af77b1040b1d7fd593f7`; no exact-head runs returned; reviews 0.
+- Canonical push run 49123543866 SUCCESS; CI does not prove runtime or acceptance.
+- Read adapter path-segments branch remains DIVERGED: 38 ahead / 214 behind; merge base `64d2636d4500127e635c214ccfb722c6b3fcda80`.
+- Live ruleset details NOT VERIFIED in this pass; Issue #1 historical evidence is not a fresh ruleset read.
+- No secrets, dispatch, provider/model calls, deployments or runtime/security changes.
+
+**Decision:** Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: reconcile PR #278 docs, inspect exact Console/OAuth jobs/security evidence, and re-read effective ruleset before any gated action.
