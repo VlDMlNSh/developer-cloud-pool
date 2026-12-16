@@ -2273,3 +2273,8 @@ Canonical snapshot: `cfd948133ed52717de0ad82404dba6a405f7961f` on default branch
 - No secrets, dispatch, provider/model calls, deployments or runtime/security changes.
 
 **Decision:** Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: reconcile PR #278 docs, inspect exact Console/OAuth jobs/security evidence, and re-read effective ruleset before any gated action.
+
+
+### Evidence correction — canonical post-merge job-level read-back
+
+The post-merge Pool Contract run 49123543866 completed SUCCESS, but its job list shows `Chrome lifecycle as isolated SentinelX service user` as SKIPPED; only `Validate workflow syntax and security invariants` completed SUCCESS. Therefore this run does not re-execute the browser lifecycle. The positive browser lifecycle evidence remains the earlier PR #276 run 49122907982. Real SentinelX enrollment/remote control remains NOT RUN / NOT VERIFIED.
