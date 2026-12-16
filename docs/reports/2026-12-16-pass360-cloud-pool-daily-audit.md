@@ -46,3 +46,8 @@ Branch `fix/github-read-adapter-path-segments-2026-11-06` compares to current de
 **Contour A: BLOCKED / NOT ACCEPTED. Contour B: DEFERRED.**
 
 Next bounded step: reconcile the documentation PR #278 against this canonical snapshot, inspect the Console/OAuth candidate's exact test jobs and security artifacts, and re-read effective ruleset details. Do not trigger SentinelX enrollment until the owner has rotated and confirmed a fresh one-time code and separately authorized the manual dispatch.
+
+
+### Evidence correction — canonical post-merge job-level read-back
+
+The post-merge Pool Contract run 49123543866 completed SUCCESS, but its job list shows `Chrome lifecycle as isolated SentinelX service user` as SKIPPED; only `Validate workflow syntax and security invariants` completed SUCCESS. Therefore this run does not re-execute the browser lifecycle. The positive browser lifecycle evidence remains the earlier PR #276 run 49122907982. Real SentinelX enrollment/remote control remains NOT RUN / NOT VERIFIED.
