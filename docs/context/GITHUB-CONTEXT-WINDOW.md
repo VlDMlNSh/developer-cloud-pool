@@ -1,3 +1,32 @@
+# CURRENT AUDIT UPDATE — PASS359 — 2026-12-16
+
+**Canonical target:** `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f` (current exact-head CI run 49123543866 SUCCESS).
+**Documentation branch:** `docs/pass357-daily-audit-2026-12-13`; continuation of PR #278, based on the canonical target plus Pass357 documentation; OPEN/DRAFT/UNMERGED. This branch is not canonical.
+**Overall:** Contour A remains NOT ACCEPTED. Contour B remains BLOCKED.
+
+## Pass359 — verified reconciliation
+
+- PR #266 merged at `bbf5e57cd70d8c00ca4499211202184cc75ff0de`: adds the temporary SentinelX-managed GitHub-hosted runner workflow and browser-only host policy.
+- PR #267 merged at `9c8f9672ff4b1ee3d13ef22a926fabdf466952d3`: separates PR-only contract checks from the manual-only enrollment workflow; dispatch job is gated to `refs/heads/Основной`.
+- PR #276 merged at `6b20143896bd7d81f215cccc8131fdcd11185101`: exact-head run [49122907982](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49122907982), job `151108125260`, SUCCESS. On ephemeral Ubuntu 24.04, Agent Browser 0.45.0 ran as a SentinelX-equivalent unprivileged service identity; doctor reported 8 pass / 1 warning / 0 fail; browser open/snapshot/URL/close and cleanup passed.
+- PR #277 merged at canonical `cfd948133ed52717de0ad82404dba6a405f7961f`: Chrome is staged root-owned/read-only and AppArmor grants user namespaces only to the staged executable; Chrome's internal sandbox remains enabled. No `--no-sandbox`.
+- Exact-head PR checks for #277: runs `49123428432` and `49123428476` SUCCESS. Post-merge canonical Pool Contract Validation run [49123543866](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/49123543866) SUCCESS.
+- PR #266 and #267 metadata confirms merged. PR #246 (public-web browsing profile) remains OPEN/DRAFT/UNMERGED; do not describe it as merged.
+- SentinelX live enrollment, remote command execution, live browser session and teardown after final merged changes remain NOT RUN / NOT VERIFIED. The successful #276 job is an ephemeral GitHub-hosted integration smoke using a SentinelX-equivalent local service identity; it is not a real SentinelX host enrollment.
+- The manual dispatch workflow is `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml`. It consumes the one-time `SENTINELX_ENROLL_CODE` secret. Secret presence/value is not verified and must not be read. The previous issue/checkpoint says a fresh one-time code is required; do not dispatch speculatively or risk consuming a stale code.
+- Latest observed ruleset #26550182 is active on `refs/heads/Основной`, PR required, 0 approving reviews, no bypass actors, review-thread resolution required. Successful CI and merged PRs are not independent acceptance evidence.
+- PR #263 Console/OAuth chain remains separate and unaccepted; live OAuth/Turnstile, hosted persistence, mobile/desktop browser E2E and deployment remain NOT VERIFIED.
+
+## Safety and execution
+
+No secret values, tokens, API keys, or credentials were read. No workflow was dispatched. No host was enrolled, no production deployment or mutation occurred, no model/provider call was made, and Contour B was not started.
+
+## Next gate
+
+One owner-controlled fresh one-time SentinelX enrollment code must be issued and set as the Actions secret through the authorized UI, then one explicitly authorized `workflow_dispatch` run on `Основной` can verify real enrollment, the exact remote capability allowlist, browser open/snapshot/close, and unconditional teardown. Until that owner action is confirmed, live enrollment remains NOT RUN. In parallel, continue the separate authenticated Console/OAuth qualification without conflating it with browser-runner smoke evidence.
+
+---
+
 # CURRENT AUDIT UPDATE — PASS357 — 2026-12-13 19:31 Europe/Vilnius
 
 **Immutable canonical target:** `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f` (verified from Git ref API).
