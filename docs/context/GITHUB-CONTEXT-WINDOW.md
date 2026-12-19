@@ -2254,3 +2254,43 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+---
+
+## Daily audit override — 2026-12-19 (Pass 361)
+
+This dated section supersedes stale repository/HEAD/PR snapshots earlier in this file. It is an audit snapshot, not an acceptance record. Revalidate primary GitHub refs before any future write, merge, dispatch or runtime action.
+
+- Audit time: 2026-12-19 19:17 Europe/Vilnius.
+- Repository: `VlDMlNSh/developer-cloud-pool`; default branch: `Основной`.
+- Canonical default ref was read directly: `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- Canonical Context Window blob read from default branch: `a152cc900a59f43c5acc93db49289e1a51c38658`. Its embedded observed HEAD is stale (`197ba98d...`, last refreshed 2026-11-08).
+- Pass360 report and checkpoint were read from `docs/pass360-daily-audit-2026-12-16`; both record the same canonical SHA and the known stale-context issue. This branch is documentation-only and is not canonical.
+- Repository metadata reports public, not archived, and `pushed_at=2026-12-16T17:22:36Z`; this timestamp is not the default-branch commit timestamp.
+
+### Live issue and PR snapshot
+
+- Issues #1, #22 and #26 are OPEN. #22 describes the secure authenticated read-only web console and explicitly prohibits dispatch; #26 remains design-required/not implemented/not qualified and requires account-slot isolation and per-slot quota evidence.
+- PR #24: OPEN/DRAFT, head `7d3a34a1956c6a793f0bcc05ffaaf76c65c416e3`, base `Основной` at `64d2636d4500127e635c214ccfb722c6b3fcda80`; exact-head runs 42982847600 and 42982847694 SUCCESS; reviews 0.
+- PR #25: OPEN/DRAFT, head `8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85`, same stale base; exact-head runs 42228269689 and 42228269676 SUCCESS; reviews 0.
+- PR #30: OPEN/DRAFT, head `ad9f9ac598a2414b5209b6923094b16be64630ae`, stacked on PR #25; exact-head run query returned no runs; reviews 0; CI NOT VERIFIED.
+- PR #31: OPEN/DRAFT, head `5470fccbc4a5fe80a750f402d70d703757fc4c1d`, stacked on PR #25; exact-head run 42229917555 SUCCESS; reviews 0.
+- PR #278: OPEN/DRAFT, head `2caae2d3c4c110f59ec3af77b1040b1d7fd593f7`, base canonical at `cfd948133ed52717de0ad82404dba6a405f7961f`; exact-head workflow query returned no runs; reviews 0; CI NOT VERIFIED.
+- PR #261/#262/#263 remain OPEN/DRAFT with heads `e925322d0b00bf9cabfbf8a5fb44a2d15d5b6014`, `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`, and `e24e9ae93658d337e57b78d663fcc083a94ca12f`. PR #263 exact-head run 49074338598 SUCCESS; reviews 0. This is automated/synthetic evidence, not live OAuth, hosted durable state or browser E2E.
+- PR metadata reports mergeable=true for the queried open PRs; this is not approval or acceptance.
+
+### Governance and runtime
+
+- Ruleset #26550182 was read directly. It is ACTIVE and targets exactly `refs/heads/Основной`; PR required, zero required approving reviews, review-thread resolution required, deletion and non-fast-forward restricted, no bypass actors, current-user bypass never. Thus GitHub ruleset does not enforce independent approval.
+- The GitHub read-adapter repair branch was not fully re-compared in this pass; prior recorded divergence (38 ahead / 214 behind, merge base `64d2636d...`) remains historical and must be revalidated before porting.
+- No live SentinelX enrollment, remote executor lifecycle, authenticated Console, provider routing/quota accounting or durable state was exercised. Runtime remains NOT VERIFIED / NOT QUALIFIED.
+- No secrets or credential values were read. No workflow/agent/DSH/Resource Probe dispatch, provider/model call, deployment, variable/secret/ruleset mutation or production action was performed.
+
+### Decision
+
+Contour A remains BLOCKED / NOT ACCEPTED. Contour B remains DEFERRED. Successful exact-head CI is limited to the specific PR heads/runs above and is not independent review or runtime proof. Empty run/review results are NOT VERIFIED / no formal review evidence.
+
+### Pass 361 documentation provenance
+
+Working branch: `docs/pass361-daily-audit-2026-12-19`, created directly from immutable canonical SHA `cfd948133ed52717de0ad82404dba6a405f7961f`. This branch is not canonical and must not be merged without exact-head CI, independent review, provenance and governance verification.
