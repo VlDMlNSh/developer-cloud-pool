@@ -1,3 +1,32 @@
+# Pass 362 audit override — 2026-12-20 19:11 Europe/Vilnius
+
+**Immutable canonical target:** `cfd948133ed52717de0ad82404dba6a405f7961f` on default branch `Основной`, read directly from GitHub branch API.
+**Working branch:** `docs/pass362-daily-audit-2026-12-20`, created from that exact canonical SHA. It is documentation-only, not canonical and not merged.
+
+## Current verified snapshot
+
+- Repository metadata: public, not archived; `pushed_at=2026-12-19T17:18:08Z`. The push timestamp does not imply a default-branch update.
+- Default branch HEAD remains `cfd948133ed52717de0ad82404dba6a405f7961f`; commit date 2026-12-13 14:46:53 UTC; signed commit verification is valid.
+- Pass361 documentation branch ref: `75d818750f5f9b20d8aaa18e13b5c0754118190d`, exactly 3 commits ahead / 0 behind canonical; its push-event CI query returned no runs (NOT VERIFIED).
+- Pass361 Context Window blob: `4faac62543fc0845574eeb2df50d890145e40a7a`; Pass361 report blob: `2235e7662929db5d943d164bc79ec94cf025adea`; Pass361 checkpoint blob: `58b9c0ceaf6186b8bfc4f9fd94ff12dc320573ca`. The embedded top-level context metadata still says 2026-11-08 / HEAD `197ba98d...`, so the historical source document remains stale even though later audit notes are appended.
+- Issues #1, #22 and #26 are OPEN. Their stored bodies contain historical baseline references; use live refs and current PR evidence, not issue-body SHA claims, as present state.
+- PR #24/#25/#30/#31 are OPEN/DRAFT/UNMERGED; reviews are 0 on each. Exact-head pull_request runs: #24 two SUCCESS (42982847600, 42982847694); #25 two SUCCESS (42228269689, 42228269676); #30 none returned (NOT VERIFIED); #31 one SUCCESS (42229917555). #24/#25 base SHA is stale `64d2636d...`; #30/#31 are stacked on PR #25 branch at `d8521571...`.
+- PR #261/#262/#263 are OPEN/DRAFT/UNMERGED; reviews are 0. Exact-head runs: #261 `49069081702` SUCCESS; #262 `49070619803` SUCCESS; #263 `49074338598` SUCCESS. Jobs on all three runs completed successfully. These are CI/runtime-test results, not live deployment, live OAuth, hosted persistence or independent acceptance.
+- PR #278 is OPEN/DRAFT/UNMERGED, head `2caae2d3c4c110f59ec3af77b1040b1d7fd593f7`, base canonical `cfd948133ed52717de0ad82404dba6a405f7961f`, reviews 0; exact-head pull_request run query returned none (NOT VERIFIED).
+- GitHub read-adapter branch `fix/github-read-adapter-path-segments-2026-11-06` is at `dee17350864cb49e8c5dd41cf61859d77d3affca`; direct compare against canonical is DIVERGED, 38 ahead / 214 behind, merge base `64d2636d4500127e635c214ccfb722c6b3fcda80`.
+- Ruleset #26550182 was read in full: active on `refs/heads/Основной`; PR required; deletion and non-fast-forward restricted; review-thread resolution required; required approving reviews = 0; no bypass actors; current-user bypass never. The classic branch protection endpoint reports `protected=false`, distinct from the active repository ruleset. Governance Issue #1 remains OPEN.
+- No SentinelX enrollment, agent dispatch, workflow dispatch, DSH, Resource Probe, provider/model call, deployment or runtime mutation was performed. No secret values were read.
+
+## Decision
+
+Contour A remains BLOCKED / NOT ACCEPTED. Live authenticated Console, live executor, real routing/account isolation, durable state, current security qualification and independent acceptance remain unverified or unqualified. Contour B remains DEFERRED.
+
+## Next bounded step
+
+Inspect the read-adapter repair diff and its tests against the immutable current canonical base without porting or merging; then document exact changed paths and security implications. Keep all runtime and governance boundaries unchanged.
+
+---
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
