@@ -178,5 +178,23 @@ class SentinelXWorkflowContract(unittest.TestCase):
         self.assertNotIn('cat "$agent_open_log"', RUNNER_WORKFLOW)
 
 
+    def test_cleanup_verifies_teardown_and_fails_closed(self):
+        cleanup = RUNNER_WORKFLOW.split(
+            '      - name: Tear down SentinelX host and browser state', 1
+        )[1]
+        self.assertIn('if: always()', cleanup)
+        self.assertIn('cleanup_failed=0', cleanup)
+        self.assertIn('cleanup_failed=1', cleanup)
+        self.assertIn('systemctl disable --now sentinelx-cloud-core.service', cleanup)
+        self.assertIn('service_identity_remove', cleanup)
+        self.assertIn('service_still_active', cleanup)
+        self.assertIn('service_identity_remains', cleanup)
+        self.assertIn('residual_path=$residual_path', cleanup)
+        self.assertIn('if [[ "$cleanup_failed" -ne 0 ]]; then', cleanup)
+        self.assertIn('exit 1', cleanup)
+        self.assertIn('SentinelX ephemeral teardown VERIFIED', cleanup)
+        self.assertNotIn('cleanup attempted.', cleanup)
+
+
 if __name__ == "__main__":
     unittest.main()
