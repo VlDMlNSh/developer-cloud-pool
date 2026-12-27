@@ -58,12 +58,15 @@ The root README also still described the retired label-driven DSH dispatch flow 
 
 ## Verification status
 
-- Source files were read from the exact deployment-associated commit.
+Code/test head: `fcac030a3f4579675360a062790c3d1ccdd8e076`.
+
 - Cloudflare deployment and D1 state readback: VERIFIED.
-- PR exact-head CI: PENDING.
-- Public preview HTTP smoke: PENDING; new workflow targets PASS209.
+- Observer Validation run [52149497795](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52149497795), job `161256849178`: SUCCESS; `npm ci`, `npm run check`, 11/11 Node tests, and `npm run validate:ui` all passed.
+- Pool Contract Validation run [52149497802](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52149497802), job `161256849299`: SUCCESS; workflow YAML, pinned Actions, fail-closed retired worker/supervisor contracts passed.
+- Public Pages Preview Smoke run [52149497851](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52149497851), job `161256849283`: SUCCESS against PASS209; HTML/CSS/JS fetched and health contract confirmed D1 connected, durable timestamp/source SHA present, and dispatch disabled.
+- Initial observer run [52149431320](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52149431320) failed 10/11 because the Pages Worker returned 404 rather than 405 for mutation methods on unknown API paths. Fixed in `fcac030a...`; rerun passed 11/11.
 - Independent review: NOT RUN under the existing sequencing decision to defer it until the pool is operational.
-- Defects introduced: 0 known; tests pending CI.
+- Defects remaining from this pass: 0 known. Existing Node deprecation warnings from pinned GitHub Actions remain informational; no action version bump included.
 
 ## Decision and next step
 
