@@ -84,3 +84,12 @@
 - No GitHub workflow-dispatch action is available in this session. Do not rerun the old failed job because it targets the prior SHA. Owner must manually dispatch the active workflow from `Основной` using the existing secret, then assistant verifies new run and host lifecycle.
 - Context Window updated on existing PR #279 branch; PR #279 remains OPEN / DRAFT / unmerged and based on historical canonical SHA, so its base/current mergeability must be revalidated before merge.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+## PASS371 — 2026-12-27
+
+- Dispatch [52146102293](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146102293), job `161246033577`, on canonical `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`: contract SUCCESS, Agent Browser install SUCCESS, SentinelX installer failed at line 520 with `enrollment_code_invalid_or_expired`; browser runtime skipped; teardown SUCCESS.
+- Previous dispatch [52145217782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52145217782) began 17:29:10Z. SentinelX inventory records a new host `ip-10-0-138-82` connected 17:30:14Z and disconnected 17:30:31Z. This is consistent with the previous attempt consuming the one-time enrollment code before later failing at browser close. Current attempt reuses the consumed code; not a code defect.
+- Inventory: 0 connected / 8 offline / 3 disabled; Free limit 1. No code/secret values read, revealed, or changed. Existing workflow has safe diagnostic and teardown.
+- Required owner action: mint a fresh one-time enrollment code in SentinelX UI, replace the existing Actions secret `SENTINELX_ENROLL_CODE` without sharing it in chat, then dispatch from `Основной`. GitHub tools here expose neither Actions secret writes nor workflow_dispatch.
+- Persistent SentinelX context `sxc_Q4TBM19D` revision 42. Contour A NOT ACCEPTED; Contour B BLOCKED.
