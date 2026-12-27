@@ -10,7 +10,9 @@
 - Preview smoke now targets PASS209 and requires D1 connected + valid state/source SHA + dispatch false.
 - README corrected: never set `POOL_DISPATCH_ENABLED=true`; old label-based DSH flow is retired.
 - No D1 writes, deployment, production mutation, secret access, provider calls or dispatch.
-- PR exact-head CI and public HTTP smoke: PENDING.
+- Code/test head `fcac030a3f4579675360a062790c3d1ccdd8e076`: Observer Validation run 52149497795/job 161256849178 SUCCESS (11/11 tests; syntax/check and UI validation PASS); Pool Contract run 52149497802/job 161256849299 SUCCESS; public PASS209 + live D1 smoke run 52149497851/job 161256849283 SUCCESS.
+- First observer run 52149431320 caught a 404/405 mutation-response mismatch; fixed in fcac030a and rerun passed.
+- PR #285 remains Draft/open; no merge or production deployment.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: inspect PR exact-head CI; then authenticated owner session and D1-backed task admission, without enabling dispatch until qualification.
 
