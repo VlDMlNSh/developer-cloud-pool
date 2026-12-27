@@ -2286,3 +2286,17 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: deploy this reviewed read-only observer source to a dedicated preview with no production binding, then perform rendered mobile/desktop QA and plan the authenticated owner console.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Final Pass 374 code-head verification — 2026-12-27
+
+- Final code head: `2080d5f79ffc21a4ccf0a7232f9bc1f00e101588`.
+- Pages Preview run 52149776224 / job 161257742954 SUCCESS: 9 tests, 9 passed, 0 failed; includes Worker D1 contract, fail-closed behavior, method guards, CSP, responsive static asset presence, and public preview HTTP baseline.
+- Pool Contract run 52149776229 / job 161257743172 SUCCESS: workflow YAML and security invariants PASS; dispatch variable false. SentinelX browser lifecycle SKIPPED.
+- The first test run's only failure was the test mock's escaped `?` assertion; corrected without runtime Worker changes.
+- Final code source has not been deployed as a new Pages deployment. The live preview baseline remains the historical deployment from `133a6f27714bbf2eb79fd285ef5b54da58ec6638`.
+- PR #286 remains Draft. No formal reviews or comments. Internal review only; independent review and rendered mobile/desktop browser QA remain NOT RUN.
+- No D1 writes, deployment, production mutation, secret access, provider calls, or executor dispatch.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
