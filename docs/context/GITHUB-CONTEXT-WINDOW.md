@@ -1,11 +1,61 @@
+# CURRENT STATE — PASS 363 — 2026-12-24
+
+**Canonical repository:** `VlDMlNSh/developer-cloud-pool`
+**Canonical branch:** `Основной`
+**Target / observed HEAD:** `cfd948133ed52717de0ad82404dba6a405f7961f` (GitHub branch API; latest Actions runs 51611575988 and 51539835590 reference this SHA).
+**Working branch:** `docs/pass363-current-reconciliation-2026-12-24`, created from the canonical HEAD for documentation-only reconciliation. It is not canonical and is not merged. This branch is the sole working copy for the unified Context Window/checkpoint; do not create competing copies.
+**Priority:** Contour A only. Contour B remains BLOCKED until Contour A is ACCEPTED.
+
+## Pass 363 — current verified reconciliation
+
+- Repository metadata: public; default branch `Основной`; connected GitHub permissions report admin/maintain/push. No repository code was changed on the canonical branch.
+- Default branch HEAD remains `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- Latest Actions run observed: Pool Supervisor (retired heartbeat), run [51611575988](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/51611575988), schedule event, completed SUCCESS on `cfd948133ed52717de0ad82404dba6a405f7961f`. This is a retired heartbeat workflow and is **not** evidence of task execution, worker dispatch, or a live pool.
+- Latest observed branch runs also include 51539835590 and 51484555478 on the same SHA; they are the same retired heartbeat workflow.
+- Active ruleset [26550182](https://github.com/VlDMlNSh/developer-cloud-pool/rules/26550182) applies to `refs/heads/Основной`, blocks deletion/non-fast-forward, requires PR and review-thread resolution, but requires **0 approving reviews** and has no bypass actors. This does not meet the project's independent acceptance standard.
+- Open Issue [#5](https://github.com/VlDMlNSh/developer-cloud-pool/issues/5) is the live SentinelX + ephemeral GitHub runner qualification gate. Its 2026-12-16 reconciliation confirms PRs #266/#267/#276/#277 merged and browser lifecycle smoke passed under a SentinelX-equivalent local service identity. Real SentinelX enrollment, remote command transport, live browser through SentinelX, and real-host teardown remain NOT RUN / NOT VERIFIED. The workflow consumes a one-time `SENTINELX_ENROLL_CODE`; secret presence/freshness is NOT VERIFIED and values must never be read. No dispatch is authorized until the owner confirms a fresh code is set.
+- Open PR [#278](https://github.com/VlDMlNSh/developer-cloud-pool/pull/278) is a documentation-only branch `docs/pass357-daily-audit-2026-12-13`, based on `cfd948133ed52717de0ad82404dba6a405f7961f`; it remains draft/unmerged and is not the canonical Context Window. Its historical report/checkpoint paths could not be fetched at the expected Pass362 branch ref; do not treat them as available evidence.
+- Open PR [#263](https://github.com/VlDMlNSh/developer-cloud-pool/pull/263) is the current OAuth/session candidate, head `e24e9ae93658d337e57b78d663fcc083a94ca12f`, based on PR #262 head `07fdb8539c60e3094e6569af9bee0aebd4a4dd24`, with parent chain #262 → #261 → #257 → historical canonical `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`. It is not based on current canonical `cfd948133ed52717de0ad82404dba6a405f7961f`; do not merge or deploy without a clean current-base reconciliation and fresh exact-head CI.
+- Issue [#239](https://github.com/VlDMlNSh/developer-cloud-pool/issues/239) tracks OAuth abuse/security-header qualification. PR #263 documents synthetic/local tests (Node 16/16 and Workers runtime 13/13 in prior runs) but live Cloudflare ingress topology, live GitHub OAuth, live Turnstile, hosted Durable Object persistence, mobile/desktop E2E and complete automated security qualification remain NOT VERIFIED.
+- Open PR #262 and #261 are parent Console candidates on the same historical branch chain. They are not canonical, deployed or accepted.
+- Current open PR inventory includes many stacked draft branches. Treat their previous CI as historical unless the exact current head and current merge result are freshly checked.
+- SentinelX workflow source exists at `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml`; its browser-only capability restrictions and cleanup logic are statically tested. This is not proof of live enrollment.
+- No secret values, tokens, provider credentials, or billing data were read. No workflow dispatch, runner enrollment, provider/model call, D1 mutation, Worker deployment, production mutation, merge, or Contour B work occurred in this pass.
+
+## Pass 363 decisions and next sequence
+
+1. Keep `POOL_DISPATCH_ENABLED=false`; keep all unqualified executor paths fail-closed.
+2. First owner gate: create a fresh one-time SentinelX enrollment code, set it as Actions secret `SENTINELX_ENROLL_CODE`, then explicitly confirm readiness. Do not inspect the secret value.
+3. After that confirmation, run exactly one manual dispatch on `Основной`; verify enrollment, connected host identity, exact browser-only allowlist, browser open/snapshot/close, and unconditional teardown. Record run/job IDs and sanitized evidence.
+4. In parallel after the SentinelX gate, reconstruct the minimal OAuth/session implementation on a current canonical Console base; do not transplant the diverged PR #236–#263 ancestry wholesale. Re-run exact-head and merge-result tests and automated security qualification.
+5. Update this Context Window and checkpoint after each verified pass. Do not merge on CI alone. Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+
+## Pass 363 metrics and evidence
+
+- Source/runtime changes: 0.
+- Documentation files updated/created in this branch: 3.
+- Canonical source changes: 0.
+- Workflow dispatches: 0.
+- Secrets read: 0.
+- Provider/model calls: 0.
+- Tests run in this pass: 0 (documentation-only reconciliation through GitHub API; no local checkout/test runtime was available).
+- CI evidence inspected: latest retired heartbeat run 51611575988 SUCCESS; not a pool execution test.
+- Actual engineering time: not measured. Elapsed time is not reported as hands-on time.
+- Defects/risks: stale Context Window header; stale OAuth branch ancestry; unverified live SentinelX enrollment; ruleset permits zero approvals; no live authenticated web console acceptance.
+- Critical path: owner fresh enrollment → live SentinelX verification → current-base OAuth/session integration → live Preview/device E2E → executor routing/state/quota/security qualification → independent acceptance.
+
+Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-24 — Pass 363 canonical reconciliation
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
+Observed default HEAD: `cfd948133ed52717de0ad82404dba6a405f7961f` (GitHub default-branch ref API, 2026-12-24)
 Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
 Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
@@ -2254,3 +2304,90 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## Pass 366 — SentinelX teardown contract assertions — 2026-12-27
+
+- Revalidated canonical base `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- Runtime remediation PR #280: [fix(sentinelx): verify ephemeral runner teardown](https://github.com/VlDMlNSh/developer-cloud-pool/pull/280), branch `fix/sentinelx-verified-teardown-2026-12-24`, latest verified PR HEAD `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`; OPEN / DRAFT / UNMERGED; mergeable=true at last read.
+- Initial SentinelX contract run `52135344205` failed two brittle tests that assumed one-line cleanup commands. The implementation uses multiline cleanup; this was a stale assertion mismatch, not proof of runtime cleanup failure.
+- Updated `tests/test_sentinelx_ephemeral_runner.py` at code commit `362a9c0a8e09e8914836f70e1c7c0d1fa0c77b50` to validate multiline cleanup paths and whitespace/newline-tolerant staged Chrome cleanup.
+- Final PR-head SentinelX contract run [`52136067946`](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52136067946): COMPLETED / SUCCESS; job `161213842462`; log confirms 14 tests, 0 failures (`Ran 14 tests`; `OK`).
+- Final PR-head Pool Contract Validation [`52136067930`](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52136067930): COMPLETED / SUCCESS; workflow syntax and security invariants passed. Chrome lifecycle integration job was SKIPPED because the run was not a manual `workflow_dispatch` event.
+- Earlier report-head checks `52135673552` and `52135673563` also passed; final checks above are on the latest PR HEAD.
+- Active ruleset `26550182` targets `refs/heads/Основной`; pull request required, 0 approving reviews, review-thread resolution required, no bypass actors. PR #280 has no formal review evidence; no merge performed.
+- SentinelX workflow `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml` is ACTIVE, manual-dispatch only and runner job is guarded to `refs/heads/Основной`. SentinelX Free inventory: 0 connected, 7 offline, 3 disabled; 1 active slot available. Offline hosts last disconnected 2026-12-13.
+- No fresh enrollment code issued/submitted; no workflow dispatch; no real runner lifecycle, Agent Browser session or teardown verification in this pass. No secret values read.
+- Existing SentinelX continuity context `sxc_Q4TBM19D` remains active and was updated in place; no new context created.
+- PASS366 report: [2026-12-27-pass366-sentinelx-teardown-contract-alignment.md](../reports/2026-12-27-pass366-sentinelx-teardown-contract-alignment.md) on PR #280 branch. This Context Window and the existing checkpoint remain on PR #279 branch; neither docs branch is canonical until merged.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner rotates the existing Actions secret `SENTINELX_ENROLL_CODE` with a fresh one-time code in GitHub Settings and manually dispatches the active workflow once on canonical `Основной`. Then verify runner enrollment, Agent Browser doctor/open/snapshot/close, SentinelX service/capabilities and verified teardown. Do not paste the secret into chat.
+
+
+
+## PASS367 — AI ecosystem scan and Cloud Pool fit — 2026-12-27
+
+- Revalidated canonical `Основной` HEAD: `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- Existing documentation continuation only: PR #279, branch `docs/pass363-current-reconciliation-2026-12-24`, base canonical; PASS367 AI ecosystem report added at `docs/reports/2026-12-27-pass367-ai-ecosystem-cloud-pool-scan.md`. This branch is not canonical and is not merged.
+- PR #280 SentinelX teardown source/test candidate remains OPEN / DRAFT / UNMERGED, current verified head `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`, base canonical. Exact-head SentinelX Runner Contract run `52136067946` SUCCESS (14/14 static tests); Pool Contract Validation run `52136067930` SUCCESS. The live Chrome lifecycle job was SKIPPED because these were PR events, not manual dispatch. No formal reviews or threads recorded.
+- Re-read active ruleset `26550182`: PR required, 0 approving reviews, review-thread resolution required, deletion/non-fast-forward blocked, no bypass.
+- SentinelX Free current inventory: 0 connected hosts, 7 offline enrolled hosts, 3 disabled, 1 active slot available. No connected host to verify capabilities/allowlist or remote runtime. Workflow `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml` is ACTIVE, manual-dispatch only and runner job is guarded to canonical `refs/heads/Основной`.
+- AI ecosystem conclusions (official-source scan; report contains source links): OpenAI GPT-6.3 Astra and Claude 5.6 family deliver stronger long-context/reasoning/multimodal capability but published API rates do not fit free-only policy; Gemini 4 Neon and Gemini CLI 0.74.x improve coding-agent capabilities and cancellation/sandbox hardening; Codex/Claude/Gemini CLI remain possible harnesses but dispatch credentials/quotas/approved routes are NOT VERIFIED here.
+- Browser: preserve pinned Agent Browser 0.45.0 until live SentinelX runtime canary. Upstream 0.45.1 adds opt-in `--observe` snapshot deltas and failed HTTP/page-error signals; evaluate only in a separate canary after actual runner is connected. No version bump now.
+- Runtime reuse decision: REUSE current Agent Browser/SentinelX/GitHub-hosted ephemeral runner. ADAPT concepts from AX event-log/snapshot/resume, Temporal durable execution, MCP 2026-07-28 stateless tool transport, OpenTelemetry GenAI/Weaver telemetry, NIST delegated agent identity, and OWASP Agentic Top 10. HOLD AX runtime (early/breaking), Temporal service (unapproved persistent infra), LiteLLM gateway (DB/quota/tenant isolation not qualified), A2A adoption (no current interop requirement). The report records detailed reasoning and source URLs.
+- PASS367 made no runtime dependency, model route, workflow or source-code change. No agent dispatch, provider/model API call, secret read, enrollment-code issuance, workflow_dispatch, deployment, paid fallback or production mutation. No free quota consumed by provider calls.
+- Report: [2026-12-27-pass367-ai-ecosystem-cloud-pool-scan.md](../reports/2026-12-27-pass367-ai-ecosystem-cloud-pool-scan.md).
+- Existing SentinelX continuity: `sxc_Q4TBM19D` updated in place; revision to be recorded after final save.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: independently review PR #280 source/governance; obtain a fresh one-time SentinelX enrollment code through the owner-controlled secure UI, replace the existing Actions secret, and dispatch the ACTIVE workflow once on canonical `Основной`. Then verify live runner identity/allowlist, Agent Browser doctor/open/snapshot/close, service health and actual teardown. No dispatch before this owner gate. After live qualification, test Agent Browser 0.45.1 `--observe` as a separate pinned canary and implement OTel/NIST/OWASP adaptations through explicit acceptance criteria.
+
+
+
+## PASS368 — independent SentinelX teardown review and current-state correction — 2026-12-27
+
+- Revalidated canonical `Основной` HEAD: `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- PR #280 remains OPEN / DRAFT / unmerged, head `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`, base canonical; mergeable=true at read. Reviews=0; review threads=0. Active ruleset `26550182`: PR required, 0 approvals, thread resolution required, no bypass.
+- Exact-head SentinelX Runner Contract [52136067946](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52136067946) SUCCESS (14/14); Pool Contract Validation [52136067930](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52136067930) SUCCESS. Both are `pull_request` events. No `workflow_dispatch` run for this head; live lifecycle NOT RUN.
+- Independent source review: teardown patch is materially stronger than best-effort cleanup; it checks stop/remove operations, removes service identity/group and enablement symlink, checks inactive service and residual paths, and fails non-zero if cleanup is incomplete. No blocking source-level defect established in reviewed patch. The static suite checks source assertions only and does not execute teardown against a live SentinelX service/runner.
+- Review result recorded as PR #280 conversation comment [8125170557](https://github.com/VlDMlNSh/developer-cloud-pool/pull/280#issuecomment-8125170557).
+- SentinelX Free inventory freshly read: 0 connected, 7 offline, 3 disabled, 1 active slot. Workflow `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml` ACTIVE; `workflow_dispatch` only; actual runner job guarded to `refs/heads/Основной`.
+- GitHub Actions recent-run listing confirms current latest runs are PR validation only. No live-run evidence.
+- Broader repository state correction: open PR inventory is not limited to #279/#280; legacy PRs #278, #265, #264, #263, #262, #261, #260, #257, etc. remain open. PR #263 and #257 are based on stale historical base SHAs rather than current canonical HEAD; do not infer they are current integration candidates. Rebase/merge only after separate dependency and exact-head review.
+- Important correction to user-provided ecosystem summary: do not treat LangChain as durable scheduler or default to it; it is an application framework, not the queue/lease/fencing substrate. Do not equate ChatGPT Free access with free OpenAI API quota. Avoid speculative model names/claims and unverified plan quotas; select providers only after official release and billing/quota evidence. Playwright/Puppeteer are not replacements for the already adopted Agent Browser unless a concrete compatibility requirement exists. PostgreSQL still requires explicit transactional admission, lease/fencing, idempotency, bounded retry, cancellation, DLQ and recovery implementation. Sigstore signs/attests artifacts but does not itself provide durable artifact storage or complete provenance. Prometheus/Grafana are not mandatory before an operational telemetry need and hosting budget are verified.
+- No source-code or runtime changes made in PASS368 because no source defect was proven and live execution is gated on fresh owner-controlled enrollment. No secret values read, no enrollment code issued/submitted, no workflow dispatch, no SentinelX host operation, no provider/model API calls, no paid fallback, no deployment or merge.
+- GitHub connector available in this session exposes no Actions secret-write or workflow-dispatch action; this is a capability boundary, not a reason to bypass controls. Owner action remains: create a fresh one-time code in the authenticated SentinelX UI; replace existing Actions secret `SENTINELX_ENROLL_CODE` at [repository Actions secrets](https://github.com/VlDMlNSh/developer-cloud-pool/settings/secrets/actions); then manually dispatch the active workflow on `Основной`. Never share the code in chat.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: after owner confirms secret rotation and performs one manual dispatch, verify live host identity/capabilities/allowlist, Agent Browser doctor/open/snapshot/close, service health and actual teardown. If no host appears, diagnose the workflow's redacted failure output; do not reissue codes or change providers without evidence.
+
+
+## PASS369 — SentinelX pinned-core fetch repair (2026-12-27)
+
+- Investigated owner-triggered workflow_dispatch run [52139498109](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52139498109), exact canonical pre-fix SHA `cfd948133ed52717de0ad82404dba6a405f7961f`, branch `Основной`. Contract job succeeded; SentinelX runner job failed in `Install SentinelX from pinned upstream revisions`. Enrollment secret was present and masked; Agent Browser installation and policy staging passed; browser runtime and remote-control steps were skipped; teardown step ran.
+- Root cause isolated to the workflow's patch of upstream installer `stage_core_code`: `git clone --depth 1 --no-checkout` did not fetch the requested pinned commit SHA, then checkout attempted an object absent from the shallow clone. Installer failed before downloading/running `enroll.py`; therefore the one-time enrollment code was not exchanged by this failed attempt and should not need rotation solely because of this failure. Raw installer log remained withheld; classification is supported by workflow source and failing stage.
+- Fixed in PR [#281](https://github.com/VlDMlNSh/developer-cloud-pool/pull/281): initialize an empty staging repository, add pinned upstream origin, `git fetch --depth 1 origin "$ref"`, then detached checkout of `FETCH_HEAD`. Added allowlisted non-sensitive diagnostic category `pinned_core_revision_fetch_failed` and static regression assertions rejecting the previous clone path.
+- PR #281 merged after source/diff review and governance verification. Merge commit / new canonical target SHA: `b23cbcf8587d09920f10406b8cf890f38f4c8147`. PR exact-head checks: SentinelX Ephemeral GitHub Runner Contract run `52144621791` SUCCESS; Pool Contract Validation run `52144621813` SUCCESS. Post-merge push validation: Pool Contract Validation run `52144686902` SUCCESS. Ruleset `26550182` active, PR required, 0 approvals required, review-thread resolution required; PR #281 had 0 unresolved threads and was mergeable/clean before merge.
+- SentinelX Free inventory rechecked after failure and merge: 0 connected, 7 offline, 3 disabled, 1 active slot. No enrollment code read, no host operation, no new dispatch, no production deployment. The failed runner teardown completed, but live enrollment and browser lifecycle remain NOT VERIFIED.
+- Current next step: manually dispatch [SentinelX Ephemeral GitHub Runner Dispatch](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml) from `Основной` using the existing `SENTINELX_ENROLL_CODE` secret (do not generate a replacement unless SentinelX explicitly reports expired/already-used). Then inspect exact run/job logs and verify host identity, capabilities/allowlist, Agent Browser doctor/open/snapshot/close and teardown.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+
+
+## PASS370 — Agent Browser close-policy repair (2026-12-27)
+
+- Investigated owner-triggered workflow_dispatch [52145217782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52145217782), job `161243240607`, on canonical `b23cbcf8587d09920f10406b8cf890f38f4c8147`.
+- Pinned SentinelX installer stage now SUCCEEDED. Browser runtime installed Chrome 159; Agent Browser doctor reported 9 pass / 1 warn / 0 fail; direct Chrome probe reached DevToolsActivePort; `agent-browser open about:blank` succeeded. Failure was precisely `agent-browser close` denied because `close` was missing from the default-deny action allowlist.
+- Fixed in [PR #282](https://github.com/VlDMlNSh/developer-cloud-pool/pull/282): `.agent-browser/public-read-only-policy.json` retains `default: deny` and permits only `navigate`, `snapshot`, and lifecycle-only `close`. Static contract assertion updated. No click/type/form/script/filesystem/service permissions added.
+- Exact-head contract workflow [52145821601](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52145821601) SUCCESS; job `161245082995` SUCCESS. Reviews=0, threads=0; active ruleset `26550182` allows zero approvals but requires PR and thread resolution; no bypass. PR #282 merged.
+- Merge commit / canonical SHA: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Post-merge push CI not yet observed at time of this checkpoint.
+- SentinelX Free inventory: 0 connected, 7 offline, 3 disabled, one active slot. No new dispatch tool exposed; rerunning the prior failed job would execute the old SHA and is not appropriate. Existing enrollment secret was masked; no value read or changed.
+- Next: owner manually dispatches [SentinelX Ephemeral GitHub Runner Dispatch](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml) on `Основной` using the existing secret. Then verify connected host identity/capabilities, browser doctor/open/snapshot/close, service health, bounded control window and actual teardown.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+## PASS371 — one-time enrollment credential consumed (2026-12-27)
+
+- Inspected dispatch [52146102293](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146102293), job `161246033577`, on canonical SHA `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Contract job SUCCESS; Agent Browser install SUCCESS; SentinelX installer exits 1 at line 520 with safe category `enrollment_code_invalid_or_expired`. Browser runtime and remote-control steps skipped; unconditional teardown SUCCESS.
+- Correlation: previous run [52145217782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52145217782) started `17:29:10Z`; SentinelX inventory now records newly enrolled host `ip-10-0-138-82` last connected `17:30:14Z`, disconnected `17:30:31Z`. This strongly supports that previous run consumed the one-time code successfully, then current run reused it. This is credential lifecycle, not a source-code defect.
+- Current SentinelX inventory: 0 connected, 8 offline, 3 disabled; Free plan limit 1. No enrollment secret read, displayed, or changed. Workflow already classifies the non-sensitive failure and cleans up.
+- No code change made: changing installer code cannot make a consumed single-use enrollment code reusable. Required owner action: mint a fresh one-time code in SentinelX UI and replace existing GitHub Actions secret `SENTINELX_ENROLL_CODE` without exposing it in chat, then dispatch the workflow on `Основной`. Current GitHub connector has no secret-write or workflow_dispatch action.
+- Persistent SentinelX context `sxc_Q4TBM19D`, revision 42. Contour A NOT ACCEPTED; Contour B BLOCKED.
