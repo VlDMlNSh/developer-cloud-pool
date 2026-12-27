@@ -2345,3 +2345,11 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Exact-head CI: SentinelX Contract run 52152862037 SUCCESS; Pool Contract run 52152861934 SUCCESS. Live Chrome lifecycle job was SKIPPED because this is a PR event. No live ephemeral runner, remote command or teardown verification on the updated PR head.
 - PR #284 remains OPEN/DRAFT/UNMERGED, no formal reviews/review threads. Changes are not canonical. Do not merge automatically.
 - Report updated: `docs/reports/2026-12-27-pass378-ephemeral-agent-browser-remote-control.md`.
+
+
+### PASS378 owner prerequisite / next dispatch
+
+- The last successful ephemeral enrollment used a one-time code; Issue #5 requires a fresh code for each new runner. Do not assume the previous code is reusable.
+- Before another dispatch, owner generates a fresh one-time code in SentinelX and replaces GitHub Actions secret `SENTINELX_ENROLL_CODE` via https://github.com/VlDMlNSh/developer-cloud-pool/settings/secrets/actions. Never paste it into chat or logs.
+- Then owner starts the manual workflow on `Основной` and immediately sends `/next` during its six-minute window. Current GitHub integration can read Actions but cannot issue workflow_dispatch.
+- PR #284 CI exact-head SentinelX contract: 14/14 tests; Pool Contract SUCCESS; live browser job SKIPPED.
