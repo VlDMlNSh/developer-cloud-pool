@@ -2271,3 +2271,18 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: inspect exact-head PR CI; correct only evidenced failures; review candidate before dedicated preview deployment.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### Pass 374 CI closure — 2026-12-27
+
+- PR #286 head `7e96b2c0d5a971fb45b678a470e90c47268bf221`, base `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`, mergeable true.
+- Pages Preview run 52149529028 / job 161256948030 SUCCESS: 8/8 tests; existing public preview root, CSS, JS, health and POST 405 contract all PASS. This validates the existing deployment baseline, not a deployment of PR #286.
+- Pool Contract run 52149528985 / job 161256948200 SUCCESS: YAML parsing and security contract PASS; legacy dispatch variable false.
+- First Pages test run 52149479072 failed 1/8 due an over-escaped SQL placeholder in the test mock. The test was corrected in commit `7e96b2c...`; no Worker runtime code changed; rerun passed.
+- PR #286 remains Draft; formal reviews 0, review comments 0, issue comments 0. Active ruleset #26550182 requires a PR and resolved review threads, 0 approvals, no bypass. Internal source/security review only; independent review and visual mobile/desktop QA remain NOT RUN.
+- No deployment, D1 writes, production mutations, secret reads, model/provider calls, or executor dispatch.
+- Persistent executor remains BLOCKED: SentinelX has 0 connected hosts and one free slot.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: deploy this reviewed read-only observer source to a dedicated preview with no production binding, then perform rendered mobile/desktop QA and plan the authenticated owner console.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
