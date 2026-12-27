@@ -73,3 +73,14 @@
 - SentinelX Free inventory rechecked after failure and merge: 0 connected, 7 offline, 3 disabled, 1 active slot. No enrollment code read, no host operation, no new dispatch, no production deployment. The failed runner teardown completed, but live enrollment and browser lifecycle remain NOT VERIFIED.
 - Current next step: manually dispatch [SentinelX Ephemeral GitHub Runner Dispatch](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml) from `Основной` using the existing `SENTINELX_ENROLL_CODE` secret (do not generate a replacement unless SentinelX explicitly reports expired/already-used). Then inspect exact run/job logs and verify host identity, capabilities/allowlist, Agent Browser doctor/open/snapshot/close and teardown.
 - Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+
+
+## PASS370 — 2026-12-27
+
+- Canonical `Основной` advanced to `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` by merged PR [#282](https://github.com/VlDMlNSh/developer-cloud-pool/pull/282).
+- Owner-provided dispatch [52145217782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52145217782) proved pinned SentinelX install succeeded, Chrome installed, Agent Browser doctor 9 pass / 1 warn / 0 fail, Chrome DevTools endpoint ready, and `open about:blank` succeeded. It failed because `close` was absent from the default-deny action policy.
+- PR #282 adds only the lifecycle `close` action beside `navigate` and `snapshot`, preserving `default: deny`; contract test updated. Exact-head contract run [52145821601](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52145821601) SUCCESS; merged after active ruleset/review-thread checks.
+- SentinelX Free inventory remains 0 connected / 7 offline / 3 disabled; one active slot. Existing enrollment secret was masked; no value read or rotated. No live host is currently connected.
+- No GitHub workflow-dispatch action is available in this session. Do not rerun the old failed job because it targets the prior SHA. Owner must manually dispatch the active workflow from `Основной` using the existing secret, then assistant verifies new run and host lifecycle.
+- Context Window updated on existing PR #279 branch; PR #279 remains OPEN / DRAFT / unmerged and based on historical canonical SHA, so its base/current mergeability must be revalidated before merge.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
