@@ -8,7 +8,7 @@ Contour A — Cloud Development Pool. Contour B remains blocked until Contour A 
 - Canonical SHA: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`
 - PASS382 code PR: [#287](https://github.com/VlDMlNSh/developer-cloud-pool/pull/287)
 - Code branch: `integration/pass382-fcc-current-canonical-2026-12-27`
-- Final tested executable/workflow head: `b684e3496ab159d4ab123b4995ff53afdf414873`; subsequent report-only PR head: `08fb6cee9b8b6ec3c283224585c09a0d74e28588`
+- Final PR head and exact-head tested source/report SHA: `d15ec330f70fdd2d1944085562c87f17fee67390`
 - Documentation branch: `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27`
 - Context Window update commit: `563dfbc853dd9279295b2844fba58fd177466c9a`
 
@@ -23,9 +23,9 @@ Ported the previously verified FCC + official Claude Code CLI + local mock-provi
 The FCC workflow was extended to run on the dedicated candidate branch push as well as pull_request validation.
 
 ## Verification
-- FCC exact-head push run [52156991113](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156991113), job 161280849532: SUCCESS on executable/workflow head `b684e3496ab159d4ab123b4995ff53afdf414873`.
-- Pool Contract PR-head run [52156997001](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156997001): SUCCESS on `b684e3496ab159d4ab123b4995ff53afdf414873`.
-- Final artifact 17994823583: 742 bytes, GitHub digest `sha256:972f215a722c75fb4c1ddeb519600966539badb9736c483730a11305cf2a20d6`; evidence JSON SHA-256 `c431c0ce5d23d1b13275b6ea4dfe7aa8544f0d0b87ffad083d5f842b0effa5b9`; expires 2027-01-03.
+- FCC exact-head push run [52157282982](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52157282982), job 161281775931: SUCCESS on `d15ec330f70fdd2d1944085562c87f17fee67390`.
+- Pool Contract PR-head run [52157288007](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52157288007): SUCCESS on `d15ec330f70fdd2d1944085562c87f17fee67390`.
+- Final artifact 17994724594: 742 bytes, GitHub digest `sha256:f460d43e92f896e4a11f30c07998bfc16b39259032a3f201d1861929d08cdef7`; evidence JSON SHA-256 `c431c0ce5d23d1b13275b6ea4dfe7aa8544f0d0b87ffad083d5f842b0effa5b9`; expires 2027-01-03.
 - Artifact inspection confirms official Claude Code CLI 2.1.352 signed release verification, FCC proxy auth, real `fcc-claude` launcher invocation and one streaming request to loopback mock provider.
 - No real credentials, external provider calls, paid fallback, secret emission, live Gemini canary or deployment.
 - The exact pinned FCC source commit `eb92e4c07af0d6ad8881dce1cd958c3d072c27c5` contains native Gemini provider metadata/handlers (`GEMINI_API_KEY`, Google AI Studio base URL). PASS382 did not exercise this adapter; live/synthetic Gemini adapter qualification remains NOT VERIFIED.
