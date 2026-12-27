@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-27 — PASS387 D1 current-base port and exact-head CI
+Last refreshed: 2026-12-27 — PASS388 Gemini bridge envelope contract
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (fresh Git ref read during PASS387) (latest commit-search read-back)
@@ -2710,4 +2710,48 @@ Both workflows ran on final PR head `6f9b263d135c217a83770ac7325f56cddd4e6488`:
 ### Next
 Complete independent security review and merge-result validation for PR #288 without activating dispatch. After D1 qualification, proceed to a task-scoped Cloud Pool Issue #96 → MediaHub Gemini controller bridge, preserving hosted-runner isolation and provider-secret ownership. Do not start live dispatch before issuer/capability, credential metadata, free-tier and governance gates pass.
 
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS388 — Cloud Pool → MediaHub Gemini envelope contract — 2026-12-27
+
+### Current refs
+- Cloud Pool canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Cloud Pool D1 PR #288: OPEN / DRAFT / UNMERGED @ `6f9b263d135c217a83770ac7325f56cddd4e6488`; synthetic local proof only, not hosted admission qualification.
+- MediaHub canonical `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- MediaHub PASS388 branch: `integration/pass388-cloud-pool-gemini-envelope-contract-2026-12-27`.
+- MediaHub PR #767: https://github.com/VlDMlNSh/mediahub-os/pull/767, OPEN / DRAFT / UNMERGED @ `c1c66d57a71a743c594220abe2a15f98cd509085`.
+
+### Work completed
+- Added pure Python signed-envelope verifier `scripts/cloud_pool_gemini_envelope.py` in MediaHub.
+- Added 14 adversarial tests and included them in existing workflow contract validation.
+- Added envelope schema/authority/time contract documentation.
+- Updated controller PR path filters and regression coverage to run the no-secret probe when these files change.
+- Reused existing Python unittest/PyYAML and HMAC-SHA256 conventions; no new dependencies.
+- Contract is fixed to issuer Cloud Pool, audience MediaHub, source Issue #96, target Cloud Pool repo and executor role Gemini Agent 1. It binds dispatch/task/attempt IDs, lease generation, immutable SHA and source comment ID.
+- Dedicated inter-repository HMAC key is specified but not provisioned/read. It is separate from provider and internal child-dispatch credentials.
+
+### Exact-head evidence — MediaHub SHA `c1c66d57a71a743c594220abe2a15f98cd509085`
+- Gemini workflow contract validation [52161413144](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413144): SUCCESS; actionlint; 8 groups / 67 tests; new envelope suite 14/14.
+- Gemini controller no-secret PR probe [52161413198](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413198): SUCCESS; PR workflow correctly classified untrusted; readiness/dispatch skipped.
+- Astra Verify [52161413102](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413102): SUCCESS.
+- AI Factory verification [52161413061](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413061): SUCCESS.
+- Provider contract verification [52161413057](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413057): SUCCESS.
+- Astra Cloud Runtime Validation [52161413041](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413041): SUCCESS.
+- All five required checks from active ruleset `26108066` are green. No formal reviews; PR remains Draft.
+
+### Boundaries and blockers
+- No sender, D1 admission binding, GitHub App actor/ref gate, controller receiver mode, Cloud Pool checkout token, child provenance propagation or result reconciliation yet.
+- No secret values read, provider calls, live runner dispatch, hosted D1 writes, deployment or production mutation.
+- Issue #96 remains Cloud Pool control plane; MediaHub is only executor boundary. The bridge does not replace Cloud Pool-native owner admission.
+- Owner's latest Gemini-first instruction supersedes the older Claude-first sequencing note. Provider key references remain in MediaHub Actions and were not accessed.
+- Independent/external review remains deferred per owner Issue #96 comment #6974279341 until Cloud Pool can run its own bounded review workflow; do not describe CI/self-review as independent.
+
+### Next
+Integrate the verifier into a trusted-main external-dispatch receiver mode, require the expected GitHub App actor and disabled-by-default bridge gate, create a Cloud Pool-specific Agent 1 child with narrowly scoped Cloud Pool checkout token and task/attempt/lease provenance, then implement the Cloud Pool sender after durable Issue #96 admission is qualified. Live dispatch remains disabled.
+
+Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-27-pass388-gemini-envelope-contract.md
+Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-27-pass388-gemini-envelope-contract.md
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
