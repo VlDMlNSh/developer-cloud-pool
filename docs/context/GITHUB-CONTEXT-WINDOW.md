@@ -2274,3 +2274,14 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
+
+
+### PASS374 CI closure — 2026-12-27
+
+- Code/test head `fcac030a3f4579675360a062790c3d1ccdd8e076`.
+- Observer Validation run `52149497795`, job `161256849178`: SUCCESS; npm install/check, 11/11 Node tests, and UI contract validation passed.
+- Pool Contract Validation run `52149497802`, job `161256849299`: SUCCESS; YAML syntax, full-SHA action pinning and retired-dispatch security contracts passed. Browser lifecycle subjob SKIPPED by design (no opt-in marker).
+- Public Pages Preview Smoke run `52149497851`, job `161256849283`: SUCCESS against `preview-pass209.developer-cloud-pool.pages.dev`; assets retrieved and live health reported D1 connected, durable state timestamp/source SHA present, and dispatch false.
+- First Observer Validation run `52149431320` caught a test/implementation mismatch: unknown mutating API routes returned 404 rather than 405. Worker now rejects all non-GET/HEAD API methods with 405 + Allow header; rerun passed 11/11.
+- PR #285 remains OPEN / DRAFT / unmerged; no production deployment or D1 mutation.
+- PASS374 code is VERIFIED on `fcac030a...`; report/checkpoint updated with evidence. Contour A NOT ACCEPTED; Contour B BLOCKED.
