@@ -133,8 +133,10 @@ jobs:
           path = Path(sys.argv[1])
           source = path.read_text()
           old = 'if ! git clone --quiet --depth 1 --branch "$ref" "$repo" "$stage" >&2; then'
-          new = ('if ! git clone --quiet --depth 1 --no-checkout "$repo" "$stage" >&2 '
-                 '|| ! git -C "$stage" checkout --quiet --detach "$ref" >&2; then')
+          new = ('if ! git init --quiet "$stage" >&2 '
+                 '|| ! git -C "$stage" remote add origin "$repo" >&2 '
+                 '|| ! git -C "$stage" fetch --quiet --depth 1 origin "$ref" >&2 '
+                 '|| ! git -C "$stage" checkout --quiet --detach FETCH_HEAD; then')
           if source.count(old) != 1:
               raise SystemExit("Unexpected upstream installer clone contract; refusing to continue.")
           path.write_text(source.replace(old, new))
@@ -164,6 +166,8 @@ jobs:
                   echo "SentinelX installer failure category: host_disabled" >&2
                 elif grep -Fq 'Nothing entered.' "$RUNNER_TEMP/sentinelx-install.log"; then
                   echo "SentinelX installer failure category: enrollment_input_empty" >&2
+                elif grep -Fq "Couldn't download the agent from" "$RUNNER_TEMP/sentinelx-install.log"; then
+                  echo "SentinelX installer failure category: pinned_core_revision_fetch_failed" >&2
                 else
                   echo "SentinelX installer failure category: unclassified" >&2
                 fi
