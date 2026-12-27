@@ -12,6 +12,7 @@ on:
       - "docs/context/GITHUB-CONTEXT-WINDOW.md"
       - "docs/checkpoints/CLOUD-POOL-CONTINUATION-CHECKPOINT-2026-11-11.md"
       - "docs/reports/2026-12-11-pass306-real-claude-code-fcc.md"
+      - "docs/reports/2026-12-27-pass382-fcc-current-canonical-integration.md"
 
   pull_request:
     branches:
