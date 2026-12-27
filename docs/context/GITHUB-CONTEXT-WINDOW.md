@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-27 — PASS381 observer test consolidation and PR merge-result CI
+Last refreshed: 2026-12-27 — PASS382 current-canonical FCC executor integration and exact-head verification
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit-search read-back)
@@ -2470,3 +2470,31 @@ PASS380 checkpoint: `docs/checkpoints/2026-12-27-pass380-cloud-preview-agent-int
 
 PASS381 report: `docs/reports/2026-12-27-pass381-observer-test-consolidation.md`.
 PASS381 checkpoint: `docs/checkpoints/2026-12-27-pass381-observer-test-consolidation.md`.
+
+
+## PASS382 — 2026-12-27: FCC executor ported to current canonical base
+
+- Canonical base at start: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- New PR: [#287](https://github.com/VlDMlNSh/developer-cloud-pool/pull/287), branch `integration/pass382-fcc-current-canonical-2026-12-27`, OPEN / DRAFT / UNMERGED.
+- Final candidate head: `2a70305afdc0d770bf03ef02e42bca6b83cefabc`.
+- Ported from the previously verified FCC executor implementation in PR #255: FCC workflow, strict child environment allowlist, allowlist tests and real Claude Code CLI → FCC → loopback mock-provider integration test.
+- Exact-head push workflow [52156675519](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156675519), job 161279848045: SUCCESS.
+- Pool Contract PR-head workflow [52156680077](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156680077): SUCCESS.
+- Sanitized artifact 17994124581: 742 bytes, SHA-256 `18e1226075537882cf96cc0d53a577580edb602130e44fc246c8a4d4c4ecee12`. Inspected evidence: Claude Code CLI 2.1.352, signed manifest/binary verification true, FCC proxy auth true, real `fcc-claude` launcher invoked, one streaming request reached loopback mock provider; no real credentials, external provider calls, paid fallback or emitted secrets.
+- PR #287 has no formal reviews and remains Draft. No merge/deployment/live provider call was performed.
+- FCC license: AGPL-3.0-only. Legal review is required before redistribution or network-exposed publication.
+- Important qualification boundary: this proves a no-secret synthetic FCC executor path only. It does NOT prove live Gemini API routing, Gemini credential availability/free quota, task admission, owner-authenticated dispatch, durable task state, remote browser execution, or end-to-end Cloud Pool.
+
+## Existing work recovered — do not duplicate
+
+- PR #255 already contains the earlier FCC launcher/mock-provider proof and current-canonical integration attempt. PASS382 ports its four code/workflow files onto the latest canonical base; PR #255 remains separate until its status/ancestry is reconciled.
+- PR #261–#263 contain a stacked Cloud Pool Console lineage: graphite mobile/desktop shell, owner-auth foundation and OAuth/session implementation. These PRs are stacked on PR #257 and are not current-canonical or deployable as a standalone merge. Reconcile ancestry before integrating; do not merge one out of order.
+- PR #235 contains the earlier responsive read-only observer preview. The current preview remains observer-only, not a running execution pool.
+- Issue #5 remains OPEN. It specifies ephemeral GitHub-hosted browser jobs, no persistent host, least privilege, bounded allowlists, artifact hygiene and end-to-end queue/lease/heartbeat/recovery integration.
+
+## Product/UI and developer workflow direction
+
+- The supplied 3-screen Cloud Code image is a design reference: welcome/connectivity, task dashboard/activity, and settings/models/quotas/security/profile. It is not evidence of an implemented or accepted app.
+- Preserve the graphite/gray UI direction already recorded above; mobile browser and desktop web must operate the same authenticated Cloud Pool backend.
+- Visual Studio Code/Visual Studio developer workflow is a planned integration surface, not currently verified in canonical. Do not claim a committed `.vscode` or Dev Container integration until it exists on a reviewed branch.
+- FCC/Claude Code is the engineering CLI surface. Gemini/provider API keys remain server-side provider credentials. FCC's synthetic mock-provider qualification is separate from the live Gemini route and from the three-agent Gemini controller.
