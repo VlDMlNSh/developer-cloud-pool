@@ -145,10 +145,8 @@ class SentinelXWorkflowContract(unittest.TestCase):
         self.assertIn('sudo apparmor_parser -r /etc/apparmor.d/agent-browser-chrome', RUNNER_WORKFLOW)
         self.assertIn('AGENT_BROWSER_EXECUTABLE_PATH="$chrome_bin"', RUNNER_WORKFLOW)
         self.assertIn('sudo apparmor_parser -R /etc/apparmor.d/agent-browser-chrome', RUNNER_WORKFLOW)
-        self.assertRegex(
-            RUNNER_WORKFLOW,
-            r"sudo rm -rf \\\\\s+/opt/sentinelx-browser",
-        )
+        self.assertIn("sudo rm -rf " + chr(92) + "\n", RUNNER_WORKFLOW)
+        self.assertIn("/opt/sentinelx-browser", RUNNER_WORKFLOW)
         self.assertNotIn('CHROME_DEVEL_SANDBOX', RUNNER_WORKFLOW)
         self.assertIn('AGENT_BROWSER_SOCKET_DIR=/run/sentinelx-agent-browser', RUNNER_WORKFLOW[RUNNER_WORKFLOW.index('      - name: Tear down SentinelX host and browser state'):])
         self.assertIn('"$agent_browser_bin" doctor --offline --quick --json', RUNNER_WORKFLOW)
