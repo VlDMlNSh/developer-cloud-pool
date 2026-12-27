@@ -78,3 +78,10 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - PR #284 current head `b46a441d57c963f0ceb424e136d0e06f64c46d80`, base canonical `a831f4a...`; adds CLI core-skill loading, allowlisted public-origin smoke, and fail-closed teardown verification.
 - Exact-head SentinelX Contract run 52152862037 SUCCESS; Pool Contract run 52152861934 SUCCESS. Live Chrome lifecycle job SKIPPED on PR event. PR #284 remains OPEN/DRAFT/UNMERGED with no reviews.
 - Canonical remains unchanged; do not claim new PR behavior is live. Remote SentinelX Agent Browser control remains NOT RUN / NOT VERIFIED.
+
+
+### PASS378 owner prerequisite
+
+- The previous successful ephemeral run consumed a one-time enrollment code. A fresh code must be generated in SentinelX and replace Actions secret `SENTINELX_ENROLL_CODE` before the next dispatch; never paste it into chat.
+- Then run the manual workflow on `Основной` and immediately send `/next` within the six-minute window. GitHub Actions dispatch is not writable through the current connected GitHub interface.
+- PR #284 exact-head SentinelX contract passed 14/14; Pool Contract passed; live browser lifecycle was skipped.
