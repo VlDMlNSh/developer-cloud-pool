@@ -41,8 +41,8 @@ No D1 writes or migrations were executed. No Pages deployment, production config
 ## Validation
 
 - Initial test run 52149479072 failed 1/8 because the test mock over-escaped the literal SQL placeholder. The failure was isolated to the test assertion; no Worker code changed.
-- Corrected test commit: `7e96b2c0d5a971fb45b678a470e90c47268bf221`.
-- Pages Preview run 52149529028 / job 161256948030: SUCCESS; 8/8 tests passed; live public preview root, CSS, JS and health endpoint passed; POST health returned 405 with `Allow: GET, HEAD`.
+- Corrected test commit: `7e96b2c0d5a971fb45b678a470e90c47268bf221`; final test expansion commit: `2080d5f79ffc21a4ccf0a7232f9bc1f00e101588`.
+- Pages Preview run 52149776224 / job 161257742954: SUCCESS; 9/9 tests passed including checked-in responsive assets; live public preview root, CSS, JS and health endpoint passed; POST health returned 405 with `Allow: GET, HEAD`. Earlier run 52149529028 / job 161256948030 also passed 8/8 before the additional static-asset test.
 - Pool Contract run 52149528985 / job 161256948200: SUCCESS; all workflow YAML parsed and pool security contract passed; `POOL_DISPATCH_ENABLED=false`.
 - SentinelX browser lifecycle job was SKIPPED; this PR does not qualify an executor.
 - D1 evidence is read-only and returned `changed_db=false`, `rows_written=0`.
@@ -52,7 +52,7 @@ No D1 writes or migrations were executed. No Pages deployment, production config
 - Existing preview infrastructure and D1 schema: VERIFIED by API readback.
 - Deployed UI/Worker source provenance: VERIFIED at historical deployment commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`.
 - Source restoration candidate: VERIFIED on current canonical base by PR merge-result CI; not yet merged or deployed.
-- Source tests and public-preview HTTP smoke: VERIFIED by merge-result CI; visual browser/device testing remains NOT VERIFIED.
+- Source tests and public-preview HTTP smoke: VERIFIED at final code head `2080d5f79ffc21a4ccf0a7232f9bc1f00e101588` by merge-result CI; visual browser/device testing remains NOT VERIFIED.
 - Persistent executor: BLOCKED (SentinelX has zero connected hosts; one free slot available).
 - Contour A: NOT ACCEPTED. Contour B: BLOCKED.
 
