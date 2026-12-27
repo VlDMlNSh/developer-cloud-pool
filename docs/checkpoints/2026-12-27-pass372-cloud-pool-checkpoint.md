@@ -43,3 +43,16 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Actual engineering time not measured; no estimate assigned. Defects introduced: 0.
 - Status: exact-head CI for PR #285 VERIFIED within the stated scope; deployed observer preview is read-only; persistent execution BLOCKED; Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next step: obtain independent review and resolve PR #285/#286 overlap into one candidate, then verify actual deployed commit provenance before moving toward authenticated control plane.
+
+
+## PASS377 — SentinelX runner ID and current PR verification (2026-12-27)
+
+- Fresh SentinelX inventory: Free plan, 1 slot, 0 connected, 8 offline, 3 disabled. Available slots: 1.
+- Registered PASS372 GitHub-hosted ephemeral runner ID: `host_e424813bef668828` (hostname `runnervmdxvd2`, agent `0.23.64`). Last connected 17:43:14 UTC; disconnected 17:49:32 UTC with `connection_lost`. Enrollment intact, but currently OFFLINE and not targetable.
+- Other offline enrolled host IDs: `host_014daf8a9ba612c6`, `host_32fef1a68c9ba865`, `host_bf1a247051957570`, `host_df724b1367919ad0`, `host_f54b1db134c3c634`, `host_bae3c4a5d183fe21`, `host_1545e4d8abfb9ada`, `host_905dcd3e518982b5`.
+- Disabled by owner: `host_5f7264034bdf0b51` (Voktors-Mac-mini.local), `host_58114817a6ab4dd0` (mh-dev-01), `host_5bda3b5006655e9e` (mh-dev-02). No hosts were enabled or targeted.
+- PR #285 exact-head CI remains all SUCCESS (52149662339, 52149662303, 52149662296); PR #286 exact-head CI all SUCCESS (52149876948, 52149876981); PR #284 exact-head CI all SUCCESS (52148816915, 52148816903). These runs validate their stated contracts; they do not prove PR #285 is deployed.
+- PRs #283-#286 all OPEN/DRAFT, zero submitted reviews and zero review threads. #285/#286 overlap in Worker, migration, workflow, UI and Context Window; #285 is broader (19 files vs 11) and remains the consolidation candidate. Do not merge automatically. #284 browser teardown lifecycle remains NOT VERIFIED (job skipped).
+- Canonical HEAD unchanged: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Documentation remains non-canonical on PR #283 branch.
+- No secrets read, no activation, no dispatch, no deployment, no production mutation. Gemini/Claude NOT RUN. Actual time not measured; defects introduced: 0.
+- Status: ephemeral browser smoke previously VERIFIED; persistent runner BLOCKED/OFFLINE; PR #285 CI VERIFIED within exact scope; Contour A NOT ACCEPTED; Contour B BLOCKED.
