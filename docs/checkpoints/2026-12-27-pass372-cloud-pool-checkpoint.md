@@ -25,3 +25,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - No secret access, enrollment, persistent host mutation, model/provider dispatch, deployment or production mutation. Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next critical path: owner re-enable one explicitly approved already-enrolled persistent host, then verify exact identity/capabilities/allowlist and bounded read-only execution. In parallel, obtain review and resolve PR #284 / #286 without duplicate merges.
 - Actual time not measured; no estimate assigned. No code defects introduced in this pass.
+
+
+## PASS376 — exact-head observer candidate and governance reconciliation (2026-12-27)
+
+- Canonical HEAD: Основной @ a831f4a76c66ef12474f8ab4a7ea899d751de4fd; unchanged.
+- PR #285: OPEN/DRAFT, branch reconcile/pass374-live-preview-source-of-truth, head 865d00d3cf89f72a9e961e1e0971d456802f57cf, base canonical a831f4a..., 23 commits / 19 files. Exact-head CI:
+  - https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52149662339 Pages Preview Smoke SUCCESS; validates public preview assets and live read-only EU D1 health contract, dispatch=false.
+  - https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52149662303 Pool Contract Validation SUCCESS; SentinelX Chrome lifecycle job SKIPPED.
+  - https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52149662296 Observer Validation SUCCESS.
+  - Important limit: public smoke checks the existing preview deployment; it does not prove PR #285 was deployed. No PR review submissions or review threads observed.
+- PR #286 overlaps the same observer restoration; keep it pending and do not merge both. PR #285 currently appears more complete because it restores the Hono Worker/test harness, package lock, D1 migration, direct Pages Worker tests and validation workflows. Independent review and deployment provenance remain outstanding.
+- PR #284 remains OPEN/DRAFT; contract CI passed, but browser lifecycle job was skipped, so live teardown remains NOT VERIFIED.
+- Active ruleset 26550182 is verified active for refs/heads/Основной: PR required, zero mandatory approvals, thread resolution required, deletion/non-fast-forward blocked, no bypass actors.
+- SentinelX Free inventory: 0 connected, 8 offline, 3 disabled; no persistent executor. PASS372 ephemeral runner is offline. No owner-disabled host was enabled.
+- No secrets read/changed, no provider/model calls, no Gemini/Claude dispatch, no deployment or production mutation. Reuse-first retained existing stack; no new component/dependency.
+- Actual engineering time not measured; no estimate assigned. Defects introduced: 0.
+- Status: exact-head CI for PR #285 VERIFIED within the stated scope; deployed observer preview is read-only; persistent execution BLOCKED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next step: obtain independent review and resolve PR #285/#286 overlap into one candidate, then verify actual deployed commit provenance before moving toward authenticated control plane.
