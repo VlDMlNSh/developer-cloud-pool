@@ -15,7 +15,7 @@
 - Security: no secret values read; no enrollment code submitted; no workflow dispatch; no provider/model call; no production mutation; no merge.
 - Reuse: REUSE existing SentinelX workflow, pinned Agent Browser 0.45.0, pinned installer/core revisions, default-deny policies and unittest harness. No new dependency.
 - Governance: active ruleset ID `26550182`, targeting `refs/heads/Основной`; PR required, 0 approvals, review-thread resolution required, no bypass actors. PR #280 remains OPEN / DRAFT / unmerged.
-- SentinelX continuity: existing context `sxc_Q4TBM19D` updated to revision 31 after this pass. No new context created.
+- SentinelX continuity: existing context `sxc_Q4TBM19D` updated in place; current revision is recorded in the live context service. No new context created. The unified Context Window and continuation checkpoint are maintained on the existing PR #279 branch to avoid competing copies.
 - Live lifecycle boundary: `Chrome lifecycle as isolated SentinelX service user` job was SKIPPED in Pool Contract run 52135673563 because this is not the manual dispatch event; no enrollment code was submitted and no runner was enrolled by this pass.
 - Current SentinelX inventory read-back: Free plan, 1 active slot, 0 connected hosts, 7 offline enrolled hosts, 3 disabled hosts; 1 slot available. Offline hosts last disconnected 2026-12-13. No host operation was attempted.
 - Workflow `sentinelx-ephemeral-runner-dispatch.yml` is ACTIVE and uses `workflow_dispatch`; runner job is guarded to `refs/heads/Основной`. Secret presence metadata was not available and secret values were not read. Connected GitHub tools expose no Actions secret-write or workflow-dispatch action.
