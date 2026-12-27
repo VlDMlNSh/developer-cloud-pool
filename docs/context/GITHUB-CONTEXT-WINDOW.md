@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-27 — PASS372 ephemeral browser lifecycle and persistent-host inventoryn composition audit
+Last refreshed: 2026-12-27 — PASS376 exact-head CI and governance reconciliation
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit-search read-back)
@@ -2288,3 +2288,21 @@ Canonical MediaHub map (separate project/control plane): https://github.com/VlDM
 - Next: owner re-enable one explicitly approved, already-enrolled persistent host. Verify exact host ID, capabilities, allowlist, service identity and a bounded read-only operation before any task execution. Resolve PR #284 teardown live test/review and select one of PR #285/#286 for Pages restoration.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS376 — current GitHub reconciliation (2026-12-27)
+
+**Observed source refs**
+- Canonical Основной HEAD remains a831f4a76c66ef12474f8ab4a7ea899d751de4fd; no canonical commit was created in PASS376.
+- This Context Window is edited on docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27, not on canonical. Earlier historical sections must be interpreted through this dated reconciliation when they conflict.
+- Active ruleset 26550182, Основной — verified, is active for refs/heads/Основной; deletion and non-fast-forward are blocked; PR required; required approvals = 0; review-thread resolution required; no bypass actors; current user cannot bypass. Branch API reports protected=false, which does not override the active ruleset evidence.
+- PR #283 (this docs branch) OPEN/DRAFT, head 9a6b9688a511d7902f35bf439d6871cce7c82962, base canonical a831f4a...; no review submissions observed.
+- PR #284 teardown fix OPEN/DRAFT, head 0a5dc00dcc12044fb5de4d58b7c56ed0f9ba7d9a, base canonical a831f4a... SentinelX contract run 52148816915 SUCCESS; Pool Contract run 52148816903 SUCCESS. Browser lifecycle job was SKIPPED, so live teardown qualification remains NOT VERIFIED.
+- PR #285 Pages observer consolidation OPEN/DRAFT, head 865d00d3cf89f72a9e961e1e0971d456802f57cf, base canonical a831f4a..., 23 commits / 19 files. Exact-head PR runs: 52149662339 Pages Preview Smoke SUCCESS; 52149662303 Pool Contract Validation SUCCESS; 52149662296 Observer Validation SUCCESS. Chrome lifecycle job in Pool Contract run was SKIPPED. Public smoke validates the already-hosted preview and live read-only D1 health contract; it does not prove that this PR was deployed. No PR reviews or inline review threads observed.
+- PR #286 remains a competing observer restoration draft; it overlaps #285. Keep #286 unmerged pending consolidation decision; do not merge both. #285 appears to contain the more complete restoration (Worker/Hono harness, lockfile, D1 migration, direct Worker tests and validation workflows), but still needs independent review and deployment provenance.
+- PR #285 preview is read-only: runtime reports not_running, zero active runners, dispatch disabled. Owner authentication, task admission and executor dispatch remain unqualified/not implemented in this restoration scope.
+- SentinelX latest inventory: Free plan, one slot available, 0 connected, 8 offline, 3 disabled. No persistent executor available. PASS372 ephemeral host host_e424813bef668828 remains offline. Do not activate disabled hosts without owner instruction.
+- No secrets read, no host enablement, no model/provider dispatch, no deployment or production mutation. Gemini/Claude agents NOT RUN in this pass.
+- Reuse-first: retain existing Cloudflare Pages/Workers + D1 observer implementation, GitHub Actions validation, SentinelX and Agent Browser; no new dependency/component justified by this audit.
+- Status: Pages observer preview is deployed and read-only; PR #285 code restoration candidate CI VERIFIED on exact head; production/live task execution NOT VERIFIED; persistent executor BLOCKED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: reconcile PR #285 vs #286 into one reviewed candidate; separately clear persistent-host availability before any executor qualification. Do not merge automatically.
