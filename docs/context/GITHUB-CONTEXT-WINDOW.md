@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-27 — PASS376 exact-head CI and governance reconciliation
+Last refreshed: 2026-12-27 — PASS380 live preview and agent integration assessment
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit-search read-back)
@@ -2372,3 +2372,49 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 
 PASS379 report: `docs/reports/2026-12-27-pass379-github-api-dispatch-capability-audit.md`.
 PASS379 checkpoint: `docs/checkpoints/2026-12-27-pass379-github-api-dispatch-capability-audit.md`.
+
+
+## PASS380 — Cloudflare Pages preview / agent integration readiness (2026-12-27)
+
+### Target and evidence
+- User-requested preview: https://preview-pass209.developer-cloud-pool.pages.dev/.
+- Cloudflare Pages project `developer-cloud-pool`, production branch `Основной`; the preview alias resolves to deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab`, source branch `preview-pass209`, source SHA `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, latest deployment stage `deploy/success` (created 2026-12-06). This is a preview deployment, not production.
+- Public `GET /api/v1/health` returned HTTP success and reports service `ok`, stage `preview`, pool `not_running`, 0 active runners, D1 connected, owner authentication false, provider execution false, dispatch false, and all task-admission/executor/credential capabilities false.
+- Deployed Pages Worker source at the deployment SHA is a read-only static observer. It serves only `/`, `/index.html`, `/styles.css`, `/app.js`, and `GET/HEAD /api/v1/health`; unknown `/api/*` routes return 404; non-GET/HEAD methods are rejected. The response explicitly declares `owner_authentication:false`, `provider_execution:false`, `dispatch_enabled:false`, `credential_access:false`, and `production_mutations:false`.
+- Pages preview `env_vars` is empty. Deployed Worker settings show the Pages metadata bindings and only the D1 resource binding `POOL_DB`; no provider credential binding is configured in the preview deployment. No key/token values were read.
+- Preview D1 database is `developer-cloud-pool-preview`, jurisdiction `eu`, size 40 KiB. Read-only SQL verified application tables `pool_runtime_state`, `pool_audit_events`, and `pool_schema_migrations`. Runtime row: `preview / not_running / active_runners=0 / dispatch_enabled=0`, source SHA matches `133a6f27714bbf2eb79fd285ef5b54da58ec6638`. Migration 1 is applied. Audit aggregation returned 2 `observed` events and no other outcome rows. No SQL writes or migrations were executed.
+- The runtime-state schema enforces `dispatch_enabled = 0`; audit and migration history are append-only. This is intentional fail-closed preview scaffolding, not an enabled executor.
+- Cloudflare Access application discovery returned 403 `access.api.error.not_enabled`: Access is not enabled on this account. No Access application/policy or owner-authenticated session can be qualified from current state. No account-level setting was changed.
+- Cloudflare Worker architecture discovery returned partial coverage for deployed bindings and resource enumeration; treat missing relationship data as NOT VERIFIED, not proof of no other account resources.
+
+### Source provenance / PR reconciliation
+- Canonical branch `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; ruleset `26550182` remains active on that branch, PR required, review-thread resolution required, zero mandatory approvals, no bypass actors, deletion/non-fast-forward blocked. Branch API `protected=false` does not override the active ruleset.
+- The deployed source SHA `133a6f2...` is not present in the current canonical source tree. PR #285 (`865d00d3...`) and PR #286 (`51a7ec16...`) restore the deployed observer source onto the current canonical base. They overlap on Worker, migration, UI, package/workflow and Context Window files. #285 is the broader source-restoration candidate (19 changed files, including Hono API shell, Wrangler config, validator and API tests); #286 adds a focused observer test file (11 changed files). Do not merge both independently; consolidate complementary tests into one reviewed PR first.
+- Exact-head PR checks remain SUCCESS: #285 runs `52149662339` (Pages Preview Smoke), `52149662303` (Pool Contract Validation), `52149662296` (Observer Validation); #286 runs `52149876948` (Pool Contract Validation), `52149876981` (Pages Preview Smoke). Combined status endpoint returned an empty statuses list; Actions run conclusions are the CI evidence.
+- PR #283 (documentation), #284 (SentinelX teardown), #285 and #286 remain OPEN/DRAFT/UNMERGED. Review submissions and review threads are empty. PR #284 exact-head checks `52152862037` and `52152861934` were previously SUCCESS; no merge authorization inferred.
+- Issue #5 remains OPEN. Its latest finding still requires verified fail-closed teardown, not merely a cleanup attempt. No live SentinelX host is currently connected; inventory is Free, 1 active slot, 0 connected, 8 offline, 3 disabled. PASS378 host `host_e424813bef668828` remains offline. Desktop Commander devices are all offline.
+
+### Requested Claude Code / provider credentials boundary
+- The connected tool inventory contains no Claude Code execution runtime and no tool matching `fcc`; only Claude Code playbook search is available. Remote Desktop Commander has no online device, and SentinelX has no connected host. Therefore Claude Code execution is NOT RUN; no claim of an authenticated Claude Code session is made.
+- MediaHub OS and Cloud Pool are separate repositories and authority/credential boundaries. Credentials stored as MediaHub repository Actions secrets are not automatically available to a Cloud Pool Pages Worker or its GitHub workflows. GitHub secrets endpoints are not exposed by the current GitHub connector. No secrets were read, copied, transferred, or used.
+- Gemini/provider API keys are not Claude Code authentication. They must never be embedded in browser JavaScript or exposed by the public Observer. Provider calls, if later authorized, must run server-side behind owner authentication, scoped admission, per-provider quota/identity and audit; the provider secret must be provisioned directly into the Cloud Pool runtime secret store by an approved secure mechanism, not fetched from another repository.
+- Reuse-first: keep Cloudflare Pages + the existing EU D1 preview, current Worker, existing Hono scaffold, GitHub Actions and SentinelX. Cloudflare Access is the mature candidate for owner authentication, but Access is not enabled; do not create an alternate home-grown auth mechanism or turn on account-wide Access without owner authorization. No new dependency or paid service added.
+
+### PASS380 result
+- Preview Pages deployment and read-only D1 observer: VERIFIED.
+- D1 schema/runtime/audit readback: VERIFIED (read-only).
+- Source provenance restoration: IN REVIEW in PRs #285/#286; not canonical or deployed by those PRs.
+- Owner authentication / Cloudflare Access: BLOCKED (Access not enabled).
+- Claude Code via FCC: NOT RUN (no matching execution integration/online authorized host).
+- Provider secret availability in Cloud Pool runtime: NOT VERIFIED / absent from visible preview configuration; MediaHub repository credentials not accessed.
+- Task admission, executor dispatch, model routing, quota enforcement and end-to-end audit: NOT VERIFIED; preview explicitly keeps them disabled.
+- No Pages deployment, production mutation, D1 write/migration, workflow dispatch, provider/model API call, secret access or paid fallback occurred. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+### Next
+1. Consolidate PR #286's complementary observer assertions into the broader PR #285, then rerun exact-head CI and obtain independent security review; preserve no-merge until governance is satisfied.
+2. Obtain owner authorization to enable Cloudflare Access (or specify an already approved identity provider) and configure an owner-only policy for the preview hostname; then implement and test authenticated session enforcement before any task API.
+3. Keep provider execution disabled until Cloud Pool-specific secret provisioning, provider identity separation, quota ledger, single-use task admission, executor trust boundary and audit correlation are implemented and independently reviewed.
+4. Revisit PASS379's GitHub Actions dispatch API blocker and Issue #5 teardown finding before remote browser qualification.
+
+PASS380 report: `docs/reports/2026-12-27-pass380-cloud-preview-agent-integration-assessment.md`.
+PASS380 checkpoint: `docs/checkpoints/2026-12-27-pass380-cloud-preview-agent-integration-assessment.md`.
