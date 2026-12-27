@@ -200,6 +200,15 @@ jobs:
             /opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json
           agent_browser_bin="$(command -v agent-browser)"
           test -x "$agent_browser_bin"
+
+          # Load the CLI-owned workflow before issuing any browser commands.
+          # Keep the skill text private in the runner temp directory; log only its digest.
+          core_skill="$RUNNER_TEMP/agent-browser-core-skill.md"
+          sudo -u sentinelx env "${browser_env[@]}" "$agent_browser_bin" skills get core >"$core_skill"
+          test -s "$core_skill"
+          echo "Agent Browser core skill loaded: sha256=$(sha256sum "$core_skill" | awk '{print $1}')"
+          rm -f "$core_skill"
+
           # Agent Browser 0.45.0 defaults its daemon socket directory to
           # ~/.agent-browser; keep the service user's socket state in a private,
           # explicitly owned runtime directory instead.
@@ -357,7 +366,7 @@ jobs:
 
           set +e
           timeout 15s sudo -u sentinelx env "${browser_env[@]}" \
-            "$agent_browser_bin" open about:blank >"$agent_open_log" 2>&1
+            "$agent_browser_bin" open https://example.com >"$agent_open_log" 2>&1
           agent_open_rc=$?
           set -e
           agent_category=none
