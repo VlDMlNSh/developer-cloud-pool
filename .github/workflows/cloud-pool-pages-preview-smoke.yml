@@ -1,0 +1,54 @@
+name: Cloud Pool Pages Preview Smoke
+
+on:
+  pull_request:
+    branches: ["Основной"]
+    paths:
+      - "cloudflare/pages/**"
+      - "web/**"
+      - "tests/pages-observer.test.mjs"
+      - "package.json"
+      - ".github/workflows/cloud-pool-pages-preview-smoke.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-pool-pages-smoke-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  observer-contract:
+    name: Test restored Pages observer source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source without persisting credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Run read-only observer contract tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test tests/pages-observer.test.mjs
+
+      - name: Verify the existing hosted preview baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://preview-pass209.developer-cloud-pool.pages.dev"
+          curl --retry 5 --retry-connrefused --retry-delay 2 --silent --show-error --fail "$base/" -o /tmp/index.html
+          grep -q "Developer Cloud Pool" /tmp/index.html
+          grep -q "Облачный пул" /tmp/index.html
+          curl --silent --show-error --fail "$base/styles.css" -o /tmp/styles.css
+          grep -q "@media(max-width:480px)" /tmp/styles.css
+          curl --silent --show-error --fail "$base/app.js" -o /tmp/app.js
+          grep -q "/api/v1/health" /tmp/app.js
+          curl --silent --show-error --fail "$base/api/v1/health" -o /tmp/health.json
+          node --input-type=module -e 'import fs from "node:fs"; const d=JSON.parse(fs.readFileSync("/tmp/health.json","utf8")); const ok=d.service==="developer-cloud-pool-observer" && d.service_status==="ok" && d.stage==="preview" && d.pool_status==="not_running" && d.active_runners===0 && d.dispatch_enabled===false && d.capabilities?.task_admission===false && d.capabilities?.executor_dispatch===false; if(!ok){console.error("Unexpected live preview health contract");process.exit(1)} console.log("Live preview health contract: PASS; dispatch remains disabled.")'
+          status="$(curl --silent --show-error --output /tmp/post-health.json --dump-header /tmp/post-health.headers --write-out "%{http_code}" -X POST "$base/api/v1/health")"
+          test "$status" = "405"
+          grep -qi "^allow: GET, HEAD" /tmp/post-health.headers
+          echo "Existing hosted preview baseline: PASS ($base)"
