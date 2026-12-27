@@ -12,11 +12,11 @@ Consolidate complementary observer contract coverage from PR #286 into the broad
 Added `tests/pages-observer.test.mjs` to PR #285, preserving its D1 read-only state checks, dispatch-disabled invariant, fail-closed storage behavior, error non-disclosure, mutation rejection, 404 handling for unknown GET routes, UI responsiveness, CSP/security headers, HEAD behavior, and asset contract. The first run exposed that POST to an unknown route correctly returns 405 rather than 404. The test was corrected to assert GET=404 and POST=405 with `Allow: GET, HEAD` and `METHOD_NOT_ALLOWED`.
 
 ## PR merge-result evidence
-At source PR HEAD `1d3fd97802f7750c4ce69f0753d3ff02cda6fd943` (PR checks checked out synthetic merge-result `eda892a27c487a444bb7e8df019e7e577d12d4b9`):
+At source PR HEAD `1d3fd97802f7750c4ce69f0753dff02cda6fd943` (PR checks checked out synthetic merge-result `eda892a27c487a444bb7e8df019e7e577d12d4b9`):
 - Pool Contract Validation: [52154974156](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52154974156) SUCCESS; job 161274437157 SUCCESS. Chrome lifecycle job 161274439319 SKIPPED on PR event.
 - Cloud Pool Pages Preview Smoke: [52154974081](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52154974081) SUCCESS; job 161274436694 SUCCESS.
 - Cloud Pool Observer Validation: [52154974061](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52154974061) SUCCESS; job 161274436587 SUCCESS. npm ci, syntax check, full Node test suite, and UI validator all passed.
-- Superseded failed first attempt: [52154851722](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52154851722) at prior head `930a1d74...`; test expectation corrected and final exact-head run passed.
+- Superseded failed first attempt: [52154851722](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52154851722) at prior head `930a1d74...`; test expectation corrected and final PR merge-result run passed.
 
 ## PR reconciliation
 PR #285 is OPEN/DRAFT/UNMERGED with 20 files and canonical base unchanged. PR #286 remains OPEN/DRAFT/UNMERGED because its Worker and Pages smoke workflow differ from #285; the test file alone was consolidated. Do not merge both independently. No independent reviews or review threads exist. Ruleset 26550182 remains active; no merge performed.
