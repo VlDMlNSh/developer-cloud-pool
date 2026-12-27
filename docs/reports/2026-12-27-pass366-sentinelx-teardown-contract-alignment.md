@@ -1,0 +1,23 @@
+# PASS366 — SentinelX teardown contract assertion alignment
+
+- Date: 2026-12-27.
+- Mission: repair stale static assertions in the existing verified-teardown PR; no runtime enrollment or dispatch.
+- Canonical base: `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- Working PR: [#280](https://github.com/VlDMlNSh/developer-cloud-pool/pull/280), branch `fix/sentinelx-verified-teardown-2026-12-24`.
+- Initial PR head: `a4f32cb8879ab7f55ed87124d3f0d567d8c36b2b`.
+- Initial failing SentinelX contract run: [52135344205](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52135344205).
+- Failure diagnosis: two unittest assertions expected a one-line cleanup command. The implementation uses a multiline `sudo rm -rf` with each path on a separate line; failure was a stale test expectation, not evidence that teardown failed.
+- Change: updated `tests/test_sentinelx_ephemeral_runner.py` to assert the multiline cleanup command and each required path separately, and to match the staged Chrome cleanup command across whitespace/newline boundaries.
+- Test-fix commit: `362a9c0a8e09e8914836f70e1c7c0d1fa0c77b50`; report commit / current PR head: `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e`.
+- Test file blob: `b056b202959a184b7ff4b4253ecf9e9f56a5c4cd`.
+- Exact-head Pool Contract Validation on test-fix SHA: [run 52135535725](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52135535725) — COMPLETED / SUCCESS. Re-run on current PR HEAD: [run 52135673563](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52135673563) — COMPLETED / SUCCESS. YAML syntax, dispatch-disabled guard and pool contract validator passed.
+- Dedicated `SentinelX Ephemeral GitHub Runner Contract` on current PR HEAD `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e`: [run 52135673552](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52135673552) — COMPLETED / SUCCESS. Job log confirms 14 tests, 0 failures (`Ran 14 tests`; `OK`).
+- Security: no secret values read; no enrollment code submitted; no workflow dispatch; no provider/model call; no production mutation; no merge.
+- Reuse: REUSE existing SentinelX workflow, pinned Agent Browser 0.45.0, pinned installer/core revisions, default-deny policies and unittest harness. No new dependency.
+- Governance: active ruleset ID `26550182`, targeting `refs/heads/Основной`; PR required, 0 approvals, review-thread resolution required, no bypass actors. PR #280 remains OPEN / DRAFT / unmerged.
+- SentinelX continuity: existing context `sxc_Q4TBM19D` updated in place; current revision is recorded in the live context service. No new context created. The unified Context Window and continuation checkpoint are maintained on the existing PR #279 branch to avoid competing copies.
+- Live lifecycle boundary: `Chrome lifecycle as isolated SentinelX service user` job was SKIPPED in Pool Contract run 52135673563 because this is not the manual dispatch event; no enrollment code was submitted and no runner was enrolled by this pass.
+- Current SentinelX inventory read-back: Free plan, 1 active slot, 0 connected hosts, 7 offline enrolled hosts, 3 disabled hosts; 1 slot available. Offline hosts last disconnected 2026-12-13. No host operation was attempted.
+- Workflow `sentinelx-ephemeral-runner-dispatch.yml` is ACTIVE and uses `workflow_dispatch`; runner job is guarded to `refs/heads/Основной`. Secret presence metadata was not available and secret values were not read. Connected GitHub tools expose no Actions secret-write or workflow-dispatch action.
+- Status: static contract suite VERIFIED (14/14); Pool Contract Validation VERIFIED; live runner lifecycle NOT RUN; PR #280 OPEN / DRAFT; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner rotates the existing Actions secret `SENTINELX_ENROLL_CODE` with a fresh one-time code through GitHub Settings and manually dispatches the active workflow once on `Основной`; then verify enrollment, Agent Browser doctor/open/snapshot/close, SentinelX service/capabilities and unconditional teardown.
