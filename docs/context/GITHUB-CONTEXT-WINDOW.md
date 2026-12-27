@@ -2306,3 +2306,16 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Reuse-first: retain existing Cloudflare Pages/Workers + D1 observer implementation, GitHub Actions validation, SentinelX and Agent Browser; no new dependency/component justified by this audit.
 - Status: Pages observer preview is deployed and read-only; PR #285 code restoration candidate CI VERIFIED on exact head; production/live task execution NOT VERIFIED; persistent executor BLOCKED; Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: reconcile PR #285 vs #286 into one reviewed candidate; separately clear persistent-host availability before any executor qualification. Do not merge automatically.
+
+
+## PASS377 — fresh SentinelX enrollment and PR state (2026-12-27)
+
+- SentinelX inventory re-read: Free plan, 1 slot limit, 0 connected hosts, 0 active, 0 parked, 1 available; 8 enrolled/offline and 3 enrolled/disabled.
+- Concrete registered ephemeral runner from PASS372: host_id `host_e424813bef668828`, hostname `runnervmdxvd2`, agent `0.23.64`, last connected 2026-12-27T17:43:14.853014Z, disconnected 17:49:32.755543Z, reason `connection_lost`; enrollment intact, status offline. It cannot receive operations while offline.
+- Other offline enrolled IDs: `host_014daf8a9ba612c6`, `host_32fef1a68c9ba865`, `host_bf1a247051957570`, `host_df724b1367919ad0`, `host_f54b1db134c3c634`, `host_bae3c4a5d183fe21`, `host_1545e4d8abfb9ada`, `host_905dcd3e518982b5`. All are offline; no operation attempted.
+- Disabled by owner: `host_5f7264034bdf0b51` (Voktors-Mac-mini.local), `host_58114817a6ab4dd0` (mh-dev-01), `host_5bda3b5006655e9e` (mh-dev-02). No activation attempted; re-enable only via owner action in SentinelX dashboard.
+- PR #285 exact-head checks reconfirmed: runs 52149662339, 52149662303, 52149662296 all SUCCESS. PR #286: 52149876948 and 52149876981 SUCCESS. PR #284: 52148816915 and 52148816903 SUCCESS. All four PRs #283-#286 remain OPEN/DRAFT; review submissions and review threads are empty for all four.
+- #285 and #286 overlap on Pages Worker, D1 migration, smoke workflow, UI assets and Context Window. #285 contains broader restoration scope (19 files vs 11); retain #285 as consolidation candidate, do not merge either without independent review and deployment provenance. #284 teardown browser lifecycle still NOT VERIFIED because live browser job was skipped.
+- Canonical branch HEAD remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; no canonical writes. The default-branch Context Window fetch returned old historical material; the PASS376/377 current reconciliation is in the docs PR branch only.
+- No secrets read, no host enablement, no model/provider dispatch, no deployment or production mutation. Gemini/Claude agents NOT RUN. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner re-enable one explicitly designated enrolled persistent host; once online, verify host ID, capabilities, allowlist and bounded read-only task. Continue #285/#286 consolidation and deployment provenance review.
