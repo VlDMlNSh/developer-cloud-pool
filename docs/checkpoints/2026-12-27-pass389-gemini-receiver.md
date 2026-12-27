@@ -5,15 +5,15 @@
 - Cloud Pool canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
 - Cloud Pool D1 PR #288: OPEN / DRAFT / UNMERGED @ `6f9b263d135c217a83770ac7325f56cddd4e6488`; local synthetic proof only.
 - MediaHub canonical `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
-- MediaHub PR #767: OPEN / DRAFT / UNMERGED @ `e8bb3352f0a37d5ffcda40bfe788c12dd8997fe6`.
-- PASS389 receiver workflow, verifier entrypoint and contract tests are in PR #767. Exact-head CI is green: run 52163127484 (74 tests/actionlint), 52163127546 (no-secret PR probe), 52163127557, 52163127483, 52163127485, 52163127617.
+- MediaHub PR #767: OPEN / DRAFT / UNMERGED @ `7304f3877c33984f806535cca5d93fd0fe4c2efc`.
+- PASS389 receiver workflow, verifier entrypoint and contract tests are in PR #767. Exact-head CI on `7304f3877c33984f806535cca5d93fd0fe4c2efc`: workflow contract validation run 52163744254 (76 tests/actionlint), no-secret PR probe 52163744057, Astra Verify 52163744072, AI Factory 52163744058, provider contract 52163744045, Astra Cloud Runtime 52163743999.
 - Formal reviews on PR #767: 0. Keep Draft; no merge.
 
 ## Receiver details
 
 - Workflow: `.github/workflows/cloud-pool-gemini-receiver.yml`.
 - Entrypoint: `scripts/cloud_pool_gemini_receiver.py`.
-- Actor/ref/enablement gates fail closed.
+- Actor/ref/enablement gates fail closed; `MEDIAHUB_GEMINI_FREE_TIER_CONFIRMED=true` is also mandatory and the model is pinned to `gemini-3.5-flash-lite` without paid fallback.
 - HMAC envelope verified before Cloud Pool token/provider key is mapped.
 - Cloud Pool checkout pinned to envelope SHA with a separate token.
 - Gemini Agent 1 uses MediaHub provider key on ephemeral GitHub-hosted runner.
@@ -21,7 +21,7 @@
 
 ## Required gates (not configured/verified)
 
-- Variables: `CLOUD_POOL_GEMINI_BRIDGE_ENABLED`, `CLOUD_POOL_GEMINI_BRIDGE_ACTOR`.
+- Variables: `CLOUD_POOL_GEMINI_BRIDGE_ENABLED`, `CLOUD_POOL_GEMINI_BRIDGE_ACTOR`, `MEDIAHUB_GEMINI_FREE_TIER_CONFIRMED`.
 - Secrets: dedicated `CLOUD_POOL_GEMINI_BRIDGE_HMAC_KEY`, separate narrowly scoped `CLOUD_POOL_GITHUB_TOKEN`.
 - Existing `GEMINI_API_KEY` is not read or tested; do not infer availability/workability from its name.
 - No live dispatch until D1 admission, owner-authenticated Issue #96, sender idempotency/reconciliation, actor identity, token scope, free-tier quota, and independent security review are qualified.
