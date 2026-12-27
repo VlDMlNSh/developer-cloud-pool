@@ -6,13 +6,13 @@ Working PR: [#285](https://github.com/VlDMlNSh/developer-cloud-pool/pull/285)
 Final PR head: `1d3fd97802f7750c4ce69f0753dff02cda6fd943`
 
 ## Scope
-Consolidate complementary observer contract coverage from PR #286 into the broader Pages source-restoration PR #285, correct a discovered test mismatch, and validate exact-head CI. No merge, deployment, D1 mutation, secrets access, provider call, or workflow dispatch.
+Consolidate complementary observer contract coverage from PR #286 into the broader Pages source-restoration PR #285, correct a discovered test mismatch, and validate PR merge-result CI. No merge, deployment, D1 mutation, secrets access, provider call, or workflow dispatch.
 
 ## Change
 Added `tests/pages-observer.test.mjs` to PR #285, preserving its D1 read-only state checks, dispatch-disabled invariant, fail-closed storage behavior, error non-disclosure, mutation rejection, 404 handling for unknown GET routes, UI responsiveness, CSP/security headers, HEAD behavior, and asset contract. The first run exposed that POST to an unknown route correctly returns 405 rather than 404. The test was corrected to assert GET=404 and POST=405 with `Allow: GET, HEAD` and `METHOD_NOT_ALLOWED`.
 
-## Exact-head evidence
-At final HEAD `1d3fd97802f7750c4ce69f0753dff02cda6fd943`:
+## PR merge-result evidence
+At source PR HEAD `1d3fd97802f7750c4ce69f0753d3ff02cda6fd943` (PR checks checked out synthetic merge-result `eda892a27c487a444bb7e8df019e7e577d12d4b9`):
 - Pool Contract Validation: [52154974156](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52154974156) SUCCESS; job 161274437157 SUCCESS. Chrome lifecycle job 161274439319 SKIPPED on PR event.
 - Cloud Pool Pages Preview Smoke: [52154974081](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52154974081) SUCCESS; job 161274436694 SUCCESS.
 - Cloud Pool Observer Validation: [52154974061](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52154974061) SUCCESS; job 161274436587 SUCCESS. npm ci, syntax check, full Node test suite, and UI validator all passed.
@@ -31,9 +31,9 @@ Reuse the existing Node built-in test runner, Pages Worker, current lockfile and
 
 ## Result
 - Observer test consolidation: VERIFIED.
-- Exact-head Pool Contract Validation: VERIFIED.
-- Exact-head Pages Preview Smoke: VERIFIED (existing deployment baseline only).
-- Exact-head Observer Validation: VERIFIED.
+- PR merge-result Pool Contract Validation: VERIFIED.
+- PR merge-result Pages Preview Smoke: VERIFIED (existing deployment baseline only).
+- PR merge-result Observer Validation: VERIFIED.
 - Live Chrome lifecycle: NOT RUN (skipped on PR event).
 - SentinelX remote browser execution and verified teardown: NOT VERIFIED.
 - GitHub Actions workflow_dispatch via connected API: BLOCKED (no dispatch write action).
