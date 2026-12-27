@@ -1,0 +1,167 @@
+name: FCC Claude Launcher Mock Provider Integration
+
+on:
+  pull_request:
+    branches:
+      - "Основной"
+    paths:
+      - ".github/workflows/fcc-claude-launcher-mock-provider.yml"
+      - "scripts/cloud_pool/exec_allowlist.py"
+      - "scripts/cloud_pool/test_fcc_claude_bridge.py"
+      - "scripts/cloud_pool/test_exec_allowlist.py"
+      - "docs/context/GITHUB-CONTEXT-WINDOW.md"
+      - "docs/checkpoints/CLOUD-POOL-CONTINUATION-CHECKPOINT-2026-11-11.md"
+      - "docs/reports/2026-12-11-pass306-real-claude-code-fcc.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fcc-claude-launcher-mock-provider-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration:
+    name: Real FCC launcher through local mock provider
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Cloud Pool source without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Test child process environment allowlist
+        shell: bash
+        run: python3 scripts/cloud_pool/test_exec_allowlist.py
+
+      - name: Bootstrap pinned uv and Python runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/uv-bootstrap"
+          "$RUNNER_TEMP/uv-bootstrap/bin/python" -m pip install --disable-pip-version-check "uv==0.13.7"
+          "$RUNNER_TEMP/uv-bootstrap/bin/uv" python install 3.14.10
+          "$RUNNER_TEMP/uv-bootstrap/bin/uv" --version
+          "$RUNNER_TEMP/uv-bootstrap/bin/python" --version
+
+      - name: Install pinned FCC source into an isolated runner environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          fcc_commit="eb92e4c07af0d6ad8881dce1cd958c3d072c27c5"
+          fcc_dir="$RUNNER_TEMP/fcc-src"
+          venv="$RUNNER_TEMP/fcc-venv"
+          git clone --filter=blob:none https://github.com/Alishahryar1/free-claude-code.git "$fcc_dir"
+          git -C "$fcc_dir" checkout --detach "$fcc_commit"
+          test "$(git -C "$fcc_dir" rev-parse HEAD)" = "$fcc_commit"
+          test "$(git -C "$fcc_dir" hash-object pyproject.toml)" = "5eed9ea28040cf54ca87e8f48b8ef38c5b33d80b"
+          test "$(git -C "$fcc_dir" hash-object uv.lock)" = "ee8490c29a36f8302f5c1f1d42b465f6271c10f2"
+          test -f "$fcc_dir/LICENSE"
+          grep -Fxq "SPDX-License-Identifier: AGPL-3.0-only" "$fcc_dir/LICENSE"
+          UV_PROJECT_ENVIRONMENT="$venv" UV_CACHE_DIR="$RUNNER_TEMP/uv-cache" \
+            "$RUNNER_TEMP/uv-bootstrap/bin/uv" sync --frozen --no-dev --python 3.14.10 --project "$fcc_dir"
+          "$venv/bin/python" --version
+          "$venv/bin/fcc-server" --version
+          test -x "$venv/bin/fcc-claude"
+
+
+      - name: Install and cryptographically verify official Claude Code CLI
+        shell: bash
+        env:
+          DISABLE_AUTOUPDATER: "1"
+          DISABLE_UPDATES: "1"
+        run: |
+          set -euo pipefail
+          mkdir -m 0700 -p "$RUNNER_TEMP/claude-install-home"
+          export HOME="$RUNNER_TEMP/claude-install-home"
+          test "$(dpkg --print-architecture)" = "amd64"
+          expected_fingerprint="31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
+          key_file="$RUNNER_TEMP/claude-code-release.asc"
+          curl -fsSL https://downloads.claude.ai/keys/claude-code.asc -o "$key_file"
+          key_fingerprints="$(gpg --show-keys --with-colons "$key_file" | awk -F: '$1 == "pub" { primary=1; next } primary && $1 == "fpr" { print toupper($10); primary=0 }')"
+          test "$key_fingerprints" = "$expected_fingerprint"
+          sudo install -D -m 0644 "$key_file" /usr/share/keyrings/claude-code.asc
+          echo "deb [signed-by=/usr/share/keyrings/claude-code.asc] https://downloads.claude.ai/claude-code/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-code.list >/dev/null
+          sudo apt-get update
+          package_version="$(apt-cache policy claude-code | awk '/Candidate:/ { print $2; exit }')"
+          test -n "$package_version"
+          test "$package_version" != "(none)"
+          sudo apt-get install -y --no-install-recommends "claude-code=$package_version"
+          claude_bin="$(command -v claude)"
+          test -n "$claude_bin"
+          test -x "$claude_bin"
+          resolved_claude_bin="$(readlink -f "$claude_bin")"
+          test -f "$resolved_claude_bin"
+          installed_version="$(claude --version)"
+          version="$(printf '%s' "$installed_version" | awk '{print $1}')"
+          test -n "$version"
+          release_dir="$RUNNER_TEMP/claude-release"
+          gnupg_home="$RUNNER_TEMP/claude-release-gnupg"
+          mkdir -m 0700 -p "$release_dir" "$gnupg_home"
+          curl -fsSLo "$release_dir/manifest.json" "https://downloads.claude.ai/claude-code-releases/$version/manifest.json"
+          curl -fsSLo "$release_dir/manifest.json.sig" "https://downloads.claude.ai/claude-code-releases/$version/manifest.json.sig"
+          gpg --homedir "$gnupg_home" --batch --import "$key_file" >/dev/null 2>&1
+          gpg --homedir "$gnupg_home" --batch --status-fd 1 --verify "$release_dir/manifest.json.sig" "$release_dir/manifest.json" > "$RUNNER_TEMP/claude-signature-status.txt" 2> "$RUNNER_TEMP/claude-signature-diagnostic.txt"
+          test "$(grep -c '^\[GNUPG:\] VALIDSIG ' "$RUNNER_TEMP/claude-signature-status.txt")" -eq 1
+          grep '^\[GNUPG:\] VALIDSIG ' "$RUNNER_TEMP/claude-signature-status.txt" | grep -Fq "$expected_fingerprint"
+          python3 - "$release_dir/manifest.json" "$resolved_claude_bin" "$version" <<'PYVERIFY'
+          import hashlib, json, pathlib, sys
+          manifest_path, binary_path, version = sys.argv[1:]
+          manifest = json.loads(pathlib.Path(manifest_path).read_text())
+          assert manifest.get("version") in (None, version)
+          checksum = manifest["platforms"]["linux-x64"]["checksum"].lower()
+          actual = hashlib.sha256(pathlib.Path(binary_path).read_bytes()).hexdigest()
+          assert actual == checksum, "Claude Code binary does not match signed manifest"
+          print("Official Claude Code release manifest signature and binary checksum verified.")
+          PYVERIFY
+          claude --help >/dev/null
+          {
+            echo "claude_code_version=$version"
+            echo "claude_code_apt_package_version=$package_version"
+            echo "claude_code_key_fingerprint=$key_fingerprints"
+            echo "claude_code_binary_sha256=$(sha256sum "$resolved_claude_bin" | awk '{print $1}')"
+            echo "claude_code_install_method=official_signed_apt"
+          } > "$RUNNER_TEMP/claude-install-provenance.txt"
+          cat "$RUNNER_TEMP/claude-install-provenance.txt"
+          printf '%s\n' "$claude_bin" > "$RUNNER_TEMP/claude-launcher-path.txt"
+          printf '%s\n' "$resolved_claude_bin" > "$RUNNER_TEMP/claude-binary-path.txt"
+          printf '%s\n' "$version" > "$RUNNER_TEMP/claude-version.txt"
+
+      - name: Run signed Claude Code CLI through fcc-claude against local mock provider
+        shell: bash
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fcc-bridge-evidence"
+          python3 scripts/cloud_pool/test_fcc_claude_bridge.py \
+            --fcc-venv "$RUNNER_TEMP/fcc-venv" \
+            --fcc-source "$RUNNER_TEMP/fcc-src" \
+            --claude-bin "$(cat "$RUNNER_TEMP/claude-launcher-path.txt")" \
+            --claude-version "$(cat "$RUNNER_TEMP/claude-version.txt")" \
+            --evidence-dir "$RUNNER_TEMP/fcc-bridge-evidence"
+          test -s "$RUNNER_TEMP/fcc-bridge-evidence/fcc-claude-bridge-evidence.json"
+          python3 - "$RUNNER_TEMP/fcc-bridge-evidence/fcc-claude-bridge-evidence.json" <<'PY'
+          import json, pathlib, sys
+          evidence = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert evidence["status"] == "PASS"
+          assert evidence["fcc_entrypoint_invoked"] is True
+          assert evidence["real_claude_code_cli_invoked"] is True
+          assert evidence["claude_release_manifest_verified"] is True
+          assert evidence["external_provider_calls"] is False
+          assert evidence["real_credentials_used"] is False
+          assert evidence["secret_values_emitted"] is False
+          assert evidence["provider_result"]["provider_request_count"] >= 1
+          print("Sanitized FCC bridge evidence validated.")
+          PY
+
+      - name: Upload sanitized bridge evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fcc-claude-local-mock-provider-${{ github.run_id }}
+          path: ${{ runner.temp }}/fcc-bridge-evidence/fcc-claude-bridge-evidence.json
+          if-no-files-found: warn
+          retention-days: 7
