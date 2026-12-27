@@ -30,9 +30,16 @@ Reuse the already pinned FCC upstream implementation and official Claude Code CL
 
 ## Definition of done
 - [ ] Current-canonical PR created from exact base SHA above.
-- [ ] Exact-head FCC integration workflow succeeds.
-- [ ] Pool Contract and applicable governance/security checks succeed.
+- [x] Exact-head FCC integration workflow succeeds: push run [52156675519](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156675519), job [161279848045](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156675519/job/161279848045), exact head `2a70305afdc0d770bf03ef02e42bca6b83cefabc`.
+- [x] Pool Contract Validation succeeds on PR head: run [52156680077](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156680077).
 - [ ] Independent security review is recorded.
 
+## PASS382 evidence read-back
+- PR: [#287](https://github.com/VlDMlNSh/developer-cloud-pool/pull/287), OPEN / DRAFT / UNMERGED; base `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; final head `2a70305afdc0d770bf03ef02e42bca6b83cefabc`.
+- PR-triggered FCC run [52156645034](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156645034) was cancelled by the concurrency group when the exact-head push run started; the push run succeeded.
+- PR-triggered Pool Contract run [52156680077](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156680077) completed SUCCESS on the final PR head.
+- Artifact [17994124581](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156675519) was downloaded and inspected. ZIP size 742 bytes; SHA-256 `18e1226075537882cf96cc0d53a577580edb602130e44fc246c8a4d4c4ecee12`; expires 2027-01-03.
+- Sanitized evidence confirms official Claude Code CLI `2.1.352`, signed release manifest and binary checksum verification, actual `fcc-claude` invocation, FCC proxy authentication, one streaming request to the loopback mock provider, and no real credentials/external provider calls/paid fallback/secret emission.
+
 ## Explicitly not proven
-This synthetic integration does not prove a live Gemini API route, provider account identity/free quota, task admission, remote browser execution, durable task state, owner-authenticated dispatch, or end-to-end Cloud Pool operation. Those remain separate qualification gates. Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+This synthetic integration does not prove a live Gemini API route, provider account identity/free quota, task admission, remote browser execution, durable task state, owner-authenticated dispatch, or end-to-end Cloud Pool operation. The candidate was created from canonical base SHA and its final workflow/test commit was re-read after CI. Those remain separate qualification gates. Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
