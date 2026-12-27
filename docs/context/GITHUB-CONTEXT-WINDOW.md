@@ -2643,3 +2643,18 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: reconcile D1 receipt/lease/fencing lineage on current canonical SHA, then implement a task-scoped, least-privilege cross-repository Gemini bridge with immutable task/run/artifact provenance and idempotent result reconciliation. Dispatch remains disabled until exact-head CI and independent security/governance gates pass.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS385 — GitHub-hosted runner-only executor baseline — 2026-12-27
+
+- Owner clarified and set the initial execution architecture: all Cloud Pool executors run on ephemeral GitHub-hosted Actions runners. No extra physical hardware, persistent SentinelX host, local workstation or GPU server is required for launch. Remote GPU/video servers are future optional capacity only.
+- Persistent SentinelX host enrollment is NOT a blocker for Gemini CLI, mini-SWE-agent, Aider, OpenHands SDK, Goose or Claude Code runner-based adapters. Use isolated hosted runners, bounded timeouts, least-privilege permissions, no persisted checkout credentials and run/artifact provenance. Verify repository plan/minute quotas before increasing concurrency.
+- Canonical Cloud Pool `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Supervisor workflow blob `3942189fc338b73b39627706ea001e1b87dc0ed8` remains heartbeat-only; legacy Worker blob `6833692c45bbb0b6f7bf31c068a30888c53f5471` remains retired/fail-closed. No canonical dispatch is active.
+- D1 PR #257 branch `integration/pass316-d1-ledger-current-base-2026-12-12` is based on old canonical `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; current canonical is newer. PR contains local-only D1 proof (migrations through 0020 in branch README), with inert Worker and dispatch/execution false. Its documented 144-test CI is historical; current branch exact-head CI not verified in this pass. Port to fresh current-base branch before using it as admission authority.
+- MediaHub Gemini controller blob `7799f0fc713c5bd772ce6820df40a926a83445c8` dispatches three Gemini CLI child workflows on GitHub Actions runners, but is hard-bound to MediaHub Issue #301 and cannot yet consume Cloud Pool Issue #96 task envelopes. No cross-repo bridge or result callback on Cloud Pool canonical.
+- No real provider inference or Cloud Pool dispatch in PASS385. No secrets read/copied, no deployment, merge or production mutation.
+- PASS385 report: `docs/reports/2026-12-27-pass385-github-hosted-runner-only-execution.md`; commit `0023f4d29cc3b05ba1671299a1139a7a4f914f51`.
+- PASS385 checkpoint: `docs/checkpoints/2026-12-27-pass385-github-hosted-runner-only.md`; commit `2925541e00bc7cd5d1e9af9974a5c3738121ee14`.
+- Next: port D1 proof onto a branch created from current canonical, run fresh exact-head D1 and Pool Contract CI, then implement the signed task envelope + MediaHub Gemini runner bridge + idempotent result callback. Dispatch remains disabled until durable admission and security gates pass.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
