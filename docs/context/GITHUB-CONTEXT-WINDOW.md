@@ -2769,17 +2769,17 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Added MediaHub `.github/workflows/cloud-pool-gemini-receiver.yml`, restricted to workflow_dispatch on trusted main and a dedicated configured GitHub App actor. It fails closed unless `CLOUD_POOL_GEMINI_BRIDGE_ENABLED=true`, actor variable is non-empty, and both actor contexts match; additionally `MEDIAHUB_GEMINI_FREE_TIER_CONFIRMED=true` is required and the model is pinned to `gemini-3.5-flash-lite` with no paid fallback.
 - Added `scripts/cloud_pool_gemini_receiver.py` to validate actor/ref and verify the signed Issue #96 envelope before any Cloud Pool checkout/provider credentials are mapped.
 - Receiver checks out Cloud Pool at the envelope-pinned full SHA using a separate `CLOUD_POOL_GITHUB_TOKEN`, then runs fixed Gemini Agent 1 via the existing pinned Gemini CLI action and MediaHub `GEMINI_API_KEY`; artifact upload enabled.
-- Added seven receiver security-contract tests; included workflow in actionlint, validation workflow and controller no-secret PR path coverage.
+- Added nine receiver security-contract tests; included workflow in actionlint, validation workflow and controller no-secret PR path coverage.
 - Updated `docs/architecture/CLOUD-POOL-GEMINI-BRIDGE-ENVELOPE-CONTRACT.md`.
 - Reuse First: existing HMAC verifier, official pinned Gemini CLI action, pinned checkout, Python unittest/PyYAML/actionlint; zero new third-party dependencies.
 
-### Exact-head evidence — MediaHub SHA `e8bb3352f0a37d5ffcda40bfe788c12dd8997fe6`
-- Gemini workflow contract validation [52163744254](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127484): SUCCESS; actionlint; 9 unittest groups / 76 tests total, receiver 9/9 (including signed-envelope entrypoint execution) and envelope 14/14.
-- Gemini controller no-secret PR probe [52163744057](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127546): SUCCESS; PR untrusted context correctly classified; no readiness/dispatch.
-- Astra Verify [52163744072](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127557): SUCCESS.
-- AI Factory verification [52163744058](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127483): SUCCESS.
-- Provider contract verification [52163744045](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127485): SUCCESS.
-- Astra Cloud Runtime Validation [52163743999](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127617): SUCCESS.
+### Exact-head evidence — MediaHub SHA `7304f3877c33984f806535cca5d93fd0fe4c2efc`
+- Gemini workflow contract validation [52163744254](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744254): SUCCESS; actionlint; 9 unittest groups / 76 tests total, receiver 9/9 (including signed-envelope entrypoint execution) and envelope 14/14.
+- Gemini controller no-secret PR probe [52163744057](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744057): SUCCESS; PR untrusted context correctly classified; no readiness/dispatch.
+- Astra Verify [52163744072](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744072): SUCCESS.
+- AI Factory verification [52163744058](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744058): SUCCESS.
+- Provider contract verification [52163744045](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744045): SUCCESS.
+- Astra Cloud Runtime Validation [52163743999](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163743999): SUCCESS.
 - All five required MediaHub ruleset checks green on exact head; active ruleset `26108066`. Formal reviews: 0. PR #767 remains Draft/unmerged.
 
 ### Boundaries and blockers
