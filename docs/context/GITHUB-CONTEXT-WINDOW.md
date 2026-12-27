@@ -2319,3 +2319,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Canonical branch HEAD remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; no canonical writes. The default-branch Context Window fetch returned old historical material; the PASS376/377 current reconciliation is in the docs PR branch only.
 - No secrets read, no host enablement, no model/provider dispatch, no deployment or production mutation. Gemini/Claude agents NOT RUN. Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: owner re-enable one explicitly designated enrolled persistent host; once online, verify host ID, capabilities, allowlist and bounded read-only task. Continue #285/#286 consolidation and deployment provenance review.
+
+
+## PASS378 — ephemeral Agent Browser remote-control qualification boundary (2026-12-27)
+
+- Canonical `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; workflow source blob `89a1c15ff47d071cbd3acb14cbdbfa424cb6bb12`.
+- Workflow run [52146834363](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146834363): workflow_dispatch on canonical; security contract job `161248337216` SUCCESS; ephemeral runner job `161248381058` SUCCESS.
+- Logs verify SentinelX install/service, Agent Browser 0.45.0 doctor 9 pass / 1 warn / 0 fail, Chrome DevToolsActivePort ready, local `agent-browser open about:blank` exit 0, snapshot and close, then teardown step completed.
+- The six-minute window is implemented as `sleep 360`. No remote SentinelX `agent-browser` command invocation from an external controller appears in the completed run logs. Thus ephemeral runner provisioning, enrollment and local browser lifecycle VERIFIED; remote control path NOT RUN / NOT VERIFIED; end-to-end task dispatch/result/audit/artifact flow NOT VERIFIED.
+- Fresh SentinelX inventory: Free plan, 1 slot, 0 connected, 8 offline, 3 disabled. Ephemeral host `host_e424813bef668828` (hostname `runnervmdxvd2`, agent `0.23.64`) is offline after its bounded run and not targetable. No persistent host is needed for the intended temporary-runner test.
+- Active ruleset `26550182`: PR required, review-thread resolution required, approvals required 0, no bypass actors.
+- PR #283 docs, #284 teardown, #285/#286 observer candidates remain OPEN/DRAFT/UNMERGED. #285/#286 overlap; no merge. No reviews or review threads found on #283/#285/#286 in this pass.
+- Reuse-first: keep GitHub Actions + SentinelX + Agent Browser; no new dependency. Gemini/Claude NOT RUN. No secrets read, provider/model dispatch, deployment, D1 write or production mutation.
+- Report: `docs/reports/2026-12-27-pass378-ephemeral-agent-browser-remote-control.md`.
+- Actual engineering time not measured; defects introduced 0. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner starts the existing ephemeral runner workflow on `Основной`, then immediately sends `/next` while the six-minute window is open. Inspect exact connected host/capabilities and run bounded public read-only Agent Browser navigation/snapshot through SentinelX, close browser, then verify teardown. Do not enable a persistent host.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
