@@ -2,10 +2,10 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-27 — PASS372 ephemeral browser lifecycle and persistent-host inventoryn composition audit
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
+Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit-search read-back)
 Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
 Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
@@ -2254,3 +2254,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## PASS372 — ephemeral browser lifecycle succeeded; persistent executor still absent (2026-12-27)
+
+- Canonical target verified: `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. No code changes in this pass.
+- Owner-triggered workflow [52146834363](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146834363), job [161248381058](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146834363/job/161248381058): contract and runner jobs SUCCESS. Job log confirms pinned SentinelX installer, Chrome 159, Agent Browser doctor 9 pass / 1 warn / 0 fail, DevToolsActivePort ready, open/snapshot/close success, and six-minute bounded window.
+- Important qualification boundary: this workflow ran the canonical teardown implementation that only prints “cleanup attempted”; it does not verify service/identity/group/path removal. Therefore PASS372 proves the browser smoke path and workflow completion, NOT verified teardown. PR #280 contains stronger fail-closed teardown verification, but remains OPEN/DRAFT/UNMERGED, is based on stale canonical base `cfd948133ed52717de0ad82404dba6a405f7961f`, and its last known checks (`52136067930`, `52136067946`) are on an earlier PR head `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`; current exact-head CI and independent review are NOT VERIFIED.
+- Current SentinelX inventory read-back: Free plan, one active slot; 0 connected, 8 offline, 3 disabled. Latest ephemeral runner `host_e424813bef668828` (`runnervmdxvd2`) connected only during run 52146834363 and disconnected at 17:49:32Z. Other offline hosts are prior ephemeral runner identities. User-disabled enrolled hosts include `host_5f7264034bdf0b51` (`Voktors-Mac-mini.local`), `host_58114817a6ab4dd0` (`mh-dev-01`) and `host_5bda3b5006655e9e` (`mh-dev-02`). No connected persistent executor is currently available; no operation was attempted against disabled/offline hosts.
+- PR #279 remains OPEN/DRAFT/UNMERGED with base `cfd948133ed52717de0ad82404dba6a405f7961f`; its Context Window is a working document, not canonical. PR #280 likewise remains open/draft and needs current-base reconciliation plus fresh exact-head checks before review/merge.
+- Active ruleset `26550182` targets only `refs/heads/Основной`, requires PR and review-thread resolution, requires 0 approvals, and has no bypass actors. Branch API reports `protected=false`; ruleset is the effective protection evidence. PR #281 and #282 are merged at `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Reuse-first: continue REUSE of SentinelX and Agent Browser; no new runtime dependency is justified by this pass. Do not create another ephemeral smoke run as a substitute for a persistent executor.
+- Owner action is now the critical path: re-enable the already-enrolled, owner-approved persistent host in SentinelX Dashboard (do not mint a new enrollment code for an enrolled disabled host). After it reconnects, inspect exact host ID, capabilities, allowlist, service identity and plan slot before any task execution.
+- No secrets read/changed; no Gemini/Claude dispatch; no provider/model calls; no deployment; no production mutation. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next bounded step: verify the re-enabled persistent host's live capabilities and safe read-only command path; separately rebase/reconcile PR #280 onto current canonical SHA and rerun its exact-head contract checks.
+
+Canonical MediaHub map (separate project/control plane): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
