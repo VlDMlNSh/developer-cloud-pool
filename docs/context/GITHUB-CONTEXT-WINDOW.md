@@ -2563,3 +2563,6 @@ Seven relevant workflows completed SUCCESS on the PR merge-result SHA 201b855308
 
 PASS382 report: docs/reports/2026-12-27-pass382-fcc-gemini-provider-route.md.
 PASS382 checkpoint: docs/checkpoints/2026-12-27-pass382-fcc-gemini-provider-route.md.
+
+
+MediaHub canonical map/checkpoint: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md (Wave 478); checkpoint: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/checkpoints/MEDIAHUB-FCC-GEMINI-FREE-PROVIDER-WAVE-478-2026-12-27.md.
