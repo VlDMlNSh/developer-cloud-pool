@@ -92,10 +92,15 @@ test("health endpoint rejects mutating methods", async () => {
   }
 });
 
-test("unknown API routes expose no data", async () => {
-  const response = await worker.fetch(request("/api/v1/tasks"), {});
-  assert.equal(response.status, 404);
-  assert.deepEqual(await response.json(), { error: "NOT_FOUND" });
+test("unknown read-only API routes expose no data and mutations are rejected", async () => {
+  const readResponse = await worker.fetch(request("/api/v1/tasks"), {});
+  assert.equal(readResponse.status, 404);
+  assert.deepEqual(await readResponse.json(), { error: "NOT_FOUND" });
+
+  const mutationResponse = await worker.fetch(request("/api/v1/tasks", "POST"), {});
+  assert.equal(mutationResponse.status, 405);
+  assert.equal(mutationResponse.headers.get("allow"), "GET, HEAD");
+  assert.deepEqual(await mutationResponse.json(), { error: "METHOD_NOT_ALLOWED" });
 });
 
 test("observer page and assets are served with responsive styles and a restrictive CSP", async () => {
