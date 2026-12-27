@@ -93,7 +93,7 @@ test("health endpoint rejects mutating methods", async () => {
 });
 
 test("unknown API routes expose no data", async () => {
-  const response = await worker.fetch(request("/api/v1/tasks", "POST"), {});
+  const response = await worker.fetch(request("/api/v1/tasks"), {});
   assert.equal(response.status, 404);
   assert.deepEqual(await response.json(), { error: "NOT_FOUND" });
 });
