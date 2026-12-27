@@ -111,7 +111,7 @@ class SentinelXWorkflowContract(unittest.TestCase):
 
     def test_browser_policy_is_default_deny_and_read_focused(self):
         self.assertIn('"default": "deny"', ACTIONS)
-        self.assertIn('"allow": [\n    "navigate",\n    "snapshot"', ACTIONS)
+        self.assertIn('"allow": [\n    "navigate",\n    "snapshot",\n    "close"', ACTIONS)
         self.assertIn('"contentBoundaries": true', POLICY)
         self.assertIn('"maxOutput": 30000', POLICY)
         self.assertIn('"actionPolicy": "/opt/sentinelx-cloud-core/.agent-browser/public-read-only-policy.json"', POLICY)
