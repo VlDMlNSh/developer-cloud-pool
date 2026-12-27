@@ -40,15 +40,22 @@ No D1 writes or migrations were executed. No Pages deployment, production config
 
 ## Validation
 
-CI is pending on this PR. No local runtime was available in this pass; all test execution is delegated to the new GitHub Actions check. The D1 evidence is read-only and returned `changed_db=false`, `rows_written=0`.
+- Initial test run 52149479072 failed 1/8 because the test mock over-escaped the literal SQL placeholder. The failure was isolated to the test assertion; no Worker code changed.
+- Corrected test commit: `7e96b2c0d5a971fb45b678a470e90c47268bf221`.
+- Pages Preview run 52149529028 / job 161256948030: SUCCESS; 8/8 tests passed; live public preview root, CSS, JS and health endpoint passed; POST health returned 405 with `Allow: GET, HEAD`.
+- Pool Contract run 52149528985 / job 161256948200: SUCCESS; all workflow YAML parsed and pool security contract passed; `POOL_DISPATCH_ENABLED=false`.
+- SentinelX browser lifecycle job was SKIPPED; this PR does not qualify an executor.
+- D1 evidence is read-only and returned `changed_db=false`, `rows_written=0`.
 
 ## Status
 
 - Existing preview infrastructure and D1 schema: VERIFIED by API readback.
 - Deployed UI/Worker source provenance: VERIFIED at historical deployment commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`.
-- Source restoration candidate: CREATED on a branch from current canonical; not yet merged or deployed.
-- Source tests and public-preview smoke: NOT VERIFIED pending PR CI.
+- Source restoration candidate: VERIFIED on current canonical base by PR merge-result CI; not yet merged or deployed.
+- Source tests and public-preview HTTP smoke: VERIFIED by merge-result CI; visual browser/device testing remains NOT VERIFIED.
 - Persistent executor: BLOCKED (SentinelX has zero connected hosts; one free slot available).
 - Contour A: NOT ACCEPTED. Contour B: BLOCKED.
 
-Actual engineering time not measured. Defects introduced: 0 known. Remaining critical path: merge only after current-base CI and review, deploy the candidate to a dedicated preview, verify mobile/desktop UI, then implement owner authentication and durable admission before any execution path.
+Review/gates: PR #286 is mergeable and remains Draft. Formal reviews: 0; inline review comments: 0; issue comments: 0. Active ruleset #26550182 requires a PR and resolved review threads, with 0 approvals required; bypass is disabled. Internal source/security review found no material blocker in the restored read-only surface, but independent review and visual mobile/desktop QA remain NOT RUN.
+
+Actual engineering time not measured. Defects introduced: 0 known; one test assertion defect was corrected before the passing run. Remaining critical path: deploy the restored source to a dedicated preview without production binding, perform rendered mobile/desktop QA, then implement owner authentication and durable admission before any execution path.
