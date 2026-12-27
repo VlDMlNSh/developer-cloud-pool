@@ -70,3 +70,11 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Report: `docs/reports/2026-12-27-pass378-ephemeral-agent-browser-remote-control.md`.
 - Status: ephemeral provisioning/local browser smoke VERIFIED; remote Agent Browser control NOT RUN / NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: owner starts the existing ephemeral runner workflow on `Основной`, immediately sends `/next` during its six-minute window; run bounded public read-only Agent Browser command through SentinelX and verify teardown.
+
+
+### PASS378 follow-up — Issue #5 and PR #284
+
+- Issue #5 remains OPEN; PASS364 teardown finding is still applicable to canonical workflow.
+- PR #284 current head `b46a441d57c963f0ceb424e136d0e06f64c46d80`, base canonical `a831f4a...`; adds CLI core-skill loading, allowlisted public-origin smoke, and fail-closed teardown verification.
+- Exact-head SentinelX Contract run 52152862037 SUCCESS; Pool Contract run 52152861934 SUCCESS. Live Chrome lifecycle job SKIPPED on PR event. PR #284 remains OPEN/DRAFT/UNMERGED with no reviews.
+- Canonical remains unchanged; do not claim new PR behavior is live. Remote SentinelX Agent Browser control remains NOT RUN / NOT VERIFIED.
