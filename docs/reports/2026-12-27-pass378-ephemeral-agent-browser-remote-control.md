@@ -52,7 +52,7 @@ The correct next experiment is not to enable a persistent host. Start the existi
 
 ## Next step
 
-Owner starts [SentinelX Ephemeral GitHub Runner Dispatch](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml) on branch `Основной`, then immediately sends `/next` while the six-minute window is open. The next pass should execute the bounded remote browser smoke and verify teardown. Do not enable a persistent host.
+Owner generates a fresh one-time SentinelX enrollment code, updates the Actions secret `SENTINELX_ENROLL_CODE`, starts [SentinelX Ephemeral GitHub Runner Dispatch](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml) on branch `Основной`, then immediately sends `/next` while the six-minute window is open. The next pass should execute the bounded remote browser smoke and verify teardown. Do not enable a persistent host.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -62,7 +62,14 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Open Issue [#5](https://github.com/VlDMlNSh/developer-cloud-pool/issues/5) is the governing scope: GitHub-hosted ephemeral runner only; no persistent VM or physical host. It requires loading `agent-browser skills get core` before browser commands and using an allowlisted public origin.
 - Issue #5 still has an open PASS364 finding: canonical teardown uses best-effort commands with suppressed errors and does not prove service/account/runtime-path removal.
 - Updated PR [#284](https://github.com/VlDMlNSh/developer-cloud-pool/pull/284) on the current canonical base; new head `b46a441d57c963f0ceb424e136d0e06f64c46d80`. It now combines fail-closed teardown verification with core-skill loading (digest only) before browser commands and an `https://example.com` smoke target present in the browser domain allowlist.
-- Exact-head CI: SentinelX Ephemeral GitHub Runner Contract [52152862037](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52152862037) SUCCESS; Pool Contract Validation [52152861934](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52152861934) SUCCESS. The live Chrome lifecycle job was SKIPPED on the PR event; no live runner/remote browser or teardown test was performed on this PR head.
+- Exact-head CI: SentinelX Ephemeral GitHub Runner Contract [52152862037](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52152862037) SUCCESS (14/14 tests); Pool Contract Validation [52152861934](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52152861934) SUCCESS. The live Chrome lifecycle job was SKIPPED on the PR event; no live runner/remote browser or teardown test was performed on this PR head.
 - PR #284 has no submitted reviews or review threads. It remains OPEN/DRAFT/UNMERGED. Its workflow changes are not canonical until governance permits merge; no merge attempted.
 - Thus current canonical runner remains capable of the previously verified local browser smoke, but does not yet include the new core-skill/public-origin and fail-closed teardown improvements.
 
+
+
+## Owner prerequisite for the next live window
+
+The successful run consumed a one-time SentinelX enrollment code. Issue #5 explicitly says a fresh one-time code is required for a new ephemeral runner; reuse of the previous code must not be assumed. Before another dispatch, the owner must generate a fresh code in the SentinelX dashboard and replace the GitHub Actions secret `SENTINELX_ENROLL_CODE` at https://github.com/VlDMlNSh/developer-cloud-pool/settings/secrets/actions. Never paste the code into chat or logs. Then start the manual workflow on `Основной` and send `/next` immediately while the six-minute remote-control window is active.
+
+The connected GitHub integration is read-only for Actions dispatch in this session; it can inspect runs/jobs/logs but cannot start `workflow_dispatch` itself.
