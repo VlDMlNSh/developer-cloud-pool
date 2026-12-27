@@ -2270,3 +2270,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next bounded step: verify the re-enabled persistent host's live capabilities and safe read-only command path; separately rebase/reconcile PR #280 onto current canonical SHA and rerun its exact-head contract checks.
 
 Canonical MediaHub map (separate project/control plane): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS375 — Agent Browser confirmation and current PR reconciliation — 2026-12-27
+
+- Canonical `Основной` target: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. This pass did not alter canonical code or deploy anything.
+- Agent Browser on GitHub Actions runner: VERIFIED as an ephemeral smoke. Workflow `52146834363`, job `161248381058` SUCCESS. Raw log: Agent Browser `0.45.0`; Chrome `159.0.8154.112`; Doctor `9 pass / 1 warn / 0 fail`; direct Chrome DevToolsActivePort `active_port=true`; Agent Browser `open about:blank` exit 0; `snapshot` exit 0; `close` success. The runner was held for six minutes and then torn down. This is not a permanent executor.
+- SentinelX live inventory: Free plan limit 1, active 0, parked 0, available 1; connected hosts 0; offline 8; disabled 3. PASS372 ephemeral host `host_e424813bef668828` / `runnervmdxvd2` is offline. No persistent executor is available. Do not target disabled/offline hosts.
+- PR #284 (`fix/pass373-rebased-verified-sentinelx-teardown`) is OPEN/DRAFT, head `0a5dc00dcc12044fb5de4d58b7c56ed0f9ba7d9a`, base `a831f4a...`, mergeable. SentinelX Contract `52148816915` SUCCESS with 14/14 tests; Pool Contract `52148816903` SUCCESS. Its browser-smoke job was SKIPPED because the opt-in marker was absent. Thus static cleanup assertions passed, but live teardown remains NOT VERIFIED. No PR reviews submitted.
+- PR #286 (`feat/pass374-restore-pages-observer-source-2026-12-27`) OPEN/DRAFT, head `51a7ec16215c8210d09d43c437638ab198be25eb`; Pages Preview Smoke `52149876981` SUCCESS. Job `161258066559`: 9/9 tests; hosted preview checks passed for HTML/CSS/JS, live health endpoint, read-only state, dispatch disabled, and POST rejected with 405. This validates existing preview baseline, not a new deployment.
+- PR #285 (`reconcile/pass374-live-preview-source-of-truth`) remains OPEN/DRAFT and overlaps the Pages restoration work. Review file overlap and choose one candidate; never merge both blindly.
+- PR #283 documentation branch remains OPEN/DRAFT. This PASS375 update is on that working branch only and is not canonical until merged under governance.
+- Existing PR #279/#280 remain historical stale-base proposals. PR #281/#282 are already merged in canonical `a831f4a...`.
+- Reuse-first: continue REUSE of GitHub-hosted runner, SentinelX and Agent Browser; no new browser dependency indicated.
+- No secret values read; no host enabled/disabled; no Gemini/Claude dispatch; no provider/model calls; no production deployment or mutation.
+- Status: ephemeral Agent Browser VERIFIED; persistent executor BLOCKED; teardown live qualification NOT VERIFIED; Cloud Pool observer preview smoke VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner re-enable one explicitly approved, already-enrolled persistent host. Verify exact host ID, capabilities, allowlist, service identity and a bounded read-only operation before any task execution. Resolve PR #284 teardown live test/review and select one of PR #285/#286 for Pages restoration.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
