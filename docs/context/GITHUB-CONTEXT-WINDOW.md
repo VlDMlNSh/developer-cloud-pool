@@ -6,8 +6,8 @@ Last refreshed: 2026-12-27 — PASS381 observer test consolidation and PR merge-
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
+Documentation continuation branch: `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27` (PR #283 working branch; unmerged)
+Latest PASS381 report commit: `ec7597bf14f6d80e0d81fa0dba4a86cf3417bd1f`; latest docs branch commit: `62324b6815561da16bb6bc5e3232482e699d3ea9` (PR #283 remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ---
@@ -47,8 +47,8 @@ Contour B is explicitly deferred. It must not be pulled forward because a scope 
 
 ## 3. Repository state, branches and governance
 
-- Repository metadata currently reports default branch `Основной`, public repository, pushed_at 2026-11-06T12:17:27Z, open issues count 28.
-- Observed default HEAD: `64d2636d4500127e635c214ccfb722c6b3fcda80`.
+- Repository metadata read on 2026-12-27 reports default branch `Основной`, public repository, pushed_at `2026-12-27T18:51:01Z`, open issues count `233`.
+- Observed canonical default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit search; revalidated PASS381).
 - Branch API returned `protected=false` for `Основной` and all listed feature/docs branches. This field alone does NOT establish whether a repository ruleset is effective.
 - Active repository ruleset collection returned one active ruleset: ID `26550182`, name `Основной — verified`, target branch, enforcement active. Its current conditions/rules must be read directly before any merge or dispatch; do not infer effective protections solely from the collection listing.
 - Historical Issue #1 evidence (2026-11-04) reported exact selector `refs/heads/Основной`, PR required, zero required approvals, deletion/non-fast-forward restrictions, review-thread resolution enabled, no bypass actors, and `POOL_DISPATCH_ENABLED=false` read back through owner-authenticated GitHub CLI. Treat the variable read-back and detailed ruleset condition as historical until rechecked; do not read secret values.
