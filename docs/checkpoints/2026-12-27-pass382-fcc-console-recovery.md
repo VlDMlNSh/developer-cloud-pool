@@ -8,7 +8,7 @@ Contour A — Cloud Development Pool. Contour B remains blocked until Contour A 
 - Canonical SHA: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`
 - PASS382 code PR: [#287](https://github.com/VlDMlNSh/developer-cloud-pool/pull/287)
 - Code branch: `integration/pass382-fcc-current-canonical-2026-12-27`
-- Final code head: `2a70305afdc0d770bf03ef02e42bca6b83cefabc`
+- Final tested executable/workflow head: `b684e3496ab159d4ab123b4995ff53afdf414873`; subsequent report-only PR head: `08fb6cee9b8b6ec3c283224585c09a0d74e28588`
 - Documentation branch: `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27`
 - Context Window update commit: `563dfbc853dd9279295b2844fba58fd177466c9a`
 
@@ -23,9 +23,9 @@ Ported the previously verified FCC + official Claude Code CLI + local mock-provi
 The FCC workflow was extended to run on the dedicated candidate branch push as well as pull_request validation.
 
 ## Verification
-- FCC exact-head push run [52156675519](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156675519), job 161279848045: SUCCESS on `2a70305afdc0d770bf03ef02e42bca6b83cefabc`.
-- Pool Contract PR-head run [52156680077](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156680077): SUCCESS.
-- Artifact 17994124581: 742 bytes, SHA-256 `18e1226075537882cf96cc0d53a577580edb602130e44fc246c8a4d4c4ecee12`; expires 2027-01-03.
+- FCC exact-head push run [52156991113](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156991113), job 161280849532: SUCCESS on executable/workflow head `b684e3496ab159d4ab123b4995ff53afdf414873`.
+- Pool Contract PR-head run [52156997001](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156997001): SUCCESS on `b684e3496ab159d4ab123b4995ff53afdf414873`.
+- Final artifact 17994823583: 742 bytes, GitHub digest `sha256:972f215a722c75fb4c1ddeb519600966539badb9736c483730a11305cf2a20d6`; evidence JSON SHA-256 `c431c0ce5d23d1b13275b6ea4dfe7aa8544f0d0b87ffad083d5f842b0effa5b9`; expires 2027-01-03.
 - Artifact inspection confirms official Claude Code CLI 2.1.352 signed release verification, FCC proxy auth, real `fcc-claude` launcher invocation and one streaming request to loopback mock provider.
 - No real credentials, external provider calls, paid fallback, secret emission, live Gemini canary or deployment.
 - PR #287 OPEN / DRAFT / UNMERGED; formal reviews 0.
