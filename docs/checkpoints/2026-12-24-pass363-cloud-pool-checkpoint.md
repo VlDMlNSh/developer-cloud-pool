@@ -22,10 +22,10 @@
 - PR #280 [SentinelX verified teardown](https://github.com/VlDMlNSh/developer-cloud-pool/pull/280) remains OPEN / DRAFT / UNMERGED; current head `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e`.
 - Root cause of initial contract failure: stale test expectations for single-line `rm -rf`; cleanup implementation uses a multiline command. Updated static tests at code commit `362a9c0a8e09e8914836f70e1c7c0d1fa0c77b50`.
 - Exact-head SentinelX contract CI: run `52135535717` SUCCESS at code SHA `362a9c0`; Pool Contract Validation `52135535725` SUCCESS.
-- Documentation-only follow-up commit `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e` added [PASS366 report](../reports/2026-12-27-pass366-sentinelx-teardown-contract-alignment.md). Both checks on this latest head passed: SentinelX contract run `52135673552`; Pool Contract Validation run `52135673563`.
-- Ruleset `26550182` active; PR required, 0 approvals, thread resolution required, no bypass. No reviews or merge.
-- No enrollment code, secret read, workflow dispatch, provider calls or production mutation. Live SentinelX enrollment, Agent Browser end-to-end lifecycle and actual teardown remain NOT VERIFIED.
-- SentinelX continuity: existing `sxc_Q4TBM19D`, revision 33.
+- PASS366 report is [2026-12-27-pass366-sentinelx-teardown-contract-alignment.md](../reports/2026-12-27-pass366-sentinelx-teardown-contract-alignment.md) on PR #280. Final PR #280 HEAD after documentation cleanup: `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`. Final exact-head SentinelX contract run `52136067946` SUCCESS (14/14 tests); Pool Contract Validation `52136067930` SUCCESS. The Chrome lifecycle integration job was SKIPPED because this was not a manual dispatch event.
+- Ruleset `26550182` active; PR required, 0 approvals, thread resolution required, no bypass. PR #280 remains OPEN/DRAFT/UNMERGED, mergeable=true at last read; no formal review or merge.
+- SentinelX Free inventory read-back: 0 connected, 7 offline, 3 disabled; 1 active slot available. Workflow is ACTIVE/manual-dispatch only and guarded to canonical `Основной`. No enrollment code, secret read, workflow dispatch, provider calls or production mutation. Live SentinelX enrollment, Agent Browser end-to-end lifecycle and actual teardown remain NOT RUN.
+- SentinelX continuity: existing `sxc_Q4TBM19D` updated in place; no new context created.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: independent review of PR #280, followed by owner-controlled fresh one-time enrollment and live runner lifecycle/teardown verification. No dispatch before that gate.
 
