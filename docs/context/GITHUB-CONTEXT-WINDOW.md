@@ -2369,3 +2369,15 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - SentinelX Free inventory rechecked after failure and merge: 0 connected, 7 offline, 3 disabled, 1 active slot. No enrollment code read, no host operation, no new dispatch, no production deployment. The failed runner teardown completed, but live enrollment and browser lifecycle remain NOT VERIFIED.
 - Current next step: manually dispatch [SentinelX Ephemeral GitHub Runner Dispatch](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml) from `Основной` using the existing `SENTINELX_ENROLL_CODE` secret (do not generate a replacement unless SentinelX explicitly reports expired/already-used). Then inspect exact run/job logs and verify host identity, capabilities/allowlist, Agent Browser doctor/open/snapshot/close and teardown.
 - Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+
+
+## PASS370 — Agent Browser close-policy repair (2026-12-27)
+
+- Investigated owner-triggered workflow_dispatch [52145217782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52145217782), job `161243240607`, on canonical `b23cbcf8587d09920f10406b8cf890f38f4c8147`.
+- Pinned SentinelX installer stage now SUCCEEDED. Browser runtime installed Chrome 159; Agent Browser doctor reported 9 pass / 1 warn / 0 fail; direct Chrome probe reached DevToolsActivePort; `agent-browser open about:blank` succeeded. Failure was precisely `agent-browser close` denied because `close` was missing from the default-deny action allowlist.
+- Fixed in [PR #282](https://github.com/VlDMlNSh/developer-cloud-pool/pull/282): `.agent-browser/public-read-only-policy.json` retains `default: deny` and permits only `navigate`, `snapshot`, and lifecycle-only `close`. Static contract assertion updated. No click/type/form/script/filesystem/service permissions added.
+- Exact-head contract workflow [52145821601](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52145821601) SUCCESS; job `161245082995` SUCCESS. Reviews=0, threads=0; active ruleset `26550182` allows zero approvals but requires PR and thread resolution; no bypass. PR #282 merged.
+- Merge commit / canonical SHA: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Post-merge push CI not yet observed at time of this checkpoint.
+- SentinelX Free inventory: 0 connected, 7 offline, 3 disabled, one active slot. No new dispatch tool exposed; rerunning the prior failed job would execute the old SHA and is not appropriate. Existing enrollment secret was masked; no value read or changed.
+- Next: owner manually dispatches [SentinelX Ephemeral GitHub Runner Dispatch](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml) on `Основной` using the existing secret. Then verify connected host identity/capabilities, browser doctor/open/snapshot/close, service health, bounded control window and actual teardown.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
