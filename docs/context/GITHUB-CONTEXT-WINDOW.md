@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-27 — PASS380 live preview and agent integration assessment
+Last refreshed: 2026-12-27 — PASS381 observer test consolidation and exact-head CI
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit-search read-back)
@@ -2418,3 +2418,55 @@ PASS379 checkpoint: `docs/checkpoints/2026-12-27-pass379-github-api-dispatch-cap
 
 PASS380 report: `docs/reports/2026-12-27-pass380-cloud-preview-agent-integration-assessment.md`.
 PASS380 checkpoint: `docs/checkpoints/2026-12-27-pass380-cloud-preview-agent-integration-assessment.md`.
+
+
+## PASS381 — PR #285/#286 consolidation and exact-head validation (2026-12-27)
+
+### Target / scope
+- Canonical target remains `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- One bounded source-consolidation pass: absorb the complementary Pages observer contract test from PR #286 into broader PR #285, correct test semantics to match the stricter PR #285 Worker, rerun exact-head CI. No merge, deployment, D1 write, secret read, provider call or dispatch.
+
+### Code changes
+- PR #285 branch `reconcile/pass374-live-preview-source-of-truth` now HEAD `1d3fd97802f7750c4ce69f0753dff02cda6fd943` (base canonical unchanged).
+- Added `tests/pages-observer.test.mjs` from PR #286. The test verifies the primary D1 runtime-row query, dispatch remains false, no D1 configuration, D1 error non-disclosure/fail-closed behavior, mutating-method rejection, unknown GET route 404, responsive UI/CSP/security headers, bodyless HEAD and checked-in assets.
+- First exact-head CI attempt at `930a1d74...` exposed one test-contract mismatch: the imported test sent POST to an unknown route but expected 404; PR #285 Worker correctly rejects mutation with 405. Corrected the assertion to GET for 404, then explicitly asserted POST receives 405 + `Allow: GET, HEAD` + `METHOD_NOT_ALLOWED`.
+- PR #285 changed files now 20. No runtime implementation, credentials, permissions or deployment configuration changed in this pass.
+
+### Exact-head CI — final HEAD 1d3fd978...
+- Pool Contract Validation run `52154974156`: SUCCESS; job `161274437157` SUCCESS. Workflow syntax/security checks pass; dispatch-disabled assertion passes. Chrome lifecycle job `161274439319` SKIPPED (expected for PR event; not live browser evidence).
+- Cloud Pool Pages Preview Smoke run `52154974081`: SUCCESS; job `161274436694` SUCCESS against existing public preview baseline.
+- Cloud Pool Observer Validation run `52154974061`: SUCCESS; job `161274436587` SUCCESS; `npm ci`, `npm run check`, `npm test`, and `npm run validate:ui` all passed.
+- Earlier failed attempt run `52154851722` at `930a1d74...` is superseded by corrected exact-head CI and must remain visible as a resolved test defect, not hidden.
+
+### PR overlap disposition
+- PR #285 remains OPEN / DRAFT / UNMERGED, 20 files, base canonical SHA unchanged. No reviews or review threads.
+- PR #286 remains OPEN / DRAFT / UNMERGED. Its observer test file is now included in #285. It is not safe to close or merge automatically: its Pages smoke workflow and Worker differ from #285 (including different mutation handling and workflow trigger scope). Keep #286 as comparison evidence pending explicit source consolidation/review; do not merge both independently.
+- PR #283 and #284 remain OPEN / DRAFT / UNMERGED. No independent review evidence.
+- Ruleset `26550182` remains active on canonical branch: PR required, review-thread resolution required, zero mandatory approvals, no bypass actors, deletion/non-fast-forward blocked. Do not infer branch protection from `protected=false`.
+
+### Runtime / executor gates rechecked
+- SentinelX Free: 0 connected, 1 active-host slot available; 9 enrolled hosts offline, 3 disabled. PASS378 host `host_e424813bef668828` remains offline. Do not target offline/disabled hosts.
+- Issue #5 remains OPEN. Its live teardown verification finding remains unresolved; PASS378 local ephemeral browser lifecycle does not establish remote browser command routing or cleanup proof.
+- Workflow `452035382` is active and contains only `workflow_dispatch` with no inputs. Workflow source uses Actions secret `SENTINELX_ENROLL_CODE`; secret values were not read.
+- Exhaustive connected GitHub tool inventory: no workflow-dispatch action is exposed. The GitHub `fetch` action is explicitly GET-only/read-only; available workflow actions are run/job/artifact read and rerun operations, not a new dispatch. No generic GitHub POST API action is available. Therefore PASS379 dispatch remains BLOCKED by connector capability, not by a missing workflow file. No owner manual launch was requested in this pass.
+- Cloudflare Access remains not enabled from PASS380; owner authentication and provider execution remain disabled in the preview. No secrets read or transferred.
+
+### Status
+- Complementary observer tests consolidated into PR #285: VERIFIED.
+- Exact-head contract CI: VERIFIED.
+- Exact-head observer tests/UI validation: VERIFIED.
+- Existing public preview smoke: VERIFIED (baseline only; this PR is not deployed).
+- Live Chrome lifecycle on PR: NOT RUN (skipped by workflow event).
+- SentinelX remote browser execution / teardown: NOT VERIFIED.
+- GitHub Actions workflow_dispatch through connected API: BLOCKED (no write-capable dispatch tool; GET-only fetch).
+- PR governance/review/merge: NOT VERIFIED; no merge performed.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+### Next
+1. Continue resolving Issue #5 teardown verification in the dedicated PR #284 and obtain independent security review.
+2. Resolve the GitHub connector dispatch capability via an approved write-enabled GitHub Actions integration; do not route around governance or use browser automation as an API bypass.
+3. Keep #285/#286 unmerged until the Worker and workflow differences are reconciled and independent review is complete.
+4. Obtain owner authorization for Cloudflare Access/approved IdP before implementing owner-authenticated task admission.
+
+PASS381 report: `docs/reports/2026-12-27-pass381-observer-test-consolidation.md`.
+PASS381 checkpoint: `docs/checkpoints/2026-12-27-pass381-observer-test-consolidation.md`.
