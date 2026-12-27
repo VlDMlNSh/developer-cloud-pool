@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import worker from "../cloudflare/pages/_worker.js";
 
 function makeD1(row, error = null) {
@@ -126,4 +127,19 @@ test("unsupported methods cannot mutate static content", async () => {
   const response = await worker.fetch(request("/", "POST"), {});
   assert.equal(response.status, 405);
   assert.equal(response.headers.get("allow"), "GET, HEAD");
+});
+
+
+test("checked-in static assets retain the responsive observer entrypoint", () => {
+  const html = readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../web/styles.css", import.meta.url), "utf8");
+  const js = readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  assert.match(html, /Developer Cloud Pool/);
+  assert.match(html, /Облачный пул/);
+  assert.match(html, /name="viewport"/);
+  assert.match(html, /href="\/styles.css"/);
+  assert.match(html, /src="\/app.js"/);
+  assert.match(css, /@media\(max-width:480px\)/);
+  assert.match(js, /\/api\/v1\/health/);
+  assert.match(js, /cache: "no-store"/);
 });
