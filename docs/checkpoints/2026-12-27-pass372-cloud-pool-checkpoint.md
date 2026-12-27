@@ -56,3 +56,17 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Canonical HEAD unchanged: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Documentation remains non-canonical on PR #283 branch.
 - No secrets read, no activation, no dispatch, no deployment, no production mutation. Gemini/Claude NOT RUN. Actual time not measured; defects introduced: 0.
 - Status: ephemeral browser smoke previously VERIFIED; persistent runner BLOCKED/OFFLINE; PR #285 CI VERIFIED within exact scope; Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+## PASS378 — ephemeral Agent Browser remote-control boundary (2026-12-27)
+
+- Canonical target unchanged: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; no canonical writes.
+- Existing workflow run [52146834363](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146834363) SUCCESS; both security contract and ephemeral runner jobs SUCCESS.
+- Verified local runner browser lifecycle: Agent Browser doctor 9/1/0, Chrome ready, open exit 0, snapshot, close, teardown step completed.
+- Remote SentinelX command during the six-minute availability window was not invoked in this run; remote browser control and end-to-end Cloud Pool task dispatch remain NOT VERIFIED.
+- SentinelX now has 0 connected / 8 offline / 3 disabled; ephemeral host `host_e424813bef668828` is offline after run. No persistent host activation is needed.
+- PR #283/#284/#285/#286 remain open draft/unmerged; #285/#286 overlap. No independent review found for #283/#285/#286. Active ruleset 26550182 remains active.
+- No secrets, model/provider calls, deployment, D1 writes or production changes. Gemini/Claude NOT RUN. Actual time not measured; defects introduced 0.
+- Report: `docs/reports/2026-12-27-pass378-ephemeral-agent-browser-remote-control.md`.
+- Status: ephemeral provisioning/local browser smoke VERIFIED; remote Agent Browser control NOT RUN / NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner starts the existing ephemeral runner workflow on `Основной`, immediately sends `/next` during its six-minute window; run bounded public read-only Agent Browser command through SentinelX and verify teardown.
