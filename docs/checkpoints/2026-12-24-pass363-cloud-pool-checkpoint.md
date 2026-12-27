@@ -46,3 +46,20 @@
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: complete independent source/governance review of PR #280, then owner-controlled fresh one-time SentinelX enrollment and a single canonical manual dispatch; verify live host identity/capabilities, Agent Browser doctor/open/snapshot/close, service health and post-run cleanup. Only after live qualification assess Agent Browser 0.45.1 `--observe` canary.
 
+
+
+## PASS368 — independent teardown review — 2026-12-27
+
+- Canonical HEAD revalidated: `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- PR #280 head `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`, OPEN / DRAFT / unmerged; reviews=0, review threads=0. Ruleset `26550182` active: PR required, 0 approvals, thread resolution required, no bypass.
+- Exact-head runs: [52136067946](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52136067946) SentinelX contract SUCCESS (14/14); [52136067930](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52136067930) Pool contract SUCCESS. Both are pull_request events; no live workflow_dispatch run. Live lifecycle NOT RUN.
+- Fresh SentinelX inventory: Free plan, 0 connected, 7 offline, 3 disabled, 1 active slot. Dispatch workflow ACTIVE/manual-only; runner job restricted to canonical `Основной`.
+- Independent review found no blocking source-level defect in the teardown patch. It adds checked stop/remove operations, identity/group removal, service inactivity and residual-path verification, and fail-closed exit. But its tests are static assertions, not a live teardown execution; actual host lifecycle remains NOT VERIFIED.
+- Review finding recorded in PR #280 comment [8125170557](https://github.com/VlDMlNSh/developer-cloud-pool/pull/280#issuecomment-8125170557).
+- Open PR inventory contains many legacy open drafts beyond #279/#280, including #278/#265/#264/#263/#262/#261/#260/#257. #263 and #257 use stale base SHAs and are not current merge candidates without a separate rebase/dependency audit.
+- Corrections to the supplied AI architecture notes: LangChain is not a durable scheduler; ChatGPT Free does not imply free OpenAI API quota; PostgreSQL needs explicit transaction/lease/fencing/idempotency/retry/cancel/DLQ/recovery logic; Sigstore does not replace artifact storage/provenance; do not add Playwright/Puppeteer alongside adopted Agent Browser absent a proven requirement; avoid unverified model names, quotas and pricing.
+- No code/runtime change because no source defect was established and live runner execution remains owner-gated. No secret read, enrollment-code issuance, workflow dispatch, provider API call, paid fallback, deployment or merge.
+- GitHub integration currently exposes no Actions secret-write or workflow-dispatch action. Owner must create a fresh one-time code in SentinelX UI, replace `SENTINELX_ENROLL_CODE` in [GitHub Actions secrets](https://github.com/VlDMlNSh/developer-cloud-pool/settings/secrets/actions), then manually dispatch the active workflow on `Основной`. Never paste the code into chat.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: verify live host identity/capabilities/allowlist, Agent Browser doctor/open/snapshot/close, service health and teardown after the owner-controlled dispatch. If the job fails, diagnose its redacted logs before changing code or credentials.
+
