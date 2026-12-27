@@ -2484,6 +2484,7 @@ PASS381 checkpoint: `docs/checkpoints/2026-12-27-pass381-observer-test-consolida
 - PR #287 has no formal reviews and remains Draft. No merge/deployment/live provider call was performed.
 - FCC license: AGPL-3.0-only. Legal review is required before redistribution or network-exposed publication.
 - Important qualification boundary: this proves a no-secret synthetic FCC executor path only. It does NOT prove live Gemini API routing, Gemini credential availability/free quota, task admission, owner-authenticated dispatch, durable task state, remote browser execution, or end-to-end Cloud Pool.
+- The exact pinned FCC source commit `eb92e4c07af0d6ad8881dce1cd958c3d072c27c5` includes a native Gemini provider descriptor (`GEMINI_API_KEY`, Google AI Studio base URL) and Gemini handler/core modules. PASS382 still uses the synthetic custom provider, so Gemini adapter execution remains NOT VERIFIED.
 
 ## Existing work recovered — do not duplicate
 
