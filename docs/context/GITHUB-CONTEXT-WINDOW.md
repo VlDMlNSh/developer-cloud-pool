@@ -2626,3 +2626,20 @@ MediaHub canonical map/checkpoint: https://github.com/VlDMlNSh/mediahub-os/blob/
 - Next bounded engineering pass: inspect the latest D1 proof/lease lineage and remediate the trusted-time/lease authority blocker before wiring any executor dispatch. Then add a task-scoped, least-privilege cross-repository controller that keeps provider secrets in MediaHub Actions and records immutable task/run/artifact provenance. Dispatch stays disabled until all admission and security gates pass.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS384 — Gemini-first executor bridge audit — 2026-12-27
+
+- Current owner instruction changes executor sequencing: Gemini CLI first for Cloud Pool; Claude Code + ECC + FCC second. This supersedes the earlier Claude-first order for the next integration slice, without relaxing admission/security/governance gates.
+- MediaHub main Gemini controller blob: `7799f0fc713c5bd772ce6820df40a926a83445c8`. Child workflow blobs: Agent 1 `ed9ae2200debe76e39e3e5dfb5816ba94db3950c`, Agent 2 `fa3b4c407d3c583cbd33133aea89e4bd8a496b69`, Agent 3 `bad0d5baf9b9cf1e8e5d7cdd2ab80f12052b047e`. All invoke pinned `google-github-actions/run-gemini-cli`; key references are `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, `GEMINI_API_KEY_3`. References do not prove secret presence, account independence, quota or current live usability.
+- The MediaHub controller is hard-bound to Issue #301 and its own repository; it dispatches three signed child workflows but is not connected to Cloud Pool Issue #96. Cloud Pool -> MediaHub dispatch/result bridge is NOT IMPLEMENTED.
+- Cloud Pool canonical `Основной` SHA remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Supervisor workflow blob `3942189fc338b73b39627706ea001e1b87dc0ed8` remains heartbeat-only. Issue #96 remains OPEN/PLANNED.
+- D1 integration candidate PR #257 (updated 2026-12-12) is based on `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`, stale relative to current canonical. Current-base reconciliation required before executor wiring.
+- Cloud Pool PR #287: loopback mock FCC integration SUCCESS in run #52157288042; Pool Contract Validation #52157288007 SUCCESS; no formal reviews; no real provider call. MediaHub PR #766: contract/CI workflows completed, but live qualification job #161279534978, FCC dispatch gate #161279534455 and bounded worker #161279534754 were SKIPPED; no formal reviews.
+- Issue #96 comment #8128428027 records the Gemini-first priority and explicit cross-repository bridge requirement. It is an informational comment, not an owner-authored `/next` admission event and did not dispatch work.
+- PASS384 report: `docs/reports/2026-12-27-pass384-gemini-first-executor-bridge-audit.md`; commit `1c59f88a652259347f3461a60b118600bd2887e4`.
+- PASS384 checkpoint: `docs/checkpoints/2026-12-27-pass384-gemini-first-executor-bridge.md`; commit `99da81442e68a9a0f1b4d2fb9ad720d23595ce51`.
+- No secrets read/copied, provider calls, live agent dispatch, merge, deployment or production mutation. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: reconcile D1 receipt/lease/fencing lineage on current canonical SHA, then implement a task-scoped, least-privilege cross-repository Gemini bridge with immutable task/run/artifact provenance and idempotent result reconciliation. Dispatch remains disabled until exact-head CI and independent security/governance gates pass.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
