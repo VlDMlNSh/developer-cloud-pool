@@ -2498,3 +2498,68 @@ PASS381 checkpoint: `docs/checkpoints/2026-12-27-pass381-observer-test-consolida
 - Preserve the graphite/gray UI direction already recorded above; mobile browser and desktop web must operate the same authenticated Cloud Pool backend.
 - Visual Studio Code/Visual Studio developer workflow is a planned integration surface, not currently verified in canonical. Do not claim a committed `.vscode` or Dev Container integration until it exists on a reviewed branch.
 - FCC/Claude Code is the engineering CLI surface. Gemini/provider API keys remain server-side provider credentials. FCC's synthetic mock-provider qualification is separate from the live Gemini route and from the three-agent Gemini controller.
+
+
+## PASS382 — MediaHub FCC Gemini route recovery and integration boundary (2026-12-27)
+
+### Architecture correction
+- Corrected the previous assistant's mistaken claim that Gemini credentials cannot be used by Claude Code. The pinned Free Claude Code (FCC) source Alishahryar1/free-claude-code@3d2ae2306752dbdf504714a5489bcfcf69b2d04a includes a Gemini provider adapter:
+  - provider credential environment: GEMINI_API_KEY;
+  - Google AI Studio OpenAI-compatible base: https://generativelanguage.googleapis.com/v1beta/openai/;
+  - provider factory registration: gemini -> _load_gemini.
+- Correct flow: Claude Code CLI authenticates to the local FCC proxy using a run-scoped ANTHROPIC_AUTH_TOKEN; FCC uses the selected upstream provider credential (GEMINI_API_KEY) to reach Gemini. This is a proxy-mediated provider route, not a Gemini key passed directly to Claude Code.
+- Gemini's three-agent batch controller remains a separate executor path; do not conflate it with Claude Code through FCC.
+
+### MediaHub implementation
+- MediaHub PR #766 adds the Gemini Free Tier provider to the existing owner-gated FCC worker while retaining OpenRouter :free as an explicit alternate.
+- Base main: 1694cde38c7b7d69baf9676b4908c1bb6e197fbe.
+- PR source HEAD: ae9428e58342a3f6620711d3f80df504fe84ad8f.
+- PR merge-result SHA used by CI: 201b85530891564cb73b19b19498e96d6b167ac6 (parents are base main and the exact PR source HEAD).
+- Gemini model: gemini-3.5-flash-lite, already listed in ops/qualification/provider_model_registry.json with GEMINI_API_KEY, cost_class=free_tier, and persistence_class=free_tier.
+- FCC model mapping: gemini/models/gemini-3.5-flash-lite.
+- Gemini dispatch requires both MEDIAHUB_ALLOW_FCC_FREE_CLAUDE=true and owner attestation MEDIAHUB_GEMINI_FREE_TIER_CONFIRMED=true. The latter is necessary because Google Free Tier eligibility is account/project-specific; model-level free pricing alone does not prove that the configured project has no billing or is eligible.
+- Only the selected provider secret is injected into the isolated worker. The key is not added to browser code, UI, logs, artifacts, or repository files. ANTHROPIC_API_KEY, GOOGLE_API_KEY, and MODEL_FALLBACKS are unset. No paid fallback; unknown provider fails closed.
+- The connected GitHub integration cannot list Actions secret/variable metadata. GEMINI_API_KEY presence is therefore NOT VERIFIED at rest; the workflow checks presence at dispatch without printing the value. The new free-tier attestation variable is also NOT VERIFIED as present.
+- PR #766 remains OPEN / DRAFT / UNMERGED. Independent PR reviews and review threads are empty.
+
+### PR merge-result CI evidence
+Seven relevant workflows completed SUCCESS on the PR merge-result SHA 201b85530891564cb73b19b19498e96d6b167ac6:
+- FCC admission controller 52156576907: contract tests job 161279532984 — 14 passed; install-smoke job 161279533020 — SUCCESS, including pinned FCC Gemini adapter verification; managed-auth preflight job 161279532668 — SUCCESS; ECC preflight job 161279533172 — SUCCESS. Dispatch-gate job 161279534455 and bounded-worker job 161279534754 were SKIPPED on pull_request by design.
+- Gemini workflow contract validation 52156576884 — SUCCESS.
+- AI Factory verification 52156576876 — SUCCESS.
+- Astra Verify 52156576933 — SUCCESS; 12 tests passed.
+- Astra Cloud Runtime Validation 52156576975 — SUCCESS; 12 tests passed.
+- Astra agent verification 52156576941 — SUCCESS.
+- Provider contract verification 52156576921 — SUCCESS.
+- No live provider request was made. FCC dispatch-gate and bounded-worker were skipped; no Gemini or OpenRouter inference, deployment, merge, or production mutation occurred.
+
+### Approved controller API probe
+- Used the existing owner-only no-secret Gemini controller /probe issue-comment path via GitHub API: comment ID 8128118371, body /probe.
+- Controller run 52156811545: no-secret context probe job 161280282599 — SUCCESS; context assertion job 161280349668 — SUCCESS; batch admission job 161280284465 and child dispatch job 161280285211 — SKIPPED.
+- This verifies the existing comment-triggered probe path only. It does not dispatch Gemini agents or FCC and is not a workaround for the missing workflow_dispatch write action.
+
+### Cloud Pool integration status
+- Preview PASS209 remains READ-ONLY: no owner authentication, no task admission, no cross-repository task dispatch, no executor result persistence.
+- The Cloud Pool's connected GitHub API tool inventory still has no direct workflow_dispatch write action. The existing Gemini /probe path is a distinct, approved no-secret controller event; FCC worker remains workflow_dispatch-only.
+- No provider keys were copied from MediaHub to Cloud Pool or Cloudflare. Credentials remain in MediaHub Actions secret injection.
+- Cloud Pool executor bridge is NOT IMPLEMENTED. Do not mark the FCC route as connected to the Cloud Pool merely because its MediaHub-side workflow contract now supports Gemini.
+
+### Status
+- FCC pinned Gemini adapter source verification: VERIFIED.
+- MediaHub FCC workflow Gemini provider contract: VERIFIED.
+- PR merge-result CI: VERIFIED.
+- Gemini provider live inference through FCC: NOT RUN.
+- Gemini API secret presence and project free-tier eligibility: NOT VERIFIED.
+- Independent review of PR #766: NOT VERIFIED.
+- Cloud Pool-to-MediaHub task dispatch/result bridge: NOT IMPLEMENTED.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+### Next
+1. Obtain independent security review of MediaHub PR #766.
+2. Confirm the Gemini project is actually Free Tier with no billing and set MEDIAHUB_GEMINI_FREE_TIER_CONFIRMED=true if not already present; do not read or expose the secret value.
+3. After review and merge, run one bounded owner-gated FCC/Gemini smoke at the exact main SHA and capture run/job/artifact digests. Do not use paid fallback.
+4. Implement Cloud Pool owner authentication, durable task admission/state, and an approved cross-repository GitHub App/controller bridge. Keep MediaHub credentials in MediaHub Actions; never copy them to browser code or Cloudflare.
+5. Keep Contour B blocked.
+
+PASS382 report: docs/reports/2026-12-27-pass382-fcc-gemini-provider-route.md.
+PASS382 checkpoint: docs/checkpoints/2026-12-27-pass382-fcc-gemini-provider-route.md.
