@@ -2,10 +2,10 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-27 — PASS382 current-canonical FCC executor integration and exact-head verification
+Last refreshed: 2026-12-27 — PASS387 D1 current-base port and exact-head CI
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit-search read-back)
+Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (fresh Git ref read during PASS387) (latest commit-search read-back)
 Documentation continuation branch: `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27` (PR #283 working branch; unmerged)
 Latest PASS381 report commit: `ec7597bf14f6d80e0d81fa0dba4a86cf3417bd1f`; latest docs branch commit: `62324b6815561da16bb6bc5e3232482e699d3ea9` (PR #283 remains unmerged)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
@@ -2671,5 +2671,43 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - No tests executed on incomplete staging branch; no secrets read/copied, no provider calls, dispatch, merge, deployment or production mutation.
 - Next: complete the full D1 port onto current canonical and run exact-head D1 + Pool Contract CI, keeping dispatch disabled. Then implement the GitHub-hosted runner Gemini envelope and result callback.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS387 — complete D1 proof port and exact-head qualification evidence — 2026-12-27
+
+### Canonical and working refs
+- Canonical default branch `Основной` remains at `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (fresh ref read).
+- PASS386 staging branch before this pass: `integration/pass386-d1-proof-rebase-canonical-2026-12-27` @ `5448541943b2f75a539ddb71dd1c057d10c3a608`, directly based on canonical.
+- PR #257 source: `integration/pass316-d1-ledger-current-base-2026-12-12` @ `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`, base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; diverged/stale (47 commits behind canonical). No ancestry imported.
+- PASS387 working branch remains `integration/pass386-d1-proof-rebase-canonical-2026-12-27`.
+- PR #288: https://github.com/VlDMlNSh/developer-cloud-pool/pull/288, OPEN / DRAFT / UNMERGED.
+- Final PR head: `6f9b263d135c217a83770ac7325f56cddd4e6488`; 16 commits ahead / 0 behind canonical; 50 changed files (48 D1 source/workflow files + report/checkpoint).
+
+### PASS387 implementation
+- Enumerated all 48 unique files in PR #257; reused exact Git blob SHAs, retaining the eight files already staged and importing the remaining 40 in a single Git tree operation.
+- Read-back confirmed all 48 changed paths and 20 ordered migrations (0001–0020).
+- Preserved exact package lock, D1 adapters/tests, API envelope helpers, inert Worker and isolated D1 validation workflow.
+- Updated D1 README to accurately document migrations 0001–0020, explicit 20-file manifest, and staged upgrade sequence through 0019/0020.
+- Reuse First: existing Cloudflare Workers Vitest/D1 harness; pinned `@cloudflare/vitest-plugin@1.4.7` and `vitest@4.1.12`; no new dependencies.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/reports/2026-12-27-pass387-d1-current-base-port.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/checkpoints/2026-12-27-pass387-d1-current-base-port.md
+
+### Final exact-head CI
+Both workflows ran on final PR head `6f9b263d135c217a83770ac7325f56cddd4e6488`:
+- Isolated D1 Ledger Proof [run 52160561705](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52160561705): SUCCESS; 10/10 test files, 159/159 tests; Node 24.9.0; `npm run check` passed; pinned zizmor 1.33.1 reported no findings.
+- Pool Contract Validation [run 52160561755](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52160561755): SUCCESS; dispatch-disabled assertion, workflow YAML parsing and pool security contract validation passed. Optional SentinelX Chrome job skipped and is not D1 evidence.
+- Earlier source-code head `ec2253f20233d13ee1162f6bb32512adcaa1a1fe` also passed D1 run 52160394488 (159/159) and Pool Contract run 52160394477; superseded by final-head CI above.
+
+### Governance, defects and boundaries
+- Active ruleset `26550182` applies to `refs/heads/Основной`; deletion and non-fast-forward restrictions, PR requirement, zero required approvals, review-thread resolution and no bypass actors were read back.
+- PR #288 is mergeable according to GitHub metadata but remains DRAFT/UNMERGED. Formal reviews: 0. Merge-result CI and independent security review: NOT VERIFIED.
+- No secrets read/copied; no provider calls, hosted D1 writes/migrations, deployment, live runner dispatch or production mutation.
+- D1 proof is local synthetic validation only. It does not implement production Issue #96 admission, a persistent hosted queue, Gemini cross-repository bridge, or real executor execution.
+- Contour A remains NOT ACCEPTED. Contour B remains BLOCKED.
+
+### Next
+Complete independent security review and merge-result validation for PR #288 without activating dispatch. After D1 qualification, proceed to a task-scoped Cloud Pool Issue #96 → MediaHub Gemini controller bridge, preserving hosted-runner isolation and provider-secret ownership. Do not start live dispatch before issuer/capability, credential metadata, free-tier and governance gates pass.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
