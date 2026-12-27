@@ -151,7 +151,15 @@ class SentinelXWorkflowContract(unittest.TestCase):
         self.assertIn('AGENT_BROWSER_SOCKET_DIR=/run/sentinelx-agent-browser', RUNNER_WORKFLOW[RUNNER_WORKFLOW.index('      - name: Tear down SentinelX host and browser state'):])
         self.assertIn('"$agent_browser_bin" doctor --offline --quick --json', RUNNER_WORKFLOW)
         self.assertIn('Agent Browser doctor failed check:', RUNNER_WORKFLOW)
-        self.assertIn('"$agent_browser_bin" open about:blank', RUNNER_WORKFLOW)
+        self.assertIn('"$agent_browser_bin" skills get core', RUNNER_WORKFLOW)
+        self.assertIn('Agent Browser core skill loaded: sha256=', RUNNER_WORKFLOW)
+        self.assertLess(
+            RUNNER_WORKFLOW.index('"$agent_browser_bin" skills get core'),
+            RUNNER_WORKFLOW.index('"$agent_browser_bin" open https://example.com')
+        )
+        self.assertIn('"$agent_browser_bin" open https://example.com', RUNNER_WORKFLOW)
+        self.assertNotIn('"$agent_browser_bin" open about:blank', RUNNER_WORKFLOW)
+        self.assertIn('"example.com"', POLICY)
         self.assertIn('"$agent_browser_bin" snapshot >/dev/null', RUNNER_WORKFLOW)
         self.assertIn('"$agent_browser_bin" close', RUNNER_WORKFLOW)
         self.assertNotIn('sudo -u sentinelx env HOME=/opt/sentinelx-cloud-core agent-browser ', RUNNER_WORKFLOW)
