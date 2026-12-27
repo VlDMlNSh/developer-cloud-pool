@@ -2254,3 +2254,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## Pass 374 — restore Cloudflare Pages observer source on current canonical base — 2026-12-27
+
+- Target canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Existing Cloudflare Pages preview deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab` is successful, alias https://preview-pass209.developer-cloud-pool.pages.dev, source commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, created 2026-12-06. No production deployment exists and production has no D1 binding.
+- Direct read-only D1 `sqlite_master` query verified application tables `pool_runtime_state`, `pool_schema_migrations`, `pool_audit_events`, index and append-only triggers. List metadata `num_tables: 0` was contradicted by direct SQL; use direct SQL as schema evidence.
+- D1 state readback: preview / not_running / 0 active runners / dispatch disabled; two initialization/connection audit events. Read-only query reported `changed_db=false`, `rows_written=0`.
+- Canonical source tree lacked the deployed Worker/UI/migration files. Their historical source was restored on working branch `feat/pass374-restore-pages-observer-source-2026-12-27` from exact deployed source commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, with Node built-in Worker contract tests and a preview baseline workflow.
+- PR workflow checks the existing `preview-pass209` deployment only; it does not claim that PR code is deployed. Exact-head CI pending.
+- No D1 writes, migration, Pages deployment, production config changes, secrets access, provider calls, model dispatch or executor task.
+- SentinelX latest inventory: zero connected, one Free slot available; persistent executor BLOCKED.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: `docs/reports/2026-12-27-pass374-pages-observer-source-restoration.md`; checkpoint: `docs/checkpoints/2026-12-27-pass374-pages-observer-source-restoration.md`.
+- Next: inspect exact-head PR CI; correct only evidenced failures; review candidate before dedicated preview deployment.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
