@@ -2702,7 +2702,7 @@ Both workflows ran on final PR head `6f9b263d135c217a83770ac7325f56cddd4e6488`:
 
 ### Governance, defects and boundaries
 - Active ruleset `26550182` applies to `refs/heads/Основной`; deletion and non-fast-forward restrictions, PR requirement, zero required approvals, review-thread resolution and no bypass actors were read back.
-- PR #288 is mergeable according to GitHub metadata but remains DRAFT/UNMERGED. Formal reviews: 0. Merge-result CI and independent security review: NOT VERIFIED.
+- PR #288 is mergeable according to GitHub metadata but remains DRAFT/UNMERGED. Formal reviews: 0. Merge-result CI: NOT VERIFIED. Issue #96 owner comment #6974279341 previously deferred independent/external reviews until Cloud Pool can run its own bounded review workflow; current owner continuation instruction still prohibits live dispatch before an independent security review. No self-review is represented as independent review; dispatch remains disabled.
 - No secrets read/copied; no provider calls, hosted D1 writes/migrations, deployment, live runner dispatch or production mutation.
 - D1 proof is local synthetic validation only. It does not implement production Issue #96 admission, a persistent hosted queue, Gemini cross-repository bridge, or real executor execution.
 - Contour A remains NOT ACCEPTED. Contour B remains BLOCKED.
