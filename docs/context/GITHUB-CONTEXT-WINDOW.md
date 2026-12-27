@@ -2254,3 +2254,34 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## PASS374 — live preview source-of-truth reconciliation (2026-12-27)
+
+- Canonical target: `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Working branch: `reconcile/pass374-live-preview-source-of-truth`; exact HEAD `ec27ca104c962be84b41ff2b083d7a7eb174bedf`. Draft PR pending creation/review; not canonical.
+- Cloudflare Pages project `developer-cloud-pool`: latest preview deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab`, branch `preview-pass209`, source commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, stage SUCCESS. Preview alias: https://preview-pass209.developer-cloud-pool.pages.dev
+- EU D1 database `developer-cloud-pool-preview` (`c8c0e4c4-5bb6-4b28-968e-510645747bdf`) read-only SQL: migration 1; runtime state `not_running`, runners 0, dispatch false; source SHA matches deployed commit; 2 audit events; 4 append-only triggers. Database-list `num_tables=0` disagrees with sqlite_master and is treated as stale metadata.
+- Canonical target lacked the source code backing the deployed Pages observer. PASS374 restores the Pages Worker, responsive UI, Hono Worker source, D1 migration, package/lock, Wrangler config, Node tests, validation workflows and Pages preview smoke.
+- PASS374 also adds direct tests of the actual Pages Worker (D1 read/failure redaction, method denial, unknown routes, UI assets, security headers) and updates public smoke to PASS209, requiring D1 connected, valid state timestamp/source SHA, and dispatch false.
+- Root README corrected: old label-driven DSH instructions are invalid; Pool Supervisor is heartbeat-only and legacy DSH worker retired. Never set `POOL_DISPATCH_ENABLED=true`.
+- Reuse: Cloudflare Pages/Workers/D1; Hono 4.13.16 MIT; Wrangler 4.158.0 MIT/Apache-2.0; Node built-in test runner. No new runtime dependencies.
+- No D1 writes/migrations, deployment, production mutation, secret read, provider call or dispatch in this pass.
+- Exact-head CI/public preview smoke: PENDING at time of checkpoint.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: `docs/reports/2026-12-27-pass374-live-preview-source-reconciliation.md`; checkpoint: `docs/checkpoints/2026-12-27-pass374-live-preview-source-reconciliation.md`.
+- Next: verify PASS374 PR exact-head CI and public preview smoke; then implement owner authentication and qualified D1-backed task admission. Do not revive legacy DSH dispatch.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+
+### PASS374 CI closure — 2026-12-27
+
+- Code/test head `fcac030a3f4579675360a062790c3d1ccdd8e076`.
+- Observer Validation run `52149497795`, job `161256849178`: SUCCESS; npm install/check, 11/11 Node tests, and UI contract validation passed.
+- Pool Contract Validation run `52149497802`, job `161256849299`: SUCCESS; YAML syntax, full-SHA action pinning and retired-dispatch security contracts passed. Browser lifecycle subjob SKIPPED by design (no opt-in marker).
+- Public Pages Preview Smoke run `52149497851`, job `161256849283`: SUCCESS against `preview-pass209.developer-cloud-pool.pages.dev`; assets retrieved and live health reported D1 connected, durable state timestamp/source SHA present, and dispatch false.
+- First Observer Validation run `52149431320` caught a test/implementation mismatch: unknown mutating API routes returned 404 rather than 405. Worker now rejects all non-GET/HEAD API methods with 405 + Allow header; rerun passed 11/11.
+- PR #285 remains OPEN / DRAFT / unmerged; no production deployment or D1 mutation.
+- PASS374 code is VERIFIED on `fcac030a...`; report/checkpoint updated with evidence. Contour A NOT ACCEPTED; Contour B BLOCKED.

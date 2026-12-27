@@ -44,3 +44,15 @@ The hosted migration was applied on 2026-12-06. Verified through Cloudflare D1 A
 The database is in EU jurisdiction. D1 Free plan documented limits include 10 databases/account, 500 MB/database, 5 GB aggregate storage, 5 million rows read/day and 100,000 rows written/day. D1 Free plan remains available for prototyping; over-limit queries are rejected until reset. This preview performs one indexed row read per health request and no request-time writes.
 
 The connected Cloudflare account's subscription entitlement remains NOT VERIFIED because Billing:Read permission is unavailable. No paid upgrade or paid fallback was made. Do not scale traffic until the account plan/usage has been confirmed. No secrets, Telegram identities or owner data are stored in this preview database.
+
+
+## Source-of-truth reconciliation — 2026-12-27
+
+The currently deployed preview is backed by source commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`. The current canonical branch did not contain the deployed observer source. PASS374 restores the Pages Worker, UI assets, migration, test harness and preview smoke workflows into a reviewable branch.
+
+- Pages Worker source: `cloudflare/pages/_worker.js`
+- UI source: `web/index.html`, `web/styles.css`, `web/app.js`
+- Testable Worker implementation: `src/index.js`
+- Runtime migration: `migrations/0001_cloud_pool_preview_runtime_state.sql`
+- Direct deployment remains preview-only. Production binding remains intentionally absent.
+- The API is read-only. Owner authentication, task admission, executor dispatch and provider execution are not implemented.
