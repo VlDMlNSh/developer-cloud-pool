@@ -29,3 +29,20 @@
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: independent review of PR #280, followed by owner-controlled fresh one-time enrollment and live runner lifecycle/teardown verification. No dispatch before that gate.
 
+
+
+## PASS367 — AI ecosystem and Cloud Pool fit — 2026-12-27
+
+- Revalidated canonical `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- AI ecosystem report: [2026-12-27-pass367-ai-ecosystem-cloud-pool-scan.md](../reports/2026-12-27-pass367-ai-ecosystem-cloud-pool-scan.md), committed on existing PR #279 branch (not canonical).
+- The report reviews OpenAI GPT-6.3 Astra, Anthropic Claude 5.6 family and Claude Code, Gemini 4 Neon / Gemini CLI 0.74.x, Codex CLI, Agent Browser 0.45.1, Google AX, Temporal, MCP 2026-07-28, A2A 1.0, LiteLLM 1.115.1, OpenTelemetry GenAI/Weaver, OWASP Agentic Top 10 2026 and NIST delegated agent identity guidance.
+- Decisions: REUSE current Agent Browser 0.45.0 and SentinelX ephemeral runner architecture; keep pin unchanged until live canary. ADAPT concepts from MCP, AX/Temporal durable execution, OTel telemetry, NIST delegated identity and OWASP controls. HOLD AX runtime, Temporal service, LiteLLM proxy and A2A until technical need, free-tier/tenant/quota/governance fit and qualification are demonstrated. New frontier model APIs are not selected because published rates/verified free quota do not satisfy the existing free-only policy. No dependencies or model routes changed.
+- Current PR #280 head at PASS367 read: `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`; PR OPEN / DRAFT / unmerged. Exact-head SentinelX contract run `52136067946` SUCCESS (14/14); Pool Contract Validation `52136067930` SUCCESS. Browser integration job skipped because run event was not manual dispatch. No reviews/threads.
+- SentinelX Free inventory: 0 connected, 7 offline, 3 disabled, 1 active slot. Active SentinelX dispatch workflow is manual-only and guarded to canonical `Основной`. No fresh one-time code, secret read, workflow dispatch or real-host runtime proof. Live runner lifecycle and teardown remain NOT VERIFIED.
+- No Gemini/Claude/Codex executor dispatched; no provider/model API calls; no production mutation, paid fallback or quota usage.
+- Context Window refreshed in same existing working branch PR #279; Context Window commit `dee24f614a4ae43f0642606f2c3dcca15356cbcb`. PR #279 remains OPEN / DRAFT / unmerged and not canonical.
+- SentinelX continuity: existing `sxc_Q4TBM19D` updated in place after this pass.
+- **Correction/supersession:** this PASS367 entry supersedes the older PASS366 checkpoint line that identified PR #280 HEAD `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e`; latest verified PR #280 HEAD is `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: complete independent source/governance review of PR #280, then owner-controlled fresh one-time SentinelX enrollment and a single canonical manual dispatch; verify live host identity/capabilities, Agent Browser doctor/open/snapshot/close, service health and post-run cleanup. Only after live qualification assess Agent Browser 0.45.1 `--observe` canary.
+
