@@ -2476,10 +2476,10 @@ PASS381 checkpoint: `docs/checkpoints/2026-12-27-pass381-observer-test-consolida
 
 - Canonical base at start: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
 - New PR: [#287](https://github.com/VlDMlNSh/developer-cloud-pool/pull/287), branch `integration/pass382-fcc-current-canonical-2026-12-27`, OPEN / DRAFT / UNMERGED.
-- Final candidate head: `2a70305afdc0d770bf03ef02e42bca6b83cefabc`.
+- Final tested executable/workflow head: `b684e3496ab159d4ab123b4995ff53afdf414873`; subsequent report-only PR head: `08fb6cee9b8b6ec3c283224585c09a0d74e28588`.
 - Ported from the previously verified FCC executor implementation in PR #255: FCC workflow, strict child environment allowlist, allowlist tests and real Claude Code CLI → FCC → loopback mock-provider integration test.
-- Exact-head push workflow [52156675519](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156675519), job 161279848045: SUCCESS.
-- Pool Contract PR-head workflow [52156680077](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156680077): SUCCESS.
+- Exact-head push workflow [52156991113](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156991113), job 161280849532: SUCCESS on executable/workflow head `b684e3496ab159d4ab123b4995ff53afdf414873`.
+- Pool Contract PR-head workflow [52156997001](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52156997001): SUCCESS on `b684e3496ab159d4ab123b4995ff53afdf414873`.
 - Sanitized artifact 17994124581: 742 bytes, SHA-256 `18e1226075537882cf96cc0d53a577580edb602130e44fc246c8a4d4c4ecee12`. Inspected evidence: Claude Code CLI 2.1.352, signed manifest/binary verification true, FCC proxy auth true, real `fcc-claude` launcher invoked, one streaming request reached loopback mock provider; no real credentials, external provider calls, paid fallback or emitted secrets.
 - PR #287 has no formal reviews and remains Draft. No merge/deployment/live provider call was performed.
 - FCC license: AGPL-3.0-only. Legal review is required before redistribution or network-exposed publication.
