@@ -5,7 +5,7 @@ import worker from "../cloudflare/pages/_worker.js";
 function makeD1(row, error = null) {
   return {
     prepare(sql) {
-      assert.match(sql, /^SELECT stage, pool_status, active_runners, updated_at, source_sha FROM pool_runtime_state WHERE id = \\?$/);
+      assert.equal(sql, "SELECT stage, pool_status, active_runners, updated_at, source_sha FROM pool_runtime_state WHERE id = ?");
       return {
         bind(id) {
           assert.equal(id, "primary");
