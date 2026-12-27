@@ -639,7 +639,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 ## Engineering pass — 2026-11-06 — GitHub-native single-use consume alternatives
 
 - Fresh default branch HEAD verified by repository commit search: `Основной` @ `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
-- PR #32 freshly read: OPEN / DRAFT / UNMERGED; head `75c83a288d865f1bbeda4905cf817e00084bcc2d`, base default HEAD. Exact-head runs: Authorization Negative-First `42236017811` / job `127953700048` COMPLETED/FAILURE; Pool Contract Validation `42236017724` COMPLETED/SUCCESS. Reviews 0; inline threads 0; independent review NOT RUN.
+- PR #32 freshly read: OPEN / DRAFT / UNMERGED; head `75c83a288d865f1bbeda4905cf817e00084bcc2d`, base default HEAD. PR merge-result runs associated with source HEAD (synthetic merge SHA `eda892a27c487a444bb7e8df019e7e577d12d4b9`): Authorization Negative-First `42236017811` / job `127953700048` COMPLETED/FAILURE; Pool Contract Validation `42236017724` COMPLETED/SUCCESS. Reviews 0; inline threads 0; independent review NOT RUN.
 - Fresh production workflow read-back: Supervisor blob `d4bd23d06c0dc98211cea165cdad30a1861eb3bd` retains `workflow_run: completed`, `issues: write`, `actions: write`; Worker blob `fe1ee4c41a86807810a6b6bc85c677b46c3cebb4` retains direct `workflow_dispatch` and a report job with `issues: write`.
 - Evaluated Actions concurrency, cache reservation, Artifacts v4, Deployments API, Issues/comments/labels and Git refs/tags against uniqueness, durability, immutability, anti-delete and identity requirements. None is qualified as a durable one-time approval consume primitive. In particular, concurrency is only scheduler serialization (max 100 pending; ordering based on wait-start time); caches are evictable/deletable and branch-scoped; artifact uniqueness is within a workflow run; deployments can be duplicated/deleted; mutable issue metadata is not atomic; tag candidate remains blocked by absent tag ruleset and unverified workflow token identity.
 - Evidence report: [GitHub-native single-use consume alternatives](../reports/2026-11-06-github-native-single-use-consume-alternatives.md).
@@ -1700,7 +1700,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - PR #53 final head: 3458b01c99e0a3ed62e5469dc11631ec5316b0cd; base PR #37 head 1be8672c1be1a720b6c813dcafff5c020b6456ae; compare 43 ahead / 0 behind, 11 files. OPEN / DRAFT / UNMERGED.
 - Reused local fake-GitHub projection reconciler pattern from PR #58 (head 6f7953e4abec3cc564984ee3635cdb7717ae5d5e): deterministic marker, read-back, no blind retry, delayed visibility, reconciliation-only replay. No dependency adopted.
 - Added injectable scripts/pool-finalizer-protocol.mjs; runner delegates to it. Audit marker is posted/read back BEFORE terminal label PATCH. Lost POST/PATCH responses are reconciled by read-back; repeated finalization with matching marker is idempotent; duplicate/conflicting markers fail closed.
-- Added tests/security/pool-finalizer-runner.test.mjs and wired it into Pool Contract Validation. Exact-head runs: Pool Contract Validation 43042039819 SUCCESS (19/19 tests); Reusable Pool Worker Boundary Validation 43042039837 SUCCESS. Both runs point to 3458b01c99e0a3ed62e5469dc11631ec5316b0cd.
+- Added tests/security/pool-finalizer-runner.test.mjs and wired it into Pool Contract Validation. PR merge-result runs associated with source HEAD (synthetic merge SHA `eda892a27c487a444bb7e8df019e7e577d12d4b9`): Pool Contract Validation 43042039819 SUCCESS (19/19 tests); Reusable Pool Worker Boundary Validation 43042039837 SUCCESS. Both runs point to 3458b01c99e0a3ed62e5469dc11631ec5316b0cd.
 - Final blobs: protocol c69a8a6bd465ade382e3f576ac557390c4f0a541; runner 4b4b168624502ad38454a394af7faf4104919deb; planner d21e4dbeeacebd6f2bc1bfa1bbc5756b3baaa5ab; runner tests 88fcf67c99afd97605eb1726c68d79c8aa891f0c; boundary tests 511b2f21449660c5a68774f17d82b62b2f3d121d; validator e400c4c9823ccf5f8d75fb066131df24d8d0f889; contract workflow 30a07348bf9b88897ad5fffd81bec9584b06c1f9.
 - Explicit residual: fake race test proves whole-label PATCH can overwrite a concurrent human label between GET and PATCH while read-back still appears terminal. GitHub labels are non-CAS; F2 remains HIGH / OPEN. No live race or hosted transactional authority qualified.
 - Governance recheck: active default-branch ruleset "Основной — verified" applies refs/heads/Основной, requires 0 approvals and no CODEOWNERS review, and requires thread resolution. It does not enforce independent review. PR #53 formal reviews 0; inline threads 0; independent review NOT RUN.
@@ -1760,7 +1760,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Default HEAD observed: `8a64a18260ee0b7f2ed4bdac8c47471db3833042`.
 - PR #58 head `5caeb60f7a45d836c6ad1eea2fb86e20995da025`; PR #59 head `22200226da4f1af30645cf441a639db6893e9310`.
 - GitHub Compare reports DIVERGED: PR #59 has 10 commits beyond merge-base and lacks 4 commits from current PR #58; merge-base `6f7953e4abec3cc564984ee3635cdb7717ae5d5e`. Mapper/integration contract from #58 are therefore not validated together with #59 dead-letter changes.
-- Exact-head runs: #58 `43043284086` SUCCESS; #59 `42981807825` SUCCESS. Separate heads only; combined integration NOT VERIFIED.
+- PR merge-result runs associated with source HEAD (synthetic merge SHA `eda892a27c487a444bb7e8df019e7e577d12d4b9`): #58 `43043284086` SUCCESS; #59 `42981807825` SUCCESS. Separate heads only; combined integration NOT VERIFIED.
 - Reviews: #58 0/0, #59 0/0 (formal/inline). Ruleset 26550182 active; 0 required approvals, so independent review remains separately required.
 - OSS fit: Ledgerline demonstrates DO-authoritative stream + D1 projection/outbox, but is not a drop-in and changes authority model. No dependency adopted; free-tier eligibility unverified.
 - Decision: no force-push/rebase/retarget/merge/dispatch/provisioning. Next: inspect patches, create immutable integration branch and reconcile minimum mapper + retry/dead-letter stack, then PR merge-result CI and independent review.
@@ -2420,7 +2420,7 @@ PASS380 report: `docs/reports/2026-12-27-pass380-cloud-preview-agent-integration
 PASS380 checkpoint: `docs/checkpoints/2026-12-27-pass380-cloud-preview-agent-integration-assessment.md`.
 
 
-## PASS381 — PR #285/#286 consolidation and exact-head validation (2026-12-27)
+## PASS381 — PR #285/#286 consolidation and merge-result validation (2026-12-27)
 
 ### Target / scope
 - Canonical target remains `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
