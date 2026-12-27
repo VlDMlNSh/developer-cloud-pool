@@ -48,14 +48,14 @@ Added in MediaHub PR #767:
 
 ## Exact-head verification
 
-MediaHub exact head: `e8bb3352f0a37d5ffcda40bfe788c12dd8997fe6`.
+MediaHub exact head: `7304f3877c33984f806535cca5d93fd0fe4c2efc`.
 
-- Gemini workflow contract validation [run 52163744254](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127484): **SUCCESS**. actionlint passed; nine unittest groups, 74 tests total. New receiver contract suite: 7/7; signed envelope suite: 14/14.
-- Gemini controller no-secret PR probe [run 52163744057](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127546): **SUCCESS**. PR classified untrusted; probe/assert passed; no readiness or dispatch.
-- Astra Verify [run 52163744072](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127557): **SUCCESS**.
-- AI Factory verification [run 52163744058](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127483): **SUCCESS**.
-- Provider contract verification [run 52163744045](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127485): **SUCCESS**.
-- Astra Cloud Runtime Validation [run 52163743999](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127617): **SUCCESS**.
+- Gemini workflow contract validation [run 52163744254](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744254): **SUCCESS**. actionlint passed; nine unittest groups, 76 tests total. New receiver contract suite: 9/9 (including signed-envelope entrypoint execution); signed envelope suite: 14/14.
+- Gemini controller no-secret PR probe [run 52163744057](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744057): **SUCCESS**. PR classified untrusted; probe/assert passed; no readiness or dispatch.
+- Astra Verify [run 52163744072](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744072): **SUCCESS**.
+- AI Factory verification [run 52163744058](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744058): **SUCCESS**.
+- Provider contract verification [run 52163744045](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744045): **SUCCESS**.
+- Astra Cloud Runtime Validation [run 52163743999](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163743999): **SUCCESS**.
 - All five required MediaHub ruleset checks green on the exact head. Active ruleset: `26108066`.
 - Formal PR reviews: 0. PR #767 remains Draft and unmerged.
 
