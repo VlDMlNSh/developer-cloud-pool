@@ -2567,3 +2567,14 @@ PASS382 checkpoint: docs/checkpoints/2026-12-27-pass382-fcc-gemini-provider-rout
 
 
 MediaHub canonical map/checkpoint: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md (Wave 478); checkpoint: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/checkpoints/MEDIAHUB-FCC-GEMINI-FREE-PROVIDER-WAVE-478-2026-12-27.md.
+
+
+### PASS382 final repository and executor revalidation
+- Cloud Pool canonical branch remains SHA a831f4a76c66ef12474f8ab4a7ea899d751de4fd.
+- Cloud Pool PR #283 (Context Window/docs) is OPEN/DRAFT/UNMERGED at HEAD 77d6f4b36ce5a9369e976a6790b77dcce0af2fca, base canonical unchanged. Latest docs changes are on this branch; canonical Context Window is not updated until governance/merge.
+- Cloud Pool PR #284 remains OPEN/DRAFT at b46a441d57c963f0ceb424e136d0e06f64c46d80; PR #285 OPEN/DRAFT at 1d3fd97802f7750c4ce69f0753dff02cda6fd943; PR #286 OPEN/DRAFT at 51a7ec16215c8210d09d43c437638ab198be25eb. No merge performed.
+- Cloud Pool Issue #5 remains OPEN.
+- SentinelX Free recheck: 0 connected, 1 active-host slot available, 9 offline, 3 disabled. No offline/disabled host targeted.
+- MediaHub main remains 1694cde38c7b7d69baf9676b4908c1bb6e197fbe. PR #766 remains OPEN/DRAFT/UNMERGED at source HEAD ae9428e58342a3f6620711d3f80df504fe84ad8f; zero independent reviews. MediaHub docs branch docs/mediahub-chat-tree-map-20261012 now records Wave 478; latest docs branch HEAD b7b52555ab1fc6510913f357f616f3d523f779ab.
+- Cloud Pool Context Window latest working-branch blob is updated after PASS382; default branch remains unchanged.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
