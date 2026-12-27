@@ -97,13 +97,20 @@ class SentinelXWorkflowContract(unittest.TestCase):
     def test_cleanup_is_unconditional_and_tears_down_identity(self):
         self.assertIn("if: always()", RUNNER_WORKFLOW)
         self.assertIn("systemctl disable --now sentinelx-cloud-core.service", RUNNER_WORKFLOW)
-        self.assertIn("rm -rf /opt/sentinelx-browser /opt/sentinelx-cloud-core /etc/sentinelx", RUNNER_WORKFLOW)
+        self.assertIn(
+            "sudo rm -rf \\\n            /opt/sentinelx-browser \\\n            /opt/sentinelx-cloud-core \\\n            /etc/sentinelx",
+            RUNNER_WORKFLOW,
+        )
+        self.assertIn("/etc/systemd/system/multi-user.target.wants/sentinelx-cloud-core.service", RUNNER_WORKFLOW)
+        self.assertIn("sudo groupdel sentinelx", RUNNER_WORKFLOW)
         self.assertIn("userdel sentinelx", RUNNER_WORKFLOW)
         self.assertEqual(RUNNER_WORKFLOW.count("      - name: Install browser runtime for the SentinelX service identity"), 1)
         self.assertEqual(RUNNER_WORKFLOW.count("      - name: Open bounded remote-control window"), 1)
         self.assertEqual(RUNNER_WORKFLOW.count("      - name: Tear down SentinelX host and browser state"), 1)
         self.assertLess(RUNNER_WORKFLOW.index("      - name: Open bounded remote-control window"), RUNNER_WORKFLOW.index("      - name: Tear down SentinelX host and browser state"))
-        self.assertTrue(RUNNER_WORKFLOW.rstrip().endswith('echo "Ephemeral SentinelX identity, service, and browser profile cleanup attempted."'))
+        self.assertTrue(RUNNER_WORKFLOW.rstrip().endswith(
+            'echo "SentinelX ephemeral teardown VERIFIED: service inactive, identity and group absent, runtime paths removed."'
+        ))
 
     def test_browser_policy_is_default_deny_and_read_focused(self):
         self.assertIn('"default": "deny"', ACTIONS)
