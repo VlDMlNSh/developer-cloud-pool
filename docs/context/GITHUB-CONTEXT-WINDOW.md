@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-27 — PASS381 observer test consolidation and exact-head CI
+Last refreshed: 2026-12-27 — PASS381 observer test consolidation and PR merge-result CI
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit-search read-back)
@@ -118,7 +118,7 @@ Controlling issue: https://github.com/VlDMlNSh/developer-cloud-pool/issues/26
 
 ### Routing and ledger
 - PR #28: account-isolated model routing design. OPEN/DRAFT/UNMERGED; branch `docs/provider-quota-agent-routing-2026-11-06`; head `c07e3442a54fabdb74431f00cbbcd9d75280b01b`; base default @ `64d2636...`.
-- PR #29: pure provider quota ledger state machine. OPEN/DRAFT/UNMERGED; branch `feat/quota-ledger-state-machine-2026-11-06`; head `34fc78921b16359d136db553d8a51b4a4716995d`; base default @ `64d2636...`. Exact-head Pool Contract Validation run `42211525076` / job `127871048179` previously SUCCESS. No independent review; not qualified/integrated.
+- PR #29: pure provider quota ledger state machine. OPEN/DRAFT/UNMERGED; branch `feat/quota-ledger-state-machine-2026-11-06`; head `34fc78921b16359d136db553d8a51b4a4716995d`; base default @ `64d2636...`. PR merge-result Pool Contract Validation run `42211525076` / job `127871048179` previously SUCCESS. No independent review; not qualified/integrated.
 - Required credential identity tuple: `credential_ref`, `provider_account_ref`, `quota_domain_id`, provider/model, billing class, qualification evidence, and `paid_fallback_allowed=false` by default.
 - Keep upstream quota domains separate from internal pool budgets: requests, tokens, concurrency, estimated spend, task priority, per-agent/per-model limits and global ceilings.
 - Quota ledger must persist state and reservation/settlement/reconciliation events; no in-memory-only budget enforcement in a multi-runner environment.
@@ -224,13 +224,13 @@ Issue map:- #1 governance / protect default branch before dispatch (OPEN; refres
 ## 13. Required /next operating protocol
 
 At the beginning of every /next:
-1. Refresh default branch HEAD, docs branch HEAD, relevant feature refs, PR states, issues, exact-head CI, review submissions/threads, ruleset details and executor availability.
+1. Refresh default branch HEAD, docs branch HEAD, relevant feature refs, PR states, issues, PR merge-result CI, review submissions/threads, ruleset details and executor availability.
 2. Read this file first, then open the relevant primary contracts/reports/checkpoints and the MediaHub canonical map/bootstrap/roadmap where cross-project dependencies are involved. If Contents API returns empty, resolve blob SHA or raw file.
 3. Fix one immutable target SHA for the planned work. State inputs, scope, exclusions, security boundary and acceptance criteria.
 4. Search for mature GitHub components before custom implementation.
 5. Execute one bounded, high-value, independently verifiable pass. Keep secrets, paid services, live provider calls and dispatch out unless all specific gates permit them.
 6. Run relevant tests/CI and inspect exact-head job logs. Empty status arrays, missing runs, inaccessible reviews or incomplete logs are NOT VERIFIED.
-7. Read changed files back and record commit/blob SHA. Never merge without exact-head CI, effective ruleset/governance, provenance, review and no-data-loss checks.
+7. Read changed files back and record commit/blob SHA. Never merge without PR merge-result CI, effective ruleset/governance, provenance, review and no-data-loss checks.
 8. After a significant pass, update this file first; update checkpoint/report/map only with short navigation/status pointers or evidence-specific detail. Avoid duplicating the full context in multiple documents.
 9. Record actual status using PLANNED, DISPATCHED, RUNNING, SUCCEEDED, VERIFIED, QUALIFIED, ACCEPTED, NOT RUN, BLOCKED, FAILED, NOT VERIFIED.
 10. End with factual status, evidence links, blockers and the next concrete step.
@@ -284,7 +284,7 @@ Source comparison used: Cloud Pool Context Window blob 0dcba5a910070fcdc59cf3f07
 - Exact-head workflow lookup returned no runs; CI NOT VERIFIED. Formal reviews empty; independent review NOT RUN. Local Node test execution NOT RUN.
 - Adapter remains unmounted; synthetic fixtures only. No live GitHub API, OAuth, credentials, provider calls, dispatch, deployment or paid resources.
 - Report: [2026-11-06 adapter correction](../reports/2026-11-06-github-read-adapter-correction.md).
-- Next: obtain exact-head CI and independent review for PR #31; then assess integration into PR #25 only after governance/security review. Do not merge or mount prematurely.
+- Next: obtain PR merge-result CI and independent review for PR #31; then assess integration into PR #25 only after governance/security review. Do not merge or mount prematurely.
 - Contour A: NOT ACCEPTED; Contour B remains deferred.
 
 ## 16. Cloud environment consolidation — 2026-11-06 follow-up
@@ -315,7 +315,7 @@ Source comparison used: Cloud Pool Context Window blob 0dcba5a910070fcdc59cf3f07
 ### 16.4 Context integrity and next actions
 - This section was successfully published and read back. Current context blob SHA: 9d79670c50f3d76988b15b2921ab2ae8507e1836; size 41,548 characters. Previous blocked write attempt did not modify the file; this later update did.
 - PR #31 still has no workflow runs associated with exact head 633cc2c8a2f7a70f996ccc7c5d03070b0899aa06, and no formal reviews. CI NOT VERIFIED; independent review NOT RUN.
-- Next bounded work: (1) independently inspect PR #15 scheduled recovery and caller authorization, resolve pinned dependency/lockfile warnings; (2) inspect current active ruleset and dispatch variable read-only; (3) diagnose PR #31 exact-head CI trigger association; (4) update this same unified context and checkpoint with verified blob/commit SHAs. Keep dispatch disabled and Contour B deferred.
+- Next bounded work: (1) independently inspect PR #15 scheduled recovery and caller authorization, resolve pinned dependency/lockfile warnings; (2) inspect current active ruleset and dispatch variable read-only; (3) diagnose PR #31 PR merge-result CI trigger association; (4) update this same unified context and checkpoint with verified blob/commit SHAs. Keep dispatch disabled and Contour B deferred.
 
 ## 17. Supervisor / Worker authorization audit — 2026-11-06
 
@@ -358,7 +358,7 @@ Source comparison used: Cloud Pool Context Window blob 0dcba5a910070fcdc59cf3f07
 2. Replace Worker workflow_dispatch with static same-repository workflow_call only, in the same change that wires caller identity checks before checkout/install/side effects.3. Implement owner approval provenance bound to immutable issue/SHA/profile/envelope digest and a single-use approval reference; do not treat labels as approval.
 4. Change stale/ambiguous claim recovery to needs-review, never automatic return to ready using the same approval.5. Revalidate task envelope and approval at each trust boundary; test duplicate events, issue edits, dispatch ambiguity, replay, cancellation and concurrent Supervisor runs.
 6. Resolve DSH package provenance with committed lockfiles and npm ci.
-7. Obtain independent security review, exact-head CI, current ruleset and live dispatch-variable read-back before any separately authorized runtime gate.
+7. Obtain independent security review, PR merge-result CI, current ruleset and live dispatch-variable read-back before any separately authorized runtime gate.
 
 ### 17.7 Next bounded action
 Review the full PR #12 ADR and helper/tests against the current Supervisor and Worker code; create a traceability matrix of required security properties versus implemented evidence. Do not merge PR #12/#15 or enable dispatch based on fixture CI alone.
@@ -385,7 +385,7 @@ Review the full PR #12 ADR and helper/tests against the current Supervisor and W
 3. Integrate protected Environment approval only after API read-back of reviewer, prevent-self-review, bypass and branch policy.
 4. Convert Worker to workflow_call-only and Supervisor to static local reusable invocation in one coherent reviewed transition; validate caller/callee context before checkout/install.
 5. Remove Worker issue-write and privileged workflow_run; Supervisor alone writes lifecycle state; ambiguous dispatch => needs-review.
-6. Independent security review, exact-head CI and current governance read-back before any runtime.
+6. Independent security review, PR merge-result CI and current governance read-back before any runtime.
 
 ### 18.4 Status
 - PR #12 CI: SUCCESS; independent review NOT RUN.
@@ -414,7 +414,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 ## 20. Single-use Git marker protocol and adversarial acceptance spec — 2026-11-06
 - PR #12 OPEN/DRAFT/UNMERGED, head 6c053bacff29ca8efb5fdb759edd44fcd416b749; fixture 42041946049 and contract 42041945700 SUCCESS; reviews empty.
 - PR #15 OPEN/DRAFT/UNMERGED, head c57f2ab3f2b91bf6b3e413640f65ec518008b75e; contract 42038004176 SUCCESS; reviews empty.
-- PR #27 current head 7a7b05ec3a1581303c6207aaeaadba2ba3305a88; exact-head CI lookup empty => NOT VERIFIED; reviews empty.
+- PR #27 current head 7a7b05ec3a1581303c6207aaeaadba2ba3305a88; PR merge-result CI lookup empty => NOT VERIFIED; reviews empty.
 - Ruleset 26550182 active for refs/heads/Основной only; approvals=0, CODEOWNERS review=false, no bypass actors. No tag ruleset evidenced.
 - Proposed marker namespace refs/tags/pool-consumed/<approval-comment-id>; annotated tag payload binds repository/issue/comment/owner/task SHA/profile/envelope/expiry. Create Ref 201 must be followed by exact ref/object read-back; 409 is not success without exact payload verification; all ambiguous failures fail closed.
 - Proposed tag ruleset: target refs/tags/pool-consumed/*, restrict update and deletion, leave creation unrestricted, bypass list empty. Design only; require disposable-tag test.
@@ -450,7 +450,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 
 
 ## 24. Comparative authorization implementation audit — 2026-11-06
-- Refreshed PRs #7/#12/#15/#18/#27 and exact-head CI/reviews. PR #7 head effda14e286ebe276fee2b3ead96c4ed2122a45e, base 692025e4a039aaf94c6683bb95da38b4f324fce8 (stale); one owner COMMENTED review, no independent approval; exact-head contract 42193485309/job 127810907038 SUCCESS. PR #18 head 9a9f9f750ac2f0e12767991a5e624e8dc806d2f6, current base; exact-head contract 42043826776/job 127301328381 SUCCESS; reviews empty. PR #12/#15 remain OPEN/DRAFT with exact-head contract/fixture successes and no reviews. PR #27 head 33484b9e9c29d9ef6ba1a6bf19c9c0feeb9f3cb2, exact-head PR CI lookup empty => NOT VERIFIED; reviews empty.
+- Refreshed PRs #7/#12/#15/#18/#27 and PR merge-result CI/reviews. PR #7 head effda14e286ebe276fee2b3ead96c4ed2122a45e, base 692025e4a039aaf94c6683bb95da38b4f324fce8 (stale); one owner COMMENTED review, no independent approval; exact-head contract 42193485309/job 127810907038 SUCCESS. PR #18 head 9a9f9f750ac2f0e12767991a5e624e8dc806d2f6, current base; exact-head contract 42043826776/job 127301328381 SUCCESS; reviews empty. PR #12/#15 remain OPEN/DRAFT with exact-head contract/fixture successes and no reviews. PR #27 head 33484b9e9c29d9ef6ba1a6bf19c9c0feeb9f3cb2, exact-head PR CI lookup empty => NOT VERIFIED; reviews empty.
 - PR #7 has useful owner-event/approval/consumption comments and Supervisor run checks, but Worker remains workflow_dispatch, Worker report issues:write remains, principal is login not numeric ID, comment ledger is mutable/non-atomic, historical ready event is not strictly bound, history scan/concurrency is not a durable consume primitive. Do not merge as-is.
 - PR #18 provides fail-closed recovery and dispatch-failure policy (needs-review, no replay) with exact-head static tests SUCCESS; it does not implement owner approval or caller authorization.
 - PR #15 removes workflow_run but retains unsafe stale-claim requeue; PR #18 later proposes fail-closed recovery. Neither is merged.
@@ -466,7 +466,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 - Default branch `Основной` re-read at HEAD `64d2636d4500127e635c214ccfb722c6b3fcda80`.
 - Unified context remains on `docs/cross-chat-continuation-2026-11-06`; PR #27 OPEN/DRAFT/UNMERGED at `b946b70bee9515378825625caab870ad053c0a4e`. Documentation branch is not default/mainline.
 - PR #31 OPEN/DRAFT/UNMERGED, head `633cc2c8a2f7a70f996ccc7c5d03070b0899aa06`, base PR #25 feature branch at `d8521571ede91d7f6d7fb6d5ee37747ac94385ea`. Changes are only `src/github-read-adapter.js` and `tests/github-read-adapter.test.js`; exact-head PR workflow lookup/status empty, reviews 0, threads 0. CI NOT VERIFIED; independent review NOT RUN.
-- The default-branch Pool Contract Validation workflow filters only `.github/workflows/**` and `scripts/**`; PR #31 changes `src/**` and `tests/**`, so this workflow does not cover its changes. The workflow must be updated on the PR base branch and explicitly run the adapter tests before claiming exact-head CI.
+- The default-branch Pool Contract Validation workflow filters only `.github/workflows/**` and `scripts/**`; PR #31 changes `src/**` and `tests/**`, so this workflow does not cover its changes. The workflow must be updated on the PR base branch and explicitly run the adapter tests before claiming PR merge-result CI.
 - PR #29 head `34fc78921b16359d136db553d8a51b4a4716995d` has exact-head Pool Contract Validation run `42211525076` COMPLETED/SUCCESS; formal reviews 0. Static CI only; no live provider router qualification.
 - PR #30 head `ad9f9ac598a2414b5209b6923094b16be64630ae`: current connector lookup has no PR-triggered runs/status and reviews 0; historical report records synthetic OAuth run `42216422883` SUCCESS. Preserve as historical proof, not live OAuth qualification.
 - PR #27 exact-head run/status lookup empty; reviews 0. Documentation-only PR remains unmerged.
@@ -479,20 +479,20 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 - Contour A NOT ACCEPTED; Contour B DEFERRED.
 
 
-## 26. PR #31 exact-head CI activation and adapter hardening — 2026-11-06
+## 26. PR #31 PR merge-result CI activation and adapter hardening — 2026-11-06
 
 - Corrected prior diagnosis: PR #31's CI was not excluded by Pool Contract Validation. Its applicable `jarvis-web-validation.yml` already covered `src/**` and `tests/**`; the `pull_request.branches` target filter omitted PR #31's Hono feature base branch.
 - Added `feat/jarvis-hono-web-prototype-2026-11-06` to that pull_request filter on the base branch. Workflow commit / PR #25 head `8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85`; workflow blob `cb935cc92272f09576604ed0365d5e7bf92903a0`.
-- PR #25 exact-head CI after workflow correction: run `42228269689` Pool Contract Validation SUCCESS; run `42228269676` Jarvis Web Prototype Validation SUCCESS.
+- PR #25 PR merge-result CI after workflow correction: run `42228269689` Pool Contract Validation SUCCESS; run `42228269676` Jarvis Web Prototype Validation SUCCESS.
 - PR #31 adapter hardening: ETag validator now accepts only HTTP entity-tag opaque-tag character ranges (with optional weak prefix); malformed spaces, tabs, controls, DEL and out-of-range Unicode rejected before fetch. Regression test added. Source blob `9df448c7817a62d9eca86b91697eb593be23855e`; test blob `04a7acb6173625f50934ba59e87ab55d7001ecc0`.
 - PR #31 exact head `907bf6c819bf0744473dfc96027fedc3a82e475a`; run `42228343320` COMPLETED/SUCCESS; job `127927472859` SUCCESS; logs: npm test 22/22 pass, 0 fail; runtime check, npm ci, static checks and dashboard contract all passed.
 - PR #31 remains OPEN/DRAFT/UNMERGED; reviews 0; review threads 0. Exact-head CI VERIFIED, independent review NOT RUN. Adapter is still not mounted in Hono.
 - Supervisor/Worker authorization blockers persist. Historical dispatch variable read-back false from 2026-11-04 only; current value not freshly read. No dispatch, Worker, DSH, Resource Probe, Gemini, Claude Code, provider/model calls, secret reads or deployment.
-- Report: [PR #31 exact-head CI audit](../reports/2026-11-06-cloud-pool-pr31-ci-audit.md).
+- Report: [PR #31 PR merge-result CI audit](../reports/2026-11-06-cloud-pool-pr31-ci-audit.md).
 - Next: independent review of PR #31; then continue Supervisor/Worker authorization remediation and fresh ruleset/Actions-variable read-back before runtime. Contour A NOT ACCEPTED; Contour B DEFERRED.
 
 ## 17. PR #31 URL-origin validation hardening — 2026-11-06
-- Previous exact-head CI for PR #31 head `907bf6c819bf0744473dfc96027fedc3a82e475a`: run `42228343320`, job `127927472859`, COMPLETED/SUCCESS (22 tests passed). This evidence applies only to that earlier head.
+- Previous PR merge-result CI for PR #31 head `907bf6c819bf0744473dfc96027fedc3a82e475a`: run `42228343320`, job `127927472859`, COMPLETED/SUCCESS (22 tests passed). This evidence applies only to that earlier head.
 - Security finding: three projected upstream `html_url` fields used string-prefix matching rather than parsed-origin validation, allowing lookalike domains.
 - Corrective source commit `ef91ad75738e1bf2f9d89b66d3767b8adcb2fe17`; source blob `97d49834085f9ad4466ffaeae76bb927fe322e3b`. Shared validator parses the URL and requires HTTPS, exact GitHub origin, and no embedded credentials.
 - Regression test commit/final branch head `5470fccbc4a5fe80a750f402d70d703757fc4c1d`; test blob `a2ff0a846c62b61e58a9c4b2729434d6af8d6d99`. Coverage spans repository, issue, and workflow-run projections; invalid lookalike hosts, embedded credentials, and non-HTTPS values are rejected. Files were read back.
@@ -502,7 +502,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 - Report: [PR #31 URL-origin hardening](../reports/2026-11-06-pr31-url-origin-hardening.md).
 - Next: obtain an independent security reviewer and recheck effective governance before any merge or adapter mounting. Exact-head CI is already SUCCESS (run `42229917555`). Dispatch remains fail-closed. Contour A NOT ACCEPTED; Contour B DEFERRED.
 
-## 17.1. PR #31 exact-head CI recheck — 2026-11-06
+## 17.1. PR #31 PR merge-result CI recheck — 2026-11-06
 - The exact final head `5470fccbc4a5fe80a750f402d70d703757fc4c1d` is associated with run `42229917555` / job `127932882432`, COMPLETED/SUCCESS.
 - CI steps for lockfile install, static checks, API negative/fail-closed tests, and dashboard contract all succeeded. No numeric test count was returned by the job-step API.
 - PR formal reviews and inline threads remain empty; independent review NOT RUN. Adapter remains unmounted.
@@ -551,7 +551,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 - Tag rulesets can independently restrict tag creation, updates and deletion (official docs: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets; REST schema: https://docs.github.com/en/rest/repos/rules). Candidate: unique approval-event-ID tag, allow creation, restrict updates/deletions, no bypass, exact payload read-back; collision fails closed. However no repository tag ruleset or token permission read-back is available in this session, and no disposable tag test was run. Durable consume primitive remains NOT VERIFIED.
 - GitHub connector exposed no ruleset read/write operation. No settings or secrets were touched. No production workflow/script changed, no dispatch/runtime/DSH/provider call/deployment/paid resource.
 - Report: [reusable-workflow identity and consume feasibility](../reports/2026-11-06-reusable-workflow-identity-and-consume-feasibility.md), commit `4b36d65ad1e5befbd56fc33b537feb7b946feee5`.
-- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: obtain exact-head CI for PR #32 at `75c83a2...`; then obtain authorized read-only tag-ruleset and Actions permission metadata. Do not implement/enable execution until durable consume is proven.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: obtain PR merge-result CI for PR #32 at `75c83a2...`; then obtain authorized read-only tag-ruleset and Actions permission metadata. Do not implement/enable execution until durable consume is proven.
 
 
 ## 2026-11-06 — PR #32 final-head CI supersedes earlier NOT VERIFIED note
@@ -612,7 +612,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 
 ### Status
 - Default HEAD: VERIFIED `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
-- PR #32 exact-head CI: authorization contract FAILED (expected negative baseline); general pool contract SUCCESS.
+- PR #32 PR merge-result CI: authorization contract FAILED (expected negative baseline); general pool contract SUCCESS.
 - PR #32 independent review: NOT RUN.
 - Tag ruleset: last complete read ABSENT; current refresh NOT VERIFIED.
 - Actions token identity/effective permissions: NOT VERIFIED.
@@ -694,7 +694,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 **Current disposition:** governance PR requirement VERIFIED; independent-review gate NOT SATISFIED; current dispatch variable NOT VERIFIED; exact-head workflow evidence NOT VERIFIED; Supervisor/Worker NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
-**Next bounded step:** obtain a fresh metadata-only dispatch-variable read through an authorized owner path; close the independent-review governance gap through an owner-approved ruleset change; then recheck exact-head CI before considering an idle Supervisor validation. Do not dispatch Worker/DSH/resource probes.
+**Next bounded step:** obtain a fresh metadata-only dispatch-variable read through an authorized owner path; close the independent-review governance gap through an owner-approved ruleset change; then recheck PR merge-result CI before considering an idle Supervisor validation. Do not dispatch Worker/DSH/resource probes.
 
 
 ## Engineering pass — 2026-11-06 — scheduled Supervisor run and authorization gate recheck
@@ -710,7 +710,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 **Disposition:** Supervisor scheduled execution SUCCEEDED as a GitHub Actions job; its dispatch-vs-heartbeat mode NOT VERIFIED. Authorization contract remains FAILED/RED; independent review NOT RUN; current dispatch variable NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
-**Next bounded step:** obtain a fresh owner-authorized metadata-only read-back of `POOL_DISPATCH_ENABLED` and the scheduled run's step summary/log evidence; verify no task was dispatched by inspecting workflow runs and issue labels/comments around run time. Keep dispatch disabled and do not run Worker/DSH until authorization assertions are fixed, independently reviewed and exact-head CI is green.
+**Next bounded step:** obtain a fresh owner-authorized metadata-only read-back of `POOL_DISPATCH_ENABLED` and the scheduled run's step summary/log evidence; verify no task was dispatched by inspecting workflow runs and issue labels/comments around run time. Keep dispatch disabled and do not run Worker/DSH until authorization assertions are fixed, independently reviewed and PR merge-result CI is green.
 
 
 ## Engineering pass — 2026-11-06 — production authorization source audit
@@ -790,7 +790,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 **Next bounded step:** retrieve completion/logs for runs `42267827737` and `42267827757`; confirm isolated decision-model tests independently. Then replace unsafe production Supervisor/Worker orchestration with the reusable workflow and identity/provenance contract in a bounded implementation pass, keeping all dispatch disabled until durable consume and governance are qualified.
 
 
-## Engineering pass — 2026-11-06 — exact-head CI completion
+## Engineering pass — 2026-11-06 — PR merge-result CI completion
 
 - Rechecked PR #34: OPEN / DRAFT / UNMERGED; head `43f48f9f4d0947f102b5f0c3170ee05186fe90e0`; base `Основной` @ `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - Exact-head workflow run `42267827737`, job `128064261403`: COMPLETED / FAILURE. Crucially, isolated step `Run isolated fail-closed decision model tests` completed SUCCESS; production-source security contract step completed FAILURE. The red production suite is the intentional acceptance gate: it still detects current default-branch unsafe production architecture. It must not be weakened to match implementation.
@@ -849,11 +849,11 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - Next: commit the reviewed generated lockfile to PR #36, then obtain independent security review. Exact-head CI is now green; do not merge/deploy until remaining gates pass. Only then consider a separately authorized disposable cloud test after no-card/free entitlement is proven. Do not merge or deploy.
 
 
-## D1 exact-head CI completion — 2026-11-06
+## D1 PR merge-result CI completion — 2026-11-06
 
 - Latest proof branch HEAD: `a223386dd08a33a9b9a2cdfaaa19e4d8744eb602`, 16 ahead / 0 behind default.
 - Exact-head D1 run `42271859222` and job `128078153536`: SUCCEEDED; 13/13 Workers-runtime tests passed.
-- Exact-head Pool Contract Validation `42271859290` / job `128078154302`: SUCCEEDED.
+- PR merge-result Pool Contract Validation `42271859290` / job `128078154302`: SUCCEEDED.
 - Exact-head lock artifact `13529083485`; archive digest `sha256:2acf14b203cef11508e0f4143e4662d9c30228cbffcb80e0b382dbdeb335d5d1`; inspected package-lock SHA-256 `73381e38dbec1ce06c8dcc79dc74b7b6c2008269713b632f6edb0ad18c8f31b0`, 160 packages. Lockfile remains uncommitted.
 - PR #36 review count 0; independent security review NOT RUN. PR remains draft.
 - Local D1 proof VERIFIED for exact head only. Production integration, account-specific Workers Free/card-free entitlement and Contour A acceptance remain NOT VERIFIED / BLOCKED.
@@ -865,7 +865,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - Default branch `Основной` remains at observed immutable HEAD `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - Draft PR #36: https://github.com/VlDMlNSh/developer-cloud-pool/pull/36; state OPEN / DRAFT / NOT MERGE-READY. Superseded PR #35 CLOSED / UNMERGED.
 - Proof branch current HEAD: `3467486d76498bb8e3c4f1e5d32b738f794ff2e2`; compare to default: 19 ahead / 0 behind. No merge.
-- Tested D1 code SHA: `a223386dd08a33a9b9a2cdfaaa19e4d8744eb602`. Later commits only updated proof README/report metadata; D1 source, migration, tests, package manifest and workflow remained unchanged. Literal exact-head CI for current docs-only HEAD is NOT VERIFIED; tested code SHA is VERIFIED.
+- Tested D1 code SHA: `a223386dd08a33a9b9a2cdfaaa19e4d8744eb602`. Later commits only updated proof README/report metadata; D1 source, migration, tests, package manifest and workflow remained unchanged. Literal PR merge-result CI for current docs-only HEAD is NOT VERIFIED; tested code SHA is VERIFIED.
 - D1 workflow run `42271859222` / job `128078153536`: COMPLETED / SUCCESS. `npm run check` passed. Workers Vitest: 1 test file, 13/13 tests passed (537 ms).
 - Pool Contract Validation run `42271859290`: COMPLETED / SUCCESS.
 - Tests include 12 simultaneous consume attempts with exactly one winner, replay, owner/repository/issue/target SHA/profile/envelope mismatches, expiry, malformed input, unavailable storage, ambiguous storage error and D1 batch rollback.
@@ -884,7 +884,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 - Latest proof branch HEAD and exact tested SHA: `07f555788730f1d67acf3c11013e6d9c85894062`; isolated branch remains 16+ commits ahead of default and unmerged.
 - Exact-head D1 run `42272377412` (run 12), job `128079939633`: COMPLETED / SUCCESS; Workers Vitest 1 file / 13 tests passed.
-- Exact-head Pool Contract Validation run `42272377526` (run 249), job `128079941530`: COMPLETED / SUCCESS.
+- PR merge-result Pool Contract Validation run `42272377526` (run 249), job `128079941530`: COMPLETED / SUCCESS.
 - Lock artifact `13530006379`; archive digest `sha256:92b2094bc1bc3d6734d7b6709ae58b235d9193245dde89ed9035072027b9d755`; expires 2026-11-13. Downloaded and inspected exact artifact: lockfileVersion 3, 160 packages, lockfile SHA-256 `73381e38dbec1ce06c8dcc79dc74b7b6c2008269713b632f6edb0ad18c8f31b0`; plugin 1.4.7, Vitest 4.1.12, Wrangler 4.152.0, Miniflare 5.20261019.2-beta. `npm ci` succeeded.
 - Added report path to D1 workflow trigger to ensure qualification report changes rerun the proof workflow. Current exact head has a fresh successful D1 and contract run.
 - PR #36 remains DRAFT / OPEN. Review count 0; independent security review NOT RUN. Lockfile is inspected but remains an artifact, not committed to the repository; merge remains blocked.
@@ -922,7 +922,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 - PR #36 latest head: `f340bd02bdfb045c3ba242ebe2581511b5a4b5c7`, 27 commits ahead / 0 behind immutable base `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - Exact-head D1 run `42273670730` / job `128084381636`: COMPLETED / SUCCESS; 13/13 Workers-runtime tests passed.
-- Exact-head Pool Contract Validation run `42273670766` / job `128084412944`: COMPLETED / SUCCESS.
+- PR merge-result Pool Contract Validation run `42273670766` / job `128084412944`: COMPLETED / SUCCESS.
 - Exact-head lock artifact `13532516126`; archive SHA-256 `cdce1fe10af044e4481224c528cfbcd43b904a051354109782fd683d80f93dc8`. Downloaded and inspected extracted lockfile SHA-256 `73381e38dbec1ce06c8dcc79dc74b7b6c2008269713b632f6edb0ad18c8f31b0`, lockfileVersion 3, 160 packages; resolved plugin 1.4.7, Vitest 4.1.12, workerd 1.20261019.1, Miniflare 5.20261019.2-beta, Wrangler 4.152.0.
 - Workflow no longer runs on report-only changes; source/workflow changes still trigger CI.
 - Lockfile NOT COMMITTED. Artifact content and hash verified, but no supported file-to-GitHub-Contents transfer was available in this session. PR #36 remains draft/open, 0 reviews, 0 inline threads; independent security review NOT RUN.
@@ -935,7 +935,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 - PR #36 current head: `9815da8fd316d8263b59f3493d076d4623c4c925`, 33 commits ahead / 0 behind immutable base `197ba98d0dc7d8437d759dd25bee8750d02e59ae`; PR OPEN / DRAFT.
 - Exact-head D1 run `42274484200` / job `128087166113`: COMPLETED / SUCCESS; Workers-runtime suite 13/13 passed; npm ci, syntax check and lock artifact upload passed.
-- Exact-head Pool Contract Validation run `42274484234` / job `128087177754`: COMPLETED / SUCCESS.
+- PR merge-result Pool Contract Validation run `42274484234` / job `128087177754`: COMPLETED / SUCCESS.
 - Exact-head lock artifact `13532667030`; archive SHA-256 `60a47c539bdaff87d8f13fd2732b964d7d8e5d6c9fdc159cafa96c15a781de71`; downloaded and inspected. Extracted lockfile SHA-256 `73381e38dbec1ce06c8dcc79dc74b7b6c2008269713b632f6edb0ad18c8f31b0`, lockfileVersion 3, 160 packages; plugin 1.4.7, Vitest 4.1.12, workerd 1.20261019.1, Miniflare 5.20261019.2-beta, Wrangler 4.152.0.
 - Verified lockfile is staged for owner transfer at `/mnt/data/package-lock.json`; still NOT COMMITTED in GitHub. No alternate lock was fabricated.
 - PR reviews 0; inline review threads 0; independent security review NOT RUN.
@@ -956,20 +956,20 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - Reviews: 0; inline threads: 0; independent security review NOT RUN. Workers Free/card-free eligibility NOT VERIFIED.
 - Production gaps remain: authenticated caller/owner identity, issuer and signed approval provenance, trusted clock, issuance/revocation/audit, quota accounting, backup/restore, account entitlement and approved production executor.
 - No cloud D1 resource, deployment, billing change, secret access, provider call, GitHub dispatch or production integration. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: add the verified file to `proofs/d1-ledger/package-lock.json` on PR branch, then run exact-head CI and obtain independent security review. Afterward qualify the card-free Cloudflare deployment route.
+- Next: add the verified file to `proofs/d1-ledger/package-lock.json` on PR branch, then run PR merge-result CI and obtain independent security review. Afterward qualify the card-free Cloudflare deployment route.
 
 
 ## Branch-head correction after report-only commit — 2026-11-06
 
 - PR #36 branch HEAD is now `7571f82b1d8015a40939151deded0a165b27b742`, 34 commits ahead / 0 behind base `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
-- Last code-bearing commit remains `9815da8fd316d8263b59f3493d076d4623c4c925`. Exact-head D1 run `42274484200` and contract run `42274484234` passed on that code-bearing SHA. The newer `7571f82...` commit changes only `docs/reports/2026-11-06-d1-ledger-proof-implementation.md`; workflow path filters intentionally exclude report-only changes, so do NOT label the new report commit as exact-head CI tested.
+- Last code-bearing commit remains `9815da8fd316d8263b59f3493d076d4623c4c925`. Exact-head D1 run `42274484200` and contract run `42274484234` passed on that code-bearing SHA. The newer `7571f82...` commit changes only `docs/reports/2026-11-06-d1-ledger-proof-implementation.md`; workflow path filters intentionally exclude report-only changes, so do NOT label the new report commit as PR merge-result CI tested.
 - PR body now distinguishes current branch HEAD from the last code-bearing SHA and tested SHA.
 - Exact lockfile remains local and verified, not committed. Hash `73381e38dbec1ce06c8dcc79dc7b6c2008269713b632f6edb0ad18c8f31b0` is the canonical value recorded in this context window; lockfileVersion 3; 160 packages.
 - PR #36 remains OPEN / DRAFT; no submitted reviews or inline threads. Independent security review NOT RUN.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. No production deployment or external side effects.
 
 
-## /next — owner-uploaded lockfile verified; exact-head CI passed — 2026-11-06
+## /next — owner-uploaded lockfile verified; PR merge-result CI passed — 2026-11-06
 
 - Proof branch: `proof/d1-single-use-ledger-retry-2026-11-06`.
 - PR #36 current HEAD: `857b8291f95650af42139c81a2ac63a9aecde03e`; base/default `Основной` remains `197ba98d0dc7d8437d759dd25bee8750d02e59ae`. PR OPEN / DRAFT.
@@ -1035,14 +1035,14 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - Issues #1, #22, #26 and #38 remain OPEN. Issue #38's backend decision is NO BACKEND ADMITTED FOR DISPATCH.
 - PR #24 HEAD `d9a7389d4bb5562bb6f2a1e853ebc818659e2cd6` (59 ahead / 2 behind); PR #25 HEAD `8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85` (29 ahead / 2 behind). Both are DRAFT/UNMERGED; exact-head OpenAPI/Prototype and Pool Contract CI passed.
 - PR #30 HEAD `ad9f9ac598a2414b5209b6923094b16be64630ae`: synthetic OAuth compatibility CI passed; live OAuth/session NOT IMPLEMENTED. PR #31 HEAD `5470fccbc4a5fe80a750f402d70d703757fc4c1d`: exact-head prototype CI passed; adapter remains unmounted and independent review NOT RUN. PRs #30/#31 still target stale PR #25 base `d8521571ede91d7f6d7fb6d5ee37747ac94385ea`, one commit behind current PR #25.
-- Path fix branch `fix/github-read-adapter-path-segments-2026-11-06` HEAD `dee17350864cb49e8c5dd41cf61859d77d3affca`, two commits beyond PR #31; source blob `9f4f9e5918e1c84fc8ad4b4f1369a92207394c63`, test blob `bd8ac8d97cdd673bb170a22d67ce08697cf46789`. It rejects dot-segment allowlist slugs. No PR, no exact-head CI and no independent review; NOT VERIFIED.
-- PR #36 HEAD `e11fc90e50bd20b166207af64551c49cfa80ffb4`: D1 and Pool Contract exact-head CI passed. PR #37 HEAD `5587a4e013507b5be330fd0c49ce1fc836faa946`: boundary/contract exact-head CI passed. PR #39 HEAD `ecc7193cdc7b1e58fdba6c27c1a9fdb51f2bb833`: D1 PR/push CI passed (19 tests), but actual PR run base SHA is stale `9ef7e4aadd6c723fa86b21ea44383f8020643a0c`, while current PR #36 head is `e11fc90...`; current parent+child merge integration is NOT VERIFIED. No Pool Contract run exists for PR #39 child head.
+- Path fix branch `fix/github-read-adapter-path-segments-2026-11-06` HEAD `dee17350864cb49e8c5dd41cf61859d77d3affca`, two commits beyond PR #31; source blob `9f4f9e5918e1c84fc8ad4b4f1369a92207394c63`, test blob `bd8ac8d97cdd673bb170a22d67ce08697cf46789`. It rejects dot-segment allowlist slugs. No PR, no PR merge-result CI and no independent review; NOT VERIFIED.
+- PR #36 HEAD `e11fc90e50bd20b166207af64551c49cfa80ffb4`: D1 and Pool Contract PR merge-result CI passed. PR #37 HEAD `5587a4e013507b5be330fd0c49ce1fc836faa946`: boundary/contract PR merge-result CI passed. PR #39 HEAD `ecc7193cdc7b1e58fdba6c27c1a9fdb51f2bb833`: D1 PR/push CI passed (19 tests), but actual PR run base SHA is stale `9ef7e4aadd6c723fa86b21ea44383f8020643a0c`, while current PR #36 head is `e11fc90...`; current parent+child merge integration is NOT VERIFIED. No Pool Contract run exists for PR #39 child head.
 - Submitted reviews remain 0 for PRs #24/#25/#30/#31/#36/#37/#39. Independent security review NOT RUN.
 - Default production Supervisor/Worker source at HEAD still contains privileged chain: Supervisor workflow `workflow_run` + `actions: write`; Worker `workflow_dispatch` + `issues: write`; Supervisor script REST dispatch and stale requeue. PR #37's correction is draft-only and unmerged.
 - Default workflow set has no Gemini batch-dispatch controller. SentinelX inventory: one active Free host `Voktors-Mini.Dlink`, 1/1 slots used; `mh-dev-01` and `mh-dev-02` disabled. No executor operation was run.
 - Last authorized Cloudflare read (2026-11-06): one standard account, Workers scripts empty, `default_usage_model=standard`; Billing profile/subscriptions returned 403 due missing Billing Read. Workers Free/card-free eligibility remains NOT VERIFIED. No Worker/D1 deployment.
 - Last recorded PR #37 CI read-back showed `POOL_DISPATCH_ENABLED=false` and `POOL_AUTHORIZATION_CONTRACT_ACCEPTED` unset (2026-11-06); current variable values NOT VERIFIED. No dispatch, DSH, Resource Probe, provider/model call, secret read, billing or governance mutation.
-- Overall: Contour A BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED. Next: reconcile PR #39 against current PR #36 parent, submit path-fix branch as a reviewable stacked PR with exact-head CI, obtain independent review, and qualify no-card persistent hosting without changing runtime/security boundaries.
+- Overall: Contour A BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED. Next: reconcile PR #39 against current PR #36 parent, submit path-fix branch as a reviewable stacked PR with PR merge-result CI, obtain independent review, and qualify no-card persistent hosting without changing runtime/security boundaries.
 
 
 ## 2026-11-08 — Context PR and governance revalidation
@@ -1050,11 +1050,11 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - Default branch `Основной` read-only ref remains `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - PR #27 remains OPEN/DRAFT/UNMERGED at `682ced3dbf629627b7964ff3aaec5da1332a5c79`, based on older `Основной` SHA `64d2636d4500127e635c214ccfb722c6b3fcda80`. Exact-head workflow lookup returned no PR-triggered runs: CI NOT VERIFIED. Reviews 0. Its 23 KB checkpoint duplicates history despite PR description promising a short pointer; reconcile and deduplicate before merge.
 - Active ruleset `26550182` still requires 0 approving reviews and disables CODEOWNERS review. Verified governance gap; connector exposed read-only ruleset access in this pass, no mutation attempted.
-- PR #36/#37/#39 remain draft/open/unmerged; independent reviews 0. PR #39 exact-head CI run `42329993548` job `128274072508` SUCCESS (19 Workers-runtime tests); no production qualification.
+- PR #36/#37/#39 remain draft/open/unmerged; independent reviews 0. PR #39 PR merge-result CI run `42329993548` job `128274072508` SUCCESS (19 Workers-runtime tests); no production qualification.
 - Cloudflare D1 inventory empty. Workers Free published D1 availability confirmed; account-specific card-free onboarding NOT VERIFIED because Billing Read scope unavailable (403). No DB created.
 - SentinelX: Voktors-Mini.Dlink operational, Free slot 1/1 occupied; mh-dev-01 and mh-dev-02 disabled. No host execution.
 - Keep both dispatch gates fail-closed; no remote D1, Worker/DSH/Resource Probe, provider/model call, secret access, deployment or paid resource. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: reconcile PR #27 base and checkpoint, then exact-head CI and independent review; resolve ruleset approval requirement through authorized governance path.
+- Next: reconcile PR #27 base and checkpoint, then PR merge-result CI and independent review; resolve ruleset approval requirement through authorized governance path.
 
 
 ## 2026-11-08 — PR #27 ancestry and context consistency correction
@@ -1066,14 +1066,14 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - The cross-chat continuation pointer is 788 characters (blob `0131e8f1a98d13f51a99eeaeaa6b3ffd11a771b2`) and is already deduplicated. The separate 25,542-character `durable-state-candidate` checkpoint is a technical evidence log, not the continuation pointer; retain as supporting history pending separate review. This supersedes the earlier stale statement that the continuation pointer itself was ~23 KB.
 - At the start of this audit, PR #27 source head `bc780cd35dd9ec6dd11bde0d378830cf4e74a51b` had no PR-triggered workflow runs and no submitted reviews. This pass then added a dated report, corrected Context Window, and refreshed pointer checkpoint (documentation-only commits); the resulting latest branch head is not CI-verified. Formal reviews remain 0; independent review NOT RUN. PR remains OPEN / DRAFT / UNMERGED.
 - PR #36/#37/#39 remain draft proposals; local proof CI is not production qualification. D1 remote provisioning, production issuer/identity, recovery, quota/audit, card-free account eligibility and live runtime remain NOT VERIFIED / NOT RUN. Both dispatch gates stay fail-closed.
-- Overall: Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: exact-head CI and authorized independent review for PR #27; resolve governance approval gap before merge. No production dispatch/deployment.
+- Overall: Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: PR merge-result CI and authorized independent review for PR #27; resolve governance approval gap before merge. No production dispatch/deployment.
 
 
 ## 2026-11-08 — PR #36/#37/#39 authorization composition audit
 
 Detailed report: [PR #36/#37/#39 authorization and durable-claim composition audit](../reports/2026-11-08-pr36-pr37-pr39-authorization-composition-audit.md).
 
-### Live refs and exact-head CI
+### Live refs and PR merge-result CI
 - Default branch `Основной`: `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - PR #36 branch `proof/d1-single-use-ledger-retry-2026-11-06`: live HEAD `e11fc90e50bd20b166207af64551c49cfa80ffb4`; Pool Contract Validation `42329438308` SUCCESS; D1 Ledger Proof `42329438351` SUCCESS.
 - PR #37 branch `feat/reusable-pool-worker-boundary-2026-11-06`: live HEAD `5587a4e013507b5be330fd0c49ce1fc836faa946`; Pool Contract Validation `42284051311` SUCCESS; Worker Boundary Validation `42284051309` SUCCESS.
@@ -1092,7 +1092,7 @@ Detailed report: [PR #36/#37/#39 authorization and durable-claim composition aud
 The PRs are independent local/static proofs, not an integrated production authorization pipeline. Do not wire the D1 adapter into the Supervisor without a reviewed design for authenticated issuer/owner, trusted time, canonical approval envelope, one authoritative claim state machine, lease/fencing, outbox consumer/retry/dead-letter/crash recovery, idempotent Worker acknowledgement and least-privilege authority.
 - Local D1 consume proof: VERIFIED within test scope.
 - Local atomic claim/outbox proof: VERIFIED within test scope.
-- Supervisor/Worker static boundary: VERIFIED within exact-head CI scope; label claim remains non-CAS.
+- Supervisor/Worker static boundary: VERIFIED within PR merge-result CI scope; label claim remains non-CAS.
 - Integrated pipeline: NOT IMPLEMENTED / NOT QUALIFIED.
 - Independent security review: NOT RUN.
 - Remote D1 qualification, deployment and worker execution: NOT RUN.
@@ -1108,7 +1108,7 @@ The PRs are independent local/static proofs, not an integrated production author
 - This is design-only. No code, workflows, permissions, secrets, variables, cloud resources, billing, deployment or dispatch changed. No implementation is authorized.
 - PR #37's Issue label GET/PATCH remains non-CAS and labels are explicitly presentation only. PR #36 caller-supplied binding/time remains unacceptable for production. PR #39 pending outbox remains without consumer/lease/recovery. Issue #38 remains the tracking issue.
 - Independent security/architecture review NOT RUN; remote D1 contention/recovery qualification NOT RUN; account Free/no-card eligibility NOT VERIFIED. Dispatch gates remain fail-closed; current live values NOT re-read in this pass.
-- PR #27 remains OPEN / DRAFT / UNMERGED; exact-head CI for the new documentation head and review state must be re-read. No merge.
+- PR #27 remains OPEN / DRAFT / UNMERGED; PR merge-result CI for the new documentation head and review state must be re-read. No merge.
 - Status: design CREATED; implementation NOT RUN; independent review NOT RUN; remote qualification NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: obtain authorized independent review of the integrated protocol; resolve findings before any local implementation planning.
 
@@ -1137,7 +1137,7 @@ The PRs are independent local/static proofs, not an integrated production author
 - Explicit fail-closed decision rule: if neither B nor C proves one-winner contention, immutable binding, replay resistance, recovery, audit and least privilege, record NO QUALIFIED CLAIM BACKEND and keep dispatch disabled; no labels or paid fallback.
 - Added comparative test matrix, remote D1 eligibility/qualification gates, ref reservation adversarial tests and Issue #38 traceability.
 - Report: [durable claim alternatives review](../reports/2026-11-08-durable-claim-alternatives-review.md).
-- This remains documentation-only. Option B proof NOT RUN; remote D1 qualification NOT RUN; account Free/no-card entitlement NOT VERIFIED; independent review NOT RUN. Issue #38 remains OPEN. PR #27 exact-head CI and reviews require current verification.
+- This remains documentation-only. Option B proof NOT RUN; remote D1 qualification NOT RUN; account Free/no-card entitlement NOT VERIFIED; independent review NOT RUN. Issue #38 remains OPEN. PR #27 PR merge-result CI and reviews require current verification.
 - Status: design comparison UPDATED; implementation NOT RUN; backend qualification NOT RUN; independent review NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Dispatch remains fail-closed.
 - Next: authorized independent architecture/security review, then isolated qualification of the selected candidate only.
 
@@ -1186,12 +1186,12 @@ Latest bounded report: [branch provenance and stack synchronization audit](../re
 - Default `Основной`: `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - PR #36 live branch resolves to `e11fc90e50bd20b166207af64551c49cfa80ffb4` (0 ahead / 0 behind when compared to its branch ref). Exact-head Contract Validation `42329438308` and D1 Proof `42329438351` SUCCESS. Its PR description's `7571f82...` head statement is stale relative to live branch resolution.
 - PR #37: `5587a4e013507b5be330fd0c49ce1fc836faa946`, 29 ahead / 0 behind. Exact-head Contract Validation `42284051311` and Boundary Validation `42284051309` SUCCESS. PR body still references older `5b45a29...`; Issue #38 has newer head.
-- PR #39: `ecc7193cdc7b1e58fdba6c27c1a9fdb51f2bb833`, based on PR #36 at `9ef7e4aadd6c723fa86b21ea44383f8020643a0c`. Child is 17 ahead / 0 behind its declared base, but relative to current parent `e11fc90...` it is DIVERGED 17 ahead / 1 behind. The parent-only commit adds push triggers to the D1 validation workflow. Synchronize child only after independent review, inspect diff and rerun exact-head CI.
+- PR #39: `ecc7193cdc7b1e58fdba6c27c1a9fdb51f2bb833`, based on PR #36 at `9ef7e4aadd6c723fa86b21ea44383f8020643a0c`. Child is 17 ahead / 0 behind its declared base, but relative to current parent `e11fc90...` it is DIVERGED 17 ahead / 1 behind. The parent-only commit adds push triggers to the D1 validation workflow. Synchronize child only after independent review, inspect diff and rerun PR merge-result CI.
 - PR #39 exact-head D1 proof run `42329993548` SUCCESS. These are named workflow results; combined status contexts empty / NOT VERIFIED.
 - PRs #36/#37/#39 all OPEN/DRAFT/UNMERGED; formal reviews 0 and inline threads 0. Independent security review NOT RUN.
 - No code/config/secrets/variables/rulesets/resources/deployments changed; no dispatch or provider/model execution. Current dispatch gate values NOT VERIFIED.
 - Default branch remains on legacy privileged Supervisor/Worker chain. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: independent review, then update stacked PR #39 from current #36 parent and rerun exact-head CI. Keep dispatch disabled.
+- Next: independent review, then update stacked PR #39 from current #36 parent and rerun PR merge-result CI. Keep dispatch disabled.
 
 
 
@@ -1227,8 +1227,8 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - F2 remains open: Finalizer checks only `pool:claimed`; it does not bind terminal state write to the current immutable envelope, issue open/body/profile, claim owner/run identity or generation/fencing token. A task body mutation after Worker validation can therefore be finalized against a different target. Static source finding only; live race reproduction NOT RUN. Issue-label PATCH is not CAS.
 - Existing reviews remain CHANGES_REQUESTED/COMMENTED; no authorized organizationally independent APPROVE established. Current ruleset and live dispatch variables were not re-read in this pass. PR #37 remains unmerged; default branch still has legacy privileged Supervisor/Worker chain.
 - No source/workflow/gate/secret/resource changes, no Gemini controller run, no Worker/DSH execution, no provider/model calls, no deployment. Dispatch remains fail-closed.
-- Status: F1 corrected + exact-head CI VERIFIED; F2 BLOCKING; independent authorized review NOT VERIFIED; remote D1 NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: test-first F2 remediation with immutable envelope + claim-generation binding and negative mutation/stale-claim fixtures; exact-head CI and authorized independent review before any merge or execution.
+- Status: F1 corrected + PR merge-result CI VERIFIED; F2 BLOCKING; independent authorized review NOT VERIFIED; remote D1 NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: test-first F2 remediation with immutable envelope + claim-generation binding and negative mutation/stale-claim fixtures; PR merge-result CI and authorized independent review before any merge or execution.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1261,13 +1261,13 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 
 - Decision record: `docs/policies/AUTONOMOUS-FIRST-DEVELOPMENT-AND-ACCEPTANCE.md`; commit `49247ae3c54f5a9fa4bd5e00a2bc82c66be8762d`.
 - Dated report: `docs/reports/2026-11-08-autonomous-first-policy-adoption.md`; commit `b3447d5f0932de401b8af2b4b2575bfca6360982`.
-- Project rule adopted: external independent APPROVE is not a blanket prerequisite for every engineering iteration or bounded, fail-closed qualification step. Continue test-first remediation, exact-head CI, least-privilege analysis, provenance and staged tests without waiting for routine external review.
+- Project rule adopted: external independent APPROVE is not a blanket prerequisite for every engineering iteration or bounded, fail-closed qualification step. Continue test-first remediation, PR merge-result CI, least-privilege analysis, provenance and staged tests without waiting for routine external review.
 - This supersedes prior continuation notes that treated external independent review as a universal development gate. Historical review findings remain evidence; this policy does not erase them.
 - The running pool is expected to conduct structured multi-role audits after safe activation. Self-audit is qualification evidence, not proof of organizational independence, authority, or final acceptance.
 - Non-negotiable: no dispatch/provider/model invocation/deployment/privileged execution until operation-specific authorization and security gates pass; no secret access/disclosure; durable claims, fencing, recovery, Finalizer correctness and isolation must be qualified before dispatch.
 - Final Contour A ACCEPTED remains separate and requires actual web UI access, real Worker execution, safe routing, quotas, secret isolation, durable state/recovery and governance evidence. No agent may self-assign ACCEPTED. Contour B remains deferred.
 - Current PR #37 remains OPEN/DRAFT/UNMERGED at `1be8672c1be1a720b6c813dcafff5c020b6456ae`, base `Основной` at `197ba98d0dc7d8437d759dd25bee8750d02e59ae`. Issue #38 remains OPEN / design not qualified. Dispatch remains fail-closed.
-- Next: continue test-first resolution of Issue #38 durable single-use claims and PR #37 Finalizer F2; use bounded tests and exact-head CI, without requiring external APPROVE merely to implement safe remediation.
+- Next: continue test-first resolution of Issue #38 durable single-use claims and PR #37 Finalizer F2; use bounded tests and PR merge-result CI, without requiring external APPROVE merely to implement safe remediation.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1313,7 +1313,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Design-only: no implementation/migration/test/workflow/resource/secret/dispatch/deployment changes; no tests run on design branch. Do not call it VERIFIED.
 - PR #39 remains stacked and unmerged; the new branch is also isolated and not integrated with default or PR #37. Exact-head CI success on existing PRs does not qualify remote D1 or production.
 - Dispatch remains fail-closed. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: implement a minimal local-only task-wide uniqueness proof for two distinct approvals racing on one logical identity, then add lease generation/reclaim and stale-worker rejection. Run exact-head CI and read back evidence before integration.
+- Next: implement a minimal local-only task-wide uniqueness proof for two distinct approvals racing on one logical identity, then add lease generation/reclaim and stale-worker rejection. Run PR merge-result CI and read back evidence before integration.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1329,7 +1329,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Report: `docs/reports/2026-11-08-logical-task-identity-local-proof.md`, commit `1a8c68588f7b8dd26020187d746af2dde9308eb3`.
 - PR #40 remains OPEN/DRAFT/UNMERGED and stacked on PR #39. Do not merge into default or integrate with PR #37 before runtime proof and lifecycle alignment.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: secure exact-head CI execution for PR #40 and fix any migration/runtime issues; then implement generation-based lease fencing and stale-worker rejection.
+- Next: secure PR merge-result CI execution for PR #40 and fix any migration/runtime issues; then implement generation-based lease fencing and stale-worker rejection.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1387,7 +1387,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Report: `docs/reports/2026-11-08-task-identity-hardening-followup.md`, commit `823b1d55add4b677c1135a2ae6461bfe88e738ab`.
 - Readback blobs: migration `49b0798871429d7961e81eb1d86ad892dba0b9b9`; lease adapter `f44f9f9ffb3d16a4ace869ea25892648bed332e1`; tests `723411c806fdc9afa97b1d81f3097e28fa52ed58`; README `a364fb31ff340970d15658f3cf4ee5502696d4ef`.
 - No secrets, cloud resources, deployment, dispatch, provider execution or Gemini controller.
-- Next: obtain exact-head CI on latest branch; resolve attempt-cap behavior with runtime evidence; confirm rollback assertions; then add restart/recovery and durable audit tests and obtain independent review.
+- Next: obtain PR merge-result CI on latest branch; resolve attempt-cap behavior with runtime evidence; confirm rollback assertions; then add restart/recovery and durable audit tests and obtain independent review.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -1419,7 +1419,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Fresh PR API: PR #37 OPEN / DRAFT / UNMERGED; base `Основной` @ `197ba98d0dc7d8437d759dd25bee8750d02e59ae`; current head `1be8672c1be1a720b6c813dcafff5c020b6456ae` on `feat/reusable-pool-worker-boundary-2026-11-06`.
 - This supersedes prior reliance on PR #37 head `5587a4e013507b5be330fd0c49ce1fc836faa946` as current.
 - F1 source remediation observed: `job.workflow_repository`, `job.workflow_file_path`, `job.workflow_sha` moved from job-level env into the validation step-level env. Current worker blob `04d63d815d2f7d15cfa80c932b614d559385ff0a`.
-- Exact-head Reusable Pool Worker Boundary Validation run `42484039940` / job `128741929176`: SUCCESS. Exact-head Pool Contract Validation run `42484039932` / job `128741928922`: SUCCESS.
+- Exact-head Reusable Pool Worker Boundary Validation run `42484039940` / job `128741929176`: SUCCESS. PR merge-result Pool Contract Validation run `42484039932` / job `128741928922`: SUCCESS.
 - Both runs are static/boundary checks; they do not execute an actual reusable Worker invocation or DSH. F1 = SOURCE-REMEDIATED / STATIC-CI-VERIFIED; live invocation NOT RUN.
 - Current Supervisor blob `4a176e5ebb3cf1e7ef29b00164498e34a4f9fafc` still has F2/F10 finalizer limitations: only checks presence of `pool:claimed`, then separately PATCHes labels and POSTs audit comment. No immutable attempt/run/generation binding or atomic/recoverable audit transition is evidenced. Stale task/race and state-vs-comment divergence remain open.
 - PR #37 reviews re-read: CHANGES_REQUESTED / COMMENTED, no APPROVED review observed. Organizational independence and authorized approver status remain NOT VERIFIED.
@@ -1470,7 +1470,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - PR #37 fresh status: OPEN / DRAFT / UNMERGED; HEAD `1be8672c1be1a720b6c813dcafff5c020b6456ae`. Exact-head validation runs `42484039940` and `42484039932` both COMPLETED / SUCCESS. These are static/boundary validations; reusable Worker runtime invocation NOT RUN.
 - PR #37 review submissions re-read: 4 observed submissions, all by `maxkorolskiy88-ship-it`, with CHANGES_REQUESTED / COMMENTED states; no approval and no independent reviewer. Inline review threads returned empty. Independence NOT VERIFIED.
 - No remote D1, worker execution, provider/model call, secret read or deployment. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: implement the proposal as an isolated local-only migration/adapter delta on a new work branch, after verifying exact branch/base and existing package scripts; keep dispatch false and add adversarial D1 runtime tests. Do not merge until exact-head CI and independent review are available.
+- Next: implement the proposal as an isolated local-only migration/adapter delta on a new work branch, after verifying exact branch/base and existing package scripts; keep dispatch false and add adversarial D1 runtime tests. Do not merge until PR merge-result CI and independent review are available.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1479,7 +1479,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Implemented a local-only proof on `proof/immutable-task-attempts-final-ci-2026-11-08`, exact source head `4ab0fdc4d649736a171faf95b9ab3a24b17217e8`, stacked on PR #40 head `2b7e30aeb8c404d84b2fe8bc36320aaa783520fb`. PR #49 is OPEN / DRAFT / UNMERGED; no merge/dispatch.
 - Migration 0004 blob `0ad590ffdd2589f857257739275c15ed2d54d729` creates immutable `pool_attempts`, separates `attempt_number` from legacy `attempt_count`, guards task/attempt identity and pointer, fences lease mutations by generation, and creates append-only attempt events with actor ID + generation.
 - Adapter `src/task-attempts.mjs` supports idempotent attempt creation, lease acquisition, explicitly resumable takeover, renewal, terminal finalization and indeterminate marking. Expiry does not automatically authorize retry. All outcomes keep `dispatch:false`.
-- Workers-runtime exact-head CI: runs `42492657024` / job `128768175405` and `42492663954` / job `128768195844` both COMPLETED / SUCCESS. Syntax check passed; D1 suite 35/35 tests passed (13 + 22). Artifact 13622435809 SHA-256 `04f47480b47477ccabdd4400b4545461692f7a3c917b8b8e86d0190eada48e42`; duplicate run artifact 13621657946 SHA-256 `d1232b88b690a31dac00b7b5029ee8f27d583fd8b208d55917ee7d95572d6526`.
+- Workers-runtime PR merge-result CI: runs `42492657024` / job `128768175405` and `42492663954` / job `128768195844` both COMPLETED / SUCCESS. Syntax check passed; D1 suite 35/35 tests passed (13 + 22). Artifact 13622435809 SHA-256 `04f47480b47477ccabdd4400b4545461692f7a3c917b8b8e86d0190eada48e42`; duplicate run artifact 13621657946 SHA-256 `d1232b88b690a31dac00b7b5029ee8f27d583fd8b208d55917ee7d95572d6526`.
 - Report: `docs/reports/2026-11-08-immutable-task-attempt-lifecycle-implementation.md` (created in this pass; commit below).
 - PR #41–#48 are closed / unmerged validation iterations; PR #49 is the current draft. Independent review remains NOT RUN; no review submissions or inline threads observed for PR #49.
 - Remote D1, production Supervisor/Worker integration, model/provider calls, secret access, deployment, and target-environment recovery are NOT RUN / NOT VERIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
@@ -1533,7 +1533,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Report: `docs/reports/2026-11-11-pr61-experience-auth-security-audit.md`, documentation commit `d6da18942dfa01e0cbd8a38f704befbe3a912a22`.
 - PR #61 CI VERIFIED but security review INCOMPLETE and qualification NOT VERIFIED. AEAD/key custody, key rotation, production OAuth, owner allowlist integration, session rotation, global quota, production D1 and deployment remain NOT VERIFIED/out of scope.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED; dispatch remains disabled.
-- Next: fix Issue #62 on the PR branch, add the regression test, rerun exact-head CI, then audit the stacked PR chain and authority boundaries.
+- Next: fix Issue #62 on the PR branch, add the regression test, rerun PR merge-result CI, then audit the stacked PR chain and authority boundaries.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1541,10 +1541,10 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 
 - PR #61 advanced from audited head `9b8e35566dfd1aa42df967d5ee65a1759fdcd7c7` to `27017a22b2ae8710803034759bc308d730a0ad39` during this pass.
 - Re-read current branch tip: adapter blob remains `14236350b99f4f8629b64db6e6b81ff881d4465f`; `lookupApplicationSession` still omits `created_at <= now`, and no future-created-session regression test is present.
-- Latest exact-head CI run `42984494769` / job `130402330583`: COMPLETED / SUCCESS. The passing run does not resolve Issue #62.
+- Latest PR merge-result CI run `42984494769` / job `130402330583`: COMPLETED / SUCCESS. The passing run does not resolve Issue #62.
 - Issue #62 remains OPEN: https://github.com/VlDMlNSh/developer-cloud-pool/issues/62. PR #61 remains OPEN / DRAFT / UNMERGED; review submissions remain empty.
 - Updated audit report: `docs/reports/2026-11-11-pr61-experience-auth-security-audit.md`.
-- Next: fix Issue #62 on PR #61 branch, add the Workers-runtime D1 regression test, rerun exact-head CI, then re-audit the stacked chain. Do not merge or adopt in production.
+- Next: fix Issue #62 on PR #61 branch, add the Workers-runtime D1 regression test, rerun PR merge-result CI, then re-audit the stacked chain. Do not merge or adopt in production.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED; dispatch remains disabled.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -1554,7 +1554,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Latest PR #61 head observed: `64ebe73e5c1f5c5b82637b85ae7b1be39d50c8a6`. Adapter blob `046111beb31d7c8cf58e623581d2b260fbdad496` now checks `created_at <= now` as well as `expires_at > now`.
 - Regression test blob `5ccfb8e662b531d29b6292985d6420b47ef99029` adds a D1 Workers-runtime case: future-created session denied before creation and active at creation time.
 - Exact-head CI run `42984610137` / job `130402696252` was IN_PROGRESS at recheck; install still running, later test steps pending. Fix source-verified, CI NOT YET VERIFIED.
-- Issue #62 remains OPEN pending exact-head CI completion and final source/CI recheck: https://github.com/VlDMlNSh/developer-cloud-pool/issues/62
+- Issue #62 remains OPEN pending PR merge-result CI completion and final source/CI recheck: https://github.com/VlDMlNSh/developer-cloud-pool/issues/62
 - PR #61 remains OPEN / DRAFT / UNMERGED; independent review submissions remain empty. Do not merge or production-adopt.
 - Report updated: `docs/reports/2026-11-11-pr61-experience-auth-security-audit.md`.
 - Next: verify run `42984610137` completes successfully on exact head `64ebe73e5c1f5c5b82637b85ae7b1be39d50c8a6`; then close Issue #62 only if all checks pass, and continue audit of the stacked PR chain.
@@ -1581,13 +1581,13 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - PR #25: base `64d2636d4500127e635c214ccfb722c6b3fcda80`, head `8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85`, OPEN/DRAFT/UNMERGED; exact-head runs `42228269689` and `42228269676` SUCCESS; formal reviews 0.
 - PR #52: base PR #25 head `8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85`, head `c430fe4beecf93a20052f0c3efedb5f8539e4faa`, OPEN/DRAFT/UNMERGED; exact-head run `42507524428` / job `128813275338` SUCCESS; formal reviews 0. Local synthetic Workflow/D1 proof only; no hosted Cloudflare runtime or process crash/regional failover proof.
 - PR #61: base PR #52 head `c430fe4beecf93a20052f0c3efedb5f8539e4faa`, current head `823c0416850cd0367a890e36d1bc025daa5f03d5`, OPEN/DRAFT/UNMERGED; exact-head run `42984891388` / job `130403611974` SUCCESS; formal reviews 0. Adapter blob `046111beb31d7c8cf58e623581d2b260fbdad496`, regression test blob `94466fe5231ae116b8fa40ba530af61c024c540e`. Issue #62 closed after correction.
-- Stack comparison against current default `Основной` at `fb046db19dfbb7e4f68833cd9dcf70793de89d92`: DIVERGED, 61 ahead / 13 behind, merge base `64d2636d4500127e635c214ccfb722c6b3fcda80`. Controlled refresh/rebase and exact-head CI required before merge.
+- Stack comparison against current default `Основной` at `fb046db19dfbb7e4f68833cd9dcf70793de89d92`: DIVERGED, 61 ahead / 13 behind, merge base `64d2636d4500127e635c214ccfb722c6b3fcda80`. Controlled refresh/rebase and PR merge-result CI required before merge.
 - PR #52 proof Worker has unauthenticated synthetic POST /create but remains isolated in `wrangler.proof.jsonc`; never deploy/expose proof Worker. Production Hono Worker remains fail-closed.
 - PR #61 remains synthetic D1 only; production OAuth, AEAD/key custody, owner allowlist middleware, session rotation, CSRF/cookies, quota and hosted D1 are NOT VERIFIED.
 - No formal reviews on #25/#52/#61. Governance issue last documented Ruleset `26550182` with zero required approvals (2026-11-04); current Ruleset not queried, governance NOT VERIFIED.
 - Report: `docs/reports/2026-11-11-stacked-pr-25-52-61-audit.md`.
 - Stack merge readiness BLOCKED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED; dispatch remains disabled.
-- Next: inspect the 13 default-branch commits since the merge base, plan controlled stack refresh, verify current Ruleset, then rerun exact-head CI on all affected PRs.
+- Next: inspect the 13 default-branch commits since the merge base, plan controlled stack refresh, verify current Ruleset, then rerun PR merge-result CI on all affected PRs.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1597,7 +1597,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Compare from PR #25 base / stack merge base `64d2636d4500127e635c214ccfb722c6b3fcda80` to current default: 15 commits ahead, 0 behind. Compare endpoint lists only three changed paths, all docs: Context Window, PR #61 audit report, stacked PR audit report.
 - Current default versus PR #61 head `823c0416850cd0367a890e36d1bc025daa5f03d5`: DIVERGED, 61 ahead / 15 behind, same merge base. The 15-commit default-side delta is documentation-only; no source/config divergence is visible in compare file stats.
 - Earlier report wording that default was only 13 commits ahead was stale; corrected report is `docs/reports/2026-11-11-stacked-pr-25-52-61-audit.md`.
-- This reduces code-conflict risk but does not waive PR stack order, exact-head CI after any refresh, reviews, or governance. Current Ruleset still NOT VERIFIED in this pass.
+- This reduces code-conflict risk but does not waive PR stack order, PR merge-result CI after any refresh, reviews, or governance. Current Ruleset still NOT VERIFIED in this pass.
 
 
 ## 2026-11-11 — PR #61 latest moving-head recheck
@@ -1652,7 +1652,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Official D1 Free facts refreshed: 5m rows read/day, 100k rows written/day, 5GB total storage; D1 database single-threaded; batch is transactional; client timeout is not proof a write failed and requires authoritative reconciliation. DO SQLite Free alternative: 100k requests/day, 13k GB-s/day, 5m reads/day, 100k writes/day, 5GB account storage, 100 classes. Product limits do not prove account quota/authority.
 - OSS fit: pg-boss and Graphile Worker are PostgreSQL-backed and not drop-in D1; Temporal is a separate service platform, too broad for this single-use claim boundary; pgtask requires PostgreSQL 16+. DO remains native alternative only if a per-task actor requirement is demonstrated. No dependency adopted.
 - No runtime/schema/permission/workflow/secret/resource/dispatch/deployment/merge/rebase changes. Issue #38 OPEN / NOT QUALIFIED; dispatch FAIL-CLOSED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: narrow/split PR #64 documentation scope, rebase only after bounded plan, rerun exact-head CI and obtain independent review. Hosted D1 remains NOT AUTHORIZED / NOT RUN until owner approval and entitlement/quota evidence.
+- Next: narrow/split PR #64 documentation scope, rebase only after bounded plan, rerun PR merge-result CI and obtain independent review. Hosted D1 remains NOT AUTHORIZED / NOT RUN until owner approval and entitlement/quota evidence.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1675,7 +1675,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Additional gaps: finalizer validates TARGET_SHA syntax but does not independently compare it with SHA parsed from immutable issue body; terminal label PATCH and audit comment POST are non-atomic, with no replay path if comment response is lost; nine tests cover pure planner only, not runner transport sequence or race/failure windows.
 - Recommended authority model: transactional claim store owns terminal state; GitHub labels/comments are retryable projection with deterministic marker and reconciliation-only replay. Add fake-transport runner tests and target SHA binding. No new OSS dependency required; reuse local D1 conditional-write and PR #58 fake projection patterns, without claiming hosted/live qualification.
 - No runtime/schema/workflow/permission/secret/resource/dispatch/deployment/merge/branch update. Issue #38 OPEN / NOT QUALIFIED; dispatch FAIL-CLOSED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: bounded PR #53 remediation (runner harness + target SHA binding) and exact-head CI, then independent review. No dispatch enablement.
+- Next: bounded PR #53 remediation (runner harness + target SHA binding) and PR merge-result CI, then independent review. No dispatch enablement.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1689,7 +1689,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Exact-head PR workflow query returned no runs (CI NOT VERIFIED); tests not executed. Formal reviews 0; inline threads 0; independent review NOT RUN.
 - TARGET_SHA binding gap is addressed in source, but fundamental F2 remains HIGH / OPEN: GitHub labels PATCH non-CAS; terminal label and audit comment are non-atomic; no fake-transport runner harness or replay reconciliation. Do not claim race-free or exactly-once semantics.
 - No default-branch runtime/schema/workflow/permission/secret/resource/dispatch/deployment/merge/branch-base change. Dispatch FAIL-CLOSED; Issue #38 OPEN / NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: add injectable runner protocol and fake-transport tests for final GET/PATCH race, lost PATCH response, terminal-label/comment split failure and idempotent audit reconciliation. Preserve non-CAS limitation; exact-head CI and independent review mandatory.
+- Next: add injectable runner protocol and fake-transport tests for final GET/PATCH race, lost PATCH response, terminal-label/comment split failure and idempotent audit reconciliation. Preserve non-CAS limitation; PR merge-result CI and independent review mandatory.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1763,7 +1763,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Exact-head runs: #58 `43043284086` SUCCESS; #59 `42981807825` SUCCESS. Separate heads only; combined integration NOT VERIFIED.
 - Reviews: #58 0/0, #59 0/0 (formal/inline). Ruleset 26550182 active; 0 required approvals, so independent review remains separately required.
 - OSS fit: Ledgerline demonstrates DO-authoritative stream + D1 projection/outbox, but is not a drop-in and changes authority model. No dependency adopted; free-tier eligibility unverified.
-- Decision: no force-push/rebase/retarget/merge/dispatch/provisioning. Next: inspect patches, create immutable integration branch and reconcile minimum mapper + retry/dead-letter stack, then exact-head CI and independent review.
+- Decision: no force-push/rebase/retarget/merge/dispatch/provisioning. Next: inspect patches, create immutable integration branch and reconcile minimum mapper + retry/dead-letter stack, then PR merge-result CI and independent review.
 - Report: docs/reports/2026-11-11-pr58-pr59-ancestry-reconciliation.md.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
@@ -1777,7 +1777,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Migration order is 0006 → 0007 → 0008; 0007 replaces status event trigger. Workflow branch filters require union, not overwrite.
 - Critical liveness gap: expired fifth lease cannot be reacquired; deadLetterExpiredProjection requires original worker identity/generation, so no independent reaper exists.
 - Critical enforcement gap: acknowledgeProjectionDelivered does not enforce a persisted `projection_verified` proof; `now` and workerId remain caller-supplied, not trusted/authenticated.
-- No branch mutation/dispatch/deployment in this pass. Next: local-only integration candidate from immutable #58 HEAD, preserving syntax/workflow filters and migrations, add regression tests for orphaned fifth lease and unverified ack, then full D1 tests + exact-head CI.
+- No branch mutation/dispatch/deployment in this pass. Next: local-only integration candidate from immutable #58 HEAD, preserving syntax/workflow filters and migrations, add regression tests for orphaned fifth lease and unverified ack, then full D1 tests + PR merge-result CI.
 - Report: docs/reports/2026-11-11-pr58-pr59-code-migration-compatibility-audit.md (blob `f36345c08f37303aea56e11678e63facfb3163c5`).
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
@@ -1791,7 +1791,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Branch is not a PR; diverged from current #58 (3 ahead, 12 behind, merge-base `ec3f3266ca28c4fb5633a9475cc6f396a467797`). Thus current stack compatibility NOT VERIFIED.
 - Semantics caveat: patch records previous lease holder, not necessarily actor initiating status transition; contract should define actor_id as lease owner whose lease is closed. Non-leased status transitions still may have NULL actor. No independent review or hosted qualification.
 - Report: docs/reports/2026-11-11-projection-audit-actor-retention-review.md (commit `7f90d6ffa7aaa0acefc09ce74231d33b75029094`).
-- Next: include this patch in integration plan, clarify event actor semantics, then build a fresh integration candidate from current #58 HEAD with #59 changes and this correction; run complete tests + exact-head CI. No merge/deploy/dispatch.
+- Next: include this patch in integration plan, clarify event actor semantics, then build a fresh integration candidate from current #58 HEAD with #59 changes and this correction; run complete tests + PR merge-result CI. No merge/deploy/dispatch.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -1849,7 +1849,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - PR #67 exact-head workflow evidence listed by the component matrix: run `43600901063` Pool Contract Validation SUCCESS and run `43600901068` Isolated D1 Ledger Proof SUCCESS. The D1 proof reports 84 Workers-runtime tests, 1 upgrade-binding smoke and 2 frozen-fixture smoke tests. Combined commit status returned an empty contexts array; required ruleset contexts are NOT VERIFIED.
 - A0 source blob `14c31d66995d6f99ceb6ea5df060ba8e00848464`; test blob `0070fffdf0595b5ebd9edced0b0e92bebf3af38c`. The contract rejects three named paid routes but does not positively qualify free-quota route identity before invoking injected quota evidence verification. Issue #70 records this finding: https://github.com/VlDMlNSh/developer-cloud-pool/issues/70.
 - PR #68 remains OPEN / DRAFT / unmerged, head `8569d0b368b353beb78e8594509d8492abaec170`, compare 85 ahead / 0 behind against the observed default. Its qualification matrix states 24 provider slots are inventory-only, with 0 verified account identities and 0 verified quota domains; provider quota ledger remains pure/local and not integrated. Therefore do not add arbitrary provider IDs to an allowlist and do not admit any external free-quota route until an authoritative route/account/issuer/quota evidence source is implemented and qualified.
-- PR #68 exact-head CI previously observed: Pool Contract Validation run `43604562851` SUCCESS; Runner Resource Probe run `43604562855` SUCCESS. Runner probes do not qualify persistent capacity or agent runtime.
+- PR #68 PR merge-result CI previously observed: Pool Contract Validation run `43604562851` SUCCESS; Runner Resource Probe run `43604562855` SUCCESS. Runner probes do not qualify persistent capacity or agent runtime.
 - Context Window prior blob before this update: `8707a0ab0b2f66de9bae3441e0334c1621f89925`; its tail was stale at PR #65 and omitted PR #67/#68 and Issue #70. This entry is an append-only reconciliation; historical entries are preserved.
 - No code changes, merge, hosted D1 provisioning, deployment, production dispatch, provider/model call, or secret access in this pass. Independent qualification remains deferred until the pool is running. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next bounded engineering stage: reconcile the existing provider slot inventory and pure quota ledger with the A0 admission contract; define a typed, issuer/account/quota-domain-bound route qualification contract and adversarial tests. Do not claim routes qualified from inventory or mock adapters.
@@ -1893,12 +1893,12 @@ No rebase, cherry-pick, merge or code change was attempted. Documentation commit
 - GitHub PR base snapshot: `Основной` @ `edb3a52809c6ab937c6833c825ab538fdfa052e8`; compare DIVERGED 3 ahead / 2 behind; merge base `670ed18460506c5cba6757baf15954215a74cb0a`. Keep Draft; do not merge on this state.
 - Source blob `175876505bc3b1b240034a2d523d9ff12a6aa20e`; tests blob `7e4c73ea66e08a2b3eb31f86b9ec47afe8f5329a`; workflow blob `4e47b8e8850833d930cdd457bea91c2cec507576`.
 - `listEligibleRoutes()` now requires provider_verified quota evidence and a non-empty quotaDomainId for every billing class. Missing evidence/domain is fail-closed even when caller includes the billing class in its allowlist. Added 12 tests.
-- Exact-head Pool Contract Validation run `43685547993`: COMPLETED / SUCCESS at head `40a49acabd12aa178d3aa136244fb4f42231fbde`. Combined status contexts empty; required ruleset checks NOT VERIFIED.
+- PR merge-result Pool Contract Validation run `43685547993`: COMPLETED / SUCCESS at head `40a49acabd12aa178d3aa136244fb4f42231fbde`. Combined status contexts empty; required ruleset checks NOT VERIFIED.
 - Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/main/docs/reports/2026-11-15-provider-quota-ledger-fail-closed.md
 - Issue #70 updated: https://github.com/VlDMlNSh/developer-cloud-pool/issues/70
 - Limitation: this pure state machine does not authenticate provider/issuer/account evidence; future qualified evidence adapter and atomic A0/D1 integration are still required. No merge, deployment, hosted D1, dispatch, provider/model calls or secret reads.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: review PR #71's base drift and current exact-head CI; then define typed, freshness/revocation-bound route evidence and integrate with D1 approval/task/attempt/outbox without enabling dispatch.
+- Next: review PR #71's base drift and current PR merge-result CI; then define typed, freshness/revocation-bound route evidence and integrate with D1 approval/task/attempt/outbox without enabling dispatch.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1960,7 +1960,7 @@ PR #71 head remains `40a49acabd12aa178d3aa136244fb4f42231fbde`; compare to curre
 - Combined commit-status array empty; required status contexts NOT VERIFIED. Active ruleset `26550182` applies only to default `Основной`; it requires PR/thread resolution, but required approvals = 0 and no required status-check contexts. Branch-protection endpoint 403; further branch policy NOT VERIFIED. PR #72 is stacked on a non-default branch and is not covered by that default-only ruleset.
 - Trust boundary: qualification rows are assumed to be pre-qualified by a trusted authority. This adapter validates stored bindings/freshness/revocation but does NOT authenticate issuer cryptographically or prove provider/account/quota truth. Trusted qualification writer is not implemented.
 - No provider login/call, secret read, hosted D1, Worker deployment, dispatch, executor qualification, independent security review or merge. Independent review remains deferred until pool operation, per project decision.
-- Status: local atomic proof IMPLEMENTED / exact-head CI VERIFIED; route NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Status: local atomic proof IMPLEMENTED / PR merge-result CI VERIFIED; route NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: reconcile PR #67 / #72 ancestry with current default without stale stack import; verify effective required checks; after pool operation, perform independent technical/security/governance review. Keep dispatch disabled.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -2038,7 +2038,7 @@ Implement the trusted Qualified Route Evidence writer/verifier without provider 
 5. Add adversarial tests for signature mismatch, issuer substitution, cross-account/domain replay, digest mismatch, canonicalization ambiguity, expiry and revocation race. Then connect only the verified immutable result to the existing atomic D1 batch.
 6. Keep `dispatch:false`; do not deploy or call providers. Exact-head CI before any further promotion; independent audit remains after pool operation.
 
-Status: quota ledger IMPLEMENTED / exact-head CI VERIFIED in Draft PR #74; atomic A0→D1 IMPLEMENTED / exact-head CI VERIFIED in Draft PR #72; route qualification NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+Status: quota ledger IMPLEMENTED / PR merge-result CI VERIFIED in Draft PR #74; atomic A0→D1 IMPLEMENTED / PR merge-result CI VERIFIED in Draft PR #72; route qualification NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -2053,7 +2053,7 @@ This section supersedes the earlier PR #74 head `e1b51e7165f96c8c459c672943dfa8b
 - Exact-head workflow run `43692828719` / job `132746870777`: COMPLETED / SUCCESS at exact head `ebcdaeb3421889be0b710a4b6b6e83deeafa0144`; pool-contract validator PASS; YAML parse PASS; 13 quota tests PASS / 0 FAIL; dispatch gate false.
 - Final blobs: source `419f010a18c61abefafbb4845c55ea7c6bb1ab90`; tests `d5291729bdcf9261fcdb9be97998a9b8158bea23`; workflow `4e47b8e8850833d930cdd457bea91c2cec507576`.
 - At default snapshot `ea156150becba685640f4cf38014fc6f373154da`, default → PR #74 is DIVERGED 1 ahead / 4 behind; default → PR #72 is DIVERGED 67 ahead / 49 behind; default → PR #67 is DIVERGED 47 ahead / 49 behind; default → PR #73 is DIVERGED 4 ahead / 22 behind. The subsequent Context Window publication advances default once more. Re-read exact refs and comparisons on next `/next`.
-- PR #74 remains OPEN / DRAFT / UNMERGED. Its exact-head CI is verified, but combined status contexts are empty, no independent review exists, and required status contexts remain NOT VERIFIED.
+- PR #74 remains OPEN / DRAFT / UNMERGED. Its PR merge-result CI is verified, but combined status contexts are empty, no independent review exists, and required status contexts remain NOT VERIFIED.
 - Canonical report final blob: `a3d9dfde251062658629801168ade3ee3a758670`; checkpoint final blob: `d29b03c7f12a6ac8b9866b423c40db09a2b8ba87`; route checkpoint final blob: `e611b50c8d517637f64425d8e7a0981574037d1b`; contract final blob: `cd5ea0e6bae8927a50d2f9447a58032343e3e39e`.
 - No provider login/call, secret read, hosted D1, Worker deployment, dispatch, production resource creation or merge. Qualified Route Evidence remains NOT QUALIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next bounded step: implement the trusted Qualified Route Evidence writer/verifier with canonical serialization/digest, authenticated issuer provenance, provider/model/account/quota-domain binding, freshness and monotonic revocation; then bind only verified immutable evidence to the existing A0→D1 transaction. Keep dispatch disabled.
@@ -2096,7 +2096,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - No provider login/call, secret access, hosted D1, Worker deployment, dispatch, executor qualification, merge or independent audit. Independent audit remains deferred until operational pool.
 - Next bounded task: append-only D1 registry snapshot and issuer-key lifecycle, monotonic watermark CAS, then atomic same-batch check of registry epoch/key ID/revocation version in A0→D1 admission; add stale-import, revocation-race, rollback and key-rotation tests. Keep dispatch false.
 
-Status: root-signed bundle verifier IMPLEMENTED / exact-head CI VERIFIED; durable trusted registry NOT IMPLEMENTED; Qualified Route Evidence NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+Status: root-signed bundle verifier IMPLEMENTED / PR merge-result CI VERIFIED; durable trusted registry NOT IMPLEMENTED; Qualified Route Evidence NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -2123,7 +2123,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - All three PRs are OPEN; formal review submissions: 0 each. Exact-head CI: NOT VERIFIED. Parent controller run ID and child run/job IDs: NOT VERIFIED through available Actions read interface. Treat results as successful artifact/PR creation only, not independent verification or acceptance.
 - No merge, deployment, provider call, secret access, qualification or acceptance.
 - Cloud Pool default branch snapshot at start of review: Основной @ 6507823e7ec27caa9b2621daef964dba2d4cf436; this Context Window publication advances it.
-- Next step: resume trusted route-registry / durable admission implementation after re-reading refs, PR ancestry and exact-head CI. Contour A remains BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next step: resume trusted route-registry / durable admission implementation after re-reading refs, PR ancestry and PR merge-result CI. Contour A remains BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 ## Admission ledger verification — 2026-11-16 (follow-up)
@@ -2145,7 +2145,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Three role outputs found: Agent 1 PR #745 (head `f097f072fbfae6b3cd074502f81cb981d7e33f2b`, evidence blob `44cd6c23e3cd0f7218a2c3c76d6003c071041cd9`, evidence/bootstrap only); Agent 3 PR #746 (head `385e99a76dce5589496476b3a92cbfa440b02138`, audit blob `13b6f4f62428fd1328aeb7b3c0a874113564401a`, static report only); Agent 2 PR #747 (head `ac87ee03511c73d3763d766051e15367b937fad3`, evidence blob `09af44f9a75cfc838d68e294d0a8a653b5f3bf11`, static mapping only; runtime tests explicitly omitted). All target the same immutable SHA.
 - Separate Agent 1 PR #744 is from a different dispatch ID; do not count it as part of the current three-role set.
 - Review comments posted: PR #745 comment `6911879125` (scope correction); PR #746 comment `6911879989` (secret-scope and negative-test claims NOT VERIFIED without evidence); PR #747 comment `6911880592` (status correction to static mapping / tests NOT RUN). All three PRs OPEN/DRAFT; formal reviews 0.
-- PR-triggered runs on #745/#746/#747 show `action_required`; exact-head CI PASS not established. Parent controller run ID and child run/job IDs/conclusions remain NOT VERIFIED through the available GitHub Actions read interface.
+- PR-triggered runs on #745/#746/#747 show `action_required`; PR merge-result CI PASS not established. Parent controller run ID and child run/job IDs/conclusions remain NOT VERIFIED through the available GitHub Actions read interface.
 - Cloud Pool PR #98 CI 49/0 PASS (runs `43758657648`, `43758657644`); PR #100 CI 38/0 PASS (run `43826793313`), but runtime lock intentionally returns `DURABLE_LOCK_NOT_IMPLEMENTED`; PR #101 D1 replay-fence CI SUCCESS (run `43764995448`, job `132967987468`, artifact digest `69212472f7a2638219c3984a634cdb82df3f38b68acaa93b146536a43ea88aea`). These remain draft/unmerged with no formal reviews.
 - Cloud Pool Issue #96 remains PLANNED; no live Cloud Pool-native dispatch. Gemini parent dispatch/child jobs NOT VERIFIED. No merge/deployment/provider calls/secret reads/qualification/acceptance.
 - Browser fallback was unavailable: TinyFish returned non-retryable wallet balance `-$0.44`; no retry was attempted.
@@ -2157,26 +2157,26 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Report: ../reports/2026-11-16-next-gemini-ci-gate-and-dispatch-correlation.md.
 - New MediaHub Issue #301 owner `/next` comment posted: `6911904653`; target SHA remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. Parent controller run, three child run/job IDs and digests for this comment remain NOT VERIFIED. GitHub Actions wrapper available to this session only returns PR-triggered runs, so it cannot be used to prove issue_comment run outcome.
 - Exact-head PR runs for prior three-agent set: PR #745 (head `f097f072fbfae6b3cd074502f81cb981d7e33f2b`) five runs `43835143327`, `43835143456`, `43835143467`, `43835143520`, `43835143759` all `action_required`; PR #746 (head `385e99a76dce5589496476b3a92cbfa440b02138`) five runs `43835158454`, `43835158488`, `43835158528`, `43835158636`, `43835158520` all `action_required`; PR #747 (head `ac87ee03511c73d3763d766051e15367b937fad3`) five runs `43835185055`, `43835185405`, `43835185260`, `43835185088`, `43835185214` all `action_required`.
-- PRs #745/#746/#747 remain OPEN/DRAFT with 0 formal reviews each. Agent 1 evidence/checkpoint only; Agent 2 static contract mapping, runtime tests omitted; Agent 3 static audit report without attached test execution evidence. No exact-head CI PASS or qualification claim.
+- PRs #745/#746/#747 remain OPEN/DRAFT with 0 formal reviews each. Agent 1 evidence/checkpoint only; Agent 2 static contract mapping, runtime tests omitted; Agent 3 static audit report without attached test execution evidence. No PR merge-result CI PASS or qualification claim.
 - PR #744 is a separate Agent 1 dispatch and excluded from the three-role set.
 - Cloud Pool Issue #96 remains OPEN/PLANNED; parent Issue #94 requires a Cloud Pool-native controller and says MediaHub #301 is a separate project bridge, not a substitute. Dispatch remains prohibited until qualification gates pass.
 - PR #98 49/0 tests + static security/YAML PASS, but draft/unmerged and mergeable=false at last check. PR #100 38/0 tests; trusted author metadata hardening and fail-closed `DURABLE_LOCK_NOT_IMPLEMENTED`; draft/unmerged, no formal reviews. PR #101 is test-only D1 replay fence, no production dispatch.
 - No merge, deployment, provider/model call, secret read, paid fallback, qualification or acceptance. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: implement genuine storage-backed repository-wide lease with monotonic fencing, expiry and crash recovery under Issue #94; keep dispatch disabled pending exact-head CI, governance, trusted-main no-secret probe and independent review.
+- Next: implement genuine storage-backed repository-wide lease with monotonic fencing, expiry and crash recovery under Issue #94; keep dispatch disabled pending PR merge-result CI, governance, trusted-main no-secret probe and independent review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 ## Four-agent Cloud Pool Issue #94 execution update — 2026-11-16
 
 - Owner-directed current qualification wave is exactly four isolated Gemini task executions: researcher, implementation designer, tester, security auditor. This supersedes earlier three-child wording for this wave only; it does not assert four proven Google account identities or independent quotas.
-- Issue #94 was rewritten and re-read successfully: https://github.com/VlDMlNSh/developer-cloud-pool/issues/94. Its acceptance criteria now consistently require four unique task envelopes, designated credential slots, one immutable target SHA, owner-only Issue #96 /next, source-comment idempotency, durable lease/fencing/recovery, artifact provenance, exact-head CI and independent review.
+- Issue #94 was rewritten and re-read successfully: https://github.com/VlDMlNSh/developer-cloud-pool/issues/94. Its acceptance criteria now consistently require four unique task envelopes, designated credential slots, one immutable target SHA, owner-only Issue #96 /next, source-comment idempotency, durable lease/fencing/recovery, artifact provenance, PR merge-result CI and independent review.
 - Issue #96 carries the four-child amendment: https://github.com/VlDMlNSh/developer-cloud-pool/issues/96. Its prior status remains PLANNED; the amendment does not enable dispatch.
 - PR #107 remains OPEN/DRAFT and isolated. Candidate branch: feat/four-account-gemini-controller-2026-11-16. Candidate code implements four task envelopes through injected Gemini clients but is not production-integrated. Exact head must be re-read before treating CI as qualifying.
 - Workflow run 43868830501 on candidate commit 027492668e7721a5371b38997bc76a6cd6a50cd4 reports COMPLETED/SUCCESS; job log evidence must be inspected before assigning test-level acceptance. This run alone does not qualify live dispatch or production controller.
 - Four secret names/values, four distinct Google account identities and quota ownership: NOT VERIFIED. Secret values were not read. Provider calls and live dispatch: NOT RUN.
 - Durable repository-wide lease/fencing/crash recovery, trusted owner-event production provenance, Supervisor integration, independent security review and formal PR review: NOT VERIFIED / NOT RUN.
 - No merge, deployment or Contour A acceptance. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
-- Next bounded step: implement the real durable repository-wide lease with monotonic fencing, expiry and crash recovery; add adversarial no-secret tests; verify exact-head CI and independent review. Keep live dispatch disabled.
+- Next bounded step: implement the real durable repository-wide lease with monotonic fencing, expiry and crash recovery; add adversarial no-secret tests; verify PR merge-result CI and independent review. Keep live dispatch disabled.
 
 Canonical MediaHub map (separate project/control plane): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -2193,7 +2193,7 @@ Canonical MediaHub map (separate project/control plane): https://github.com/VlDM
 - Next step: implement and adversarially test durable lease/fencing/recovery and production caller provenance; then provide a separately permissioned, no-paid-fallback qualification path. Only then run four live, individually attributable test tasks.
 
 
-## Pass 38 — exact-head CI regression and canonical reconciliation replay correction — 2026-11-22
+## Pass 38 — PR merge-result CI regression and canonical reconciliation replay correction — 2026-11-22
 
 - Report: [docs/reports/2026-11-22-pass38-exact-head-ci-reconciliation-replay-correction.md](../reports/2026-11-22-pass38-exact-head-ci-reconciliation-replay-correction.md).
 - PR #165 remains OPEN / DRAFT / UNMERGED; implementation branch `feat/pass36-issuer-bound-attempt-reconciliation-2026-11-21`; frozen base branch `feat/pass35-authenticated-d1-lease-adapter-2026-11-20`.
@@ -2233,7 +2233,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Existing PR merge-result workflows remain SUCCESS: D1 run 45212088972 and Pool Contract run 45212089137. They do not cover this newly identified issue; rerun both after remediation.
 - Formal independent/external review: NOT RUN. PR #168 remains OPEN / DRAFT / UNMERGED. No dispatch, hosted D1, deployment, provider calls, merge, or execution authorization.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
-- Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
+- Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun PR merge-result CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -2260,7 +2260,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 
 - Canonical target verified: `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. No code changes in this pass.
 - Owner-triggered workflow [52146834363](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146834363), job [161248381058](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146834363/job/161248381058): contract and runner jobs SUCCESS. Job log confirms pinned SentinelX installer, Chrome 159, Agent Browser doctor 9 pass / 1 warn / 0 fail, DevToolsActivePort ready, open/snapshot/close success, and six-minute bounded window.
-- Important qualification boundary: this workflow ran the canonical teardown implementation that only prints “cleanup attempted”; it does not verify service/identity/group/path removal. Therefore PASS372 proves the browser smoke path and workflow completion, NOT verified teardown. PR #280 contains stronger fail-closed teardown verification, but remains OPEN/DRAFT/UNMERGED, is based on stale canonical base `cfd948133ed52717de0ad82404dba6a405f7961f`, and its last known checks (`52136067930`, `52136067946`) are on an earlier PR head `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`; current exact-head CI and independent review are NOT VERIFIED.
+- Important qualification boundary: this workflow ran the canonical teardown implementation that only prints “cleanup attempted”; it does not verify service/identity/group/path removal. Therefore PASS372 proves the browser smoke path and workflow completion, NOT verified teardown. PR #280 contains stronger fail-closed teardown verification, but remains OPEN/DRAFT/UNMERGED, is based on stale canonical base `cfd948133ed52717de0ad82404dba6a405f7961f`, and its last known checks (`52136067930`, `52136067946`) are on an earlier PR head `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`; current PR merge-result CI and independent review are NOT VERIFIED.
 - Current SentinelX inventory read-back: Free plan, one active slot; 0 connected, 8 offline, 3 disabled. Latest ephemeral runner `host_e424813bef668828` (`runnervmdxvd2`) connected only during run 52146834363 and disconnected at 17:49:32Z. Other offline hosts are prior ephemeral runner identities. User-disabled enrolled hosts include `host_5f7264034bdf0b51` (`Voktors-Mac-mini.local`), `host_58114817a6ab4dd0` (`mh-dev-01`) and `host_5bda3b5006655e9e` (`mh-dev-02`). No connected persistent executor is currently available; no operation was attempted against disabled/offline hosts.
 - PR #279 remains OPEN/DRAFT/UNMERGED with base `cfd948133ed52717de0ad82404dba6a405f7961f`; its Context Window is a working document, not canonical. PR #280 likewise remains open/draft and needs current-base reconciliation plus fresh exact-head checks before review/merge.
 - Active ruleset `26550182` targets only `refs/heads/Основной`, requires PR and review-thread resolution, requires 0 approvals, and has no bypass actors. Branch API reports `protected=false`; ruleset is the effective protection evidence. PR #281 and #282 are merged at `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
@@ -2411,7 +2411,7 @@ PASS379 checkpoint: `docs/checkpoints/2026-12-27-pass379-github-api-dispatch-cap
 - No Pages deployment, production mutation, D1 write/migration, workflow dispatch, provider/model API call, secret access or paid fallback occurred. Contour A NOT ACCEPTED; Contour B BLOCKED.
 
 ### Next
-1. Consolidate PR #286's complementary observer assertions into the broader PR #285, then rerun exact-head CI and obtain independent security review; preserve no-merge until governance is satisfied.
+1. Consolidate PR #286's complementary observer assertions into the broader PR #285, then rerun PR merge-result CI and obtain independent security review; preserve no-merge until governance is satisfied.
 2. Obtain owner authorization to enable Cloudflare Access (or specify an already approved identity provider) and configure an owner-only policy for the preview hostname; then implement and test authenticated session enforcement before any task API.
 3. Keep provider execution disabled until Cloud Pool-specific secret provisioning, provider identity separation, quota ledger, single-use task admission, executor trust boundary and audit correlation are implemented and independently reviewed.
 4. Revisit PASS379's GitHub Actions dispatch API blocker and Issue #5 teardown finding before remote browser qualification.
@@ -2424,22 +2424,22 @@ PASS380 checkpoint: `docs/checkpoints/2026-12-27-pass380-cloud-preview-agent-int
 
 ### Target / scope
 - Canonical target remains `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
-- One bounded source-consolidation pass: absorb the complementary Pages observer contract test from PR #286 into broader PR #285, correct test semantics to match the stricter PR #285 Worker, rerun exact-head CI. No merge, deployment, D1 write, secret read, provider call or dispatch.
+- One bounded source-consolidation pass: absorb the complementary Pages observer contract test from PR #286 into broader PR #285, correct test semantics to match the stricter PR #285 Worker, rerun PR merge-result CI. No merge, deployment, D1 write, secret read, provider call or dispatch.
 
 ### Code changes
 - PR #285 branch `reconcile/pass374-live-preview-source-of-truth` now HEAD `1d3fd97802f7750c4ce69f0753dff02cda6fd943` (base canonical unchanged).
 - Added `tests/pages-observer.test.mjs` from PR #286. The test verifies the primary D1 runtime-row query, dispatch remains false, no D1 configuration, D1 error non-disclosure/fail-closed behavior, mutating-method rejection, unknown GET route 404, responsive UI/CSP/security headers, bodyless HEAD and checked-in assets.
-- First exact-head CI attempt at `930a1d74...` exposed one test-contract mismatch: the imported test sent POST to an unknown route but expected 404; PR #285 Worker correctly rejects mutation with 405. Corrected the assertion to GET for 404, then explicitly asserted POST receives 405 + `Allow: GET, HEAD` + `METHOD_NOT_ALLOWED`.
+- First PR merge-result CI attempt at `930a1d74...` exposed one test-contract mismatch: the imported test sent POST to an unknown route but expected 404; PR #285 Worker correctly rejects mutation with 405. Corrected the assertion to GET for 404, then explicitly asserted POST receives 405 + `Allow: GET, HEAD` + `METHOD_NOT_ALLOWED`.
 - PR #285 changed files now 20. No runtime implementation, credentials, permissions or deployment configuration changed in this pass.
 
-### Exact-head CI — final HEAD 1d3fd978...
+### PR merge-result CI associated with final head 1d3fd978...
 - Pool Contract Validation run `52154974156`: SUCCESS; job `161274437157` SUCCESS. Workflow syntax/security checks pass; dispatch-disabled assertion passes. Chrome lifecycle job `161274439319` SKIPPED (expected for PR event; not live browser evidence).
 - Cloud Pool Pages Preview Smoke run `52154974081`: SUCCESS; job `161274436694` SUCCESS against existing public preview baseline.
 - Cloud Pool Observer Validation run `52154974061`: SUCCESS; job `161274436587` SUCCESS; `npm ci`, `npm run check`, `npm test`, and `npm run validate:ui` all passed.
-- Earlier failed attempt run `52154851722` at `930a1d74...` is superseded by corrected exact-head CI and must remain visible as a resolved test defect, not hidden.
+- Earlier failed attempt run `52154851722` at `930a1d74...` is superseded by corrected PR merge-result CI and must remain visible as a resolved test defect, not hidden.
 
 ### PR overlap disposition
-- PR #285 remains OPEN / DRAFT / UNMERGED, 20 files, base canonical SHA unchanged. No reviews or review threads.
+- PR #285 remains OPEN / DRAFT / UNMERGED, 20 files, base canonical SHA unchanged. PR run checks are associated with source HEAD 1d3fd978..., while the jobs checked out synthetic merge-result SHA eda892a27c487a444bb7e8df019e7e577d12d4b9. No reviews or review threads.
 - PR #286 remains OPEN / DRAFT / UNMERGED. Its observer test file is now included in #285. It is not safe to close or merge automatically: its Pages smoke workflow and Worker differ from #285 (including different mutation handling and workflow trigger scope). Keep #286 as comparison evidence pending explicit source consolidation/review; do not merge both independently.
 - PR #283 and #284 remain OPEN / DRAFT / UNMERGED. No independent review evidence.
 - Ruleset `26550182` remains active on canonical branch: PR required, review-thread resolution required, zero mandatory approvals, no bypass actors, deletion/non-fast-forward blocked. Do not infer branch protection from `protected=false`.
@@ -2453,8 +2453,8 @@ PASS380 checkpoint: `docs/checkpoints/2026-12-27-pass380-cloud-preview-agent-int
 
 ### Status
 - Complementary observer tests consolidated into PR #285: VERIFIED.
-- Exact-head contract CI: VERIFIED.
-- Exact-head observer tests/UI validation: VERIFIED.
+- PR merge-result contract CI: VERIFIED.
+- PR merge-result observer tests/UI validation: VERIFIED.
 - Existing public preview smoke: VERIFIED (baseline only; this PR is not deployed).
 - Live Chrome lifecycle on PR: NOT RUN (skipped by workflow event).
 - SentinelX remote browser execution / teardown: NOT VERIFIED.
