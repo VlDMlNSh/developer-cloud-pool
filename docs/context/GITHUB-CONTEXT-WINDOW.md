@@ -2336,3 +2336,12 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: owner starts the existing ephemeral runner workflow on `Основной`, then immediately sends `/next` while the six-minute window is open. Inspect exact connected host/capabilities and run bounded public read-only Agent Browser navigation/snapshot through SentinelX, close browser, then verify teardown. Do not enable a persistent host.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### PASS378 follow-up — Issue #5 / PR #284 exact-head verification
+
+- Issue #5 remains OPEN and is the authoritative scope: GitHub-hosted ephemeral runner only, no persistent host. Its PASS364 teardown finding remains open on canonical: current cleanup suppresses command errors and does not assert resource removal.
+- PR #284 updated on current canonical base; head `b46a441d57c963f0ceb424e136d0e06f64c46d80`. Added `agent-browser skills get core` before browser commands, logs only the skill digest, switches local smoke to allowlisted `https://example.com`, and includes fail-closed cleanup checks for service, account/group and runtime paths.
+- Exact-head CI: SentinelX Contract run 52152862037 SUCCESS; Pool Contract run 52152861934 SUCCESS. Live Chrome lifecycle job was SKIPPED because this is a PR event. No live ephemeral runner, remote command or teardown verification on the updated PR head.
+- PR #284 remains OPEN/DRAFT/UNMERGED, no formal reviews/review threads. Changes are not canonical. Do not merge automatically.
+- Report updated: `docs/reports/2026-12-27-pass378-ephemeral-agent-browser-remote-control.md`.
