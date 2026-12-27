@@ -2578,3 +2578,51 @@ MediaHub canonical map/checkpoint: https://github.com/VlDMlNSh/mediahub-os/blob/
 - MediaHub main remains 1694cde38c7b7d69baf9676b4908c1bb6e197fbe. PR #766 remains OPEN/DRAFT/UNMERGED at source HEAD ae9428e58342a3f6620711d3f80df504fe84ad8f; zero independent reviews. MediaHub docs branch docs/mediahub-chat-tree-map-20261012 now records Wave 478; latest docs branch HEAD b7b52555ab1fc6510913f357f616f3d523f779ab.
 - Cloud Pool Context Window latest working-branch blob is updated after PASS382; default branch remains unchanged.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+## PASS383 — FCC executor and Cloud Pool dispatch boundary audit — 2026-12-27
+
+### Immutable target and source read-back
+- Canonical branch `Основной` re-read directly from GitHub: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; commit signature reported verified. No canonical write occurred.
+- Working documentation PR #283 remains OPEN/DRAFT/UNMERGED, head `5e00711d19c050c503a5d2d82b229cde3de99779`, base canonical unchanged. PASS383 docs below are working-branch evidence, not canonical state.
+- Active repository ruleset #26550182 re-read: applies to `refs/heads/Основной`; PR required; deletion and non-fast-forward blocked; review-thread resolution required; zero required approving reviews; no bypass actors. This is not an independent security review.
+
+### FCC executor candidate — PR #287
+- PR #287 remains OPEN/DRAFT/UNMERGED, branch `integration/pass382-fcc-current-canonical-2026-12-27`, exact source HEAD `d15ec330f70fdd2d1944085562c87f17fee67390`, base `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; mergeable=true; 5 files changed; no formal reviews.
+- Exact source-head push workflow [52157282982](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52157282982), job `161281775931`: SUCCESS.
+- PR-head FCC workflow [52157288042](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52157288042), job `161281791156`: SUCCESS. Workflow explicitly checks out `github.event.pull_request.head.sha`; job log verified pinned FCC source, official Claude Code CLI 2.1.352 signed release manifest and binary checksum, invocation of `fcc-claude`, one streaming request to loopback mock provider, and sanitized evidence status PASS.
+- Pool Contract Validation [52157288007](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52157288007): SUCCESS; dispatch-disabled assertion passed. SentinelX Chrome lifecycle job was SKIPPED on PR event.
+- Artifact `17994998292`, 742 bytes, digest `sha256:3e9d2ba9dd1767410095bb068bd8507f81353630eefb721af607bab7573edd4e`, expires 2027-01-03.
+- The bridge uses a synthetic custom OpenAI-compatible provider and synthetic credentials only. No real provider credentials, external provider requests, GitHub token forwarding, deployment, or task dispatch occurred.
+- The pinned FCC source `Alishahryar1/free-claude-code@eb92e4c07af0d6ad8881dce1cd958c3d072c27c5` has a Gemini provider descriptor, `GEMINI_API_KEY` credential binding, Gemini adapter factory and native Gemini provider tests. FCC is AGPL-3.0-only; legal review remains a gate before network-exposed publication/redistribution. The PR #287 mock bridge does not yet execute the native Gemini adapter.
+
+### Cloud Pool control plane — current canonical source
+- `.github/workflows/pool-supervisor.yml` is a scheduled heartbeat that only verifies the legacy dispatch remains retired.
+- `scripts/pool-supervisor.mjs` exits fail-closed if `POOL_DISPATCH_ENABLED=true`; otherwise it reports heartbeat-only operation.
+- `.github/workflows/pool-worker.yml` is a retired legacy DSH workflow that deliberately fails closed. It does not launch FCC.
+- Issue #96 remains OPEN/PLANNED and is the sole intended owner-only Cloud Pool `/next` control surface. Its contract requires exact top-level owner comment, immutable default-branch SHA, source-comment idempotency, durable admission before child dispatch, run reconciliation and fail-closed behavior. Owner scope correction specifies first CODE executor = Claude Code + ECC + FCC on a verified free API route; Gemini child agents are optional, not a launch blocker.
+- No production owner-authenticated task admission or Cloud Pool-to-MediaHub executor bridge is implemented on canonical. Preview remains observer-only per prior evidence.
+
+### Provider and cross-repository boundary
+- MediaHub PR #766 is still OPEN/DRAFT/UNMERGED; it adds an owner-gated FCC Gemini Free Tier route but has no independent review. Its CI skipped live dispatch/worker jobs. Gemini secret presence and no-billing/free-tier eligibility are NOT VERIFIED; no live inference occurred.
+- Provider keys remain in their originating MediaHub GitHub Actions secret scope. They were not read or copied into Cloud Pool, Cloudflare, browser code, logs or artifacts.
+- A Cloud Pool-triggered MediaHub worker requires an approved cross-repository dispatch identity (e.g. narrowly scoped GitHub App installation token) and a trusted admission/result protocol. Do not rely on Cloud Pool GITHUB_TOKEN for cross-repository dispatch, expose keys to browser, or invent an unapproved workaround.
+- Connected GitHub integration exposes no workflow_dispatch write operation. Existing comment-triggered no-secret MediaHub /probe is not an FCC worker dispatch route.
+
+### Reuse First and decision
+- Reuse the pinned FCC implementation and official Claude Code CLI verification already in PR #287; do not reinstall/reimplement the CLI.
+- Reuse the MediaHub-side provider secret boundary and existing FCC Gemini adapter; do not duplicate or move provider keys.
+- Keep local GPU inference deferred until an owner-operated remote GPU server exists; the eventual backend must plug into the same executor/provider interface.
+- No code or runtime configuration changed in PASS383. This bounded pass reconciled source, CI, ruleset, owner admission contract and provider trust boundaries. No new dependencies, no secrets read, no provider calls, no dispatch, no merge/deployment/production mutation. Actual time not measured; estimated time not assigned.
+
+### Status and next gate
+- FCC + official Claude Code CLI + synthetic mock-provider path: VERIFIED within PR #287's exact tested scope.
+- Native Gemini adapter source presence in pinned FCC: VERIFIED; execution through Claude Code CLI: NOT RUN.
+- Real API provider call via FCC: NOT RUN.
+- Cloud Pool owner-authenticated task admission and durable queue/lease: NOT VERIFIED / NOT QUALIFIED.
+- Cloud Pool → MediaHub cross-repository task dispatch/result bridge: NOT IMPLEMENTED.
+- Independent security review of PR #287 and PR #766: NOT VERIFIED.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+- Next bounded engineering pass: inspect the latest D1 proof/lease lineage and remediate the trusted-time/lease authority blocker before wiring any executor dispatch. Then add a task-scoped, least-privilege cross-repository controller that keeps provider secrets in MediaHub Actions and records immutable task/run/artifact provenance. Dispatch stays disabled until all admission and security gates pass.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
