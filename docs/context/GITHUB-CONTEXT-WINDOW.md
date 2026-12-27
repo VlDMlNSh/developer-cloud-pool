@@ -2755,3 +2755,43 @@ Contour A: NOT ACCEPTED. Contour B: BLOCKED.
 Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-27-pass388-gemini-envelope-contract.md
 Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-27-pass388-gemini-envelope-contract.md
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS389 — gated Cloud Pool Gemini Agent 1 receiver — 2026-12-27
+
+### Current refs
+- Cloud Pool canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Cloud Pool D1 PR #288: OPEN / DRAFT / UNMERGED @ `6f9b263d135c217a83770ac7325f56cddd4e6488`; synthetic proof only, not hosted durable admission qualification.
+- MediaHub canonical `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- MediaHub PR #767: OPEN / DRAFT / UNMERGED @ `e8bb3352f0a37d5ffcda40bfe788c12dd8997fe6`.
+
+### PASS389 work
+- Added MediaHub `.github/workflows/cloud-pool-gemini-receiver.yml`, restricted to workflow_dispatch on trusted main and a dedicated configured GitHub App actor. It fails closed unless `CLOUD_POOL_GEMINI_BRIDGE_ENABLED=true`, actor variable is non-empty, and both actor contexts match.
+- Added `scripts/cloud_pool_gemini_receiver.py` to validate actor/ref and verify the signed Issue #96 envelope before any Cloud Pool checkout/provider credentials are mapped.
+- Receiver checks out Cloud Pool at the envelope-pinned full SHA using a separate `CLOUD_POOL_GITHUB_TOKEN`, then runs fixed Gemini Agent 1 via the existing pinned Gemini CLI action and MediaHub `GEMINI_API_KEY`; artifact upload enabled.
+- Added seven receiver security-contract tests; included workflow in actionlint, validation workflow and controller no-secret PR path coverage.
+- Updated `docs/architecture/CLOUD-POOL-GEMINI-BRIDGE-ENVELOPE-CONTRACT.md`.
+- Reuse First: existing HMAC verifier, official pinned Gemini CLI action, pinned checkout, Python unittest/PyYAML/actionlint; zero new third-party dependencies.
+
+### Exact-head evidence — MediaHub SHA `e8bb3352f0a37d5ffcda40bfe788c12dd8997fe6`
+- Gemini workflow contract validation [52163127484](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127484): SUCCESS; actionlint; 9 unittest groups / 74 tests total, receiver 7/7 and envelope 14/14.
+- Gemini controller no-secret PR probe [52163127546](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127546): SUCCESS; PR untrusted context correctly classified; no readiness/dispatch.
+- Astra Verify [52163127557](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127557): SUCCESS.
+- AI Factory verification [52163127483](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127483): SUCCESS.
+- Provider contract verification [52163127485](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127485): SUCCESS.
+- Astra Cloud Runtime Validation [52163127617](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163127617): SUCCESS.
+- All five required MediaHub ruleset checks green on exact head; active ruleset `26108066`. Formal reviews: 0. PR #767 remains Draft/unmerged.
+
+### Boundaries and blockers
+- Receiver implementation is VERIFIED at contract/CI level, but operational receiver is NOT VERIFIED: bridge enablement/actor variables and HMAC/Cloud Pool checkout credentials are not configured or verified. Secret values were not read.
+- Cloud Pool sender, durable Issue #96 admission, owner-authenticated comment binding, D1 lease/fencing integration, dispatch idempotency/reconciliation and result collector remain NOT IMPLEMENTED.
+- No provider call, live dispatch, D1 hosted write/migration, deployment, merge or production mutation. The receiver is disabled by default.
+- Independent security review is outstanding; CI is not independent review. Owner deferral comment #6974279341 remains recorded.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+### Next
+Qualify D1 admission and exact owner-authenticated Issue #96 semantics on current Cloud Pool canonical SHA. Then implement the Cloud Pool sender with fixed receiver workflow invocation, HMAC envelope signing, source-comment idempotency, ambiguous dispatch reconciliation and durable run/job/artifact digest callback. Keep receiver gates disabled until independent security and credential/quota governance pass.
+
+Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-27-pass389-gemini-receiver.md
+Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-27-pass389-gemini-receiver.md
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
