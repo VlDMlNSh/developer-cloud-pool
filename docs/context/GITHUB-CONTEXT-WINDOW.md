@@ -3,7 +3,7 @@
 **Canonical repository:** `VlDMlNSh/developer-cloud-pool`
 **Canonical branch:** `Основной`
 **Target / observed HEAD:** `cfd948133ed52717de0ad82404dba6a405f7961f` (GitHub branch API; latest Actions runs 51611575988 and 51539835590 reference this SHA).
-**Working branch:** `docs/pass363-current-reconciliation-2026-12-24`, created from the canonical HEAD for documentation-only reconciliation. It is not canonical and is not merged.
+**Working branch:** `docs/pass363-current-reconciliation-2026-12-24`, created from the canonical HEAD for documentation-only reconciliation. It is not canonical and is not merged. This branch is the sole working copy for the unified Context Window/checkpoint; do not create competing copies.
 **Priority:** Contour A only. Contour B remains BLOCKED until Contour A is ACCEPTED.
 
 ## Pass 363 — current verified reconciliation
@@ -2309,14 +2309,17 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 ## Pass 366 — SentinelX teardown contract assertions — 2026-12-27
 
 - Revalidated canonical base `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`.
-- Runtime remediation PR #280: [fix(sentinelx): verify ephemeral runner teardown](https://github.com/VlDMlNSh/developer-cloud-pool/pull/280), branch `fix/sentinelx-verified-teardown-2026-12-24`, current head after report commit `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e`; OPEN / DRAFT / UNMERGED.
-- Initial SentinelX contract run `52135344205` failed two brittle tests that assumed one-line cleanup commands. The implementation uses a multiline `sudo rm -rf`; this was a stale assertion mismatch, not proof of runtime cleanup failure.
-- Updated `tests/test_sentinelx_ephemeral_runner.py` at code commit `362a9c0a8e09e8914836f70e1c7c0d1fa0c77b50` to validate the multiline cleanup command, each path, and whitespace/newline-tolerant staged Chrome cleanup.
-- Exact-head SentinelX contract run `52135535717` on code SHA `362a9c0`: COMPLETED / SUCCESS; job `161212115489`, static security contract tests SUCCESS. Exact-head Pool Contract Validation `52135535725`: COMPLETED / SUCCESS.
-- PASS366 report added to PR #280 at `docs/reports/2026-12-27-pass366-sentinelx-teardown-contract-alignment.md`, commit `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e`. At report head, SentinelX contract run `52135673552` and Pool Contract Validation `52135673563` both COMPLETED / SUCCESS.
-- Active ruleset `26550182` targets `refs/heads/Основной`; pull request required, 0 approving reviews, review-thread resolution required, no bypass actors. PR #280 has 0 submitted reviews; no merge performed.
-- No workflow dispatch, enrollment code, secret read, provider/model request, production mutation or deployment. SentinelX live runner lifecycle, Agent Browser open/snapshot/close and verified host teardown remain NOT VERIFIED until the owner-controlled fresh one-time enrollment gate is completed.
-- Existing SentinelX continuity context `sxc_Q4TBM19D` is active, revision 33.
+- Runtime remediation PR #280: [fix(sentinelx): verify ephemeral runner teardown](https://github.com/VlDMlNSh/developer-cloud-pool/pull/280), branch `fix/sentinelx-verified-teardown-2026-12-24`, latest verified PR HEAD `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`; OPEN / DRAFT / UNMERGED; mergeable=true at last read.
+- Initial SentinelX contract run `52135344205` failed two brittle tests that assumed one-line cleanup commands. The implementation uses multiline cleanup; this was a stale assertion mismatch, not proof of runtime cleanup failure.
+- Updated `tests/test_sentinelx_ephemeral_runner.py` at code commit `362a9c0a8e09e8914836f70e1c7c0d1fa0c77b50` to validate multiline cleanup paths and whitespace/newline-tolerant staged Chrome cleanup.
+- Final PR-head SentinelX contract run [`52136067946`](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52136067946): COMPLETED / SUCCESS; job `161213842462`; log confirms 14 tests, 0 failures (`Ran 14 tests`; `OK`).
+- Final PR-head Pool Contract Validation [`52136067930`](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52136067930): COMPLETED / SUCCESS; workflow syntax and security invariants passed. Chrome lifecycle integration job was SKIPPED because the run was not a manual `workflow_dispatch` event.
+- Earlier report-head checks `52135673552` and `52135673563` also passed; final checks above are on the latest PR HEAD.
+- Active ruleset `26550182` targets `refs/heads/Основной`; pull request required, 0 approving reviews, review-thread resolution required, no bypass actors. PR #280 has no formal review evidence; no merge performed.
+- SentinelX workflow `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml` is ACTIVE, manual-dispatch only and runner job is guarded to `refs/heads/Основной`. SentinelX Free inventory: 0 connected, 7 offline, 3 disabled; 1 active slot available. Offline hosts last disconnected 2026-12-13.
+- No fresh enrollment code issued/submitted; no workflow dispatch; no real runner lifecycle, Agent Browser session or teardown verification in this pass. No secret values read.
+- Existing SentinelX continuity context `sxc_Q4TBM19D` remains active and was updated in place; no new context created.
+- PASS366 report: [2026-12-27-pass366-sentinelx-teardown-contract-alignment.md](../reports/2026-12-27-pass366-sentinelx-teardown-contract-alignment.md) on PR #280 branch. This Context Window and the existing checkpoint remain on PR #279 branch; neither docs branch is canonical until merged.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
-- Next: independently review PR #280, then obtain a fresh one-time enrollment code through the owner-controlled channel and verify real runner enrollment, Agent Browser lifecycle, service health/capabilities and teardown. Do not dispatch before the enrollment gate is explicitly ready.
+- Next: owner rotates the existing Actions secret `SENTINELX_ENROLL_CODE` with a fresh one-time code in GitHub Settings and manually dispatches the active workflow once on canonical `Основной`. Then verify runner enrollment, Agent Browser doctor/open/snapshot/close, SentinelX service/capabilities and verified teardown. Do not paste the secret into chat.
 
