@@ -2304,3 +2304,19 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## Pass 366 — SentinelX teardown contract assertions — 2026-12-27
+
+- Revalidated canonical base `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- Runtime remediation PR #280: [fix(sentinelx): verify ephemeral runner teardown](https://github.com/VlDMlNSh/developer-cloud-pool/pull/280), branch `fix/sentinelx-verified-teardown-2026-12-24`, current head after report commit `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e`; OPEN / DRAFT / UNMERGED.
+- Initial SentinelX contract run `52135344205` failed two brittle tests that assumed one-line cleanup commands. The implementation uses a multiline `sudo rm -rf`; this was a stale assertion mismatch, not proof of runtime cleanup failure.
+- Updated `tests/test_sentinelx_ephemeral_runner.py` at code commit `362a9c0a8e09e8914836f70e1c7c0d1fa0c77b50` to validate the multiline cleanup command, each path, and whitespace/newline-tolerant staged Chrome cleanup.
+- Exact-head SentinelX contract run `52135535717` on code SHA `362a9c0`: COMPLETED / SUCCESS; job `161212115489`, static security contract tests SUCCESS. Exact-head Pool Contract Validation `52135535725`: COMPLETED / SUCCESS.
+- PASS366 report added to PR #280 at `docs/reports/2026-12-27-pass366-sentinelx-teardown-contract-alignment.md`, commit `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e`. At report head, SentinelX contract run `52135673552` and Pool Contract Validation `52135673563` both COMPLETED / SUCCESS.
+- Active ruleset `26550182` targets `refs/heads/Основной`; pull request required, 0 approving reviews, review-thread resolution required, no bypass actors. PR #280 has 0 submitted reviews; no merge performed.
+- No workflow dispatch, enrollment code, secret read, provider/model request, production mutation or deployment. SentinelX live runner lifecycle, Agent Browser open/snapshot/close and verified host teardown remain NOT VERIFIED until the owner-controlled fresh one-time enrollment gate is completed.
+- Existing SentinelX continuity context `sxc_Q4TBM19D` is active, revision 33.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: independently review PR #280, then obtain a fresh one-time enrollment code through the owner-controlled channel and verify real runner enrollment, Agent Browser lifecycle, service health/capabilities and teardown. Do not dispatch before the enrollment gate is explicitly ready.
+
