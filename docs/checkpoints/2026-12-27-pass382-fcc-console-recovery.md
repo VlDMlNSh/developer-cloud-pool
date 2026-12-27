@@ -28,6 +28,7 @@ The FCC workflow was extended to run on the dedicated candidate branch push as w
 - Final artifact 17994823583: 742 bytes, GitHub digest `sha256:972f215a722c75fb4c1ddeb519600966539badb9736c483730a11305cf2a20d6`; evidence JSON SHA-256 `c431c0ce5d23d1b13275b6ea4dfe7aa8544f0d0b87ffad083d5f842b0effa5b9`; expires 2027-01-03.
 - Artifact inspection confirms official Claude Code CLI 2.1.352 signed release verification, FCC proxy auth, real `fcc-claude` launcher invocation and one streaming request to loopback mock provider.
 - No real credentials, external provider calls, paid fallback, secret emission, live Gemini canary or deployment.
+- The exact pinned FCC source commit `eb92e4c07af0d6ad8881dce1cd958c3d072c27c5` contains native Gemini provider metadata/handlers (`GEMINI_API_KEY`, Google AI Studio base URL). PASS382 did not exercise this adapter; live/synthetic Gemini adapter qualification remains NOT VERIFIED.
 - PR #287 OPEN / DRAFT / UNMERGED; formal reviews 0.
 
 ## Recovered pre-existing product work
