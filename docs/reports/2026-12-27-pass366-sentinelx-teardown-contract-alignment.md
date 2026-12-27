@@ -1,0 +1,21 @@
+# PASS366 — SentinelX teardown contract assertion alignment
+
+- Date: 2026-12-27.
+- Mission: repair stale static assertions in the existing verified-teardown PR; no runtime enrollment or dispatch.
+- Canonical base: `Основной` @ `cfd948133ed52717de0ad82404dba6a405f7961f`.
+- Working PR: [#280](https://github.com/VlDMlNSh/developer-cloud-pool/pull/280), branch `fix/sentinelx-verified-teardown-2026-12-24`.
+- Initial PR head: `a4f32cb8879ab7f55ed87124d3f0d567d8c36b2b`.
+- Initial failing SentinelX contract run: [52135344205](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52135344205).
+- Failure diagnosis: two unittest assertions expected a one-line cleanup command. The implementation uses a multiline `sudo rm -rf` with each path on a separate line; failure was a stale test expectation, not evidence that teardown failed.
+- Change: updated `tests/test_sentinelx_ephemeral_runner.py` to assert the multiline cleanup command and each required path separately, and to match the staged Chrome cleanup command across whitespace/newline boundaries.
+- New commit / PR head: `362a9c0a8e09e8914836f70e1c7c0d1fa0c77b50`.
+- Test file blob: `b056b202959a184b7ff4b4253ecf9e9f56a5c4cd`.
+- Exact-head Pool Contract Validation: [run 52135535725](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52135535725) — COMPLETED / SUCCESS. YAML syntax, dispatch-disabled guard and pool contract validator passed.
+- Dedicated `SentinelX Ephemeral GitHub Runner Contract` suite on the new head: NOT VERIFIED; no run exists for the new head in the observed run list. The prior run is a failure on the previous SHA and must not be relabeled.
+- Static suite: 14 tests existed in the prior run; 2 failed due to stale assertions. New-head execution is NOT RUN via the dedicated workflow.
+- Security: no secret values read; no enrollment code submitted; no workflow dispatch; no provider/model call; no production mutation; no merge.
+- Reuse: REUSE existing SentinelX workflow, pinned Agent Browser 0.45.0, pinned installer/core revisions, default-deny policies and unittest harness. No new dependency.
+- Governance: active ruleset ID `26550182`, targeting `refs/heads/Основной`; PR required, 0 approvals, review-thread resolution required, no bypass actors. PR #280 remains OPEN / DRAFT / unmerged.
+- SentinelX continuity: existing context `sxc_Q4TBM19D` updated to revision 31. No new context created.
+- Status: code assertion repair committed; exact-head Pool Contract Validation VERIFIED; dedicated SentinelX static contract suite NOT VERIFIED; live runner lifecycle NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: obtain dedicated exact-head execution of `tests/test_sentinelx_ephemeral_runner.py`; then, only after the owner-controlled fresh one-time enrollment gate, verify live Agent Browser open/snapshot/close and SentinelX teardown.
