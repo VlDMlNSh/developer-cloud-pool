@@ -1,0 +1,8 @@
+{
+  "name": "developer-cloud-pool-pages-observer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:observer": "node --test tests/pages-observer.test.mjs"
+  }
+}
