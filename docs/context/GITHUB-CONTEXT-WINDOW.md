@@ -2658,3 +2658,18 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: port D1 proof onto a branch created from current canonical, run fresh exact-head D1 and Pool Contract CI, then implement the signed task envelope + MediaHub Gemini runner bridge + idempotent result callback. Dispatch remains disabled until durable admission and security gates pass.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS386 — D1 current-base port gate — 2026-12-27
+
+- Reaffirmed owner architecture: all initial executor processes run on ephemeral GitHub-hosted Actions runners. No persistent SentinelX host, physical server, local workstation or remote GPU is a launch dependency.
+- Canonical Cloud Pool SHA remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #257 remains OPEN/DRAFT/UNMERGED, source HEAD `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`, base SHA `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; its historical 149/149 D1 test result is not current-base evidence.
+- Created staging branch `integration/pass386-d1-proof-rebase-canonical-2026-12-27` from current canonical. Only three seed files are ported (D1 README, package.json, inert Worker); the complete 48-file proof, migrations, tests and validation workflow are NOT ported. Staging branch is incomplete, NOT VERIFIED, and no PR was opened. Existing canonical workflow file was not overwritten.
+- MediaHub Gemini controller remains hard-bound to Issue #301; Cloud Pool Issue #96 task bridge and result callback are NOT IMPLEMENTED. No live dispatch or provider call.
+- PASS386 report commit `69856fca99ced0d5aeeabb5e52d7477eb749c3b8`; checkpoint commit `a2d28d289deb0c22fb06223e2c5459e873e6dcbd`.
+- No tests executed on incomplete staging branch; no secrets read/copied, no provider calls, dispatch, merge, deployment or production mutation.
+- Next: complete the full D1 port onto current canonical and run exact-head D1 + Pool Contract CI, keeping dispatch disabled. Then implement the GitHub-hosted runner Gemini envelope and result callback.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
