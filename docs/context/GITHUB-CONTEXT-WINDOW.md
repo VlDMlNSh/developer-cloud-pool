@@ -2,13 +2,31 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-27 — PASS366 SentinelX teardown contract verification (working PR branch; not canonical until merged)
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
-This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
+Observed canonical HEAD: `cfd948133ed52717de0ad82404dba6a405f7961f`
+Current working branch: `fix/sentinelx-verified-teardown-2026-12-24`
+Current working HEAD: `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e`
+Working PR: #280 OPEN / DRAFT / UNMERGED; mergeable=false at last read-back.
+This Context Window update is on PR #280's working branch and is NOT canonical until merged. Historical sections below retain dated evidence; revalidate volatile refs before relying on them.
+
+
+## Current operational snapshot — 2026-12-27 / PASS366
+
+- Priority remains Contour A only. Contour B remains BLOCKED until Contour A is formally ACCEPTED.
+- Canonical `Основной` HEAD: `cfd948133ed52717de0ad82404dba6a405f7961f`. Current working branch `fix/sentinelx-verified-teardown-2026-12-24`, HEAD `9822f4543d5cbbc1b13f1bae8219750b07fe5a1e`; PR #280 is OPEN / DRAFT / UNMERGED and currently reports mergeable=false.
+- PASS366 report: [2026-12-27-pass366-sentinelx-teardown-contract-alignment.md](../reports/2026-12-27-pass366-sentinelx-teardown-contract-alignment.md). PASS366 checkpoint: [2026-12-27-pass366-sentinelx-teardown-contract-verification.md](../checkpoints/2026-12-27-pass366-sentinelx-teardown-contract-verification.md).
+- Exact-head SentinelX static contract run [52135673552](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52135673552) SUCCESS; log confirms 14 tests, 0 failures. Exact-head Pool Contract run [52135673563](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52135673563) SUCCESS; workflow syntax/security contracts passed. The Chrome lifecycle integration job was SKIPPED because this was not a manual dispatch event.
+- Initial stale assertion failure run [52135344205](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52135344205) belongs to earlier SHA and is superseded by the passing current-head run; do not relabel the old run.
+- Active repository ruleset ID `26550182`, targeting `refs/heads/Основной`: PR required; 0 approving reviews; review-thread resolution required; no bypass actors; deletion and non-fast-forward prohibited. Branch API reports protected=false; effective ruleset above is the relevant protection evidence.
+- SentinelX workflow `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml` is ACTIVE and manual-dispatch only; runner job additionally requires `refs/heads/Основной`. No workflow dispatch occurred in PASS366. No Actions secret values were read.
+- SentinelX live inventory: Free plan, 1 active slot, 0 connected hosts, 7 offline enrolled hosts, 3 disabled hosts, 1 slot available. Offline entries last disconnected 2026-12-13. No host command was attempted.
+- Runtime readiness boundary: no fresh enrollment code issued or submitted; no live runner, Agent Browser session, service health/capability or teardown result from this pass. The workflow's static contract is VERIFIED; real runner lifecycle remains NOT RUN.
+- PR #280 changes the verified teardown workflow and its 14-test static contract plus PASS366 report/checkpoint/context update. Reuse decision: REUSE existing SentinelX installer/core pins, Agent Browser 0.45.0, default-deny policies and unittest harness; no new dependency.
+- Connected GitHub tools available in this session have read access and repository file writes, but no Actions secret-write or workflow-dispatch action. Fresh one-time secret rotation and manual dispatch are owner-controlled. Do not ask for the secret value in chat.
+- Status: PR #280 OPEN / DRAFT; exact-head static CI VERIFIED; live lifecycle NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next gate: owner replaces Actions secret `SENTINELX_ENROLL_CODE` with a fresh one-time enrollment code in GitHub Settings and manually dispatches the active workflow once on `Основной`. Then inspect run/job logs and SentinelX inventory; verify Agent Browser doctor/open/snapshot/close, service/capabilities and teardown. No additional code changes before runtime evidence.
 
 ---
 
