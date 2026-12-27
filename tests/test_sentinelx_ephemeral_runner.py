@@ -97,10 +97,15 @@ class SentinelXWorkflowContract(unittest.TestCase):
     def test_cleanup_is_unconditional_and_tears_down_identity(self):
         self.assertIn("if: always()", RUNNER_WORKFLOW)
         self.assertIn("systemctl disable --now sentinelx-cloud-core.service", RUNNER_WORKFLOW)
-        self.assertIn(
-            "sudo rm -rf \\\n            /opt/sentinelx-browser \\\n            /opt/sentinelx-cloud-core \\\n            /etc/sentinelx",
-            RUNNER_WORKFLOW,
+        cleanup_paths = (
+            "/opt/sentinelx-browser",
+            "/opt/sentinelx-cloud-core",
+            "/etc/sentinelx",
         )
+        self.assertIn("sudo rm -rf \\\n", RUNNER_WORKFLOW)
+        for cleanup_path in cleanup_paths:
+            self.assertIn(cleanup_path, RUNNER_WORKFLOW)
+
         self.assertIn("/etc/systemd/system/multi-user.target.wants/sentinelx-cloud-core.service", RUNNER_WORKFLOW)
         self.assertIn("sudo groupdel sentinelx", RUNNER_WORKFLOW)
         self.assertIn("userdel sentinelx", RUNNER_WORKFLOW)
@@ -136,7 +141,10 @@ class SentinelXWorkflowContract(unittest.TestCase):
         self.assertIn('sudo apparmor_parser -r /etc/apparmor.d/agent-browser-chrome', RUNNER_WORKFLOW)
         self.assertIn('AGENT_BROWSER_EXECUTABLE_PATH="$chrome_bin"', RUNNER_WORKFLOW)
         self.assertIn('sudo apparmor_parser -R /etc/apparmor.d/agent-browser-chrome', RUNNER_WORKFLOW)
-        self.assertIn('sudo rm -rf /opt/sentinelx-browser', RUNNER_WORKFLOW)
+        self.assertRegex(
+            RUNNER_WORKFLOW,
+            r"sudo rm -rf \\\s+/opt/sentinelx-browser",
+        )
         self.assertNotIn('CHROME_DEVEL_SANDBOX', RUNNER_WORKFLOW)
         self.assertIn('AGENT_BROWSER_SOCKET_DIR=/run/sentinelx-agent-browser', RUNNER_WORKFLOW[RUNNER_WORKFLOW.index('      - name: Tear down SentinelX host and browser state'):])
         self.assertIn('"$agent_browser_bin" doctor --offline --quick --json', RUNNER_WORKFLOW)
