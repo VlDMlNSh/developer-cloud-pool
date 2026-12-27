@@ -2381,3 +2381,13 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - SentinelX Free inventory: 0 connected, 7 offline, 3 disabled, one active slot. No new dispatch tool exposed; rerunning the prior failed job would execute the old SHA and is not appropriate. Existing enrollment secret was masked; no value read or changed.
 - Next: owner manually dispatches [SentinelX Ephemeral GitHub Runner Dispatch](https://github.com/VlDMlNSh/developer-cloud-pool/actions/workflows/sentinelx-ephemeral-runner-dispatch.yml) on `Основной` using the existing secret. Then verify connected host identity/capabilities, browser doctor/open/snapshot/close, service health, bounded control window and actual teardown.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+## PASS371 — one-time enrollment credential consumed (2026-12-27)
+
+- Inspected dispatch [52146102293](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146102293), job `161246033577`, on canonical SHA `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Contract job SUCCESS; Agent Browser install SUCCESS; SentinelX installer exits 1 at line 520 with safe category `enrollment_code_invalid_or_expired`. Browser runtime and remote-control steps skipped; unconditional teardown SUCCESS.
+- Correlation: previous run [52145217782](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52145217782) started `17:29:10Z`; SentinelX inventory now records newly enrolled host `ip-10-0-138-82` last connected `17:30:14Z`, disconnected `17:30:31Z`. This strongly supports that previous run consumed the one-time code successfully, then current run reused it. This is credential lifecycle, not a source-code defect.
+- Current SentinelX inventory: 0 connected, 8 offline, 3 disabled; Free plan limit 1. No enrollment secret read, displayed, or changed. Workflow already classifies the non-sensitive failure and cleans up.
+- No code change made: changing installer code cannot make a consumed single-use enrollment code reusable. Required owner action: mint a fresh one-time code in SentinelX UI and replace existing GitHub Actions secret `SENTINELX_ENROLL_CODE` without exposing it in chat, then dispatch the workflow on `Основной`. Current GitHub connector has no secret-write or workflow_dispatch action.
+- Persistent SentinelX context `sxc_Q4TBM19D`, revision 42. Contour A NOT ACCEPTED; Contour B BLOCKED.
