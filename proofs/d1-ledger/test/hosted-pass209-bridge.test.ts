@@ -92,7 +92,7 @@ describe("PASS209 observer -> admission ledger bridge", () => {
       ["pool_audit_events", observerSchema.audit]
     ]) {
       const row = await db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name=?").bind(table).first();
-      expect((row as any)?.sql?.replace(/\\s+/g, " ").trim()).toBe(expectedSql.replace(/\\s+/g, " ").trim());
+      expect((row as any)?.sql?.replace(/\s+/g, " ").trim()).toBe(expectedSql.replace(/\s+/g, " ").trim());
     }
 
     await expect(db.prepare("UPDATE pool_schema_migrations SET name='rewritten' WHERE version=1").run())
