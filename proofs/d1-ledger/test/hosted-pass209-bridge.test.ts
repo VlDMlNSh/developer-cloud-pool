@@ -49,7 +49,12 @@ beforeAll(async () => {
   await db.prepare("INSERT INTO pool_schema_migrations(version,name,applied_at) VALUES(1,'001_cloud_pool_preview_runtime_state',1796588119)").run();
   await db.prepare("INSERT INTO pool_runtime_state(id,stage,pool_status,active_runners,dispatch_enabled,updated_at,source_sha) VALUES('primary','preview','not_running',0,0,1796588325,'133a6f27714bbf2eb79fd285ef5b54da58ec6638')").run();
   await db.prepare("INSERT INTO pool_audit_events(event_id,event_type,actor_subject,target_id,outcome,occurred_at,details_json) VALUES('9dc7a6d7-8fd1-4f2c-8d12-8d4a9c2a0001','cloud_pool.preview.d1_connected',NULL,'primary','observed',1796588325,'{}')").run();
-  await db.prepare("INSERT INTO pool_audit_events(event_id,event_type,actor_subject,target_id,outcome,occurred_at,details_json) VALUES('d8d929ca-4b8a-4fcb-96ce-2a6a73508025','cloud_pool.preview.initialized',NULL,'primary','observed',1796588119,'{\\"stage\\":\\"preview\\",\\"dispatch_enabled\\":false}')").run();
+  await db.prepare("INSERT INTO pool_audit_events(event_id,event_type,actor_subject,target_id,outcome,occurred_at,details_json) VALUES(?, ?, NULL, 'primary', 'observed', ?, ?)").bind(
+    "d8d929ca-4b8a-4fcb-96ce-2a6a73508025",
+    "cloud_pool.preview.initialized",
+    1796588119,
+    JSON.stringify({ stage: "preview", dispatch_enabled: false })
+  ).run();
 });
 
 describe("PASS209 observer -> admission ledger bridge", () => {
