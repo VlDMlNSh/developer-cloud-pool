@@ -34,18 +34,14 @@ const observerSchema = {
 
 beforeAll(async () => {
   // Exact PASS209 observer schema, copied from the read-only hosted sqlite_master snapshot.
-  await db.exec(observerSchema.migrations + ";");
-  await db.exec(observerSchema.runtime + ";");
-  await db.exec(observerSchema.audit + ";");
-  await db.exec(`CREATE INDEX pool_audit_events_recent ON pool_audit_events(occurred_at DESC);
-    CREATE TRIGGER pool_audit_events_no_delete BEFORE DELETE ON pool_audit_events
-      BEGIN SELECT RAISE(ABORT, 'AUDIT_LOG_APPEND_ONLY'); END;
-    CREATE TRIGGER pool_audit_events_no_update BEFORE UPDATE ON pool_audit_events
-      BEGIN SELECT RAISE(ABORT, 'AUDIT_LOG_IMMUTABLE'); END;
-    CREATE TRIGGER pool_schema_migrations_no_delete BEFORE DELETE ON pool_schema_migrations
-      BEGIN SELECT RAISE(ABORT, 'MIGRATION_HISTORY_APPEND_ONLY'); END;
-    CREATE TRIGGER pool_schema_migrations_no_update BEFORE UPDATE ON pool_schema_migrations
-      BEGIN SELECT RAISE(ABORT, 'MIGRATION_HISTORY_IMMUTABLE'); END;`);
+  await db.prepare(observerSchema.migrations).run();
+  await db.prepare(observerSchema.runtime).run();
+  await db.prepare(observerSchema.audit).run();
+  await db.prepare("CREATE INDEX pool_audit_events_recent ON pool_audit_events(occurred_at DESC)").run();
+  await db.prepare("CREATE TRIGGER pool_audit_events_no_delete BEFORE DELETE ON pool_audit_events BEGIN SELECT RAISE(ABORT, 'AUDIT_LOG_APPEND_ONLY'); END").run();
+  await db.prepare("CREATE TRIGGER pool_audit_events_no_update BEFORE UPDATE ON pool_audit_events BEGIN SELECT RAISE(ABORT, 'AUDIT_LOG_IMMUTABLE'); END").run();
+  await db.prepare("CREATE TRIGGER pool_schema_migrations_no_delete BEFORE DELETE ON pool_schema_migrations BEGIN SELECT RAISE(ABORT, 'MIGRATION_HISTORY_APPEND_ONLY'); END").run();
+  await db.prepare("CREATE TRIGGER pool_schema_migrations_no_update BEFORE UPDATE ON pool_schema_migrations BEGIN SELECT RAISE(ABORT, 'MIGRATION_HISTORY_IMMUTABLE'); END").run();
   await db.prepare("INSERT INTO pool_schema_migrations(version,name,applied_at) VALUES(1,'001_cloud_pool_preview_runtime_state',1796588119)").run();
   await db.prepare("INSERT INTO pool_runtime_state(id,stage,pool_status,active_runners,dispatch_enabled,updated_at,source_sha) VALUES('primary','preview','not_running',0,0,1796588325,'133a6f27714bbf2eb79fd285ef5b54da58ec6638')").run();
   await db.prepare("INSERT INTO pool_audit_events(event_id,event_type,actor_subject,target_id,outcome,occurred_at,details_json) VALUES('9dc7a6d7-8fd1-4f2c-8d12-8d4a9c2a0001','cloud_pool.preview.d1_connected',NULL,'primary','observed',1796588325,'{}')").run();
