@@ -2795,3 +2795,19 @@ Qualify D1 admission and exact owner-authenticated Issue #96 semantics on curren
 Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-27-pass389-gemini-receiver.md
 Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-27-pass389-gemini-receiver.md
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS390 — Google Colab auxiliary-compute architecture decision (2026-12-28)
+
+- Current canonical refs rechecked: Cloud Pool `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; MediaHub `main` @ `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Current open work: Cloud Pool D1 PR #288 OPEN/DRAFT/UNMERGED (head `6f9b263d135c217a83770ac7325f56cddd4e6488)); docs PR #283 OPEN/DRAFT/UNMERGED; MediaHub PR #767 OPEN/DRAFT/UNMERGED (head `7304f3877c33984f806535cca5d93fd0fe4c2efc)); Issue #96 OPEN.
+- Latest Cloud Pool supervisor run [52247233380](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52247233380) on canonical SHA succeeded, but workflow is explicitly retired heartbeat-only; it is not executor proof.
+- Google Colab decision recorded in `docs/architecture/ADR-COLAB-AUXILIARY-COMPUTE.md` (commit `db93093f5a53968143534e891ab7dd4c6e0ec3c6`).
+- Decision: Colab may be used only as optional human-started interactive notebook for bounded experiments on non-sensitive/sample data. It is not a Cloud Pool worker, persistent service, remote endpoint, scheduler target, or control-plane dependency.
+- Official Google Colab FAQ states dynamic/unpublished usage limits, non-guaranteed GPU/TPU availability, idle timeout and maximum runtime; Russian FAQ warns remote management (SSH/RDP) and bypassing the notebook UI for primarily web interaction may be suspended. No workaround is to be designed.
+- Contour A orchestrated executors remain exclusively on ephemeral GitHub-hosted Actions runners until a separately approved and qualified provider is established. No Colab account/runtime/GPU integration was provisioned or tested.
+- No credentials/secrets read, no provider calls, no live dispatch, no deployment, no production mutation.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-28-pass390-colab-architecture.md
+Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-28-pass390-colab-architecture.md
