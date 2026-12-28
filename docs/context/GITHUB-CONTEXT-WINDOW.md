@@ -2942,3 +2942,23 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Restore rehearsal remains NOT RUN because Time Travel restore overwrites the database in place. No hosted writes, restore, deploy, provider call or dispatch.
 - PR #288 remains OPEN / DRAFT / UNMERGED with 0 formal reviews. PR #283 remains OPEN / DRAFT / UNMERGED.
 - Local bridge: VERIFIED. Hosted migration readiness and deployed Pages Worker compatibility: NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+## PASS395 — Pages Worker / D1 schema compatibility — 2026-12-28
+
+- Canonical `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 source branch remains `integration/pass386-d1-proof-rebase-canonical-2026-12-27`; PASS395 tested code SHA `66d7cca5177f04947e500db78567fcd0d6fdc59d`. PASS395 report/checkpoint were then committed; current branch HEAD is on PR #288.
+- PASS394 namespaced D1 bridge retained: 20 admission migrations use `pool_admission_schema_migrations`, preserving PASS209 `pool_schema_migrations`, runtime state and audit history.
+- Read-only Cloudflare Pages inspection: project `developer-cloud-pool`; existing preview deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab`, source commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, alias `https://preview-pass209.developer-cloud-pool.pages.dev`; deploy stage SUCCESS (2026-12-06). Preview Worker `pages-worker--26019794-preview`, version `a324eb9e-34e1-41b6-aeba-43f34b3da003` at 100%; compatibility date 2026-12-06.
+- Preview `POOL_DB` binding confirmed read-only to EU D1 `c8c0e4c4-5bb6-4b28-968e-510645747bdf`. Production D1 binding absent; production unchanged. Worker settings were read without requesting secret values. Worker logs/traces are disabled.
+- Current canonical and PR #288 source trees lacked the deployed `cloudflare/pages/_worker.js` and `web/` sources even though the Pages project destination is `web`. Restored exact source files from deployment commit 133a6 into PR #288: Worker, PASS209 migration, web index, app.js, styles.css. This repairs source reproducibility only; no deployment performed.
+- Added local Workers-runtime compatibility test: execute the exact restored observer Worker against PASS209 fixture before and after the namespaced 20-migration upgrade. Verify health response, D1 connection, unchanged runtime/audit state, dispatch/provider/owner-auth false, HEAD, POST 405, unknown API 404, UI and CSP. No hosted writes.
+- D1 Proof [52374064987](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374064987): SUCCESS on code SHA `66d7cca5177f04947e500db78567fcd0d6fdc59d`; 12/12 files, 167/167 tests; PASS209/Pages compatibility file 3/3 tests; Node 24.9.0; `npm run check`; zizmor passed.
+- Pool Contract [52374065035](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374065035): SUCCESS; dispatch-disabled assertion, YAML parsing and security contract checks passed; optional SentinelX-only browser job skipped.
+- PASS395 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/reports/2026-12-28-pass395-pages-worker-d1-compatibility.md
+- PASS395 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/checkpoints/2026-12-28-pass395-pages-worker-d1-compatibility.md
+- Live deployed Worker health after hosted schema upgrade: NOT VERIFIED; no hosted upgrade. Browser rendering: NOT RUN. Restore rehearsal: NOT RUN. No Cloudflare deployment, hosted D1 writes, production mutation, secret reads, provider calls or dispatch.
+- PR #288 remains OPEN / DRAFT / UNMERGED; formal reviews 0. PR #283 remains OPEN / DRAFT / UNMERGED.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: PASS396 — qualify preview rollout/recovery plan without hosted migration; verify exact deployment gates and source reproducibility. Keep PR draft; no merge or hosted apply.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
