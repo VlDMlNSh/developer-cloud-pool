@@ -1,0 +1,56 @@
+name: Cloud Pool Issue #96 — read-only owner /next attestation
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  actions: read
+  contents: read
+  issues: read
+
+concurrency:
+  group: cloud-pool-issue96-readonly-${{ github.event.comment.id || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  attest-owner-next:
+    name: Verify owner /next against GitHub REST metadata (read-only)
+    if: >-
+      github.repository == 'VlDMlNSh/developer-cloud-pool' &&
+      github.ref == 'refs/heads/Основной' &&
+      github.event.action == 'created' &&
+      github.event.issue.number == 96 &&
+      !github.event.issue.pull_request &&
+      github.event.comment.body == '/next' &&
+      github.event.comment.user.id == 157891068 &&
+      github.event.comment.author_association == 'OWNER' &&
+      github.actor_id == '157891068'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: read
+    steps:
+      - name: Checkout trusted event revision without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Set up pinned Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.9.0
+          check-latest: false
+          package-manager-cache: false
+
+      - name: Attest the exact Issue #96 owner event (GET-only, no persistence)
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/issue96-readonly-controller.mjs
