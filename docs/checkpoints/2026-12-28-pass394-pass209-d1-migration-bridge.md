@@ -2,7 +2,7 @@
 
 Date: 2026-12-28  
 Phase: Cloud Development Pool / Contour A  
-Status: RUNNING — CI pending; hosted upgrade BLOCKED
+Status: VERIFIED — local bridge CI passed; hosted upgrade BLOCKED
 
 ## Frozen refs
 - Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`
@@ -22,16 +22,19 @@ Use Cloudflare D1's supported custom migration bookkeeping table `pool_admission
 ## Changes
 - Added exact PASS209 fixture test with a dedicated local D1 binding.
 - Test applies all 20 migrations through the pinned Cloudflare Vitest helper with the custom table name.
-- Test checks preservation of the old migration row, runtime row, audit records, original table DDL, append-only guards, migration reapplication, integrity and foreign-key checks.
+- Test checks preservation of the old migration row, runtime row, audit records, original table DDL, append-only guards and migration reapplication; schema catalog and FK rejection checks passed.
 - Added PASS394 report.
 - Hosted D1 remains read-only.
 
 ## Verification state
 - Exact hosted schema/rows: VERIFIED by read-only Cloudflare D1 query.
 - 20 migration source files reviewed: VERIFIED; no references to PASS209 observer tables; no DROP TABLE/INDEX.
-- New bridge tests: NOT RUN pending GitHub Actions.
-- Exact-head CI: pending after PR #288 source-branch synchronization at `50aeef3f5784a9caa91579d73537ed330a1d5941`; Actions run IDs not yet returned.
-- Recovery restore rehearsal: NOT RUN.
+- New bridge tests: 2/2 PASS; full suite 166/166 across 12/12 files.
+- D1 Proof [52372670519](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52372670519): SUCCESS on code SHA `f57cd7a79ca2db8db745e1eb5b01a7bf86c601f2`; Node 24.9.0; npm check passed; zizmor 1.33.1 no findings.
+- Pool Contract [52372670536](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52372670536): SUCCESS; dispatch-disabled and security contract checks passed; optional SentinelX job skipped.
+- Whole-database integrity PRAGMAs: NOT RUN (D1 authorizer SQLITE_AUTH).
+- D1 metadata: storage version `production`, EU jurisdiction, Time Travel support and current bookmark read were verified read-only. Re-capture immediately before any future hosted migration.
+- Recovery restore rehearsal: NOT RUN (restore overwrites database in place).
 - Worker dual-version compatibility: NOT VERIFIED.
 - Provider dispatch: NOT RUN / prohibited.
 
@@ -57,4 +60,4 @@ Fast-forward the verified bridge branch onto PR #288's source branch using an ex
 - Restore rehearsal: NOT RUN (restore is destructive). Deployed Worker dual-version compatibility: NOT VERIFIED.
 - Hosted D1 writes: 0. Deployment/provider calls/dispatch: 0.
 - PR #288 OPEN / DRAFT / UNMERGED; formal reviews 0. No merge or hosted apply.
-- Final status: local namespaced bridge VERIFIED; hosted migration readiness NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Final status: local namespaced bridge VERIFIED; hosted migration readiness and deployed Worker compatibility NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
