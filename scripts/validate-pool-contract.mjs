@@ -13,13 +13,17 @@ const supervisor = read(".github/workflows/pool-supervisor.yml");
 const supervisorScript = read("scripts/pool-supervisor.mjs");
 const dsh = read(".github/workflows/dsh-runtime-evaluation.yml");
 const resource = read(".github/workflows/runner-resource-probe.yml");
+const nextController = read(".github/workflows/next-event-controller.yml");
+const nextControllerScript = read("scripts/issue96-readonly-controller.mjs");
+const nextApiCollector = read("scripts/owner-next-api-envelope.mjs");
 
 const workflows = [
   ".github/workflows/pool-contract-validation.yml",
   ".github/workflows/pool-supervisor.yml",
   ".github/workflows/pool-worker.yml",
   ".github/workflows/dsh-runtime-evaluation.yml",
-  ".github/workflows/runner-resource-probe.yml"
+  ".github/workflows/runner-resource-probe.yml",
+  ".github/workflows/next-event-controller.yml"
 ].map((path) => [path, read(path)]);
 
 for (const [path, source] of workflows) {
@@ -85,6 +89,49 @@ for (const [name, source] of [["DSH evaluation", dsh], ["Resource Probe", resour
 }
 if (!dsh.includes("@deepseek-ai/dsh@0.2.1-rc.5")) fail("DSH package version must remain exact-pinned");
 if (failures.length === 0) pass("standalone DSH and Resource Probe remain manual, read-only and secret-free");
+
+
+if (!nextController.includes("issue_comment:") ||
+    !nextController.includes("types: [created]") ||
+    !nextController.includes("github.repository == 'VlDMlNSh/developer-cloud-pool'") ||
+    !nextController.includes("github.ref == 'refs/heads/Основной'") ||
+    !nextController.includes("github.event.issue.number == 96") ||
+    !nextController.includes("!github.event.issue.pull_request") ||
+    !nextController.includes("github.event.comment.body == '/next'") ||
+    !nextController.includes("github.event.comment.user.id == 157891068") ||
+    !nextController.includes("github.event.comment.author_association == 'OWNER'") ||
+    !nextController.includes("github.actor_id == '157891068'")) {
+  fail("Issue #96 controller must require the exact owner-authored top-level /next event on the canonical branch");
+}
+if (!nextController.includes("permissions:\n  actions: read\n  contents: read\n  issues: read") ||
+    nextController.includes("actions: write") ||
+    nextController.includes("contents: write") ||
+    nextController.includes("issues: write") ||
+    nextController.includes("secrets.")) {
+  fail("Issue #96 controller must use only read permissions and no repository secrets");
+}
+if (nextController.includes("workflow_dispatch:") ||
+    nextController.includes("workflow_run:") ||
+    nextController.includes("schedule:")) {
+  fail("Issue #96 controller must not accept manual, workflow-chain, or scheduled trigger authority");
+}
+if (!nextController.includes("GITHUB_TOKEN: ${{ github.token }}") ||
+    !nextController.includes("node scripts/issue96-readonly-controller.mjs")) {
+  fail("Issue #96 controller must invoke the fixed read-only entrypoint with the ephemeral GitHub token");
+}
+if (!nextControllerScript.includes("collectOwnerNextEnvelope") ||
+    !nextControllerScript.includes("verifyOwnerNextEnvelopeForActions") ||
+    !nextControllerScript.includes("dispatch: false") ||
+    !nextControllerScript.includes("executionAuthorized: false") ||
+    !nextControllerScript.includes('durableAdmission: "NOT_RUN"') ||
+    !nextControllerScript.includes('providerCall: "NOT_RUN"')) {
+  fail("Issue #96 controller entrypoint must verify the envelope and remain non-dispatching/non-persistent");
+}
+if (!nextApiCollector.includes('method: "GET"') ||
+    /method:\s*["'](?:POST|PUT|PATCH|DELETE)["']/i.test(nextApiCollector)) {
+  fail("Issue #96 API collector must remain GET-only");
+}
+if (failures.length === 0) pass("Issue #96 controller is owner-bound, read-only and non-dispatching");
 
 if (failures.length) {
   for (const message of failures) console.error("FAIL " + message);
