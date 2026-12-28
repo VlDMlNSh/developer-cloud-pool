@@ -2929,3 +2929,16 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: obtain exact-head CI evidence for #288, fix any bridge test failures, then qualify Pages Worker compatibility and D1 restore readiness before considering any hosted migration. Keep PR draft; no merge or hosted apply.
 - Contour A NOT ACCEPTED. Contour B BLOCKED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### PASS394 final CI / recovery metadata addendum — 2026-12-28
+
+- Final tested code SHA: `f57cd7a79ca2db8db745e1eb5b01a7bf86c601f2`. Later PR #288 commits update only report/checkpoint documentation; no code or migration SQL changed after this tested SHA. Current PR #288 branch head is recorded on the PR itself.
+- D1 Proof [52372670519](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52372670519): SUCCESS; 12/12 files, 166/166 tests; Node 24.9.0; `npm run check`; zizmor 1.33.1 no findings.
+- Pool Contract Validation [52372670536](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52372670536): SUCCESS; workflow syntax/security and dispatch-disabled assertions passed; optional SentinelX-only job skipped.
+- PASS209 bridge fixture 2/2 tests passed. All 20 admission migrations applied/re-applied locally through `pool_admission_schema_migrations`; original observer schema/data/history and append-only triggers preserved.
+- D1 whole-database integrity PRAGMAs: NOT RUN because the D1 authorizer rejects them with SQLITE_AUTH. Structural schema/catalog and foreign-key rejection checks passed.
+- Read-only Cloudflare D1 metadata now verifies `version=production`, `jurisdiction=eu`, and Time Travel support. Current bookmark read: `0000002d-00000000-0000514f-b84d13d2fca1ac57676241843f4ba4f6`. Re-capture immediately before any future hosted migration.
+- Restore rehearsal remains NOT RUN because Time Travel restore overwrites the database in place. No hosted writes, restore, deploy, provider call or dispatch.
+- PR #288 remains OPEN / DRAFT / UNMERGED with 0 formal reviews. PR #283 remains OPEN / DRAFT / UNMERGED.
+- Local bridge: VERIFIED. Hosted migration readiness and deployed Pages Worker compatibility: NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
