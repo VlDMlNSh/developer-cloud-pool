@@ -1,7 +1,7 @@
 # PASS394 — PASS209 D1 admission-ledger bridge
 
 Date: 2026-12-28  
-Status: RUNNING — implementation staged; CI verification pending  
+Status: VERIFIED — local migration bridge and exact code-SHA CI; hosted upgrade BLOCKED  
 Target code base: `37d6b6d3b37557265c54d83ce4caacf8d2c896f9` (PR #288 head at pass start)  
 Canonical base: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`
 
@@ -61,8 +61,9 @@ There are no down migrations. A Worker rollback does not roll back D1 schema. Be
 
 - Hosted D1: read-only inspection only; zero writes.
 - Migration source audit: 20/20 files inspected; no observer-table references; no DROP TABLE/INDEX.
-- Local test suite / package checks / CI: PENDING exact-head GitHub Actions.
-- Restore/recovery rehearsal: NOT RUN.
+- D1 Proof run 52372670519: SUCCESS; 12/12 files, 166/166 tests; Node 24.9.0; npm check passed; zizmor 1.33.1 no findings. Pool Contract run 52372670536: SUCCESS.
+- Whole-database integrity PRAGMAs: NOT RUN (D1 authorizer SQLITE_AUTH); schema catalog and FK rejection checks passed.
+- Restore/recovery rehearsal: NOT RUN; restore is destructive.
 - Worker dual-version runtime compatibility: NOT VERIFIED.
 - Independent security review: NOT RUN.
 
@@ -77,9 +78,9 @@ There are no down migrations. A Worker rollback does not roll back D1 schema. Be
 
 ## Exit criteria and next step
 
-PASS394 can be marked VERIFIED only after exact-head D1 proof and Pool Contract CI pass and the new fixture tests pass. Hosted migration remains BLOCKED until D1 storage version, recoverable bookmark, external backup/restore strategy, Pages Worker compatibility, governance and explicit migration authorization are verified.
+The local namespaced bridge is VERIFIED by exact-code-SHA CI. Hosted migration remains BLOCKED until a fresh pre-migration bookmark, restore rehearsal, deployed Pages Worker compatibility, governance and explicit authorization are verified.
 
-Next: run exact-head CI for the updated PR #288 code head; repair only failures in this bounded bridge scope. Then update Context Window/checkpoint with verified run IDs and preserve the no-hosted-write boundary.
+Next: qualify the deployed Pages Worker against both schema generations and complete a non-destructive recovery rehearsal plan; do not write to hosted D1 in this pass.
 
 
 ## PASS394 final verification addendum — 2026-12-28
