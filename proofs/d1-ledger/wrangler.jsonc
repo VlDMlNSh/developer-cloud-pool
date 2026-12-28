@@ -14,6 +14,12 @@
       "database_name": "pool-d1-schema-0010-upgrade-proof",
       "database_id": "00000000-0000-0000-0000-000000000001",
       "migrations_dir": "./migrations"
+    },
+    {
+      "binding": "PASS209_BRIDGE_DB",
+      "database_name": "pool-pass209-bridge-fixture",
+      "database_id": "00000000-0000-0000-0000-000000000002",
+      "migrations_dir": "./migrations"
     }
   ]
 }
