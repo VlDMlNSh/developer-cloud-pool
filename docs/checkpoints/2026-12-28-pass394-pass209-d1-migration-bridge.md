@@ -44,3 +44,17 @@ Use Cloudflare D1's supported custom migration bookkeeping table `pool_admission
 
 ## Next action
 Fast-forward the verified bridge branch onto PR #288's source branch using an expected-SHA lease, trigger exact-head D1 Proof and Pool Contract Validation, inspect every result, then update the Context Window and PR description. Do not apply migrations to hosted D1.
+
+
+## PASS394 final verification — 2026-12-28
+
+- Final source/test SHA: `f57cd7a79ca2db8db745e1eb5b01a7bf86c601f2`.
+- D1 Proof run [52372670519](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52372670519): SUCCESS; 12/12 files; 166/166 tests; Node 24.9.0; npm check passed; zizmor 1.33.1 no findings.
+- Pool Contract run [52372670536](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52372670536): SUCCESS; YAML/security contract and dispatch-disabled checks passed; optional SentinelX job skipped.
+- New bridge tests: 2/2 passed. All 20 migrations applied and re-applied using a distinct `pool_admission_schema_migrations` table; hosted PASS209 observer DDL/data/history and immutable triggers preserved; schema catalog and FK rejection checks passed.
+- Whole-database integrity PRAGMAs: NOT RUN (D1 authorizer rejects them with SQLITE_AUTH).
+- Hosted D1 metadata: `version=production`, `jurisdiction=eu`; current Time Travel bookmark read-only: `0000002d-00000000-0000514f-b84d13d2fca1ac57676241843f4ba4f6`. Re-capture immediately before any future hosted apply.
+- Restore rehearsal: NOT RUN (restore is destructive). Deployed Worker dual-version compatibility: NOT VERIFIED.
+- Hosted D1 writes: 0. Deployment/provider calls/dispatch: 0.
+- PR #288 OPEN / DRAFT / UNMERGED; formal reviews 0. No merge or hosted apply.
+- Final status: local namespaced bridge VERIFIED; hosted migration readiness NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
