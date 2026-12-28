@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-27 — PASS388 Gemini bridge envelope contract
+Last refreshed: 2026-12-28 — PASS391 GitHub REST workflow_run.path compatibility repair
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (fresh Git ref read during PASS387) (latest commit-search read-back)
@@ -2817,3 +2817,40 @@ Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-c
 - Documentation branch final report update commit: `c7ca30aa0b4cf65d89857cfdae713df01f4c4995`.
 - Docs-only Actions query returned no matching workflow run; CI explicitly recorded NOT RUN, not pending.
 - Docs PR #283 updated and remains OPEN/DRAFT/UNMERGED. No merge requested.
+
+
+## PASS391 — GitHub Actions workflow_run.path compatibility repair — 2026-12-28
+
+### Frozen refs and current governance
+- Cloud Pool canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- D1 implementation PR #288: OPEN / DRAFT / UNMERGED, branch `integration/pass386-d1-proof-rebase-canonical-2026-12-27`, exact verified source HEAD `17fe443cd7e2e5c1473b00961e11bf2b329d04ed`, base canonical SHA above. Formal reviews: 0.
+- Docs PR #283: OPEN / DRAFT / UNMERGED; report/checkpoint/Context Window remain on its documentation-only branch.
+- MediaHub canonical `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; MediaHub PR #767: OPEN / DRAFT / UNMERGED @ `7304f3877c33984f806535cca5d93fd0fe4c2efc`.
+- Issue #96 remains OPEN and is the only intended owner-only `/next` control surface. Its accepted trigger is a new top-level issue comment exactly `/next`, from the repository owner, on Issue #96.
+- Active ruleset #26550182 applies to `refs/heads/Основной`; enforcement active; deletion/non-fast-forward and PR requirements apply; approving reviews required = 0; review-thread resolution required; bypass actor list empty. Formal reviews on #288 remain 0. Owner deferral of independent/external reviews is recorded in Issue #96 comment #6974279341.
+
+### PASS391 implementation
+- Read-only GitHub REST inspection showed current `workflow_run.path` values use the plain workflow file path (not `.yml@branch`) on Cloud Pool runs 52160561755 and 52247233380 and MediaHub run 52163744057.
+- Fixed `scripts/owner-next-api-envelope.mjs`: accept only the exact expected workflow path, either plain or suffixed with the frozen default branch `@Основной`; reject any other suffix/branch.
+- Added `proofs/d1-ledger/test/owner-next-api-envelope.test.ts`: 3 tests cover plain-path end-to-end envelope verification, exact default-branch-suffixed compatibility, and untrusted-branch rejection.
+- Reuse First: existing D1/Vitest harness, `@cloudflare/vitest-plugin@1.4.7`, `vitest@4.1.12`; no dependency changes.
+- Code PR head `17fe443cd7e2e5c1473b00961e11bf2b329d04ed`; updated source blob `b457b329c7e410188543553e3d1b2bd5b447dab9`; new regression test blob `10fc405786447e6223e0034d2d37e62256809493`.
+
+### Exact-head evidence
+- D1 Proof [52324333821](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52324333821): SUCCESS; 11/11 test files, 162/162 tests; new suite 3/3; Node 24.9.0; `npm run check`; pinned zizmor 1.33.1 completed with no findings.
+- Pool Contract Validation [52324333764](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52324333764): SUCCESS; dispatch-disabled assertion, workflow YAML parsing and pool security contract checks passed. Optional Chrome lifecycle job was skipped and is not executor/runtime evidence.
+- PR #288 remains OPEN / DRAFT / UNMERGED; mergeable=true; no formal reviews.
+
+### Boundaries and blockers
+- Canonical Cloud Pool tree still has no `.github/workflows/next-event-controller.yml`; Issue #96 remains PLANNED. This PR changes only a local/synthetic API-attestation proof.
+- D1 is not hosted/qualified; no real webhook controller, independently authenticated runner identity, production trusted clock/authenticator, provider route, sender, result collector or external execution is established.
+- MediaHub Gemini receiver PR #767 remains unmerged/unconfigured. No Cloud Pool -> MediaHub sender is implemented.
+- No secrets/credential values read, no provider calls, hosted D1 writes/migrations, live dispatch, deployment, merge or production mutation. Gemini assignments NOT RUN.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+### Next
+Implement the trusted-main Issue #96 controller wrapper with dispatch disabled, then qualify actual hosted durable admission, runtime identity/clock, lease/fencing/recovery and no-secret governance before building the Cloud Pool sender/result callback. All orchestrated executors remain GitHub-hosted ephemeral Actions runners.
+
+Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-28-pass391-workflow-run-path-compatibility.md
+Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-28-pass391-workflow-run-path-compatibility.md
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
