@@ -103,6 +103,10 @@ describe("PASS209 observer -> admission ledger bridge", () => {
     const auditAfter = await db.prepare("SELECT COUNT(*) AS count FROM pool_audit_events").first<{ count: number }>();
     expect(auditAfter?.count).toBe(auditBefore?.count);
 
+    const head = await observerWorker.fetch(new Request("https://pool.test/api/v1/health", { method: "HEAD" }), { POOL_DB: db });
+    expect(head.status).toBe(200);
+    expect(await head.text()).toBe("");
+
     const post = await observerWorker.fetch(new Request("https://pool.test/api/v1/health", { method: "POST" }), { POOL_DB: db });
     expect(post.status).toBe(405);
     expect(post.headers.get("allow")).toBe("GET, HEAD");
