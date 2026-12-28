@@ -2962,3 +2962,12 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Next: PASS396 — qualify preview rollout/recovery plan without hosted migration; verify exact deployment gates and source reproducibility. Keep PR draft; no merge or hosted apply.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### PASS395 final exact-HEAD CI confirmation
+
+- PR #288 current HEAD after PASS395 report/checkpoint: `e6efca9e1c29c6bdb2b27f42e51d21816647d712`.
+- D1 Proof [52374251112](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374251112): SUCCESS on exact HEAD `e6efca9e1c29c6bdb2b27f42e51d21816647d712`. The tested source code is the same as `66d7cca5177f04947e500db78567fcd0d6fdc59d`; intervening commit(s) add only PASS395 report/checkpoint documentation. 12/12 files, 167/167 tests, including Pages compatibility 3/3; syntax check and zizmor passed.
+- Pool Contract [52374251062](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374251062): SUCCESS on exact HEAD `e6efca9e1c29c6bdb2b27f42e51d21816647d712`; dispatch-disabled assertion, YAML parsing and security contract validation passed. Optional SentinelX-only browser job skipped.
+- PR #288 remains OPEN / DRAFT / UNMERGED; mergeable=true is not approval. Formal reviews 0. No merge.
+- PASS395 local compatibility qualification VERIFIED. Live post-migration hosted Worker, restore rehearsal, browser rendering and hosted migration remain NOT VERIFIED / NOT RUN.
