@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   collectOwnerNextEnvelope,
+  createBoundedGitHubApiGet,
   mapGitHubActionsContext
 } from "../../../scripts/owner-next-api-envelope.mjs";
 import { verifyOwnerNextEnvelopeForActions } from "../src/owner-next-envelope.mjs";
@@ -93,6 +94,39 @@ function fixture(runPath = workflowPath) {
     return api.get(path);
   }};
 }
+
+
+  it("uses only bounded GET requests against the fixed GitHub API origin", async () => {
+    let observed;
+    const apiGet = createBoundedGitHubApiGet({
+      token: "unit-test-token",
+      fetchImpl: async (url, options) => {
+        observed = {
+          origin: new URL(url).origin,
+          path: new URL(url).pathname,
+          method: options.method,
+          redirect: options.redirect,
+          authorization: options.headers.authorization
+        };
+        return new Response(JSON.stringify({ number: 96 }), {
+          status: 200,
+          headers: { "content-type": "application/json" }
+        });
+      }
+    });
+
+    await expect(apiGet("/repos/" + repository + "/issues/96"))
+      .resolves.toMatchObject({ number: 96 });
+    expect(observed).toMatchObject({
+      origin: "https://api.github.com",
+      path: "/repos/" + repository + "/issues/96",
+      method: "GET",
+      redirect: "error",
+      authorization: "Bearer unit-test-token"
+    });
+    await expect(apiGet("https://example.invalid/repos/" + repository + "/issues/96"))
+      .rejects.toThrow("GITHUB_API_PATH_NOT_ALLOWED");
+  });
 
 describe("GitHub REST workflow_run path compatibility", () => {
   it("accepts the plain path returned by current Actions REST responses and verifies the envelope", async () => {
