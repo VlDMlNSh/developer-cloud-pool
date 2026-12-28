@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-28 — PASS391 GitHub REST workflow_run.path compatibility repair
+Last refreshed: 2026-12-28 — PASS392 trusted Issue #96 read-only controller
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (fresh Git ref read during PASS387) (latest commit-search read-back)
@@ -2853,4 +2853,42 @@ Implement the trusted-main Issue #96 controller wrapper with dispatch disabled, 
 
 Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-28-pass391-workflow-run-path-compatibility.md
 Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-28-pass391-workflow-run-path-compatibility.md
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS392 — trusted Issue #96 read-only controller — 2026-12-28
+
+### Frozen refs / governance
+- Cloud Pool canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- D1/controller PR #288: OPEN / DRAFT / UNMERGED, final exact source head `37d6b6d3b37557265c54d83ce4caacf8d2c896f9`, branch `integration/pass386-d1-proof-rebase-canonical-2026-12-27`, base canonical SHA above. Formal reviews 0; GitHub reports mergeable=true.
+- Docs PR #283: OPEN / DRAFT / UNMERGED; Context Window/report/checkpoint are on its documentation branch.
+- MediaHub canonical `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; MediaHub PR #767 remains OPEN / DRAFT / UNMERGED @ `7304f3877c33984f806535cca5d93fd0fe4c2efc`.
+- Issue #96 remains OPEN and remains the only intended owner-only `/next` control surface.
+- Active branch ruleset #26550182 applies to `refs/heads/Основной`; approving review requirement 0, review-thread resolution required, no bypass actors. Independent review is deferred per owner Issue #96 comment #6974279341 until Cloud Pool can run its own bounded review workflow.
+
+### PASS392 implementation
+- Added `.github/workflows/next-event-controller.yml` to PR #288 only. Trigger is `issue_comment.created`; the job gate pins repository, default ref, Issue #96 (not PR), exact `/next` body, comment author numeric owner ID, OWNER association and `github.actor_id`.
+- Workflow permissions: `actions: read`, `contents: read`, `issues: read`. No workflow_dispatch/workflow_run/schedule, no write permissions, no repository secret reference. Checkout uses the event SHA with `persist-credentials: false`; both Actions references are full-SHA pinned; Node 24.9.0.
+- Added `scripts/issue96-readonly-controller.mjs`: fixed-origin bounded GET client, API collector and existing strict envelope verifier are composed. Output contains only decision, comment ID, target SHA, run ID and digest. Raw envelope is not output. All results enforce `dispatch=false`, `executionAuthorized=false`, `durableAdmission=NOT_RUN`, `providerCall=NOT_RUN`.
+- Updated `scripts/validate-pool-contract.mjs` to enforce owner/ref/body/actor gates, read-only permissions, pinned Actions, GET-only API behavior and the non-dispatching contract.
+- Added regression coverage for controller wrapper and bounded GET-only API client; extended `npm run check` to syntax-check the new API/controller modules.
+- Reuse First: existing Node API collector, fixed-origin bounded GitHub REST GET helper, D1 envelope verifier and Actions runner. No new dependencies or external actions.
+- Key blobs: workflow `a25da3ed1f1b2a7026395d2eec83b8f29ad34827`; entrypoint `7198d1d760814b8ab7a5819c1c4775ed34e80a72`; owner/API test `d1e4e69a884862acb8d0bd01e88eeb30d7e13beb`; validator `14a710e1fe0e0d1c5cb87ce3227aa3e77ee5e57d`; package `9def7667cc7a045680ed3b615fac9f8d5e59fe58`.
+
+### Exact-head evidence
+- D1 Proof [52367005838](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52367005838), job 161973149048: SUCCESS; 11/11 test files, 164/164 tests; new owner/API suite 5/5; `npm run check`; zizmor 1.33.1 completed with no findings on D1 validation workflow.
+- Pool Contract Validation [52367005889](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52367005889), job 161973150712: SUCCESS; new workflow YAML parsed; all external Actions pinned; explicit PASS for owner-bound/read-only/non-dispatching controller. Optional Chrome lifecycle job 161973152568 was SKIPPED.
+- Both runs are on exact PR #288 head `37d6b6d3b37557265c54d83ce4caacf8d2c896f9`.
+
+### Activation and qualification boundary
+- Canonical Cloud Pool tree still does not contain `.github/workflows/next-event-controller.yml`. The workflow exists only in PR #288. GitHub docs specify `issue_comment` runs only when the workflow file is present on the default branch and uses the default branch SHA/ref; therefore controller is staged and NOT ACTIVE.
+- No live Issue #96 webhook event was processed. No hosted D1, durable admission write, trusted production identity/clock, lease/fencing/recovery, cross-repository sender, result collector or provider route was exercised.
+- No secrets or token values read; no API writes, provider calls, live dispatch, deployment, merge or production mutation. The workflow token was not exercised; PR CI uses only its test fixtures for the entrypoint.
+- Gemini agent tasks NOT RUN. Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+### Next
+Qualify hosted D1 and trusted runtime identity/clock/lease authority before adding persistent owner admission or any sender. Then implement the task-scoped Gemini sender/result reconciliation with provider identity/quota isolation and review gates. Keep all executors on GitHub-hosted ephemeral runners.
+
+Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-28-pass392-issue96-readonly-controller.md
+Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-28-pass392-issue96-readonly-controller.md
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
