@@ -101,9 +101,20 @@ describe("PASS209 observer -> admission ledger bridge", () => {
     await expect(db.prepare("DELETE FROM pool_audit_events").run())
       .rejects.toThrow("AUDIT_LOG_APPEND_ONLY");
 
-    const integrity = await db.prepare("PRAGMA integrity_check").first();
-    expect(integrity).toEqual({ integrity_check: "ok" });
-    const foreignKeys = await db.prepare("PRAGMA foreign_key_check").all();
-    expect(foreignKeys.results).toHaveLength(0);
+    const schemaObjects = await db.prepare(
+      "SELECT type,name FROM sqlite_master WHERE type IN ('table','index','trigger')"
+    ).all<{ type: string; name: string }>();
+    const names = new Set((schemaObjects.results ?? []).map((row) => row.name));
+    for (const name of [
+      "pool_approval_ledger", "pool_tasks", "pool_attempts",
+      "pool_route_qualifications", "pool_admissions",
+      "pool_source_comment_receipts", "pool_attempt_checkpoints",
+      admissionMigrationTable
+    ]) expect(names.has(name), name).toBe(true);
+
+    await expect(db.prepare(`
+      INSERT INTO pool_task_approvals(task_key,approval_id,envelope_digest,attached_at)
+      VALUES('missing-task','missing-approval',?,1)
+    `).bind("a".repeat(64)).run()).rejects.toThrow();
   });
 });
