@@ -5,6 +5,7 @@ import {
   mapGitHubActionsContext
 } from "../../../scripts/owner-next-api-envelope.mjs";
 import { verifyOwnerNextEnvelopeForActions } from "../src/owner-next-envelope.mjs";
+import { attestIssue96ReadOnly } from "../../../scripts/issue96-readonly-controller.mjs";
 
 const repository = "VlDMlNSh/developer-cloud-pool";
 const ownerId = 157891068;
@@ -111,6 +112,24 @@ describe("GitHub REST workflow_run path compatibility", () => {
   it("accepts the documented default-branch-suffixed workflow path", async () => {
     const attested = await collectOwnerNextEnvelope(fixture(workflowPath + "@" + branch));
     expect(attested).toMatchObject({ dispatch: false, executionAuthorized: false });
+  });
+
+
+  it("runs the Issue #96 controller as read-only attestation and returns no raw envelope", async () => {
+    const result = await attestIssue96ReadOnly(fixture(workflowPath));
+    expect(result).toMatchObject({
+      decision: "ATTESTED_READ_ONLY",
+      sourceCommentId: String(commentId),
+      targetSha,
+      workflowRunId: String(runId),
+      dispatch: false,
+      executionAuthorized: false,
+      durableAdmission: "NOT_RUN",
+      providerCall: "NOT_RUN"
+    });
+    expect(result.envelopeDigest).toMatch(/^[a-f0-9]{64}$/);
+    expect(result).not.toHaveProperty("sourceJson");
+    expect(result).not.toHaveProperty("envelope");
   });
 
   it("rejects a workflow run associated with a different branch", async () => {
