@@ -2892,3 +2892,21 @@ Qualify hosted D1 and trusted runtime identity/clock/lease authority before addi
 Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-28-pass392-issue96-readonly-controller.md
 Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-28-pass392-issue96-readonly-controller.md
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS393 — existing Cloudflare Pages preview and hosted D1 reconciliation — 2026-12-28
+
+- Existing Cloudflare Pages project `developer-cloud-pool` is confirmed through read-only API. Production branch is `Основной`; static asset directory is `web`.
+- Existing preview deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab` at https://preview-pass209.developer-cloud-pool.pages.dev is successful but stale: branch `preview-pass209`, commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`.
+- Preview `POOL_DB` binding is existing EU D1 `developer-cloud-pool-preview`, ID `c8c0e4c4-5bb6-4b28-968e-510645747bdf`. Production D1 binding remains absent.
+- Live homepage fetch succeeded. Live `GET /api/v1/health` reports `service_status=ok`, `database_status=connected`, `pool_status=not_running`, `active_runners=0`, `owner_authentication=false`, `provider_execution=false`, `dispatch_enabled=false`.
+- Read-only D1 inspection: 3 tables (`pool_schema_migrations`, `pool_runtime_state`, `pool_audit_events`); one migration row version 1; one runtime row; two audit events. No rows written.
+- Critical integration mismatch: this is PASS209 observer schema, not the PR #288 local synthetic admission ledger. PR #288 has migrations 0001–0020, while its 0001 creates `pool_approval_ledger`; both migration lineages use `pool_schema_migrations`. Applying the proof migrations directly to hosted preview risks migration version/name collision. Do not do so.
+- PR #288 remains OPEN/DRAFT/UNMERGED @ `37d6b6d3b37557265c54d83ce4caacf8d2c896f9`; exact-head CI PASS392 runs 52367005838 and 52367005889 SUCCESS; formal reviews 0. Canonical branch still lacks the Issue #96 controller workflow.
+- Free plan/subscription entitlement remains NOT VERIFIED; previous Pages README explicitly records missing Billing:Read permission. Do not infer free entitlement from resource visibility. No paid upgrade/fallback.
+- No new accounts/resources/dependencies, no secret access, no hosted D1 writes/migrations, no Pages deployment, no production mutation, no provider calls, no task dispatch. Gemini roles NOT RUN.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-28-pass393-existing-pages-d1-reconciliation.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-28-pass393-existing-pages-d1-reconciliation.md
+- Next: design a separate forward-only/namespaced upgrade from the exact PASS209 hosted schema; build a local fixture seeded with that schema and prove compatibility, idempotency, backup/restore and rollback before any hosted write.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
