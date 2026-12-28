@@ -48,7 +48,7 @@ Sources:
 - Files updated: 1 Context Window.
 - Test suites: NOT RUN (documentation-only decision).
 - Actual elapsed time: not instrumented.
-- CI for documentation branch: pending/not yet checked at report authoring time.
+- No matching Actions run was returned for this docs-only branch update; CI NOT RUN (documentation-only scope).
 
 ## Risks and blockers
 - Colab resources and runtime duration are best-effort; unsuitable for dependable unattended workers.
