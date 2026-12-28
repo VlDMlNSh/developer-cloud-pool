@@ -10,6 +10,13 @@ const REPOSITORY_ID = "1445644538";
 const OWNER_LOGIN = "VlDMlNSh";
 const ISSUE_NUMBER = 96;
 const DEFAULT_BRANCH = "Основной";
+
+function workflowRunMatchesExpectedPath(value) {
+  // Current REST responses expose a plain workflow path; older documented
+  // examples may include the default branch suffix. Both forms are pinned.
+  return value === OWNER_NEXT_WORKFLOW_PATH ||
+    value === OWNER_NEXT_WORKFLOW_PATH + "@" + DEFAULT_BRANCH;
+}
 const SHA40 = /^[0-9a-f]{40}$/;
 const DECIMAL = /^[1-9][0-9]*$/;
 
@@ -183,7 +190,7 @@ export async function collectOwnerNextEnvelope({ event, env, apiGet }) {
       comment.body !== "/next" || comment.user?.id !== Number(OWNER_ID) ||
       comment.user?.login !== OWNER_LOGIN || comment.author_association !== "OWNER") reject("COMMENT_IDENTITY_MISMATCH");
   if (workflowRun.id !== Number(runId) || workflowRun.run_attempt !== runAttempt ||
-      workflowRun.event !== "issue_comment" || workflowRun.path !== OWNER_NEXT_WORKFLOW_PATH + "@" + DEFAULT_BRANCH ||
+      workflowRun.event !== "issue_comment" || !workflowRunMatchesExpectedPath(workflowRun.path) ||
       workflowRun.repository?.id !== repository.id || workflowRun.actor?.id !== Number(OWNER_ID) ||
       workflowRun.head_branch !== DEFAULT_BRANCH || workflowRun.head_sha !== env.GITHUB_SHA) {
     reject("WORKFLOW_RUN_IDENTITY_MISMATCH");
