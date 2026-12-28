@@ -80,3 +80,22 @@ There are no down migrations. A Worker rollback does not roll back D1 schema. Be
 PASS394 can be marked VERIFIED only after exact-head D1 proof and Pool Contract CI pass and the new fixture tests pass. Hosted migration remains BLOCKED until D1 storage version, recoverable bookmark, external backup/restore strategy, Pages Worker compatibility, governance and explicit migration authorization are verified.
 
 Next: run exact-head CI for the updated PR #288 code head; repair only failures in this bounded bridge scope. Then update Context Window/checkpoint with verified run IDs and preserve the no-hosted-write boundary.
+
+
+## PASS394 final verification addendum — 2026-12-28
+
+Final code/test SHA: `f57cd7a79ca2db8db745e1eb5b01a7bf86c601f2` (PR #288 source branch; canonical base unchanged).
+
+- D1 Proof [52372670519](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52372670519): SUCCESS. Node 24.9.0; `npm ci --ignore-scripts --no-audit --no-fund`; `npm run check`; 12/12 test files, 166/166 tests. The new `hosted-pass209-bridge.test.ts` passed both tests: all 20 migrations applied using `pool_admission_schema_migrations`, and repeat application preserved the observer tables, DDL, data and append-only guards.
+- Pool Contract Validation [52372670536](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52372670536): SUCCESS. Workflow YAML/security contracts and dispatch-disabled assertion passed. Optional SentinelX-only browser job skipped.
+- Pinned zizmor 1.33.1: no findings in the D1 proof workflow.
+- Two earlier failed D1 runs were test-fixture defects, not hosted migration attempts: initial JSON literal parsing; then use of D1-blocked PRAGMA integrity checks. Both were corrected. The final fixture uses prepared statements, schema-catalog checks and a foreign-key rejection assertion.
+- Whole-database `PRAGMA integrity_check` and `PRAGMA foreign_key_check`: NOT RUN; the D1 runtime authorizer rejects these PRAGMAs with SQLITE_AUTH. Structural schema/catalog checks and FK enforcement behavior passed.
+- Hosted D1 read-only metadata: `version=production`, jurisdiction `eu`, created 2026-12-06; current Time Travel bookmark was readable: `0000002d-00000000-0000514f-b84d13d2fca1ac57676241843f4ba4f6`. Time Travel is supported by this database version. Re-capture the bookmark immediately before any future hosted migration; the bookmark recorded here is not a substitute for that preflight.
+- Restore/recovery rehearsal: NOT RUN because restore overwrites the database in place. No restore was attempted. Free Time Travel retention is seven days; a pre-migration bookmark and restore procedure must be validated immediately before any hosted write.
+- No hosted D1 writes, deployment, provider calls, dispatch, secret reads or production mutation.
+- PR #288 remains OPEN / DRAFT / UNMERGED; formal reviews 0. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+### Final status
+
+The namespaced migration architecture and local PASS209 fixture are VERIFIED by exact-head CI. Hosted migration readiness, full DB integrity PRAGMAs, restore rehearsal and deployed Worker dual-version compatibility remain NOT VERIFIED. No hosted apply is authorized.
