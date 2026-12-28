@@ -202,3 +202,12 @@ This is a source-level adapter requirement only. No real controller currently ma
 - Regression tests cover successful record/replay, mismatched artifact digest, lease expiry, trusted-clock advancement before commit, stale generation, input digest mismatch, sequence gaps/conflicts, malformed artifact refs, missing authority, and append-only enforcement.
 - Reuse First: existing Cloudflare D1 binding/Sessions API and the pinned Workers Vitest harness; no added package or framework.
 - This remains a local metadata adapter. The artifact verifier is an injected trust boundary; no production R2/object-store implementation, artifact upload/download, content restoration, retention policy, or hosted D1 qualification is included. Dispatch and execution authorization remain false.
+
+
+## PASS394 — PASS209 observer bridge fixture
+
+The hosted PASS209 preview database has a separate observer migration history in `pool_schema_migrations` (version 1), plus `pool_runtime_state` and append-only `pool_audit_events`. Do not apply the 20 admission-ledger proof migrations using that table: its schema and existing version namespace are not the D1 migration runner's bookkeeping contract.
+
+The PASS394 fixture uses a separate `pool_admission_schema_migrations` bookkeeping table via Cloudflare's supported `applyD1Migrations(db, migrations, migrationTableName)` API. A dedicated local-only `PASS209_BRIDGE_DB` binding is initialized with the exact hosted observer DDL and sentinel rows captured by read-only inspection. The fixture applies all 20 migrations, repeats the application, and checks observer DDL/data/history, append-only triggers, SQLite integrity and foreign-key integrity.
+
+This is still a local compatibility proof. It does not configure or migrate the deployed Pages Worker, and it does not authorize a hosted D1 migration. Hosted apply requires verified storage-version and recovery-point eligibility, a rehearsed restore procedure, dual-version Worker compatibility, governance approval and explicit authorization. D1 Time Travel restore overwrites the database; it is not a schema rollback. See the PASS394 report and checkpoint in `docs/reports/` and `docs/checkpoints/`.
