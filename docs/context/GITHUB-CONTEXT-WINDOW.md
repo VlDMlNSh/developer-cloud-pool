@@ -2910,3 +2910,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: design a separate forward-only/namespaced upgrade from the exact PASS209 hosted schema; build a local fixture seeded with that schema and prove compatibility, idempotency, backup/restore and rollback before any hosted write.
 - Contour A NOT ACCEPTED. Contour B BLOCKED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS394 — PASS209 observer / admission-ledger migration bridge — 2026-12-28
+
+- Target canonical base remains `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 source branch: `integration/pass386-d1-proof-rebase-canonical-2026-12-27`; latest source SHA after PASS394 documentation synchronization: `c78875a104e061dc8e63c3819e5988816d227758`. PR #288 remains OPEN / DRAFT / UNMERGED; formal reviews 0.
+- PR #288 now contains a PASS209 bridge fixture and report/checkpoint. Added a dedicated local D1 binding `PASS209_BRIDGE_DB`, initialized from the exact hosted PASS209 observer schema/data.
+- Migration decision: retain existing `pool_schema_migrations` untouched and apply the 20 admission-ledger migrations through Cloudflare's supported custom D1 bookkeeping table `pool_admission_schema_migrations`. Existing pinned helper supports `applyD1Migrations(db, migrations, migrationTableName)`; no new dependency.
+- Read-only hosted snapshot reconfirmed: existing observer migration version 1; one `pool_runtime_state` row; two `pool_audit_events` rows; audit and migration-history append-only triggers. No hosted writes.
+- All 20 migration SQL files at PR #288's starting head were reviewed: none references PASS209 observer tables; none drops tables or indexes. SQL migration files unchanged.
+- New bridge fixture asserts preservation of observer schema/records, separate 20-entry migration history, idempotent reapplication, append-only guards, SQLite integrity and foreign-key integrity.
+- Exact-head Actions status for SHA `c78875a104e061dc8e63c3819e5988816d227758`: NOT RUN / NOT RETURNED by available GitHub Actions read API. No local runner was available in this execution context; no test result is claimed.
+- Recovery remains BLOCKED: Cloudflare documents D1 Time Travel restore as destructive and Workers Free retention as seven days. Database storage version, valid pre-migration bookmark, and restore rehearsal are NOT VERIFIED / NOT RUN. No down migrations.
+- Deployed Pages Worker dual-schema compatibility NOT VERIFIED. No provider calls, dispatch, deployment, production mutation, secret reads, or hosted D1 writes.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/reports/2026-12-28-pass394-pass209-d1-migration-bridge.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/checkpoints/2026-12-28-pass394-pass209-d1-migration-bridge.md
+- Next: obtain exact-head CI evidence for #288, fix any bridge test failures, then qualify Pages Worker compatibility and D1 restore readiness before considering any hosted migration. Keep PR draft; no merge or hosted apply.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
