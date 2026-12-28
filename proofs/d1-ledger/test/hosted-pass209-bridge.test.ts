@@ -1,6 +1,7 @@
 import { applyD1Migrations } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { beforeAll, describe, expect, it } from "vitest";
+import observerWorker from "../../../cloudflare/pages/_worker.js";
 
 const db = env.PASS209_BRIDGE_DB;
 const migrations = env.TEST_MIGRATIONS;
@@ -54,6 +55,65 @@ beforeAll(async () => {
 });
 
 describe("PASS209 observer -> admission ledger bridge", () => {
+  it("serves the same read-only health contract before and after the namespaced admission upgrade", async () => {
+    const healthRequest = () => new Request("https://pool.test/api/v1/health", { method: "GET" });
+    const before = await observerWorker.fetch(healthRequest(), { POOL_DB: db });
+    expect(before.status).toBe(200);
+    expect(before.headers.get("cache-control")).toBe("no-store");
+    expect(before.headers.get("x-frame-options")).toBe("DENY");
+    const beforeBody = await before.json() as Record<string, any>;
+    expect(beforeBody).toMatchObject({
+      service: "developer-cloud-pool-observer",
+      service_status: "ok",
+      stage: "preview",
+      pool_status: "not_running",
+      active_runners: 0,
+      database_status: "connected",
+      owner_authentication: false,
+      provider_execution: false,
+      dispatch_enabled: false,
+      capabilities: {
+        read_only_observer: true,
+        task_admission: false,
+        executor_dispatch: false,
+        credential_access: false,
+        production_mutations: false
+      }
+    });
+
+    const auditBefore = await db.prepare("SELECT COUNT(*) AS count FROM pool_audit_events").first<{ count: number }>();
+    await applyD1Migrations(db, migrations, admissionMigrationTable);
+
+    const after = await observerWorker.fetch(healthRequest(), { POOL_DB: db });
+    expect(after.status).toBe(200);
+    const afterBody = await after.json() as Record<string, any>;
+    expect(afterBody).toMatchObject({
+      service: "developer-cloud-pool-observer",
+      service_status: "ok",
+      stage: "preview",
+      pool_status: "not_running",
+      active_runners: 0,
+      database_status: "connected",
+      owner_authentication: false,
+      provider_execution: false,
+      dispatch_enabled: false
+    });
+    expect(afterBody.state_updated_at).toBe(beforeBody.state_updated_at);
+    expect(afterBody.source_sha).toBe(beforeBody.source_sha);
+    const auditAfter = await db.prepare("SELECT COUNT(*) AS count FROM pool_audit_events").first<{ count: number }>();
+    expect(auditAfter?.count).toBe(auditBefore?.count);
+
+    const post = await observerWorker.fetch(new Request("https://pool.test/api/v1/health", { method: "POST" }), { POOL_DB: db });
+    expect(post.status).toBe(405);
+    expect(post.headers.get("allow")).toBe("GET, HEAD");
+    const unknownApi = await observerWorker.fetch(new Request("https://pool.test/api/v1/tasks"), { POOL_DB: db });
+    expect(unknownApi.status).toBe(404);
+    const page = await observerWorker.fetch(new Request("https://pool.test/"), { POOL_DB: db });
+    expect(page.status).toBe(200);
+    expect(page.headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
+    expect(await page.text()).toContain("READ-ONLY PREVIEW");
+  });
+
   it("applies all 20 migrations in an isolated bookkeeping namespace and preserves observer data", async () => {
     expect(migrations).toHaveLength(20);
 
