@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-28 — PASS392 trusted Issue #96 read-only controller
+Last refreshed: 2026-12-30 — PASS396 Pages preview rollout and recovery qualification
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (fresh Git ref read during PASS387) (latest commit-search read-back)
+Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (revalidated directly from `refs/heads/Основной` during PASS396)
 Documentation continuation branch: `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27` (PR #283 working branch; unmerged)
-Latest PASS381 report commit: `ec7597bf14f6d80e0d81fa0dba4a86cf3417bd1f`; latest docs branch commit: `62324b6815561da16bb6bc5e3232482e699d3ea9` (PR #283 remains unmerged)
+Latest qualification records: PASS396 report commit `1f88530de214c842b510754d187af7ecd2ee2760`; PASS396 checkpoint commit `0ba1b810ccf8734456a3a01ceb6ed545895dbb3a` (both on the unmerged PR #283 documentation branch)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ---
@@ -54,7 +54,7 @@ Contour B is explicitly deferred. It must not be pulled forward because a scope 
 - Historical Issue #1 evidence (2026-11-04) reported exact selector `refs/heads/Основной`, PR required, zero required approvals, deletion/non-fast-forward restrictions, review-thread resolution enabled, no bypass actors, and `POOL_DISPATCH_ENABLED=false` read back through owner-authenticated GitHub CLI. Treat the variable read-back and detailed ruleset condition as historical until rechecked; do not read secret values.
 - Issue #2 is closed and contains an earlier governance alignment history; its former ruleset ID 26535481 was reported absent. Current ruleset collection shows ID 26550182.
 - PRs are not automatically accepted because mergeable=true or CI passed. Formal independent review, effective ruleset details, provenance, exact-head checks and acceptance criteria remain separate gates.
-- The current documentation branch `docs/cross-chat-continuation-2026-11-06` is a working continuation branch. PR #27 remains OPEN/DRAFT/UNMERGED. Do not call it merged or the default branch.
+- The current documentation continuation branch is `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27` (PR #283 OPEN/DRAFT/UNMERGED); it is not the default branch. Always read its current branch ref and PR head before writing.
 
 ## 4. Cloud execution architecture and actual runtime status
 
@@ -2971,3 +2971,24 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Pool Contract [52374251062](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374251062): SUCCESS on exact HEAD `e6efca9e1c29c6bdb2b27f42e51d21816647d712`; dispatch-disabled assertion, YAML parsing and security contract validation passed. Optional SentinelX-only browser job skipped.
 - PR #288 remains OPEN / DRAFT / UNMERGED; mergeable=true is not approval. Formal reviews 0. No merge.
 - PASS395 local compatibility qualification VERIFIED. Live post-migration hosted Worker, restore rehearsal, browser rendering and hosted migration remain NOT VERIFIED / NOT RUN.
+
+
+
+## PASS396 — Pages preview rollout and recovery qualification (2026-12-30)
+
+- Canonical `Основной` ref revalidated at `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 remains OPEN / DRAFT / UNMERGED; exact head `e6efca9e1c29c6bdb2b27f42e51d21816647d712`, base canonical; 0 formal reviews. Exact-head PASS395 runs still SUCCESS: D1 Proof [52374251112](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374251112) (167/167 tests, 12/12 files) and Pool Contract [52374251062](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374251062). No new code/test changes in PASS396.
+- PR #283 remains OPEN / DRAFT / UNMERGED; pre-pass docs HEAD `85afec7c11174045a90165940c879754253a23a0`, 0 formal reviews. PASS396 report commit `1f88530de214c842b510754d187af7ecd2ee2760`; checkpoint commit `0ba1b810ccf8734456a3a01ceb6ed545895dbb3a`; Context Window refreshed in this pass.
+- Active ruleset #26550182 applies to exactly `refs/heads/Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, zero mandatory approvals, no bypass actors. This is not a substitute for independent qualification.
+- Cloudflare Pages project read-only inventory: project `developer-cloud-pool`, project ID `236595d3-f486-4aff-b485-f1c06dad2ea2`; production branch `Основной`; destination `web`; latest deployment is preview ID `7c9a0ba3-4b50-4489-8084-0ad165c130ab`, source commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, trigger `ad_hoc`, alias `https://preview-pass209.developer-cloud-pool.pages.dev`. Previous preview deployment ID `32fba60c-8e2f-4e7d-aea7-b551e85556d7`. API lists exactly two previews and zero production deployments.
+- Preview D1 binding `POOL_DB` points to EU D1 `c8c0e4c4-5bb6-4b28-968e-510645747bdf`; production D1 binding absent. D1 storage version is `production`, 3 tables, reported size 40,960 bytes. No Cloudflare settings/database writes.
+- Historical deployment commit `133a6f...` Git tree `9b520f9139d76c8432d80da6d9c9f6aa66f12447` and PR #288 HEAD `e6efca9...` have identical blob SHAs for all five deployed files: Worker `73521809ab8bf5e236cd3b8b762d0e40d20e64d8`, migration `a5c0431bdc6281eb1322c635a855e8f6cfa982ce`, `web/index.html` `9d6bcbc32d271db1ac31877eac9bca37db214c67`, `web/app.js` `0134bd9f5593499830dfc4f8f2f6a144111dee3d`, `web/styles.css` `1d30a87e4cd6e59a8a526a623f56ee18f7ba5abc`. Source object equivalence VERIFIED.
+- Historical Git ref `preview-pass209` currently returns 404; Cloudflare records the deployment trigger as `ad_hoc`. A reproducible Pages upload package/manifest or Git-triggered branch redeploy is NOT VERIFIED.
+- Cloudflare Pages rollback only targets retained, successful production deployments; preview deployments are explicitly not valid rollback targets. Current project has zero production deployments, so no production rollback target exists. Use a newly qualified pinned preview artifact for any future preview recovery; never call the production rollback API for the preview.
+- Cloudflare D1 Time Travel restores the DB in place and is destructive; current docs list a 7-day Free / 30-day Paid window. Billing entitlement remains NOT VERIFIED; no restore or migration executed. A Pages code rollback does not restore database contents.
+- Reuse First: native Pages deployment inventory/rollback semantics and existing PASS395 local Workers-runtime fixture. No new dependency or platform introduced.
+- PASS396 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-30-pass396-pages-preview-rollout-recovery-qualification.md
+- PASS396 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-30-pass396-pages-preview-rollout-recovery-qualification.md
+- Preview package/manifest reproducibility NOT VERIFIED; preview recovery rehearsal NOT RUN; live health after redeployment and mobile/desktop browser QA NOT VERIFIED / NOT RUN; hosted D1 migration/restore NOT RUN. No production deploy/rollback, secret reads, provider calls or executor dispatch.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: PASS397 — generate and locally verify a deterministic Pages Direct Upload package/manifest from pinned PR #288 HEAD `e6efca9e1c29c6bdb2b27f42e51d21816647d712`; verify hashes and a no-side-effect dry run. No upload or deployment.
