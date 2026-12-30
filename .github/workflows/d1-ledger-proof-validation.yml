@@ -67,10 +67,10 @@ jobs:
       - name: Run fresh local D1 migration and authority tests
         run: npm test
 
-      - name: Verify deterministic Pages Direct Upload staging package
+      - name: Verify deterministic Pages preview deployment staging package
         run: node ../../scripts/test-pages-direct-upload-package.mjs
 
-      - name: Build preview-only Pages Direct Upload staging artifact
+      - name: Build preview-only Pages deployment staging artifact
         if: github.event_name == 'pull_request'
         env:
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -78,13 +78,13 @@ jobs:
           set -euo pipefail
           node ../../scripts/build-pages-direct-upload-package.mjs \
             --source-sha "$SOURCE_SHA" \
-            --output-dir "$RUNNER_TEMP/pages-direct-upload-pass397"
+            --output-dir "$RUNNER_TEMP/pages-preview-pass399"
 
-      - name: Publish short-lived staging artifact (no deployment)
+      - name: Publish short-lived Pages staging artifact (no deployment)
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: pages-direct-upload-staging-${{ github.event.pull_request.head.sha || github.sha }}
-          path: ${{ runner.temp }}/pages-direct-upload-pass397/
+          name: pages-preview-staging-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/pages-preview-pass399/
           if-no-files-found: error
           retention-days: 1
