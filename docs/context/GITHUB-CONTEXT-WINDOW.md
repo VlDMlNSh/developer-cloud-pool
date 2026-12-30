@@ -1,3 +1,18 @@
+## PASS402 — bounded GitHub REST path hardening (2026-12-30)
+
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. PR #288 source base: `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`.
+- Identified parser-normalization discrepancy: the Issue #96 bounded GitHub API path guard rejected paired raw backslashes but not a single raw backslash; WHATWG URL parsing treats raw backslashes as separators for HTTPS URLs.
+- PR #289: https://github.com/VlDMlNSh/developer-cloud-pool/pull/289; branch `security/pass402-reject-backslash-api-paths-2026-12-30`; base is PR #288 source branch (stacked); OPEN/DRAFT/UNMERGED; exact HEAD `12e2cbee5326ad910d468e96c214193f520184e1`; 2 files changed, 4 additions / 1 deletion; formal reviews 0.
+- Code now rejects any raw backslash before URL parsing. One focused regression assertion covers a single raw backslash. Reused existing Node built-ins and Vitest; no dependencies added.
+- Exact-head PR #289 CI: Pool Contract Validation [52708276369](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52708276369) SUCCESS (SentinelX Chrome lifecycle job SKIPPED); Isolated D1 Ledger Proof [52708276443](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52708276443) SUCCESS (zizmor, checks, Workers/D1 tests, Pages package validation/build/artifact steps all successful). New regression's numeric test count was not separately extracted.
+- PR #288 remains OPEN/DRAFT/UNMERGED at `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`, exact-head CI 52699440211 and 52699440310 SUCCESS, 0 reviews.
+- PR #283 docs branch remains OPEN/DRAFT/UNMERGED; prior HEAD `b5a1d4c2aafdc459e030cc5ccd054a22f774f56f`, 0 reviews.
+- Ruleset #26550182 ACTIVE on canonical; PR required, 0 required approvals, no bypass actors, deletion/non-fast-forward prohibited, review-thread resolution required.
+- Issue #96 OPEN; read-only controller only; dispatch not attempted. Cloudflare account list still shows only `c3bdc38d5b8dd4a3525add3674f4536a`; intended Pages account `236595d3-f486-4aff-b485-f1c06dad2ea2` absent. No Pages GET, Cloudflare write or deployment.
+- Secrets read 0; provider calls 0; D1 operations 0; dispatch 0; merge 0; production mutations 0. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: [PASS402](../reports/2026-12-30-pass402-github-api-path-hardening.md); checkpoint: [PASS402 checkpoint](../checkpoints/2026-12-30-pass402-github-api-path-hardening.md).
+- Next: PASS403 — continue bounded Cloud Pool qualification work; keep PR #289 stacked/unmerged until dependency PR #288 is resolved and governance/review gates pass.
+
 ## PASS401 — Cloudflare identity recheck (2026-12-30)
 
 - Current canonical `Основной` ref revalidated: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
