@@ -9,8 +9,10 @@ on:
       - "scripts/**"
       - ".github/workflows/d1-ledger-proof-validation.yml"
   push:
+    # Read-only exact-head CI for stacked security PR branches.
     branches:
       - integration/pass189-d1-validation-2026-12-03
+      - 'security/pass*'
     paths:
       - "proofs/d1-ledger/**"
       - "scripts/**"
