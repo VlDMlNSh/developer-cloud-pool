@@ -37,7 +37,7 @@ jobs:
       - name: Checkout exact tested revision without persisted credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
       - name: Audit this workflow with pinned zizmor
@@ -66,3 +66,25 @@ jobs:
 
       - name: Run fresh local D1 migration and authority tests
         run: npm test
+
+      - name: Verify deterministic Pages Direct Upload staging package
+        run: node ../../scripts/test-pages-direct-upload-package.mjs
+
+      - name: Build preview-only Pages Direct Upload staging artifact
+        if: github.event_name == 'pull_request'
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          node ../../scripts/build-pages-direct-upload-package.mjs \
+            --source-sha "$SOURCE_SHA" \
+            --output-dir "$RUNNER_TEMP/pages-direct-upload-pass397"
+
+      - name: Publish short-lived staging artifact (no deployment)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pages-direct-upload-staging-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/pages-direct-upload-pass397/
+          if-no-files-found: error
+          retention-days: 1
