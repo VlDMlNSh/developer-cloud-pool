@@ -3015,3 +3015,28 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: PASS398 — identify a non-mutating Cloudflare validation path for Pages `manifest={}`. Do not call deployment creation, upload assets, modify bindings, touch D1, or target production. If API acceptance cannot be checked without deployment mutation, keep it NOT VERIFIED and require a separately authorized preview-only deployment/recovery rehearsal.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS398 — 2026-12-30 — Cloudflare Pages manifest validation endpoint audit
+
+- Canonical `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 remains OPEN / DRAFT / UNMERGED, final implementation HEAD `656031f776e857f96a3895596a3545dc53a26785`; formal reviews 0. Exact-head D1 Proof [52685663359](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685663359) SUCCESS (12/12 files, 167/167 tests, PASS397 package build and artifact); Pool Contract [52685663184](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685663184) SUCCESS.
+- Current Cloudflare Pages API specification was searched for Pages manifest validation and upload/deployment operations. There is no Pages-specific validate/dry-run endpoint. `POST /accounts/{account_id}/pages/projects/{project_name}/deployments` explicitly creates a deployment and accepts multipart `_worker.js` plus a plain-text `manifest` field; manifest is required for Direct Upload.
+- The only discovered similarly named `validate` operation is `POST /accounts/{account_id}/access/custom_pages/validate`, which validates Cloudflare Access Liquid templates, not Pages deployment manifests.
+- The upload-token endpoint yields a short-lived asset-upload JWT and is not a validator; it was not called. `POST /pages/assets/check-missing` checks asset hashes, not the complete deployment form; asset upload/upsert endpoints are mutating. None were called.
+- Official Pages API docs require plain-text multipart manifest value mapping paths to uploaded asset hashes; keys require 32 lowercase hex hashes and the assets must be uploaded before deployment. Current Worker embeds its UI and does not use ASSETS, so the candidate empty JSON object `{}` is locally structurally valid with zero asset entries. Server acceptance remains **NOT VERIFIED**; only deployment creation can exercise the documented endpoint.
+- Read-only Cloudflare GET baseline: Pages project `developer-cloud-pool`, project ID `236595d3-f486-4aff-b485-f1c06dad2ea2`; production branch `Основной`; build command empty; destination `web`. Two preview deployments remain (latest PASS209 `7c9a0ba3-4b50-4489-8084-0ad165c130ab`, source commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`; previous PASS208 `32fba60c-8e2f-4e7d-aea7-b551e85556d7`); production deployments: zero. `POOL_DB` is bound only in preview to EU D1 `c8c0e4c4-5bb6-4b28-968e-510645747bdf`; production D1 binding absent.
+- No deployment POST, project configuration change, upload token issuance, asset upload/upsert, D1 access/mutation, secret read, provider call or executor dispatch.
+- PASS398 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-30-pass398-pages-manifest-validation-endpoint-audit.md
+- PASS398 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-30-pass398-pages-manifest-validation-endpoint-audit.md
+- Context Window refreshed after this entry on the same docs branch.
+- PR #283 is OPEN / DRAFT / UNMERGED; formal reviews 0. The PASS398 docs-only update does not trigger a workflow; CI for the docs-only change is NOT RUN. Active ruleset #26550182 still requires PR; no bypass actors.
+- MediaHub branch `docs/mediahub-chat-tree-map-20261012` remains `b7b52555ab1fc6510913f357f616f3d523f779ab`; Issue #301 OPEN; MediaHub PR #766 OPEN/DRAFT/UNMERGED. Contour B remains blocked.
+- Cloudflare API acceptance of `manifest={}`, preview upload/deployment, live post-deploy health, mobile/desktop browser QA and recovery rehearsal remain NOT VERIFIED / NOT RUN. Independent security review and Contour A acceptance remain outstanding.
+- Next: PASS399 — prepare a separately authorized preview-only deployment/recovery procedure, including exact multipart parts, target preview branch/environment, pre/post health checks and recovery constraints. Do not call deployment creation until explicit preview deployment authorization; no production, D1 or executor mutation.
+
+Official documentation:
+- https://developers.cloudflare.com/pages/configuration/api/
+- https://developers.cloudflare.com/pages/get-started/direct-upload/
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
