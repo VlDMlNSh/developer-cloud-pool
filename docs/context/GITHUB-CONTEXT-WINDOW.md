@@ -2992,3 +2992,25 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Preview package/manifest reproducibility NOT VERIFIED; preview recovery rehearsal NOT RUN; live health after redeployment and mobile/desktop browser QA NOT VERIFIED / NOT RUN; hosted D1 migration/restore NOT RUN. No production deploy/rollback, secret reads, provider calls or executor dispatch.
 - Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
 - Next: PASS397 — generate and locally verify a deterministic Pages Direct Upload package/manifest from pinned PR #288 HEAD `e6efca9e1c29c6bdb2b27f42e51d21816647d712`; verify hashes and a no-side-effect dry run. No upload or deployment.
+
+
+## PASS397 — 2026-12-30 — deterministic Pages Direct Upload staging package
+
+- Canonical `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 remains OPEN / DRAFT / UNMERGED; source branch `integration/pass386-d1-proof-rebase-canonical-2026-12-27`, exact final HEAD `a4c4d4c8a25639d681336c6e50f74f9560b760cc`. No merge.
+- PASS397 adds `scripts/build-pages-direct-upload-package.mjs` and `scripts/test-pages-direct-upload-package.mjs`. The builder verifies byte-identical embedded HTML/CSS/JS against `web/`, confirms the Worker serves the embedded paths and has no ASSETS binding, and emits `_worker.js`, candidate `manifest.json`, `upload-plan.json`, `README.md`, and `SHA256SUMS`.
+- Candidate Pages manifest is plain-text JSON `{}` because the current Worker embeds and serves all UI resources. Cloudflare acceptance of an empty Pages manifest is **NOT VERIFIED**; artifact is staging only, not a deployment-ready multipart request.
+- Exact-head D1 Proof [52685381290](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685381290): SUCCESS on `a4c4d4c8a25639d681336c6e50f74f9560b760cc`; `npm ci`, `npm run check`, 12/12 files / 167/167 existing tests, PASS397 two-build byte-for-byte package test, and staging package build/upload passed.
+- Exact-head Pool Contract [52685381271](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685381271): SUCCESS on the same SHA; YAML parse, dispatch-disabled and pool security contract checks passed. Optional SentinelX-only browser job skipped.
+- GitHub Actions artifact ID `18214036109`, name `pages-direct-upload-staging-a4c4d4c8a25639d681336c6e50f74f9560b760cc`, size 7,332 bytes, digest `sha256:ec07c9e86289121748e26359dcae9f373267722b84f54d5ee310f15c3f4913c9`, expires 2026-12-31T05:16:48Z. [Artifact](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685381290/artifacts/18214036109).
+- Worker SHA-256 `791b3e26685f60bdf3e91da1b0b2340f38927e7d8e409a06ee0de5d9f22f8ff0`. SHA-256 is artifact-integrity metadata only, not Cloudflare's Pages asset hash.
+- PASS397 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-30-pass397-pages-direct-upload-staging-package.md
+- PASS397 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-30-pass397-pages-direct-upload-staging-package.md
+- Context Window refreshed after this entry on the same docs branch.
+- PR #288 formal reviews: 0. PR #283 formal reviews: 0; PR #283 remains OPEN / DRAFT / UNMERGED. Ruleset #26550182 remains active on canonical; PR required; no bypass actors.
+- PR #283 docs-only PASS397 update has no matching CI trigger; CI for this docs update is NOT RUN.
+- MediaHub branch `docs/mediahub-chat-tree-map-20261012` remains `b7b52555ab1fc6510913f357f616f3d523f779ab`; Bootstrap `2bf4e71fa5ad9b0c0f6abcc908659b6b1f0c5611`; map `00e53dc3aea82a43d4f085914053d06070c9c595`; checkpoint `b89910084b35f00588c7443330fea6bf8a764cca`; roadmap `72ceb4f30f4a4e9457310a9716b4008ac99c60e1`. Issue #301 OPEN. PR #437 CLOSED/MERGED; PR #441 OPEN/UNMERGED; MediaHub PR #766 OPEN/DRAFT/UNMERGED, no live provider dispatch. Contour B remains blocked.
+- Cloudflare upload/deployment, project mutation, D1 read/write/migration/restore, live browser QA and recovery rehearsal: NOT RUN / NOT VERIFIED. No secrets read, provider calls, Gemini dispatch or executor dispatch.
+- Next: PASS398 — identify a non-mutating Cloudflare validation path for Pages `manifest={}`. Do not call deployment creation, upload assets, modify bindings, touch D1, or target production. If API acceptance cannot be checked without a deployment mutation, keep it NOT VERIFIED and require separately authorized preview-only deployment/recovery rehearsal.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
