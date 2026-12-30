@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - "Основной"
+      - 'security/pass*'
     paths:
       - ".github/workflows/**"
       - "scripts/**"
