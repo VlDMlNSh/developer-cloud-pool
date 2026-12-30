@@ -126,6 +126,9 @@ function fixture(runPath = workflowPath) {
     });
     await expect(apiGet("https://example.invalid/repos/" + repository + "/issues/96"))
       .rejects.toThrow("GITHUB_API_PATH_NOT_ALLOWED");
+    // WHATWG URL treats raw backslashes as path separators. Reject them before parsing.
+    await expect(apiGet("/repos/" + repository + "/issues\\96"))
+      .rejects.toThrow("GITHUB_API_PATH_NOT_ALLOWED");
   });
 
 describe("GitHub REST workflow_run path compatibility", () => {

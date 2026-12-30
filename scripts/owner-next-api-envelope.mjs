@@ -77,7 +77,7 @@ export function createBoundedGitHubApiGet({ token, fetchImpl = globalThis.fetch,
   return async function apiGet(path) {
     const repositoryRoot = "/repos/" + REPOSITORY;
     if (typeof path !== "string" || (path !== repositoryRoot && !path.startsWith(repositoryRoot + "/")) ||
-        path.includes("..") || path.includes("\\\\") || /%(?:2f|5c|2e)/i.test(path) ||
+        path.includes("..") || path.includes("\\") || /%(?:2f|5c|2e)/i.test(path) ||
         path.startsWith("//") || path.includes("#")) reject("GITHUB_API_PATH_NOT_ALLOWED");
     const url = new URL(path, API_ORIGIN);
     if (url.origin !== API_ORIGIN) reject("GITHUB_API_ORIGIN_NOT_ALLOWED");
