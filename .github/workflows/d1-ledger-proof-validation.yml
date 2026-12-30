@@ -11,6 +11,7 @@ on:
   push:
     branches:
       - integration/pass189-d1-validation-2026-12-03
+      - 'security/pass*'
     paths:
       - "proofs/d1-ledger/**"
       - "scripts/**"
