@@ -1,3 +1,22 @@
+## PASS404 — stacked security branch exact-head CI (2026-12-30)
+
+- Canonical Cloud Pool default branch `Основной` confirmed in repository branch listing @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS403 PR #290 base: PR #289 branch @ `12e2cbee5326ad910d468e96c214193f520184e1`.
+- PASS403/404 PR #290 head: `security/pass403-reconciliation-ambiguous-commit-recovery-2026-12-30` @ `6efcc3b45a74d8afeb7720f3526b246e26f10999`; OPEN/DRAFT/UNMERGED; 4 commits / 3 files / 60 additions / 0 deletions; formal reviews 0.
+- Root cause of PASS403 CI gap: PR event filters only target canonical `Основной`, but #290 is stacked over #289. D1 push filter was pinned to one historical integration branch.
+- PASS404: added `security/pass*` to push branch filters of `.github/workflows/d1-ledger-proof-validation.yml` and `.github/workflows/pool-contract-validation.yml`; kept pull_request target filters canonical-only. Both workflows retain `permissions: contents: read`; no secrets/new dependencies/new actions.
+- Exact-head CI verified on SHA `6efcc3b45a74d8afeb7720f3526b246e26f10999`:
+  - Pool Contract Validation run 52714797886 SUCCESS: YAML parse, dispatch-disabled guard, pool security contract validation; optional browser smoke SKIPPED on push.
+  - Isolated D1 Ledger Proof run 52714797858 SUCCESS: pinned zizmor, npm ci, inert Worker check, fresh local D1 migration/authority tests, Pages staging package validation; artifact build/upload SKIPPED on push.
+  - Both runs are push events and exact-head matches. No hosted D1 or deployment.
+- PASS403 regression test included in exact-head D1 suite: commit-then-lost-ack reconciliation insert; primary readback exact immutable result; one row; dispatch/execution/state-change/retry remain false. Test count not separately extracted.
+- PR #288, #289, #290, docs PR #283 all OPEN/DRAFT/UNMERGED; formal reviews 0. Ruleset #26550182 ACTIVE on canonical, no bypass actor, review-thread resolution required, approvals configured 0.
+- Issue #96 OPEN/fail-closed. No dispatch/provider calls/secrets reads/hosted D1/Cloudflare mutations/deployments/merges/production changes.
+- Cloudflare current connector account `c3bdc38d5b8dd4a3525add3674f4536a`; intended Pages owner `236595d3-f486-4aff-b485-f1c06dad2ea2` remains absent.
+- Contour A NOT ACCEPTED; Contour B BLOCKED. Actual elapsed time not instrumented.
+- Report: [PASS404](../reports/2026-12-30-pass404-stacked-branch-exact-head-ci.md); checkpoint: [PASS404 checkpoint](../checkpoints/2026-12-30-pass404-stacked-branch-exact-head-ci.md).
+- Next: independent review and normal stack integration; continue remaining Contour A runtime/UI/executor/state/quota/security/audit acceptance evidence.
+
 ## PASS403 — reconciliation ambiguous-commit recovery coverage (2026-12-30)
 
 - Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
