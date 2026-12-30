@@ -2,12 +2,12 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-30 — PASS396 Pages preview rollout and recovery qualification
+Last refreshed: 2026-12-30 — PASS399 Wrangler preview deployment staging
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (revalidated directly from `refs/heads/Основной` during PASS396)
 Documentation continuation branch: `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27` (PR #283 working branch; unmerged)
-Latest qualification records: PASS396 report commit `1f88530de214c842b510754d187af7ecd2ee2760`; PASS396 checkpoint commit `0ba1b810ccf8734456a3a01ceb6ed545895dbb3a` (both on the unmerged PR #283 documentation branch)
+Latest qualification records: PASS399 report commit `1e64bfd99e7fb3d1a3cd3070555379fb3de477ca`; PASS399 checkpoint commit `952508d918e88998f470c8c7d028048adefa3db1` (both on the unmerged PR #283 documentation branch)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ---
@@ -3038,5 +3038,27 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Official documentation:
 - https://developers.cloudflare.com/pages/configuration/api/
 - https://developers.cloudflare.com/pages/get-started/direct-upload/
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS399 — 2026-12-30 — Wrangler preview deployment staging
+
+- Canonical `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 final exact tested HEAD: `bf966bfeb45983fb0ebb07ad7fe5fe8ab6cf20d3`; OPEN / DRAFT / UNMERGED; formal reviews 0. D1 Proof [52699440310](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52699440310) SUCCESS: `npm run check`, 12/12 files, 167/167 tests, PASS399 package tests, staging build and upload, pinned zizmor. Pool Contract [52699440211](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52699440211) SUCCESS; optional SentinelX-only browser job skipped.
+- PASS399 reuses existing Pages project and advanced-mode Worker. Cloudflare official docs explicitly support manual `wrangler pages deploy` for existing Git-integrated Pages projects; Pages advanced mode expects `_worker.js` in the output directory. This avoids reliance on an unverified empty multipart manifest and does not change project integration or create a new project.
+- Builder `scripts/build-pages-direct-upload-package.mjs` now emits `wrangler-preview/_worker.js` only, with exact Worker byte parity. Plan pins project `developer-cloud-pool`, preview branch `pass399-preview-bf966bfeb459`, commit SHA and expected preview environment; records no deploy dry-run and explicit owner authorization.
+- Test `scripts/test-pages-direct-upload-package.mjs` checks two deterministic builds, recursive file inventory, exact Wrangler directory contents and Worker bytes, checksum integrity, preview branch/commit metadata, and the no-side-effect/authorization boundary. No new dependencies.
+- Artifact ID `18219980684`, name `pages-preview-staging-bf966bfeb45983fb0ebb07ad7fe5fe8ab6cf20d3`, 12,844 bytes, digest `sha256:78bcd75e0d406f3ce1b75ff8d9dc59f784166a5ca06610e00f8e8ad0392b78a6`, expires `2026-12-31T07:02:10Z`. [Artifact](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52699440310/artifacts/18219980684).
+- Worker SHA-256 `791b3e26685f60bdf3e91da1b0b2340f38927e7d8e409a06ee0de5d9f22f8ff0`.
+- Exact deployment command is recorded in report/checkpoint but was NOT EXECUTED. Wrangler Pages deploy creates a deployment; no documented dry-run. Preview target requires a unique branch distinct from live production branch `Основной`, explicit `--branch` and exact `--commit-hash`.
+- Live Cloudflare GET baseline: project `developer-cloud-pool`, ID `236595d3-f486-4aff-b485-f1c06dad2ea2`; production branch `Основной`; build command empty; destination `web`; latest deployment remains PASS209 `7c9a0ba3-4b50-4489-8084-0ad165c130ab`; two preview deployments, zero production deployments. Preview D1 `POOL_DB` -> `c8c0e4c4-5bb6-4b28-968e-510645747bdf`; production D1 binding absent.
+- No Cloudflare deployment/API mutation, project change, D1 access/migration/restore, secret read, provider call or executor dispatch.
+- Wrangler live compatibility, Cloudflare token metadata/permission scope, preview deployment, live health, mobile/desktop browser QA and recovery rehearsal remain NOT VERIFIED / NOT RUN. Pages native rollback excludes preview deployments; preview recovery requires a new deployment of pinned last-known-good SHA and separate authorization. Current production deployments are zero.
+- PASS399 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-30-pass399-wrangler-preview-deployment-staging.md
+- PASS399 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-30-pass399-wrangler-preview-deployment-staging.md
+- PR #283 remains OPEN / DRAFT / UNMERGED. Documentation-only Context Window/report/checkpoint updates do not trigger CI; docs branch CI NOT RUN. Ruleset #26550182 active on canonical, PR required, no bypass actors.
+- MediaHub branch remains `docs/mediahub-chat-tree-map-20261012`; canonical map unchanged. Issue #301 OPEN, PR #766 OPEN/DRAFT/UNMERGED; Contour B remains blocked.
+- Next: PASS400 — metadata-only check of the existing Cloudflare credential reference and GitHub Actions permission path, without reading secret values. If scope/availability cannot be safely established, record BLOCKED and keep deployment NOT RUN. No production or D1 changes.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
