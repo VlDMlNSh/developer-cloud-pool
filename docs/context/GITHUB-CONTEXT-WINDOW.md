@@ -1,3 +1,20 @@
+## PASS403 — reconciliation ambiguous-commit recovery coverage (2026-12-30)
+
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Parent PR #288 source: `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`, OPEN/DRAFT/UNMERGED. Its exact-head CI runs 52699440211 and 52699440310 SUCCESS are for that older SHA only.
+- Parent PR #289 source: `12e2cbee5326ad910d468e96c214193f520184e1`, OPEN/DRAFT/UNMERGED. Exact-head CI runs 52708276369 and 52708276443 SUCCESS are for that older SHA only.
+- PASS403 source branch `security/pass403-reconciliation-ambiguous-commit-recovery-2026-12-30` @ `ebe360b37f77943944e0cfaad670719d38c0d82f`.
+- PR #290: https://github.com/VlDMlNSh/developer-cloud-pool/pull/290; OPEN/DRAFT/UNMERGED; base is PR #289 branch; 1 file, 57 additions, 0 deletions; formal reviews 0.
+- Test-only addition to `proofs/d1-ledger/test/reconciliation.test.ts`: inject commit-then-lost-ack failure; assert primary readback returns `RECONCILIATION_ALREADY_RECORDED`, exactly one decision row exists, and dispatch/execution/state-change/retry authorization remain false.
+- Reuse First: existing pinned Cloudflare Workers Vitest/D1 harness (`@cloudflare/vitest-plugin@1.4.7`, `vitest@4.1.12`); no new dependencies.
+- Exact-head CI for PASS403: NOT RUN. Current D1 workflow PR filter targets only `Основной`; its push filter targets only `integration/pass189-d1-validation-2026-12-03`. Pool Contract Validation likewise does not match PR #290's stacked base. Local test execution NOT RUN; prior parent runs do not validate this SHA.
+- Ruleset #26550182 ACTIVE on canonical; PR required, no bypass, review-thread resolution required, approvals configured 0. Formal reviews 0.
+- Issue #96 OPEN/fail-closed. Cloudflare account mismatch remains: available account `c3bdc38d5b8dd4a3525add3674f4536a`; intended Pages owner account `236595d3-f486-4aff-b485-f1c06dad2ea2` unavailable.
+- No secrets read, provider calls, dispatch, hosted D1 operation, deployment, merge or production mutation. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Actual elapsed time not instrumented; scope estimate one test file / one scenario / one commit.
+- Report: [PASS403](../reports/2026-12-30-pass403-reconciliation-ambiguous-commit-recovery.md); checkpoint: [PASS403 checkpoint](../checkpoints/2026-12-30-pass403-reconciliation-ambiguous-commit-recovery.md).
+- Next: qualify an approved exact-head CI path for stacked PRs without bypassing governance; keep PR #290 DRAFT/UNMERGED until test evidence and independent review exist.
+
 ## PASS402 — bounded GitHub REST path hardening (2026-12-30)
 
 - Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. PR #288 source base: `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`.
@@ -30,7 +47,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-30 — PASS400 Cloudflare account identity preflight
+Last refreshed: 2026-12-30 — PASS403 reconciliation ambiguous-commit recovery coverage
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (revalidated directly from `refs/heads/Основной` during PASS396)
