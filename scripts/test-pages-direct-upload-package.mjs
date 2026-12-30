@@ -55,6 +55,7 @@ try {
   assert.equal(manifest, "{}\n");
 
   const plan = JSON.parse(await readFile(path.join(first, "upload-plan.json"), "utf8"));
+  assert.equal(plan.format, "cloudflare-pages-preview-staging/v1");
   assert.equal(plan.source.commit, sourceSha);
   assert.equal(plan.target.pages_project, "developer-cloud-pool");
   assert.equal(plan.target.environment, "preview-only");
