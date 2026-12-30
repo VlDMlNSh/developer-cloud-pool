@@ -9,7 +9,7 @@ Status: **VERIFIED** for staging-package generation and GitHub Actions artifact 
 - Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (unchanged).
 - PR #288 branch: `integration/pass386-d1-proof-rebase-canonical-2026-12-27`.
 - Starting source SHA: `e6efca9e1c29c6bdb2b27f42e51d21816647d712`.
-- Final PR #288 HEAD / exact CI SHA: `a4c4d4c8a25639d681336c6e50f74f9560b760cc`.
+- Final PR #288 HEAD / exact CI SHA: `656031f776e857f96a3895596a3545dc53a26785`.
 - Scope: add a dependency-free staging package builder, deterministic package test, syntax gate and read-only GitHub Actions artifact output. No Cloudflare upload, deployment, D1 operation, secret access, provider invocation, executor dispatch, branch merge or production mutation.
 
 ## Engineering decision and Reuse First
@@ -21,7 +21,7 @@ Cloudflare Pages API documentation defines `manifest` as a plain-text multipart 
 Reuse:
 - Existing pinned Node.js 24.9.0 GitHub Actions environment and built-in Node.js `fs`, `crypto`, `assert` modules.
 - Existing `ubuntu-24.04` ephemeral GitHub-hosted runner.
-- Existing pinned `actions/upload-artifact` v4 commit `ea165f8d65b6e75b540449e92b4886f43607fa02`, with one-day retention.
+- Existing pinned `actions/upload-artifact` v7.0.2 commit `cf430e030ddbb5b0abf93d22962f4752f3646cd9`, with one-day retention.
 - No new application dependency or external service.
 
 ## Changes committed to PR #288
@@ -56,21 +56,21 @@ Commit sequence:
 - Builder: `150f9a9987901f4b701e4fa8f60717aa78797ba8`
 - Determinism test: `1a92c40fa7e46d20c6289acce707ef4ee0d82d21`
 - Package syntax gate: `bab44608adb918b890123b33ed8d1aeeefa7f5f0`
-- Workflow / final HEAD: `a4c4d4c8a25639d681336c6e50f74f9560b760cc`
+- Workflow / final HEAD: `656031f776e857f96a3895596a3545dc53a26785`
 
 ## Verification evidence
 
 Exact final-head Actions:
-- [Isolated D1 Ledger Proof — run 52685381290](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685381290): **SUCCESS** on `a4c4d4c8a25639d681336c6e50f74f9560b760cc`.
+- [Isolated D1 Ledger Proof — run 52685663359](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685663359): **SUCCESS** on `656031f776e857f96a3895596a3545dc53a26785`.
   - `npm ci --ignore-scripts --no-audit --no-fund`: success.
   - `npm run check`: success, including both new script syntax checks and the inert Worker check.
   - Existing Workers/D1 suite: 12/12 files, 167/167 tests passed.
   - PASS397 package test: success; two deterministic builds; embedded HTML/CSS/JS parity; empty-manifest boundary; SHA-256 inventory; no-side-effect contract.
-  - Staging package build: success; source SHA `a4c4d4c8a25639d681336c6e50f74f9560b760cc`; Worker SHA-256 `791b3e26685f60bdf3e91da1b0b2340f38927e7d8e409a06ee0de5d9f22f8ff0`; manifest field value `{}`.
-  - Artifact upload: success; artifact ID `18214036109`; 7,332 bytes; digest `sha256:ec07c9e86289121748e26359dcae9f373267722b84f54d5ee310f15c3f4913c9`; expires `2026-12-31T05:16:48Z`.
-  - [Download artifact from Actions run](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685381290/artifacts/18214036109).
+  - Staging package build: success; source SHA `656031f776e857f96a3895596a3545dc53a26785`; Worker SHA-256 `791b3e26685f60bdf3e91da1b0b2340f38927e7d8e409a06ee0de5d9f22f8ff0`; manifest field value `{}`.
+  - Artifact upload: success; artifact ID `18212829373`; 7,332 bytes; digest `sha256:448ed4ac98e6d5d1403a8b54570d0a960f7959f440f7a652c53cb61be7c671c6`; expires `2026-12-31T05:18:50Z`.
+  - [Download artifact from Actions run](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685663359/artifacts/18212829373).
 
-- [Pool Contract Validation — run 52685381271](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685381271): **SUCCESS** on the same final HEAD. YAML parse, dispatch-disabled assertion and security contract validation passed. Optional SentinelX-only browser job was skipped.
+- [Pool Contract Validation — run 52685663184](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685663184): **SUCCESS** on the same final HEAD. YAML parse, dispatch-disabled assertion and security contract validation passed. Optional SentinelX-only browser job was skipped.
 
 ## Governance and boundaries
 
@@ -107,3 +107,8 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Cloudflare references:
 - https://developers.cloudflare.com/pages/configuration/api/
 - https://developers.cloudflare.com/pages/functions/advanced-mode/
+
+
+### Final CI pin correction (PASS397)
+
+The first successful artifact run used upload-artifact v4 and emitted a Node 20 deprecation warning. The workflow was subsequently pinned to `actions/upload-artifact@v7.0.2`, exact commit `cf430e030ddbb5b0abf93d22962f4752f3646cd9`; the action's own metadata declares `runs.using: node24`. Final exact-head qualification is on `656031f776e857f96a3895596a3545dc53a26785` with D1 Proof run 52685663359 and Pool Contract run 52685663184. The final artifact ID and digest above supersede the first artifact.
