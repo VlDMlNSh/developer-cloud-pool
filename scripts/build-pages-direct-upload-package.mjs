@@ -107,6 +107,7 @@ export async function buildPagesDirectUploadPackage({ sourceSha, outputDir }) {
 
   const manifestValue = "{}";
   const manifestFile = `${manifestValue}\n`;
+  const previewBranch = `pass399-preview-${sourceSha.slice(0, 12)}`;
   const workerHash = sha256(workerBytes);
   const plan = {
     format: "cloudflare-pages-direct-upload-staging/v1",
@@ -144,6 +145,20 @@ export async function buildPagesDirectUploadPackage({ sourceSha, outputDir }) {
       manifest_hash_note: "No static asset hashes are present. SHA-256 values in this staging plan are integrity checks only, not Cloudflare Pages asset manifest hashes.",
       empty_manifest_api_acceptance: "NOT_VERIFIED"
     },
+    wrangler_pages_deploy: {
+      directory: "wrangler-preview",
+      worker_file: "_worker.js",
+      project_name: "developer-cloud-pool",
+      branch: previewBranch,
+      branch_must_differ_from_live_production_branch: true,
+      expected_environment: "preview",
+      commit_hash: sourceSha,
+      command_template: "npx wrangler pages deploy wrangler-preview --project-name=developer-cloud-pool --branch=<NON_PRODUCTION_BRANCH> --commit-hash=<SOURCE_SHA>",
+      dry_run_supported: false,
+      creates_deployment: true,
+      requires_explicit_owner_authorization: true,
+      recovery: "Preview deployments are not Pages rollback targets; recovery requires a new preview deployment of a pinned last-known-good source SHA."
+    },
     verification: {
       embedded_html_matches_source: true,
       embedded_css_matches_source: true,
@@ -170,13 +185,13 @@ export async function buildPagesDirectUploadPackage({ sourceSha, outputDir }) {
     "",
     `Source: ${REPOSITORY}@${sourceSha}`,
     "",
-    "This is a deterministic staging payload for review. It is not a Wrangler directory deployment and is not itself a multipart HTTP request.",
+    "This is a deterministic staging payload. The `wrangler-preview/` subdirectory is a separate Pages advanced-mode output directory; it is not itself deployed by this builder.",
     "",
-    "- `_worker.js` is the Pages advanced-mode Worker upload part.",
-    "- `manifest.json` contains the zero-static-asset manifest value `{}`; an API deployment request must pass that value as a plain text `manifest` field, not as a file part.",
-    "- The Worker embeds the HTML, CSS and JavaScript and serves `/`, `/styles.css` and `/app.js` itself. The build verifies those embedded strings are byte-for-byte equal to `web/` sources.",
-    "- Cloudflare's acceptance of an empty Pages manifest has not been tested. It is explicitly recorded as NOT_VERIFIED.",
-    "- No Cloudflare request, upload, deployment, D1 operation, secret access or executor dispatch is performed by this package builder.",
+    "- Preferred existing-project path: `npx wrangler pages deploy wrangler-preview --project-name=developer-cloud-pool --branch=<NON_PRODUCTION_BRANCH> --commit-hash=<SOURCE_SHA>`.",
+    "- `wrangler-preview/` contains only the advanced-mode `_worker.js` file. The Worker embeds and serves the HTML, CSS and JavaScript and does not use an ASSETS binding.",
+    "- The Wrangler command creates a preview deployment and has no documented Pages deploy dry-run. It MUST NOT run without explicit owner authorization and a preflight proving the branch differs from the live production branch.",
+    "- `manifest.json` remains a candidate for the separate Pages multipart API path only; its empty-object server acceptance is NOT_VERIFIED and it is not used by the preferred Wrangler command.",
+    "- The builder performs no Cloudflare request, upload, deployment, D1 operation, secret access or executor dispatch.",
     "",
     "The SHA256SUMS file covers the payload files and is for local artifact integrity only; it is not the Cloudflare Pages static-asset hash algorithm."
   ].join("\n") + "\n";
@@ -187,10 +202,13 @@ export async function buildPagesDirectUploadPackage({ sourceSha, outputDir }) {
     "_worker.js": worker,
     "manifest.json": manifestFile,
     "upload-plan.json": planFile,
-    "README.md": readme
+    "README.md": readme,
+    "wrangler-preview/_worker.js": worker
   };
   for (const [fileName, content] of Object.entries(files)) {
-    await writeFile(path.join(absoluteOutput, fileName), content, { encoding: "utf8", mode: 0o644 });
+    const targetPath = path.join(absoluteOutput, fileName);
+    await mkdir(path.dirname(targetPath), { recursive: true });
+    await writeFile(targetPath, content, { encoding: "utf8", mode: 0o644 });
   }
 
   const checksumNames = Object.keys(files).sort();
@@ -217,7 +235,7 @@ if (import.meta.url === invokedPath) {
   const outputDir = readArgument("--output-dir");
   try {
     const result = await buildPagesDirectUploadPackage({ sourceSha, outputDir });
-    process.stdout.write(`PASS397 staging payload built: ${result.fileNames.join(", ")}\n`);
+    process.stdout.write(`PASS399 Wrangler preview staging payload built: ${result.fileNames.join(", ")}\n`);
     process.stdout.write(`source_sha=${result.sourceSha}\nworker_sha256=${result.workerSha256}\nmanifest=${result.manifestValue}\n`);
   } catch (error) {
     process.stderr.write(`PASS397 package build failed: ${error.message}\n`);
