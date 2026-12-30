@@ -2,7 +2,7 @@
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-12-30 — PASS399 Wrangler preview deployment staging
+Last refreshed: 2026-12-30 — PASS400 Cloudflare account identity preflight
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
 Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (revalidated directly from `refs/heads/Основной` during PASS396)
@@ -3060,5 +3060,23 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - PR #283 remains OPEN / DRAFT / UNMERGED. Documentation-only Context Window/report/checkpoint updates do not trigger CI; docs branch CI NOT RUN. Ruleset #26550182 active on canonical, PR required, no bypass actors.
 - MediaHub branch remains `docs/mediahub-chat-tree-map-20261012`; canonical map unchanged. Issue #301 OPEN, PR #766 OPEN/DRAFT/UNMERGED; Contour B remains blocked.
 - Next: PASS400 — metadata-only check of the existing Cloudflare credential reference and GitHub Actions permission path, without reading secret values. If scope/availability cannot be safely established, record BLOCKED and keep deployment NOT RUN. No production or D1 changes.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS400 — 2026-12-30 — Cloudflare account identity and credential preflight
+
+- Canonical `Основной` ref revalidated at `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (unchanged). PR #288 source branch HEAD revalidated at `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`; PR #288 OPEN/DRAFT/UNMERGED, 0 formal reviews. PR #283 OPEN/DRAFT/UNMERGED, 0 formal reviews; pre-pass docs HEAD `1eef1be59f2e174b459a843bb8a0077764bd916b`.
+- Exact-head CI for PR #288: Pool Contract Validation [52699440211](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52699440211) SUCCESS; Isolated D1 Ledger Proof [52699440310](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52699440310) SUCCESS. Combined commit-status contexts were empty and were not treated as a pass.
+- Ruleset #26550182 directly re-read: active on exactly `refs/heads/Основной`; PR required; deletion/non-fast-forward prohibited; review-thread resolution required; 0 required approvals; no bypass actors; current user cannot bypass. Issue #96 remains OPEN and dispatch fail-closed.
+- Enumerated all nine workflow files at PR #288 exact source SHA. No Cloudflare/Wrangler deployment workflow or Cloudflare credential reference found. PASS399 D1 proof workflow has `contents: read` and performs tests plus short-lived staging artifact upload only. SentinelX workflow's `SENTINELX_ENROLL_CODE` reference is unrelated.
+- GitHub connector explicitly does not support Actions secrets API endpoints. Secret presence, metadata and environment scope remain NOT VERIFIED; no secret values were read.
+- Cloudflare connection identity/session account ID is `c3bdc38d5b8dd4a3525add3674f4536a`; previously recorded Pages project account ID is `236595d3-f486-4aff-b485-f1c06dad2ea2`. Read-only Pages project GET was rejected with HTTP 403 / error 10000; connector reports the target account is not among the session's accounts. This is an account mismatch, not proof that the project is absent. Do not query or deploy against the other account.
+- Because of this mismatch, current Pages project config, production branch, deployments, D1 bindings and intended Pages token scope could not be revalidated. PASS399 Cloudflare values remain historical, not current live confirmation.
+- Cloudflare deployment NOT RUN; Cloudflare writes 0; D1 operations 0; secret values read 0; provider calls and executor dispatches 0. No source changes or new dependencies. Development wall time NOT RECORDED.
+- PASS400 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-30-pass400-cloudflare-account-identity-preflight.md
+- PASS400 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-30-pass400-cloudflare-account-identity-preflight.md
+- PR #283 docs-only updates do not trigger CI; docs branch CI NOT RUN. Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: PASS401 — after the Cloudflare integration is authorized for the exact account owning Pages project `developer-cloud-pool`, re-read project/deployment metadata and verify the least-privilege Pages credential path. Preview deployment still requires explicit authorization.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
