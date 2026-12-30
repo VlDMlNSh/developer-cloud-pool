@@ -1,3 +1,16 @@
+## PASS401 — Cloudflare identity recheck (2026-12-30)
+
+- Current canonical `Основной` ref revalidated: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 source branch HEAD: `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`; OPEN/DRAFT/UNMERGED; formal reviews 0. Exact-head PR runs 52699440211 (Pool Contract Validation) and 52699440310 (Isolated D1 Ledger Proof) completed SUCCESS; prior recorded proof 12/12 files, 167/167 tests.
+- PR #283 docs branch HEAD: `127704c5e5ecc72e765dee2f4443633a23d45ea4`; OPEN/DRAFT/UNMERGED; formal reviews 0.
+- Ruleset #26550182 is ACTIVE on exactly `refs/heads/Основной`; PR required, deletion/non-fast-forward prohibited, review-thread resolution required, 0 required approvals, no bypass actors. Branch API `protected=false` is not treated as overriding the active ruleset.
+- Issue #96 remains OPEN and dispatch fail-closed. MediaHub PR #437 CLOSED; PR #441 OPEN; Issue #301 and current MediaHub bootstrap/map/checkpoint/roadmap re-read as cross-project context only.
+- Cloudflare whoami profile `user:9ca093e37f1ded64fa12e38f61b9cf8e`; account list exposes only `c3bdc38d5b8dd4a3525add3674f4536a`. Existing Pages project owner account `236595d3-f486-4aff-b485-f1c06dad2ea2` is absent. No redundant Pages GET was sent after the account-list evidence; no substitute account used.
+- Pages project/deployments/production branch/Preview/D1 bindings and Pages token scope remain NOT VERIFIED. GitHub Actions Secrets metadata remains NOT VERIFIED; no secret values read.
+- No code changes, tests in this pass (NOT RUN), dispatch, provider call, Wrangler, deployment, D1 operation or production mutation. Cloudflare deployment remains NOT RUN.
+- Report: [PASS401](../reports/2026-12-30-pass401-cloudflare-identity-recheck.md); checkpoint: [PASS401 checkpoint](../checkpoints/2026-12-30-pass401-cloudflare-identity-recheck.md).
+- Blocker: reconnect Cloudflare integration for the exact existing Pages owner account. Do not send tokens/secrets in chat. Preview deployment still needs separate explicit authorization. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
