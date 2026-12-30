@@ -184,6 +184,63 @@ describe("issuer-bound indeterminate attempt reconciliation", () => {
     expect(expired).toMatchObject({ decision: "DENY", reason: "RECONCILIATION_EVIDENCE_CLAIMS_INVALID" });
   });
 
+  it("recovers a committed reconciliation when the D1 write acknowledgement is lost", async () => {
+    const target = await seedIndeterminate("c");
+    const input = {
+      reconciliationId: "reconcile:" + target.attemptId,
+      ...target,
+      leaseGeneration: 1,
+      evidence: { signedEnvelope: "synthetic-only" }
+    };
+    let lostAcknowledgement = false;
+    const faultDb = {
+      withSession: (consistency) => env.POOL_DB.withSession(consistency),
+      prepare: (sql) => {
+        const statement = env.POOL_DB.prepare(sql);
+        return {
+          bind: (...values) => {
+            const bound = statement.bind(...values);
+            return {
+              first: (...args) => bound.first(...args),
+              run: async () => {
+                const result = await bound.run();
+                if (sql.includes("INSERT INTO pool_attempt_reconciliation_decisions") &&
+                    !lostAcknowledgement) {
+                  lostAcknowledgement = true;
+                  throw new Error("simulated lost D1 acknowledgement after commit");
+                }
+                return result;
+              }
+            };
+          }
+        };
+      }
+    };
+
+    const result = await recordAttemptReconciliation(faultDb, input, verifier(), () => NOW);
+    expect(lostAcknowledgement).toBe(true);
+    expect(result).toMatchObject({
+      decision: "RECONCILIATION_ALREADY_RECORDED",
+      reconciliationId: input.reconciliationId,
+      taskKey: target.taskKey,
+      attemptId: target.attemptId,
+      leaseGeneration: 1,
+      outcome: "safe_to_retry",
+      dispatch: false,
+      executionAuthorized: false,
+      stateChanged: false,
+      retryAuthorized: false
+    });
+    const rows = await env.POOL_DB.prepare(
+      "SELECT reconciliation_id, COUNT(*) AS count FROM pool_attempt_reconciliation_decisions WHERE attempt_id = ? GROUP BY reconciliation_id"
+    ).bind(target.attemptId).all();
+    expect(rows.results).toHaveLength(1);
+    expect(rows.results?.[0]).toMatchObject({
+      reconciliation_id: input.reconciliationId,
+      count: 1
+    });
+  });
+
   it("accepts exact replay idempotently but rejects conflicting evidence for the canonical ID", async () => {
     const target = await seedIndeterminate("4");
     const input = {
