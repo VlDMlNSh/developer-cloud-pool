@@ -110,7 +110,7 @@ export async function buildPagesDirectUploadPackage({ sourceSha, outputDir }) {
   const previewBranch = `pass399-preview-${sourceSha.slice(0, 12)}`;
   const workerHash = sha256(workerBytes);
   const plan = {
-    format: "cloudflare-pages-direct-upload-staging/v1",
+    format: "cloudflare-pages-preview-staging/v1",
     source: {
       repository: REPOSITORY,
       commit: sourceSha,
@@ -181,7 +181,7 @@ export async function buildPagesDirectUploadPackage({ sourceSha, outputDir }) {
 
   const planFile = `${JSON.stringify(plan, null, 2)}\n`;
   const readme = [
-    "# Cloudflare Pages Direct Upload staging payload",
+    "# Cloudflare Pages preview deployment staging payload",
     "",
     `Source: ${REPOSITORY}@${sourceSha}`,
     "",
