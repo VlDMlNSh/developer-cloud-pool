@@ -1,0 +1,24 @@
+# PASS419 checkpoint — trusted reusable runner proof workflow (2026-12-31)
+
+- Status: implementation SUCCEEDED; exact-head CI VERIFIED; raw object graph proof VERIFIED for candidate SHA; provenance NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Candidate branch: `security/pass419-trusted-runner-workflow-2026-12-31`; PR #299 final tested candidate SHA `3fed32f4144524b05f1066863783de33c6f42417`.
+- Reusable workflow immutable candidate SHA: `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`; existing Pool Contract Validation workflow pins this full SHA.
+- Added reusable `.github/workflows/pass419-trusted-runner-proof.yml`, wired it into the existing `.github/workflows/pool-contract-validation.yml`, and added the self-contained Node verifier plus adversarial unit tests. Removed a separate new caller workflow because GitHub did not schedule it before merge.
+- Trust separation: called-workflow identity comes from GitHub `job.workflow_*` context; source is checked out from `job.workflow_repository` at `job.workflow_sha`; checkout HEAD is compared to that SHA. Candidate code is not executed.
+- PR target SHA/base SHA are taken from the GitHub event payload; same-repo PRs targeting `Основной` only. Push event accepted only on canonical `Основной`. Forks/other events fail closed.
+- Verifier recomputes Git SHA-1 for commit/tree/blob objects and traverses bounded raw tree graph. Gitlinks are recorded, not recursively fetched. SHA-256 Git object format and invalid names fail closed.
+- Limits: commit 1 MiB, tree 8 MiB, blob 16 MiB, total 128 MiB, 100,000 objects/entries, 10,000 tree occurrences, depth 64, path 4,096 bytes.
+- Uses Node built-ins, pinned checkout `11bd71901bbe5b1630ceea73d27597364c9af683`, upload-artifact `ea165f8d65b6e75b540449e92b4886f43607fa02`; zero new dependencies.
+- No OIDC or attestation permissions, no secrets. Evidence remains `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`.
+- Exact-head run `53020891147` SUCCESS at `3fed32f4144524b05f1066863783de33c6f42417`; reusable job `164173603523` SUCCESS; workflow/security validation job `164173602606` SUCCESS; browser smoke SKIPPED by design. Node tests 5/5 PASS.
+- PRs #294–#298 remain open/unmerged at last read. Ruleset #26550182 ACTIVE; PR required; no bypass. Gemini controller absent on canonical; dispatch NOT RUN.
+- No merges, deployments, hosted D1 writes, Cloudflare writes or production changes. Actual engineering wall time NOT RECORDED.
+- PR: https://github.com/VlDMlNSh/developer-cloud-pool/pull/299
+- PR: https://github.com/VlDMlNSh/developer-cloud-pool/pull/299
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass419-trusted-runner-workflow-2026-12-31/docs/reports/2026-12-31-pass419-trusted-runner-proof-workflow.md
+- Runtime evidence: target `3fed32f4144524b05f1066863783de33c6f42417`; base `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; called workflow `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`; root tree `d91cea60c26eda476d649e11dde99a2f825dbaf9`; 17 trees, 74 blobs, 90 entries, 837,982 bytes; manifest `26ac6b01a2f57d962170798b18fa6373d8fa954c4418a5f78e8ca08ff6586e70`.
+- Artifact ID `18352098017`; ZIP digest `sha256:dbb554f956b329bb92a909fe0a4a0c4ce38f2d9b9f5d1dfd8fdd467de1f3d853`; 7-day retention. Artifact is not signed.
+- PR #299 OPEN/DRAFT/UNMERGED; reviews 0; ruleset #26550182 ACTIVE; canonical unchanged.
+- Next: PASS420 — independent adversarial review and expand event/path/object/replay tests; no attestation until workflow is reviewed and merged into canonical.
+- MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
