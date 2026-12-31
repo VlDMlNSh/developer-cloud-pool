@@ -79,7 +79,7 @@ Updated:
 - PR #304: OPEN/DRAFT/UNMERGED, no formal reviews.
 - Ruleset #26550182 ACTIVE on canonical `Основной`; pull request required, deletion/non-fast-forward prohibited, conversation resolution required, but configured approval count is 0 and no required status checks are defined. No bypass actors; current-user bypass never.
 - Gemini controller is absent from canonical workflow path: Gemini dispatch NOT RUN.
-- SentinelX executor dispatch NOT RUN. No connected host was qualified in this pass.
+- SentinelX recheck: 0 connected, 8 offline, 3 disabled; Free plan, one active slot. Capabilities query returned agent_offline, so host capabilities/allowlists are NOT VERIFIED. Executor dispatch NOT RUN.
 - Cloudflare writes/deployments remain blocked by previously observed account identity mismatch.
 - No secrets were read, no OIDC/attestation write permissions added, no D1 operation, no production mutation, no merge or deployment.
 
