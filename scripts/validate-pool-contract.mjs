@@ -27,6 +27,8 @@ const callerWorkflow = workflows.find(([path]) => path === ".github/workflows/po
 const trustedWorkflow = read(".github/workflows/pass419-trusted-runner-proof.yml");
 const eventPolicy = read("scripts/pass419-event-policy.mjs");
 const eventPolicyTests = read("scripts/pass419-event-policy.test.mjs");
+const attestationConsumerPolicy = read("scripts/attestation-consumer-policy.mjs");
+const attestationConsumerPolicyTests = read("scripts/attestation-consumer-policy.test.mjs");
 const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@9a385d122500d2a7e4481b2cdd115d7d9e11410c";
 
 if (!/^  trusted-runner-proof:\s*$/m.test(callerWorkflow)) {
@@ -59,6 +61,39 @@ if (!/fork head repository/.test(eventPolicyTests) ||
   fail("PASS419 event-policy adversarial regression cases are missing");
 }
 if (failures.length === 0) pass("trusted runner job, immutable pin, read-only permissions and event-policy tests are enforced");
+
+if (!/export function evaluateGhAttestationConsumerPolicy/.test(attestationConsumerPolicy) ||
+    !/function validateCertificate/.test(attestationConsumerPolicy) ||
+    !/function validateTimestamps/.test(attestationConsumerPolicy) ||
+    !/function validatePredicate/.test(attestationConsumerPolicy) ||
+    !/authority: "NONE"/.test(attestationConsumerPolicy) ||
+    !/provenanceStatus: "NOT_VERIFIED"/.test(attestationConsumerPolicy) ||
+    !/dispatch: false/.test(attestationConsumerPolicy) ||
+    !/executionAuthorized: false/.test(attestationConsumerPolicy)) {
+  fail("PASS423 consumer policy must validate the verified result and preserve no-authority output");
+}
+if (!/version: "2\.108\.0"/.test(attestationConsumerPolicy) ||
+    !/platformAssetSha256: "09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e"/.test(attestationConsumerPolicy)) {
+  fail("PASS423 must pin the reviewed GitHub CLI v2.108.0 Linux x86_64 archive digest");
+}
+if (!/rejects signer SAN prefix/.test(attestationConsumerPolicyTests) ||
+    !/case-sensitively/.test(attestationConsumerPolicyTests) ||
+    !/inner JSON digest/.test(attestationConsumerPolicyTests) ||
+    !/run invocation URI to exact run ID and attempt/.test(attestationConsumerPolicyTests) ||
+    !/predicate attempts to escalate/.test(attestationConsumerPolicyTests)) {
+  fail("PASS423 consumer policy adversarial regression tests are incomplete");
+}
+
+if (!/node --test scripts\/attestation-consumer-policy\.test\.mjs/.test(callerWorkflow)) {
+  fail("Pool Contract Validation must execute the PASS423 consumer policy adversarial suite");
+}
+if (/id-token:\s*write|attestations:\s*write|artifact-metadata:\s*write|actions\/attest@/i.test(callerWorkflow)) {
+  fail("PASS423 must not enable signing permissions or invoke an attestation producer");
+}
+if (/Sigstore.*verify|DSSE.*verify|Rekor.*verify/i.test(attestationConsumerPolicy)) {
+  fail("PASS423 helper must remain a post-cryptographic policy adapter, not claim cryptographic verification");
+}
+if (failures.length === 0) pass("PASS423 consumer policy pins gh v2.108.0 and denies authority escalation");
 
 for (const [path, source] of workflows) {
   const lines = source.split(/\r?\n/);
