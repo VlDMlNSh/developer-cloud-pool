@@ -112,6 +112,10 @@ describe("Cloud Pool immutable Task Contract v1", () => {
     expect(assertValidTaskContract(input)).toBe(input);
   });
 
+  it("rejects a contract for any repository other than the Cloud Pool", () => {
+    expectInvalid(validContract({ repository: "someone/other-repository" }), "repository identity");
+  });
+
   it("does not mutate the caller's contract while validating", () => {
     const input = validContract();
     const before = structuredClone(input);
@@ -152,7 +156,7 @@ describe("Cloud Pool immutable Task Contract v1", () => {
       scope: { deniedPaths: ["/tmp/**"] }
     }), "deniedPaths");
     expectInvalid(validContract({
-      scope: { allowedPaths: ["proofs\\\\secrets/**"] }
+      scope: { allowedPaths: ["proofs\\secrets/**"] }
     }), "allowedPaths");
   });
 
