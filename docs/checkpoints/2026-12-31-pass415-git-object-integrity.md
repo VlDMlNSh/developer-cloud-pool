@@ -1,0 +1,23 @@
+# PASS415 checkpoint — 2026-12-31
+
+- Phase: Cloud Development Pool / Contour A only.
+- Status: bounded raw Git object verifier primitive SUCCEEDED; exact-head CI VERIFIED; provider integration/provenance NOT VERIFIED; PR #297 OPEN/DRAFT/UNMERGED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical `Основной` HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Base PASS413 PR #296 HEAD: `85b0678ed9afbcf86a1895773f0198b1b7211433`.
+- PASS415 branch: `security/pass415-git-object-integrity-2026-12-31`; final HEAD: `12b66e3f993286538ee4fcd15df06257c82d85d7`.
+- PR #297: https://github.com/VlDMlNSh/developer-cloud-pool/pull/297 ; OPEN/DRAFT/UNMERGED; base #296; 4 files, +371/-1; formal reviews 0; mergeable=true. No merge.
+- Added pure `src/git-object-integrity.mjs`: Git SHA-1 over canonical raw commit/tree object framing; exact single root tree header extraction from verified commit; binary tree serialization parser; exact ordered API projection match; limits 1 MiB commit / 8 MiB tree / 100,000 entries.
+- Added 11 adversarial tests; suite includes forged commit/tree bodies with copied SHA labels, malformed commit/tree, duplicate tree headers, non-UTF8 commit metadata/message, API projection mismatch/reorder/count, unsupported modes/IDs and bounds.
+- Updated `npm run check` to syntax-check verifier; README trust boundary documented. Reuse First: Web Crypto and built-ins only; dependencies added 0.
+- Exact-head run [53007516992](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53007516992), job [164128812553](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53007516992/job/164128812553): COMPLETED / SUCCESS at exact HEAD. 17/17 test files, 262/262 tests; npm run check success; zizmor v1.33.1 no findings; deterministic Pages staging-package validation success. Preview artifact build/upload skipped; no deployment.
+- Initial run [53007063048](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53007063048) failed 1 test due literal backslash-n in the synthetic fixture; corrected and final exact-head run passed. Intermediate candidate runs cancelled/superseded.
+- Combined commit status remains PENDING with 0 contexts; do not conflate with successful Actions check run.
+- Ruleset #26550182 ACTIVE on canonical; PR required; deletion/non-fast-forward blocked; review-thread resolution required; configured approvals 0; no bypass actors; current-user bypass never.
+- PR #296 remains OPEN/DRAFT/UNMERGED. Its PASS413 producer still lacks raw commit/tree integrity verification.
+- Critical limitation: verifier is not integrated into PASS413 producer; no raw-object acquisition adapter, provider identity, authenticated attestation, consumer provenance check, executor integration or execution authorization. PASS413 provenance remains NOT_VERIFIED. SHA-1 only; Git SHA-256 format unsupported/fail-closed.
+- Gemini controller absent on canonical; dispatch NOT RUN. No executor/provider calls, secret reads, hosted D1 writes, Cloudflare writes/deployments, production changes or merges.
+- Actual engineering wall time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass415-git-object-integrity.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass415-git-object-integrity.md
+- Next: PASS416 — bounded read-only raw-object acquisition adapter + provider identity/provenance contract; no executor integration until independent attestation verification.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md

@@ -1,13 +1,221 @@
+## PASS413 — bounded Git-tree symlink inventory producer (2026-12-31)
+
+- Status: implementation SUCCEEDED; exact-head Actions CI VERIFIED; PR #296 OPEN/DRAFT/UNMERGED; independent review NOT VERIFIED; provenance NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical default branch `Основной` HEAD re-read: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Target/base PASS411 candidate: `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`.
+- Work branch: `security/pass413-trusted-git-tree-symlink-inventory-2026-12-31`; final candidate HEAD `85b0678ed9afbcf86a1895773f0198b1b7211433`.
+- PR #296: https://github.com/VlDMlNSh/developer-cloud-pool/pull/296 ; OPEN/DRAFT/UNMERGED; base PASS411 branch; 4 files; 505 additions / 1 deletion; 7 commits; formal reviews 0; mergeable=true.
+- Added `proofs/d1-ledger/src/git-tree-symlink-inventory.mjs`: injected read-only Git object readers; commit/tree response ID matching; non-recursive traversal; explicit truncation rejection; limits for tree occurrences, entries, depth, symlink count and blob size; Git mode/type validation; duplicate path/cycle checks; policy-compatible symlink path checks; base64 symlink blob byte decoding and recomputed Git blob SHA-1; deterministic sorted manifest SHA-256 digest; deeply frozen manifest.
+- Added 13 synthetic inventory tests; updated `npm run check`; documented trust boundary in README. Reuse First: Git Trees/Blobs object model via injected provider; no dependency added.
+- Trust boundary: `provenanceStatus=NOT_VERIFIED`; `dispatch=false`; `executionAuthorized=false`. A digest is not an attestation. The provider adapter is not implemented/qualified. Returned tree SHA fields are matched to requested IDs, but raw Git tree serialization and commit raw bytes are not independently rehashed. Symlink blob bytes are SHA-1 verified. No dispatcher/worker/executor/file-write integration.
+- Exact-head Actions run [53003705563](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53003705563) SUCCESS at exact SHA; job [164115998440](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53003705563/job/164115998440) SUCCESS. Vitest 16/16 test files, 251/251 tests; `npm run check` passed. Pinned zizmor audit, Node setup, exact lockfile install, inert Worker check, fresh local D1 migration/authority tests and deterministic Pages staging validation succeeded. Artifact build/upload SKIPPED; no deployment.
+- Earlier candidate `adad5027de45ea2b7fc6546c296a2a074507d05e` failed 3 new-suite tests due a fixture byte-size mismatch; fixed in final candidate and verified by the exact-head successful run. Superseded run [53003622574](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53003622574).
+- GitHub combined commit-status endpoint separately reports pending with zero status contexts; it is not represented as a green combined status.
+- Ruleset #26550182 re-read ACTIVE on canonical `Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals configured 0, no bypass actors, current-user bypass never. Issues #94/#96 OPEN. Open PR #288–#296 chain re-read; #293 remains closed and not reused.
+- Gemini controller `.github/workflows/gemini-batch-dispatch-controller.yml` is absent from canonical `Основной`; Gemini dispatch NOT RUN. No executor agent was dispatched; Claude/Aider/OpenHands/Goose not used. No formal review/approval, secrets access, provider calls, hosted D1, Cloudflare writes/deployments, production changes or merges.
+- Actual engineering wall time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass413-trusted-git-tree-symlink-inventory.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass413-trusted-git-tree-symlink-inventory.md
+- Next: PASS414 — independent adversarial review PR #296; assess traversal bounds, object/provider contract, mode/type semantics, path-byte assumptions, blob verification, and provenance boundary. No executor integration or dispatch.
+- MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## PASS412 — independent adversarial review of Task Contract path policy (2026-12-31)
+
+- Status: adversarial review SUCCEEDED WITH NO CONFIRMED IMPLEMENTATION DEFECT within documented evaluator scope; trusted Git-tree inventory/provenance design SPECIFIED; inventory implementation NOT RUN; formal independent GitHub review NOT VERIFIED; PR #295 OPEN/DRAFT/UNMERGED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical Cloud Pool default branch `Основной` re-read @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Reviewed PR #295 exact candidate SHA `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`; base PASS410 `b7e5c98a7d703deb7a94bfe73106dda1e32465ec`. PR OPEN/DRAFT/UNMERGED, mergeable=true, 4 files, 532 additions / 1 deletion, formal reviews 0, review threads 0.
+- Re-read full PR diff, implementation blob `7316a4cae4b558f2a736f98f2d298384c6e61e25`, test blob `824fe6aca02056efa941e02bda1685a3966a5084`, PASS411 report/checkpoint. Adversarial review covered glob matching, path normalization, allow/deny precedence, malformed/Unicode paths, separators, inventory shape, same-SHA binding, incomplete inventory and non-authorization. No confirmed false-ALLOW or traversal defect found within documented ASCII path contract.
+- Scope limitations: helper trusts caller-supplied inventory assertions; it does not authenticate producer, prove exhaustive traversal, protect filesystem races/hardlinks/mounts, constrain symlink creation during a multi-file task, or integrate with executor writes.
+- Exact-head Actions run [52979715597](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52979715597) and job [164035611968](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52979715597/job/164035611968) SUCCESS at exact candidate SHA; 15/15 files, 238/238 tests, path policy suite 36/36, npm check, pinned zizmor and Pages staging validation successful; no deployment. GitHub combined commit-status endpoint separately returned pending with zero status contexts; do not conflate it with Actions run.
+- Ruleset #26550182 re-read ACTIVE on canonical: PR required; deletion/non-fast-forward blocked; review-thread resolution required; configured approvals 0; no bypass actors; current-user bypass never. Issues #94/#96 OPEN.
+- Trusted inventory design: pin immutable commit and root tree SHA; traverse all Git objects completely; identify symlinks by mode 120000; preserve lossless path encoding; reject truncation/missing objects/unsupported entries; produce deterministic manifest/digest; authenticate producer and verify attestation independently; fail closed on any incomplete evidence.
+- Read-only GitHub Git Trees API probe on exact candidate: root tree `561ee8e746735606912e060f2c411816657cb118`; recursive response `truncated=false`, 163 entries, zero mode-120000 symlinks. Scoped source observation only, not a signed/attested inventory artifact; second per-subtree cross-check NOT RUN due orchestration call limit.
+- Reuse First: Git plumbing/object database for enumeration; GitHub Actions provenance/attestation only after entitlement and trust constraints are verified. No dependencies added.
+- No source/workflow changes; no formal PR review/approval; no agent dispatch, provider calls, secret reads, hosted D1, Cloudflare writes/deployments, production mutations or merges.
+- Actual engineering wall time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass412-independent-path-policy-review.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass412-independent-path-policy-review.md
+- Next: PASS413 — implement a read-only deterministic Git-tree symlink inventory producer pinned to immutable commit/tree SHA, with fail-closed traversal completeness and manifest tests. No executor integration or dispatch.
+- MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## PASS411 — bounded Task Contract repository path policy (2026-12-31)
+
+- Status: implementation SUCCEEDED; exact-head CI VERIFIED; PR #295 OPEN/DRAFT/UNMERGED; independent review NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical `Основной` SHA `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; base PASS410 / PR #294 HEAD `b7e5c98a7d703deb7a94bfe73106dda1e32465ec`.
+- PR #295: https://github.com/VlDMlNSh/developer-cloud-pool/pull/295 ; branch `security/pass411-task-contract-path-policy-2026-12-31`; final candidate HEAD `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`; 4 files, 532 additions / 1 deletion, 0 formal reviews.
+- Implemented pure bounded repository path evaluator. Canonical relative POSIX paths only; fixed glob grammar: `*` within one segment, `**` only as complete segment; case-sensitive; allow match required; deny-overrides; unsupported constructs rejected.
+- Symlink inventory required, complete and target-SHA matched. Candidate equal to or beneath symlink is DENY; incomplete/mismatched inventory is NOT_VERIFIED. Inventory provenance/exhaustiveness is not authenticated by this helper; no worker/dispatcher/write integration. All results retain dispatch=false and executionAuthorized=false.
+- Reuse First: picomatch 4.0.7 is transitive MIT test dependency only; no direct runtime dependency. A small fixed matcher avoids wider semantics and dependency changes.
+- Exact-head push run [52979715597](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52979715597) SUCCESS at exact candidate SHA: 15/15 files, 238/238 tests; new suite 36/36; npm run check success; pinned zizmor no findings; deterministic Pages staging validation success. Preview build/upload skipped; no deployment.
+- PR #295 remains DRAFT/UNMERGED; 0 formal reviews. PR #291/#292/#294 remain OPEN/DRAFT/UNMERGED; PR #293 CLOSED/UNMERGED. Issues #94/#96 OPEN; ruleset #26550182 active/no bypass.
+- Gemini controller NOT FOUND on canonical; dispatch NOT RUN. Provider calls 0, secret values read 0, hosted D1 operations 0, Cloudflare writes/deployments 0, production mutations 0, merges 0. Cloudflare account mismatch remains.
+- Actual engineering wall time NOT RECORDED.
+- Next: independent review of PR #295, then trusted complete Git-tree symlink inventory/provenance design; no executor write integration until reviewed.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass411-task-contract-path-policy.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass411-task-contract-path-policy.md
+
+## PASS410 — fix Task Contract JSON numeric lexeme scanner (2026-12-31)
+
+- Status: implementation SUCCEEDED; exact-head D1 CI VERIFIED; PR #294 OPEN/DRAFT/UNMERGED; independent review NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical Cloud Pool branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Parent PR #292 head: `e46cea9cfd84bc49445bde5bcb38cb40f1adb902`.
+- PR #294 final head `b7e5c98a7d703deb7a94bfe73106dda1e32465ec`, branch `security/pass410-task-contract-json-number-lexemes-2026-12-31`, base PR #292, 2 files changed, 24 additions / 1 deletion, 0 formal reviews.
+- Corrected the over-escaped decimal-point regex in the shared duplicate-key JSON scanner. Added positive regression for schemaVersion 1.0 + budget 1800.0 and negative control 1800.5 reaching schema validation and failing with TASK_CONTRACT_SCHEMA_INVALID.
+- Exact-head run [52978154838](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52978154838) SUCCESS: 14/14 test files, 202/202 tests, seal suite 12/12; npm run check success; pinned zizmor v1.33.1 no findings; deterministic Pages staging-package validation success. Preview build/upload skipped; no deployment.
+- PR #292 remains OPEN/DRAFT/UNMERGED @ e46cea9cfd84bc49445bde5bcb38cb40f1adb902; PR #291 remains OPEN/DRAFT/UNMERGED @ bc2c97f7bc3bde38cf1eadb3ededdf895e22327a; formal reviews 0. PR #294 also has 0 formal reviews.
+- PR #293 was closed without merge as a duplicate alternate seal implementation created from a stale pre-PASS409 context snapshot. It must not be reopened or merged.
+- PASS409 F-409-02 remains a pre-integration blocker: glob grammar, normalization, overlapping allow/deny and deny-overrides precedence are not defined. No executor may consume those path scopes pending a separate bounded pass.
+- Ruleset #26550182 ACTIVE; PR required; deletion/non-fast-forward prohibited; review-thread resolution required; no bypass. Issues #94/#96 retain five-profile owner direction; dispatch remains disabled. Gemini controller remains NOT FOUND on canonical.
+- No agent/controller runs, provider calls, secret reads, hosted D1 operations, Cloudflare writes/deployments, production mutations or merges. Cloudflare visible account mismatch unchanged. Actual engineering wall time NOT RECORDED.
+- PASS410 report: [2026-12-31-pass410-json-number-lexeme-fix.md](../reports/2026-12-31-pass410-json-number-lexeme-fix.md); checkpoint: [2026-12-31-pass410-json-number-lexeme-fix.md](../checkpoints/2026-12-31-pass410-json-number-lexeme-fix.md).
+- Next: define and adversarially test deterministic repository-relative path-policy semantics with deny-overrides; do not wire dispatch or executor writes.
+- MediaHub canonical map (separate project): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+## PASS409 — Task Contract and canonical-seal review — 2026-12-31
+
+- Review activity SUCCEEDED WITH FINDINGS. PR #292 has one correctness blocker: the reused duplicate-key JSON scanner over-escapes the decimal-point regex and rejects valid number spellings such as 1.0 / 1800.0 even though JSON.parse and Task Contract validation accept the resulting integers. Fix and exact-head CI required before PR #292 is qualified.
+- PR #291 path scope is structural only: safe relative glob strings are validated, but glob overlap, candidate-path matching, normalization and deny-overrides precedence are not defined. Resolve before any executor consumes allowedPaths/deniedPaths; no runtime matcher is wired.
+- Canonical branch Основной remains a831f4a76c66ef12474f8ab4a7ea899d751de4fd. PR #291 OPEN/DRAFT/UNMERGED @ bc2c97f7bc3bde38cf1eadb3ededdf895e22327a; PR #292 OPEN/DRAFT/UNMERGED @ e46cea9cfd84bc49445bde5bcb38cb40f1adb902, base PR #291. Both have 0 formal reviews. Do not merge this stack.
+- Exact-head run 52972927275 for reviewed PR #292 SHA e46cea9cfd84bc49445bde5bcb38cb40f1adb902 remains SUCCESS: 14/14 test files, 200/200 tests, npm run check, pinned zizmor and Pages staging-package validation successful. This run predates F-409-01 and does not close it. Push-only artifact build/upload skipped; no deployment.
+- Ruleset #26550182 ACTIVE on refs/heads/Основной: PR required; deletion/non-fast-forward prohibited; review-thread resolution required; no bypass actors; required approvals 0. Independent-review gate remains unmet.
+- Issues #94/#96 OPEN. Five profiles remain Gemini CLI RESEARCH, Claude Code single IMPLEMENTATION owner, conditional Aider PATCHES, OpenHands TESTING and Goose AUDIT. Five profiles do not mean five mandatory child jobs per /next. Dispatch remains disabled.
+- PASS409 report: [2026-12-31-pass409-task-contract-review.md](../reports/2026-12-31-pass409-task-contract-review.md); checkpoint: [2026-12-31-pass409-task-contract-review.md](../checkpoints/2026-12-31-pass409-task-contract-review.md).
+- Gemini CLI, Claude Code, Aider, OpenHands and Goose: NOT RUN; agent run IDs none. Provider calls 0; secret values read 0; hosted D1 operations 0; Cloudflare writes/deployments 0; production mutations 0; merges 0. Actual engineering wall time NOT RECORDED.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: fix the JSON numeric-token scanner and add lexical-number regression tests; specify/test deny-overrides path-scope semantics before executor integration. Keep dispatch disabled.
+
+## PASS407 — close PASS406 exact-head CI verification (2026-12-31)
+
+- Status: PASS406 final exact-head D1 CI VERIFIED; PASS407 state reconciliation/documentation SUCCEEDED; PR review/merge NOT VERIFIED; executor dispatch NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical Cloud Pool default branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #291 final HEAD `bc2c97f7bc3bde38cf1eadb3ededdf895e22327a`, parent PR #290 `6efcc3b45a74d8afeb7720f3526b246e26f10999`. Exact-head D1 run [52936855830](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52936855830) SUCCESS: 13/13 test files, 190/190 tests, 22 Task Contract tests; npm run check success; pinned zizmor v1.33.1 no findings; deterministic Pages staging-package validation success. Preview artifact build/upload steps SKIPPED on push. Pool Contract Validation not triggered by proofs-only diff.
+- PR #291 remains OPEN/DRAFT/UNMERGED, 4 files, 596 additions/1 deletion, 0 formal reviews. PR #288/#289/#290 remain OPEN/DRAFT/UNMERGED with 0 formal reviews.
+- PR #283 docs remains OPEN/DRAFT/UNMERGED; documentation branch is updated by PASS407 report/checkpoint/context commit.
+- Issues #94/#96 OPEN; 2026-12-31 five-profile owner-direction update is present. One Dispatcher, one implementation owner, conditional Aider patch task, isolated worktrees, independent OpenHands/Goose and all prior gates remain; dispatch disabled.
+- Ruleset #26550182 ACTIVE on canonical: PR required; deletion/non-fast-forward prohibited; review-thread resolution required; no bypass actors; current-user bypass never.
+- Cloudflare profile `user:9ca093e37f1ded64fa12e38f61b9cf8e`; account visible `c3bdc38d5b8dd4a3525add3674f4536a`; existing Pages owner `236595d3-f486-4aff-b485-f1c06dad2ea2` unavailable.
+- PASS406 report and checkpoint corrected: final run no longer represented as PENDING; both contain exact final SHA and success evidence.
+- No secrets read, provider calls, agent dispatch, hosted D1 writes, Cloudflare writes/deployments, merges or production mutations. Actual elapsed time not instrumented.
+- PASS407 report: [2026-12-31-pass407-final-ci-reconciliation.md](../reports/2026-12-31-pass407-final-ci-reconciliation.md); checkpoint: [2026-12-31-pass407-final-ci-reconciliation.md](../checkpoints/2026-12-31-pass407-final-ci-reconciliation.md).
+- Next bounded step: inspect Task Contract immutability boundary and add canonical serialization/digest verification with adversarial no-secret tests; keep it pure and non-dispatching.
+- MediaHub canonical map (separate project): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS406 — immutable Development Task Contract validator (2026-12-31)
+
+- Status: implementation SUCCEEDED in PR #291; prior candidate exact-head D1 CI VERIFIED 189/189; final hardened HEAD exact-head CI NOT VERIFIED (GitHub Actions pending); runtime dispatch NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical Cloud Pool default branch: Основной @ a831f4a76c66ef12474f8ab4a7ea899d751de4fd. Parent PR #290: 6efcc3b45a74d8afeb7720f3526b246e26f10999.
+- PR #291: OPEN/DRAFT/UNMERGED; branch security/pass406-task-contract-validator-2026-12-31; final HEAD bc2c97f7bc3bde38cf1eadb3ededdf895e22327a; base PR #290; 4 files, 596 additions / 1 deletion; formal reviews 0.
+- Added pure validator proofs/d1-ledger/src/task-contract.mjs, adversarial tests proofs/d1-ledger/test/task-contract.test.ts, package node syntax check and README boundary documentation. No dependencies, migrations, workflow permissions or dispatch paths added.
+- Validator enforces exact Cloud Pool repository identity, owner Issue #96 event fields as supplied contract data, lowercase Git SHA syntax, bounded scope/safe relative paths, five fixed tool-to-role mappings, Claude as sole primary implementation owner, one active source writer, Aider disabled unless a distinct explicit patch-task is approved, mandatory QA/security/provenance checks, disabled merge/deploy/secret-admin/permission-change/sibling-dispatch/production mutation, strict unknown-field rejection and bounded budgets.
+- Structural validator only; it does not authenticate GitHub event provenance, resolve trusted refs, acquire durable leases, attest quota/account identity, inspect secrets, dispatch workers, invoke providers or authorize execution.
+- Issues #94/#96 updated and re-read on 2026-12-31: five registered profiles; one Dispatcher; no fixed five-child fan-out per /next; Aider conditional; OpenHands read-only QA; Goose read-only audit; existing security/admission gates preserved; dispatch remains fail-closed.
+- Initial run 52936492227 on SHA a0e88d518a0b7e48474f8ab4a7ea899d751de4fd FAILED because the test fixture builder shallow-replaced a role object. Fixed the test helper to deep-merge partial role overrides.
+- Exact-head D1 run 52936653373 on prior candidate SHA 1acf12ae591843ddfa4bf7520dbfc7a90b64454c SUCCESS: 13/13 test files, 189/189 tests; npm run check and pinned zizmor passed; deterministic Pages staging validation passed. This success is NOT for the final SHA.
+- Final hardening pinned repository identity and added a single raw-backslash path regression. Run 52936855830 for final SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a remained PENDING at last recheck; preceding run 52936849855 on e306255b2e411476c9954af27c6cf28659d7846a was IN_PROGRESS without job steps. Final exact-head CI NOT VERIFIED.
+- PR #288, #289, #290 remain OPEN/DRAFT/UNMERGED with 0 formal reviews. PR #283 docs remains OPEN/DRAFT/UNMERGED. Ruleset #26550182 ACTIVE on canonical: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals configured 0, no bypass actors, current-user bypass never.
+- Issue #96 remains OPEN/fail-closed. next-event-controller is read-only attestation only; pool-supervisor is retired/heartbeat-only; Gemini batch dispatch workflow remains NOT FOUND in the canonical Cloud Pool workflows.
+- Cloudflare identity profile user:9ca093e37f1ded64fa12e38f61b9cf8e; visible account c3bdc38d5b8dd4a3525add3674f4536a; existing Pages owner account 236595d3-f486-4aff-b485-f1c06dad2ea2 remains unavailable.
+- No secrets read, provider calls, agent dispatch, hosted D1 writes, Cloudflare writes, preview deployment, merge or production mutation. Actual elapsed time not instrumented.
+- Report: [PASS406](../reports/2026-12-31-pass406-task-contract-validator.md); checkpoint: [PASS406 checkpoint](../checkpoints/2026-12-31-pass406-task-contract-validator.md).
+- Next: verify final SHA run 52936855830; after exact-head CI, continue bounded admission/lease/fencing/recovery qualification. Do not enable dispatch.
+- MediaHub canonical map (separate project): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS405 — five-profile Agent Orchestration Contract v1 (2026-12-31)
+
+- Status: specification SUCCEEDED on the docs branch; runtime NOT IMPLEMENTED; agent dispatch NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical Cloud Pool default branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Candidate code baseline inspected: PR #290 @ `6efcc3b45a74d8afeb7720f3526b246e26f10999`. Exact-head Pool Contract Validation run 52714797886 SUCCESS and Isolated D1 Ledger Proof run 52714797858 SUCCESS, both push events on that exact SHA.
+- Documentation branch `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27` started at `2d8cc278f3920afa7645287fc66122aa61335cc2`; PASS405 contract/report/checkpoint published in commit `0fc14b320e026ff7132e8a4cea902650f2aa35e4`. PR #283 remains OPEN/DRAFT/UNMERGED with 0 formal reviews.
+- PR #288: OPEN/DRAFT/UNMERGED, head `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`; PR #289: OPEN/DRAFT/UNMERGED, head `12e2cbee5326ad910d468e96c214193f520184e1`; PR #290: OPEN/DRAFT/UNMERGED, head `6efcc3b45a74d8afeb7720f3526b246e26f10999`; all formal reviews 0.
+- Issue #96 OPEN/fail-closed. Current `.github/workflows/next-event-controller.yml` is read-only owner-event attestation; it reports dispatch/execution false, durable admission NOT RUN and provider call NOT RUN. `pool-supervisor.yml` is retired/heartbeat-only. `.github/workflows/gemini-batch-dispatch-controller.yml` was NOT FOUND on the canonical Cloud Pool default branch.
+- Issues #94/#96 contain historical four-child/four-agent topology language. The new five-profile design does not silently amend them and does not imply five dispatches per run. A reviewed issue/schema migration must settle role mapping and fan-out before dispatcher implementation. Aider is conditional and is never auto-dispatched.
+- Role map: Gemini CLI = read-only RESEARCH; Claude Code = sole IMPLEMENTATION owner per task; Aider = conditional PATCHES in its own worktree/task; OpenHands = TESTING with no tracked source writes; Goose = read-only AUDIT, not global dispatcher.
+- One dispatcher, immutable Task Contract, unique Development Run, one writer lease per task, isolated worktrees, SHA-bound evidence, idempotency, fencing/recovery, quota bounds and acceptance gates are specified in `docs/architecture/AGENT-ORCHESTRATION-CONTRACT-V1.md`.
+- Reuse First checked official upstream docs for Gemini CLI, Claude Code, Aider, OpenHands and Goose. No runtime or dependency installed; no source vendored.
+- Ruleset #26550182 ACTIVE on canonical `refs/heads/Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals configured 0, no bypass actors, current-user bypass never.
+- Cloudflare connector sees only account `c3bdc38d5b8dd4a3525add3674f4536a`; existing Pages owner account `236595d3-f486-4aff-b485-f1c06dad2ea2` remains unavailable.
+- Documentation-only: no code/workflow/schema changes. Markdown fenced-block/content checks and manual consistency review passed. Code tests and docs-branch CI: NOT RUN.
+- No dispatch/provider calls/secrets reads/D1 writes/Cloudflare writes/deployments/merges/production mutations. Actual elapsed time not instrumented.
+- Report: [PASS405](../reports/2026-12-31-pass405-agent-orchestration-contract-v1.md); checkpoint: [PASS405 checkpoint](../checkpoints/2026-12-31-pass405-agent-orchestration-contract-v1.md).
+- Next: reconcile Issue #96 role/fan-out semantics, then implement a pure immutable Task Contract schema/validator with adversarial no-secret tests on an isolated branch; preserve all dispatch-off gates.
+- MediaHub canonical map (separate project): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS404 — stacked security branch exact-head CI (2026-12-30)
+
+- Canonical Cloud Pool default branch `Основной` confirmed in repository branch listing @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS403 PR #290 base: PR #289 branch @ `12e2cbee5326ad910d468e96c214193f520184e1`.
+- PASS403/404 PR #290 head: `security/pass403-reconciliation-ambiguous-commit-recovery-2026-12-30` @ `6efcc3b45a74d8afeb7720f3526b246e26f10999`; OPEN/DRAFT/UNMERGED; 4 commits / 3 files / 60 additions / 0 deletions; formal reviews 0.
+- Root cause of PASS403 CI gap: PR event filters only target canonical `Основной`, but #290 is stacked over #289. D1 push filter was pinned to one historical integration branch.
+- PASS404: added `security/pass*` to push branch filters of `.github/workflows/d1-ledger-proof-validation.yml` and `.github/workflows/pool-contract-validation.yml`; kept pull_request target filters canonical-only. Both workflows retain `permissions: contents: read`; no secrets/new dependencies/new actions.
+- Exact-head CI verified on SHA `6efcc3b45a74d8afeb7720f3526b246e26f10999`:
+  - Pool Contract Validation run 52714797886 SUCCESS: YAML parse, dispatch-disabled guard, pool security contract validation; optional browser smoke SKIPPED on push.
+  - Isolated D1 Ledger Proof run 52714797858 SUCCESS: pinned zizmor, npm ci, inert Worker check, fresh local D1 migration/authority tests, Pages staging package validation; artifact build/upload SKIPPED on push.
+  - Both runs are push events and exact-head matches. No hosted D1 or deployment.
+- PASS403 regression test included in exact-head D1 suite: commit-then-lost-ack reconciliation insert; primary readback exact immutable result; one row; dispatch/execution/state-change/retry remain false. Test count not separately extracted.
+- PR #288, #289, #290, docs PR #283 all OPEN/DRAFT/UNMERGED; formal reviews 0. Ruleset #26550182 ACTIVE on canonical, no bypass actor, review-thread resolution required, approvals configured 0.
+- Issue #96 OPEN/fail-closed. No dispatch/provider calls/secrets reads/hosted D1/Cloudflare mutations/deployments/merges/production changes.
+- Cloudflare current connector account `c3bdc38d5b8dd4a3525add3674f4536a`; intended Pages owner `236595d3-f486-4aff-b485-f1c06dad2ea2` remains absent.
+- Contour A NOT ACCEPTED; Contour B BLOCKED. Actual elapsed time not instrumented.
+- Report: [PASS404](../reports/2026-12-30-pass404-stacked-branch-exact-head-ci.md); checkpoint: [PASS404 checkpoint](../checkpoints/2026-12-30-pass404-stacked-branch-exact-head-ci.md).
+- Next: independent review and normal stack integration; continue remaining Contour A runtime/UI/executor/state/quota/security/audit acceptance evidence.
+
+## PASS403 — reconciliation ambiguous-commit recovery coverage (2026-12-30)
+
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Parent PR #288 source: `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`, OPEN/DRAFT/UNMERGED. Its exact-head CI runs 52699440211 and 52699440310 SUCCESS are for that older SHA only.
+- Parent PR #289 source: `12e2cbee5326ad910d468e96c214193f520184e1`, OPEN/DRAFT/UNMERGED. Exact-head CI runs 52708276369 and 52708276443 SUCCESS are for that older SHA only.
+- PASS403 source branch `security/pass403-reconciliation-ambiguous-commit-recovery-2026-12-30` @ `ebe360b37f77943944e0cfaad670719d38c0d82f`.
+- PR #290: https://github.com/VlDMlNSh/developer-cloud-pool/pull/290; OPEN/DRAFT/UNMERGED; base is PR #289 branch; 1 file, 57 additions, 0 deletions; formal reviews 0.
+- Test-only addition to `proofs/d1-ledger/test/reconciliation.test.ts`: inject commit-then-lost-ack failure; assert primary readback returns `RECONCILIATION_ALREADY_RECORDED`, exactly one decision row exists, and dispatch/execution/state-change/retry authorization remain false.
+- Reuse First: existing pinned Cloudflare Workers Vitest/D1 harness (`@cloudflare/vitest-plugin@1.4.7`, `vitest@4.1.12`); no new dependencies.
+- Exact-head CI for PASS403: NOT RUN. Current D1 workflow PR filter targets only `Основной`; its push filter targets only `integration/pass189-d1-validation-2026-12-03`. Pool Contract Validation likewise does not match PR #290's stacked base. Local test execution NOT RUN; prior parent runs do not validate this SHA.
+- Ruleset #26550182 ACTIVE on canonical; PR required, no bypass, review-thread resolution required, approvals configured 0. Formal reviews 0.
+- Issue #96 OPEN/fail-closed. Cloudflare account mismatch remains: available account `c3bdc38d5b8dd4a3525add3674f4536a`; intended Pages owner account `236595d3-f486-4aff-b485-f1c06dad2ea2` unavailable.
+- No secrets read, provider calls, dispatch, hosted D1 operation, deployment, merge or production mutation. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Actual elapsed time not instrumented; scope estimate one test file / one scenario / one commit.
+- Report: [PASS403](../reports/2026-12-30-pass403-reconciliation-ambiguous-commit-recovery.md); checkpoint: [PASS403 checkpoint](../checkpoints/2026-12-30-pass403-reconciliation-ambiguous-commit-recovery.md).
+- Next: qualify an approved exact-head CI path for stacked PRs without bypassing governance; keep PR #290 DRAFT/UNMERGED until test evidence and independent review exist.
+
+## PASS402 — bounded GitHub REST path hardening (2026-12-30)
+
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. PR #288 source base: `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`.
+- Identified parser-normalization discrepancy: the Issue #96 bounded GitHub API path guard rejected paired raw backslashes but not a single raw backslash; WHATWG URL parsing treats raw backslashes as separators for HTTPS URLs.
+- PR #289: https://github.com/VlDMlNSh/developer-cloud-pool/pull/289; branch `security/pass402-reject-backslash-api-paths-2026-12-30`; base is PR #288 source branch (stacked); OPEN/DRAFT/UNMERGED; exact HEAD `12e2cbee5326ad910d468e96c214193f520184e1`; 2 files changed, 4 additions / 1 deletion; formal reviews 0.
+- Code now rejects any raw backslash before URL parsing. One focused regression assertion covers a single raw backslash. Reused existing Node built-ins and Vitest; no dependencies added.
+- Exact-head PR #289 CI: Pool Contract Validation [52708276369](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52708276369) SUCCESS (SentinelX Chrome lifecycle job SKIPPED); Isolated D1 Ledger Proof [52708276443](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52708276443) SUCCESS (zizmor, checks, Workers/D1 tests, Pages package validation/build/artifact steps all successful). New regression's numeric test count was not separately extracted.
+- PR #288 remains OPEN/DRAFT/UNMERGED at `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`, exact-head CI 52699440211 and 52699440310 SUCCESS, 0 reviews.
+- PR #283 docs branch remains OPEN/DRAFT/UNMERGED; prior HEAD `b5a1d4c2aafdc459e030cc5ccd054a22f774f56f`, 0 reviews.
+- Ruleset #26550182 ACTIVE on canonical; PR required, 0 required approvals, no bypass actors, deletion/non-fast-forward prohibited, review-thread resolution required.
+- Issue #96 OPEN; read-only controller only; dispatch not attempted. Cloudflare account list still shows only `c3bdc38d5b8dd4a3525add3674f4536a`; intended Pages account `236595d3-f486-4aff-b485-f1c06dad2ea2` absent. No Pages GET, Cloudflare write or deployment.
+- Secrets read 0; provider calls 0; D1 operations 0; dispatch 0; merge 0; production mutations 0. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: [PASS402](../reports/2026-12-30-pass402-github-api-path-hardening.md); checkpoint: [PASS402 checkpoint](../checkpoints/2026-12-30-pass402-github-api-path-hardening.md).
+- Next: PASS403 — continue bounded Cloud Pool qualification work; keep PR #289 stacked/unmerged until dependency PR #288 is resolved and governance/review gates pass.
+
+## PASS401 — Cloudflare identity recheck (2026-12-30)
+
+- Current canonical `Основной` ref revalidated: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 source branch HEAD: `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`; OPEN/DRAFT/UNMERGED; formal reviews 0. Exact-head PR runs 52699440211 (Pool Contract Validation) and 52699440310 (Isolated D1 Ledger Proof) completed SUCCESS; prior recorded proof 12/12 files, 167/167 tests.
+- PR #283 docs branch HEAD: `127704c5e5ecc72e765dee2f4443633a23d45ea4`; OPEN/DRAFT/UNMERGED; formal reviews 0.
+- Ruleset #26550182 is ACTIVE on exactly `refs/heads/Основной`; PR required, deletion/non-fast-forward prohibited, review-thread resolution required, 0 required approvals, no bypass actors. Branch API `protected=false` is not treated as overriding the active ruleset.
+- Issue #96 remains OPEN and dispatch fail-closed. MediaHub PR #437 CLOSED; PR #441 OPEN; Issue #301 and current MediaHub bootstrap/map/checkpoint/roadmap re-read as cross-project context only.
+- Cloudflare whoami profile `user:9ca093e37f1ded64fa12e38f61b9cf8e`; account list exposes only `c3bdc38d5b8dd4a3525add3674f4536a`. Existing Pages project owner account `236595d3-f486-4aff-b485-f1c06dad2ea2` is absent. No redundant Pages GET was sent after the account-list evidence; no substitute account used.
+- Pages project/deployments/production branch/Preview/D1 bindings and Pages token scope remain NOT VERIFIED. GitHub Actions Secrets metadata remains NOT VERIFIED; no secret values read.
+- No code changes, tests in this pass (NOT RUN), dispatch, provider call, Wrangler, deployment, D1 operation or production mutation. Cloudflare deployment remains NOT RUN.
+- Report: [PASS401](../reports/2026-12-30-pass401-cloudflare-identity-recheck.md); checkpoint: [PASS401 checkpoint](../checkpoints/2026-12-30-pass401-cloudflare-identity-recheck.md).
+- Blocker: reconnect Cloudflare integration for the exact existing Pages owner account. Do not send tokens/secrets in chat. Preview deployment still needs separate explicit authorization. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
 
-Last refreshed: 2026-11-08 — PR #36/#37/#39 authorization composition audit
+Last refreshed: 2026-12-30 — PASS403 reconciliation ambiguous-commit recovery coverage
 Repository: https://github.com/VlDMlNSh/developer-cloud-pool
 Default branch: `Основной`
-Observed default HEAD: `197ba98d0dc7d8437d759dd25bee8750d02e59ae` (latest commit-search read-back)
-Documentation continuation branch: `docs/cross-chat-continuation-2026-11-06`
-Latest daily report commit: `6f7c52ee1f4e4c1c56aa24ee1c7ea8671e4c7185` (this branch remains unmerged)
+Observed default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (revalidated directly from `refs/heads/Основной` during PASS396)
+Documentation continuation branch: `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27` (PR #283 working branch; unmerged)
+Latest qualification records: PASS399 report commit `1e64bfd99e7fb3d1a3cd3070555379fb3de477ca`; PASS399 checkpoint commit `952508d918e88998f470c8c7d028048adefa3db1` (both on the unmerged PR #283 documentation branch)
 This document is maintained on the documentation branch and is NOT merged into the default branch. Do not represent the documentation branch as default/canonical production code.
 
 ---
@@ -47,14 +255,14 @@ Contour B is explicitly deferred. It must not be pulled forward because a scope 
 
 ## 3. Repository state, branches and governance
 
-- Repository metadata currently reports default branch `Основной`, public repository, pushed_at 2026-11-06T12:17:27Z, open issues count 28.
-- Observed default HEAD: `64d2636d4500127e635c214ccfb722c6b3fcda80`.
+- Repository metadata read on 2026-12-27 reports default branch `Основной`, public repository, pushed_at `2026-12-27T18:51:01Z`, open issues count `233`.
+- Observed canonical default HEAD: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit search; revalidated PASS381).
 - Branch API returned `protected=false` for `Основной` and all listed feature/docs branches. This field alone does NOT establish whether a repository ruleset is effective.
 - Active repository ruleset collection returned one active ruleset: ID `26550182`, name `Основной — verified`, target branch, enforcement active. Its current conditions/rules must be read directly before any merge or dispatch; do not infer effective protections solely from the collection listing.
 - Historical Issue #1 evidence (2026-11-04) reported exact selector `refs/heads/Основной`, PR required, zero required approvals, deletion/non-fast-forward restrictions, review-thread resolution enabled, no bypass actors, and `POOL_DISPATCH_ENABLED=false` read back through owner-authenticated GitHub CLI. Treat the variable read-back and detailed ruleset condition as historical until rechecked; do not read secret values.
 - Issue #2 is closed and contains an earlier governance alignment history; its former ruleset ID 26535481 was reported absent. Current ruleset collection shows ID 26550182.
 - PRs are not automatically accepted because mergeable=true or CI passed. Formal independent review, effective ruleset details, provenance, exact-head checks and acceptance criteria remain separate gates.
-- The current documentation branch `docs/cross-chat-continuation-2026-11-06` is a working continuation branch. PR #27 remains OPEN/DRAFT/UNMERGED. Do not call it merged or the default branch.
+- The current documentation continuation branch is `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27` (PR #283 OPEN/DRAFT/UNMERGED); it is not the default branch. Always read its current branch ref and PR head before writing.
 
 ## 4. Cloud execution architecture and actual runtime status
 
@@ -118,7 +326,7 @@ Controlling issue: https://github.com/VlDMlNSh/developer-cloud-pool/issues/26
 
 ### Routing and ledger
 - PR #28: account-isolated model routing design. OPEN/DRAFT/UNMERGED; branch `docs/provider-quota-agent-routing-2026-11-06`; head `c07e3442a54fabdb74431f00cbbcd9d75280b01b`; base default @ `64d2636...`.
-- PR #29: pure provider quota ledger state machine. OPEN/DRAFT/UNMERGED; branch `feat/quota-ledger-state-machine-2026-11-06`; head `34fc78921b16359d136db553d8a51b4a4716995d`; base default @ `64d2636...`. Exact-head Pool Contract Validation run `42211525076` / job `127871048179` previously SUCCESS. No independent review; not qualified/integrated.
+- PR #29: pure provider quota ledger state machine. OPEN/DRAFT/UNMERGED; branch `feat/quota-ledger-state-machine-2026-11-06`; head `34fc78921b16359d136db553d8a51b4a4716995d`; base default @ `64d2636...`. PR merge-result Pool Contract Validation run `42211525076` / job `127871048179` previously SUCCESS. No independent review; not qualified/integrated.
 - Required credential identity tuple: `credential_ref`, `provider_account_ref`, `quota_domain_id`, provider/model, billing class, qualification evidence, and `paid_fallback_allowed=false` by default.
 - Keep upstream quota domains separate from internal pool budgets: requests, tokens, concurrency, estimated spend, task priority, per-agent/per-model limits and global ceilings.
 - Quota ledger must persist state and reservation/settlement/reconciliation events; no in-memory-only budget enforcement in a multi-runner environment.
@@ -224,13 +432,13 @@ Issue map:- #1 governance / protect default branch before dispatch (OPEN; refres
 ## 13. Required /next operating protocol
 
 At the beginning of every /next:
-1. Refresh default branch HEAD, docs branch HEAD, relevant feature refs, PR states, issues, exact-head CI, review submissions/threads, ruleset details and executor availability.
+1. Refresh default branch HEAD, docs branch HEAD, relevant feature refs, PR states, issues, PR merge-result CI, review submissions/threads, ruleset details and executor availability.
 2. Read this file first, then open the relevant primary contracts/reports/checkpoints and the MediaHub canonical map/bootstrap/roadmap where cross-project dependencies are involved. If Contents API returns empty, resolve blob SHA or raw file.
 3. Fix one immutable target SHA for the planned work. State inputs, scope, exclusions, security boundary and acceptance criteria.
 4. Search for mature GitHub components before custom implementation.
 5. Execute one bounded, high-value, independently verifiable pass. Keep secrets, paid services, live provider calls and dispatch out unless all specific gates permit them.
 6. Run relevant tests/CI and inspect exact-head job logs. Empty status arrays, missing runs, inaccessible reviews or incomplete logs are NOT VERIFIED.
-7. Read changed files back and record commit/blob SHA. Never merge without exact-head CI, effective ruleset/governance, provenance, review and no-data-loss checks.
+7. Read changed files back and record commit/blob SHA. Never merge without PR merge-result CI, effective ruleset/governance, provenance, review and no-data-loss checks.
 8. After a significant pass, update this file first; update checkpoint/report/map only with short navigation/status pointers or evidence-specific detail. Avoid duplicating the full context in multiple documents.
 9. Record actual status using PLANNED, DISPATCHED, RUNNING, SUCCEEDED, VERIFIED, QUALIFIED, ACCEPTED, NOT RUN, BLOCKED, FAILED, NOT VERIFIED.
 10. End with factual status, evidence links, blockers and the next concrete step.
@@ -284,7 +492,7 @@ Source comparison used: Cloud Pool Context Window blob 0dcba5a910070fcdc59cf3f07
 - Exact-head workflow lookup returned no runs; CI NOT VERIFIED. Formal reviews empty; independent review NOT RUN. Local Node test execution NOT RUN.
 - Adapter remains unmounted; synthetic fixtures only. No live GitHub API, OAuth, credentials, provider calls, dispatch, deployment or paid resources.
 - Report: [2026-11-06 adapter correction](../reports/2026-11-06-github-read-adapter-correction.md).
-- Next: obtain exact-head CI and independent review for PR #31; then assess integration into PR #25 only after governance/security review. Do not merge or mount prematurely.
+- Next: obtain PR merge-result CI and independent review for PR #31; then assess integration into PR #25 only after governance/security review. Do not merge or mount prematurely.
 - Contour A: NOT ACCEPTED; Contour B remains deferred.
 
 ## 16. Cloud environment consolidation — 2026-11-06 follow-up
@@ -315,7 +523,7 @@ Source comparison used: Cloud Pool Context Window blob 0dcba5a910070fcdc59cf3f07
 ### 16.4 Context integrity and next actions
 - This section was successfully published and read back. Current context blob SHA: 9d79670c50f3d76988b15b2921ab2ae8507e1836; size 41,548 characters. Previous blocked write attempt did not modify the file; this later update did.
 - PR #31 still has no workflow runs associated with exact head 633cc2c8a2f7a70f996ccc7c5d03070b0899aa06, and no formal reviews. CI NOT VERIFIED; independent review NOT RUN.
-- Next bounded work: (1) independently inspect PR #15 scheduled recovery and caller authorization, resolve pinned dependency/lockfile warnings; (2) inspect current active ruleset and dispatch variable read-only; (3) diagnose PR #31 exact-head CI trigger association; (4) update this same unified context and checkpoint with verified blob/commit SHAs. Keep dispatch disabled and Contour B deferred.
+- Next bounded work: (1) independently inspect PR #15 scheduled recovery and caller authorization, resolve pinned dependency/lockfile warnings; (2) inspect current active ruleset and dispatch variable read-only; (3) diagnose PR #31 PR merge-result CI trigger association; (4) update this same unified context and checkpoint with verified blob/commit SHAs. Keep dispatch disabled and Contour B deferred.
 
 ## 17. Supervisor / Worker authorization audit — 2026-11-06
 
@@ -358,7 +566,7 @@ Source comparison used: Cloud Pool Context Window blob 0dcba5a910070fcdc59cf3f07
 2. Replace Worker workflow_dispatch with static same-repository workflow_call only, in the same change that wires caller identity checks before checkout/install/side effects.3. Implement owner approval provenance bound to immutable issue/SHA/profile/envelope digest and a single-use approval reference; do not treat labels as approval.
 4. Change stale/ambiguous claim recovery to needs-review, never automatic return to ready using the same approval.5. Revalidate task envelope and approval at each trust boundary; test duplicate events, issue edits, dispatch ambiguity, replay, cancellation and concurrent Supervisor runs.
 6. Resolve DSH package provenance with committed lockfiles and npm ci.
-7. Obtain independent security review, exact-head CI, current ruleset and live dispatch-variable read-back before any separately authorized runtime gate.
+7. Obtain independent security review, PR merge-result CI, current ruleset and live dispatch-variable read-back before any separately authorized runtime gate.
 
 ### 17.7 Next bounded action
 Review the full PR #12 ADR and helper/tests against the current Supervisor and Worker code; create a traceability matrix of required security properties versus implemented evidence. Do not merge PR #12/#15 or enable dispatch based on fixture CI alone.
@@ -385,7 +593,7 @@ Review the full PR #12 ADR and helper/tests against the current Supervisor and W
 3. Integrate protected Environment approval only after API read-back of reviewer, prevent-self-review, bypass and branch policy.
 4. Convert Worker to workflow_call-only and Supervisor to static local reusable invocation in one coherent reviewed transition; validate caller/callee context before checkout/install.
 5. Remove Worker issue-write and privileged workflow_run; Supervisor alone writes lifecycle state; ambiguous dispatch => needs-review.
-6. Independent security review, exact-head CI and current governance read-back before any runtime.
+6. Independent security review, PR merge-result CI and current governance read-back before any runtime.
 
 ### 18.4 Status
 - PR #12 CI: SUCCESS; independent review NOT RUN.
@@ -414,7 +622,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 ## 20. Single-use Git marker protocol and adversarial acceptance spec — 2026-11-06
 - PR #12 OPEN/DRAFT/UNMERGED, head 6c053bacff29ca8efb5fdb759edd44fcd416b749; fixture 42041946049 and contract 42041945700 SUCCESS; reviews empty.
 - PR #15 OPEN/DRAFT/UNMERGED, head c57f2ab3f2b91bf6b3e413640f65ec518008b75e; contract 42038004176 SUCCESS; reviews empty.
-- PR #27 current head 7a7b05ec3a1581303c6207aaeaadba2ba3305a88; exact-head CI lookup empty => NOT VERIFIED; reviews empty.
+- PR #27 current head 7a7b05ec3a1581303c6207aaeaadba2ba3305a88; PR merge-result CI lookup empty => NOT VERIFIED; reviews empty.
 - Ruleset 26550182 active for refs/heads/Основной only; approvals=0, CODEOWNERS review=false, no bypass actors. No tag ruleset evidenced.
 - Proposed marker namespace refs/tags/pool-consumed/<approval-comment-id>; annotated tag payload binds repository/issue/comment/owner/task SHA/profile/envelope/expiry. Create Ref 201 must be followed by exact ref/object read-back; 409 is not success without exact payload verification; all ambiguous failures fail closed.
 - Proposed tag ruleset: target refs/tags/pool-consumed/*, restrict update and deletion, leave creation unrestricted, bypass list empty. Design only; require disposable-tag test.
@@ -450,7 +658,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 
 
 ## 24. Comparative authorization implementation audit — 2026-11-06
-- Refreshed PRs #7/#12/#15/#18/#27 and exact-head CI/reviews. PR #7 head effda14e286ebe276fee2b3ead96c4ed2122a45e, base 692025e4a039aaf94c6683bb95da38b4f324fce8 (stale); one owner COMMENTED review, no independent approval; exact-head contract 42193485309/job 127810907038 SUCCESS. PR #18 head 9a9f9f750ac2f0e12767991a5e624e8dc806d2f6, current base; exact-head contract 42043826776/job 127301328381 SUCCESS; reviews empty. PR #12/#15 remain OPEN/DRAFT with exact-head contract/fixture successes and no reviews. PR #27 head 33484b9e9c29d9ef6ba1a6bf19c9c0feeb9f3cb2, exact-head PR CI lookup empty => NOT VERIFIED; reviews empty.
+- Refreshed PRs #7/#12/#15/#18/#27 and PR merge-result CI/reviews. PR #7 head effda14e286ebe276fee2b3ead96c4ed2122a45e, base 692025e4a039aaf94c6683bb95da38b4f324fce8 (stale); one owner COMMENTED review, no independent approval; exact-head contract 42193485309/job 127810907038 SUCCESS. PR #18 head 9a9f9f750ac2f0e12767991a5e624e8dc806d2f6, current base; exact-head contract 42043826776/job 127301328381 SUCCESS; reviews empty. PR #12/#15 remain OPEN/DRAFT with exact-head contract/fixture successes and no reviews. PR #27 head 33484b9e9c29d9ef6ba1a6bf19c9c0feeb9f3cb2, exact-head PR CI lookup empty => NOT VERIFIED; reviews empty.
 - PR #7 has useful owner-event/approval/consumption comments and Supervisor run checks, but Worker remains workflow_dispatch, Worker report issues:write remains, principal is login not numeric ID, comment ledger is mutable/non-atomic, historical ready event is not strictly bound, history scan/concurrency is not a durable consume primitive. Do not merge as-is.
 - PR #18 provides fail-closed recovery and dispatch-failure policy (needs-review, no replay) with exact-head static tests SUCCESS; it does not implement owner approval or caller authorization.
 - PR #15 removes workflow_run but retains unsafe stale-claim requeue; PR #18 later proposes fail-closed recovery. Neither is merged.
@@ -466,7 +674,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 - Default branch `Основной` re-read at HEAD `64d2636d4500127e635c214ccfb722c6b3fcda80`.
 - Unified context remains on `docs/cross-chat-continuation-2026-11-06`; PR #27 OPEN/DRAFT/UNMERGED at `b946b70bee9515378825625caab870ad053c0a4e`. Documentation branch is not default/mainline.
 - PR #31 OPEN/DRAFT/UNMERGED, head `633cc2c8a2f7a70f996ccc7c5d03070b0899aa06`, base PR #25 feature branch at `d8521571ede91d7f6d7fb6d5ee37747ac94385ea`. Changes are only `src/github-read-adapter.js` and `tests/github-read-adapter.test.js`; exact-head PR workflow lookup/status empty, reviews 0, threads 0. CI NOT VERIFIED; independent review NOT RUN.
-- The default-branch Pool Contract Validation workflow filters only `.github/workflows/**` and `scripts/**`; PR #31 changes `src/**` and `tests/**`, so this workflow does not cover its changes. The workflow must be updated on the PR base branch and explicitly run the adapter tests before claiming exact-head CI.
+- The default-branch Pool Contract Validation workflow filters only `.github/workflows/**` and `scripts/**`; PR #31 changes `src/**` and `tests/**`, so this workflow does not cover its changes. The workflow must be updated on the PR base branch and explicitly run the adapter tests before claiming PR merge-result CI.
 - PR #29 head `34fc78921b16359d136db553d8a51b4a4716995d` has exact-head Pool Contract Validation run `42211525076` COMPLETED/SUCCESS; formal reviews 0. Static CI only; no live provider router qualification.
 - PR #30 head `ad9f9ac598a2414b5209b6923094b16be64630ae`: current connector lookup has no PR-triggered runs/status and reviews 0; historical report records synthetic OAuth run `42216422883` SUCCESS. Preserve as historical proof, not live OAuth qualification.
 - PR #27 exact-head run/status lookup empty; reviews 0. Documentation-only PR remains unmerged.
@@ -479,20 +687,20 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 - Contour A NOT ACCEPTED; Contour B DEFERRED.
 
 
-## 26. PR #31 exact-head CI activation and adapter hardening — 2026-11-06
+## 26. PR #31 PR merge-result CI activation and adapter hardening — 2026-11-06
 
 - Corrected prior diagnosis: PR #31's CI was not excluded by Pool Contract Validation. Its applicable `jarvis-web-validation.yml` already covered `src/**` and `tests/**`; the `pull_request.branches` target filter omitted PR #31's Hono feature base branch.
 - Added `feat/jarvis-hono-web-prototype-2026-11-06` to that pull_request filter on the base branch. Workflow commit / PR #25 head `8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85`; workflow blob `cb935cc92272f09576604ed0365d5e7bf92903a0`.
-- PR #25 exact-head CI after workflow correction: run `42228269689` Pool Contract Validation SUCCESS; run `42228269676` Jarvis Web Prototype Validation SUCCESS.
+- PR #25 PR merge-result CI after workflow correction: run `42228269689` Pool Contract Validation SUCCESS; run `42228269676` Jarvis Web Prototype Validation SUCCESS.
 - PR #31 adapter hardening: ETag validator now accepts only HTTP entity-tag opaque-tag character ranges (with optional weak prefix); malformed spaces, tabs, controls, DEL and out-of-range Unicode rejected before fetch. Regression test added. Source blob `9df448c7817a62d9eca86b91697eb593be23855e`; test blob `04a7acb6173625f50934ba59e87ab55d7001ecc0`.
 - PR #31 exact head `907bf6c819bf0744473dfc96027fedc3a82e475a`; run `42228343320` COMPLETED/SUCCESS; job `127927472859` SUCCESS; logs: npm test 22/22 pass, 0 fail; runtime check, npm ci, static checks and dashboard contract all passed.
 - PR #31 remains OPEN/DRAFT/UNMERGED; reviews 0; review threads 0. Exact-head CI VERIFIED, independent review NOT RUN. Adapter is still not mounted in Hono.
 - Supervisor/Worker authorization blockers persist. Historical dispatch variable read-back false from 2026-11-04 only; current value not freshly read. No dispatch, Worker, DSH, Resource Probe, Gemini, Claude Code, provider/model calls, secret reads or deployment.
-- Report: [PR #31 exact-head CI audit](../reports/2026-11-06-cloud-pool-pr31-ci-audit.md).
+- Report: [PR #31 PR merge-result CI audit](../reports/2026-11-06-cloud-pool-pr31-ci-audit.md).
 - Next: independent review of PR #31; then continue Supervisor/Worker authorization remediation and fresh ruleset/Actions-variable read-back before runtime. Contour A NOT ACCEPTED; Contour B DEFERRED.
 
 ## 17. PR #31 URL-origin validation hardening — 2026-11-06
-- Previous exact-head CI for PR #31 head `907bf6c819bf0744473dfc96027fedc3a82e475a`: run `42228343320`, job `127927472859`, COMPLETED/SUCCESS (22 tests passed). This evidence applies only to that earlier head.
+- Previous PR merge-result CI for PR #31 head `907bf6c819bf0744473dfc96027fedc3a82e475a`: run `42228343320`, job `127927472859`, COMPLETED/SUCCESS (22 tests passed). This evidence applies only to that earlier head.
 - Security finding: three projected upstream `html_url` fields used string-prefix matching rather than parsed-origin validation, allowing lookalike domains.
 - Corrective source commit `ef91ad75738e1bf2f9d89b66d3767b8adcb2fe17`; source blob `97d49834085f9ad4466ffaeae76bb927fe322e3b`. Shared validator parses the URL and requires HTTPS, exact GitHub origin, and no embedded credentials.
 - Regression test commit/final branch head `5470fccbc4a5fe80a750f402d70d703757fc4c1d`; test blob `a2ff0a846c62b61e58a9c4b2729434d6af8d6d99`. Coverage spans repository, issue, and workflow-run projections; invalid lookalike hosts, embedded credentials, and non-HTTPS values are rejected. Files were read back.
@@ -502,7 +710,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 - Report: [PR #31 URL-origin hardening](../reports/2026-11-06-pr31-url-origin-hardening.md).
 - Next: obtain an independent security reviewer and recheck effective governance before any merge or adapter mounting. Exact-head CI is already SUCCESS (run `42229917555`). Dispatch remains fail-closed. Contour A NOT ACCEPTED; Contour B DEFERRED.
 
-## 17.1. PR #31 exact-head CI recheck — 2026-11-06
+## 17.1. PR #31 PR merge-result CI recheck — 2026-11-06
 - The exact final head `5470fccbc4a5fe80a750f402d70d703757fc4c1d` is associated with run `42229917555` / job `127932882432`, COMPLETED/SUCCESS.
 - CI steps for lockfile install, static checks, API negative/fail-closed tests, and dashboard contract all succeeded. No numeric test count was returned by the job-step API.
 - PR formal reviews and inline threads remain empty; independent review NOT RUN. Adapter remains unmounted.
@@ -551,7 +759,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 - Tag rulesets can independently restrict tag creation, updates and deletion (official docs: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets; REST schema: https://docs.github.com/en/rest/repos/rules). Candidate: unique approval-event-ID tag, allow creation, restrict updates/deletions, no bypass, exact payload read-back; collision fails closed. However no repository tag ruleset or token permission read-back is available in this session, and no disposable tag test was run. Durable consume primitive remains NOT VERIFIED.
 - GitHub connector exposed no ruleset read/write operation. No settings or secrets were touched. No production workflow/script changed, no dispatch/runtime/DSH/provider call/deployment/paid resource.
 - Report: [reusable-workflow identity and consume feasibility](../reports/2026-11-06-reusable-workflow-identity-and-consume-feasibility.md), commit `4b36d65ad1e5befbd56fc33b537feb7b946feee5`.
-- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: obtain exact-head CI for PR #32 at `75c83a2...`; then obtain authorized read-only tag-ruleset and Actions permission metadata. Do not implement/enable execution until durable consume is proven.
+- Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: obtain PR merge-result CI for PR #32 at `75c83a2...`; then obtain authorized read-only tag-ruleset and Actions permission metadata. Do not implement/enable execution until durable consume is proven.
 
 
 ## 2026-11-06 — PR #32 final-head CI supersedes earlier NOT VERIFIED note
@@ -612,7 +820,7 @@ Inspect GitHub-native Environment and Git ref/ruleset API capabilities using rea
 
 ### Status
 - Default HEAD: VERIFIED `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
-- PR #32 exact-head CI: authorization contract FAILED (expected negative baseline); general pool contract SUCCESS.
+- PR #32 PR merge-result CI: authorization contract FAILED (expected negative baseline); general pool contract SUCCESS.
 - PR #32 independent review: NOT RUN.
 - Tag ruleset: last complete read ABSENT; current refresh NOT VERIFIED.
 - Actions token identity/effective permissions: NOT VERIFIED.
@@ -639,7 +847,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 ## Engineering pass — 2026-11-06 — GitHub-native single-use consume alternatives
 
 - Fresh default branch HEAD verified by repository commit search: `Основной` @ `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
-- PR #32 freshly read: OPEN / DRAFT / UNMERGED; head `75c83a288d865f1bbeda4905cf817e00084bcc2d`, base default HEAD. Exact-head runs: Authorization Negative-First `42236017811` / job `127953700048` COMPLETED/FAILURE; Pool Contract Validation `42236017724` COMPLETED/SUCCESS. Reviews 0; inline threads 0; independent review NOT RUN.
+- PR #32 freshly read: OPEN / DRAFT / UNMERGED; head `75c83a288d865f1bbeda4905cf817e00084bcc2d`, base default HEAD. PR merge-result runs associated with source HEAD (synthetic merge SHA `eda892a27c487a444bb7e8df019e7e577d12d4b9`): Authorization Negative-First `42236017811` / job `127953700048` COMPLETED/FAILURE; Pool Contract Validation `42236017724` COMPLETED/SUCCESS. Reviews 0; inline threads 0; independent review NOT RUN.
 - Fresh production workflow read-back: Supervisor blob `d4bd23d06c0dc98211cea165cdad30a1861eb3bd` retains `workflow_run: completed`, `issues: write`, `actions: write`; Worker blob `fe1ee4c41a86807810a6b6bc85c677b46c3cebb4` retains direct `workflow_dispatch` and a report job with `issues: write`.
 - Evaluated Actions concurrency, cache reservation, Artifacts v4, Deployments API, Issues/comments/labels and Git refs/tags against uniqueness, durability, immutability, anti-delete and identity requirements. None is qualified as a durable one-time approval consume primitive. In particular, concurrency is only scheduler serialization (max 100 pending; ordering based on wait-start time); caches are evictable/deletable and branch-scoped; artifact uniqueness is within a workflow run; deployments can be duplicated/deleted; mutable issue metadata is not atomic; tag candidate remains blocked by absent tag ruleset and unverified workflow token identity.
 - Evidence report: [GitHub-native single-use consume alternatives](../reports/2026-11-06-github-native-single-use-consume-alternatives.md).
@@ -694,7 +902,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 **Current disposition:** governance PR requirement VERIFIED; independent-review gate NOT SATISFIED; current dispatch variable NOT VERIFIED; exact-head workflow evidence NOT VERIFIED; Supervisor/Worker NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
-**Next bounded step:** obtain a fresh metadata-only dispatch-variable read through an authorized owner path; close the independent-review governance gap through an owner-approved ruleset change; then recheck exact-head CI before considering an idle Supervisor validation. Do not dispatch Worker/DSH/resource probes.
+**Next bounded step:** obtain a fresh metadata-only dispatch-variable read through an authorized owner path; close the independent-review governance gap through an owner-approved ruleset change; then recheck PR merge-result CI before considering an idle Supervisor validation. Do not dispatch Worker/DSH/resource probes.
 
 
 ## Engineering pass — 2026-11-06 — scheduled Supervisor run and authorization gate recheck
@@ -710,7 +918,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 **Disposition:** Supervisor scheduled execution SUCCEEDED as a GitHub Actions job; its dispatch-vs-heartbeat mode NOT VERIFIED. Authorization contract remains FAILED/RED; independent review NOT RUN; current dispatch variable NOT VERIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
-**Next bounded step:** obtain a fresh owner-authorized metadata-only read-back of `POOL_DISPATCH_ENABLED` and the scheduled run's step summary/log evidence; verify no task was dispatched by inspecting workflow runs and issue labels/comments around run time. Keep dispatch disabled and do not run Worker/DSH until authorization assertions are fixed, independently reviewed and exact-head CI is green.
+**Next bounded step:** obtain a fresh owner-authorized metadata-only read-back of `POOL_DISPATCH_ENABLED` and the scheduled run's step summary/log evidence; verify no task was dispatched by inspecting workflow runs and issue labels/comments around run time. Keep dispatch disabled and do not run Worker/DSH until authorization assertions are fixed, independently reviewed and PR merge-result CI is green.
 
 
 ## Engineering pass — 2026-11-06 — production authorization source audit
@@ -790,7 +998,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 **Next bounded step:** retrieve completion/logs for runs `42267827737` and `42267827757`; confirm isolated decision-model tests independently. Then replace unsafe production Supervisor/Worker orchestration with the reusable workflow and identity/provenance contract in a bounded implementation pass, keeping all dispatch disabled until durable consume and governance are qualified.
 
 
-## Engineering pass — 2026-11-06 — exact-head CI completion
+## Engineering pass — 2026-11-06 — PR merge-result CI completion
 
 - Rechecked PR #34: OPEN / DRAFT / UNMERGED; head `43f48f9f4d0947f102b5f0c3170ee05186fe90e0`; base `Основной` @ `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - Exact-head workflow run `42267827737`, job `128064261403`: COMPLETED / FAILURE. Crucially, isolated step `Run isolated fail-closed decision model tests` completed SUCCESS; production-source security contract step completed FAILURE. The red production suite is the intentional acceptance gate: it still detects current default-branch unsafe production architecture. It must not be weakened to match implementation.
@@ -849,11 +1057,11 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - Next: commit the reviewed generated lockfile to PR #36, then obtain independent security review. Exact-head CI is now green; do not merge/deploy until remaining gates pass. Only then consider a separately authorized disposable cloud test after no-card/free entitlement is proven. Do not merge or deploy.
 
 
-## D1 exact-head CI completion — 2026-11-06
+## D1 PR merge-result CI completion — 2026-11-06
 
 - Latest proof branch HEAD: `a223386dd08a33a9b9a2cdfaaa19e4d8744eb602`, 16 ahead / 0 behind default.
 - Exact-head D1 run `42271859222` and job `128078153536`: SUCCEEDED; 13/13 Workers-runtime tests passed.
-- Exact-head Pool Contract Validation `42271859290` / job `128078154302`: SUCCEEDED.
+- PR merge-result Pool Contract Validation `42271859290` / job `128078154302`: SUCCEEDED.
 - Exact-head lock artifact `13529083485`; archive digest `sha256:2acf14b203cef11508e0f4143e4662d9c30228cbffcb80e0b382dbdeb335d5d1`; inspected package-lock SHA-256 `73381e38dbec1ce06c8dcc79dc74b7b6c2008269713b632f6edb0ad18c8f31b0`, 160 packages. Lockfile remains uncommitted.
 - PR #36 review count 0; independent security review NOT RUN. PR remains draft.
 - Local D1 proof VERIFIED for exact head only. Production integration, account-specific Workers Free/card-free entitlement and Contour A acceptance remain NOT VERIFIED / BLOCKED.
@@ -865,7 +1073,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - Default branch `Основной` remains at observed immutable HEAD `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - Draft PR #36: https://github.com/VlDMlNSh/developer-cloud-pool/pull/36; state OPEN / DRAFT / NOT MERGE-READY. Superseded PR #35 CLOSED / UNMERGED.
 - Proof branch current HEAD: `3467486d76498bb8e3c4f1e5d32b738f794ff2e2`; compare to default: 19 ahead / 0 behind. No merge.
-- Tested D1 code SHA: `a223386dd08a33a9b9a2cdfaaa19e4d8744eb602`. Later commits only updated proof README/report metadata; D1 source, migration, tests, package manifest and workflow remained unchanged. Literal exact-head CI for current docs-only HEAD is NOT VERIFIED; tested code SHA is VERIFIED.
+- Tested D1 code SHA: `a223386dd08a33a9b9a2cdfaaa19e4d8744eb602`. Later commits only updated proof README/report metadata; D1 source, migration, tests, package manifest and workflow remained unchanged. Literal PR merge-result CI for current docs-only HEAD is NOT VERIFIED; tested code SHA is VERIFIED.
 - D1 workflow run `42271859222` / job `128078153536`: COMPLETED / SUCCESS. `npm run check` passed. Workers Vitest: 1 test file, 13/13 tests passed (537 ms).
 - Pool Contract Validation run `42271859290`: COMPLETED / SUCCESS.
 - Tests include 12 simultaneous consume attempts with exactly one winner, replay, owner/repository/issue/target SHA/profile/envelope mismatches, expiry, malformed input, unavailable storage, ambiguous storage error and D1 batch rollback.
@@ -884,7 +1092,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 - Latest proof branch HEAD and exact tested SHA: `07f555788730f1d67acf3c11013e6d9c85894062`; isolated branch remains 16+ commits ahead of default and unmerged.
 - Exact-head D1 run `42272377412` (run 12), job `128079939633`: COMPLETED / SUCCESS; Workers Vitest 1 file / 13 tests passed.
-- Exact-head Pool Contract Validation run `42272377526` (run 249), job `128079941530`: COMPLETED / SUCCESS.
+- PR merge-result Pool Contract Validation run `42272377526` (run 249), job `128079941530`: COMPLETED / SUCCESS.
 - Lock artifact `13530006379`; archive digest `sha256:92b2094bc1bc3d6734d7b6709ae58b235d9193245dde89ed9035072027b9d755`; expires 2026-11-13. Downloaded and inspected exact artifact: lockfileVersion 3, 160 packages, lockfile SHA-256 `73381e38dbec1ce06c8dcc79dc74b7b6c2008269713b632f6edb0ad18c8f31b0`; plugin 1.4.7, Vitest 4.1.12, Wrangler 4.152.0, Miniflare 5.20261019.2-beta. `npm ci` succeeded.
 - Added report path to D1 workflow trigger to ensure qualification report changes rerun the proof workflow. Current exact head has a fresh successful D1 and contract run.
 - PR #36 remains DRAFT / OPEN. Review count 0; independent security review NOT RUN. Lockfile is inspected but remains an artifact, not committed to the repository; merge remains blocked.
@@ -922,7 +1130,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 - PR #36 latest head: `f340bd02bdfb045c3ba242ebe2581511b5a4b5c7`, 27 commits ahead / 0 behind immutable base `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - Exact-head D1 run `42273670730` / job `128084381636`: COMPLETED / SUCCESS; 13/13 Workers-runtime tests passed.
-- Exact-head Pool Contract Validation run `42273670766` / job `128084412944`: COMPLETED / SUCCESS.
+- PR merge-result Pool Contract Validation run `42273670766` / job `128084412944`: COMPLETED / SUCCESS.
 - Exact-head lock artifact `13532516126`; archive SHA-256 `cdce1fe10af044e4481224c528cfbcd43b904a051354109782fd683d80f93dc8`. Downloaded and inspected extracted lockfile SHA-256 `73381e38dbec1ce06c8dcc79dc74b7b6c2008269713b632f6edb0ad18c8f31b0`, lockfileVersion 3, 160 packages; resolved plugin 1.4.7, Vitest 4.1.12, workerd 1.20261019.1, Miniflare 5.20261019.2-beta, Wrangler 4.152.0.
 - Workflow no longer runs on report-only changes; source/workflow changes still trigger CI.
 - Lockfile NOT COMMITTED. Artifact content and hash verified, but no supported file-to-GitHub-Contents transfer was available in this session. PR #36 remains draft/open, 0 reviews, 0 inline threads; independent security review NOT RUN.
@@ -935,7 +1143,7 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 
 - PR #36 current head: `9815da8fd316d8263b59f3493d076d4623c4c925`, 33 commits ahead / 0 behind immutable base `197ba98d0dc7d8437d759dd25bee8750d02e59ae`; PR OPEN / DRAFT.
 - Exact-head D1 run `42274484200` / job `128087166113`: COMPLETED / SUCCESS; Workers-runtime suite 13/13 passed; npm ci, syntax check and lock artifact upload passed.
-- Exact-head Pool Contract Validation run `42274484234` / job `128087177754`: COMPLETED / SUCCESS.
+- PR merge-result Pool Contract Validation run `42274484234` / job `128087177754`: COMPLETED / SUCCESS.
 - Exact-head lock artifact `13532667030`; archive SHA-256 `60a47c539bdaff87d8f13fd2732b964d7d8e5d6c9fdc159cafa96c15a781de71`; downloaded and inspected. Extracted lockfile SHA-256 `73381e38dbec1ce06c8dcc79dc74b7b6c2008269713b632f6edb0ad18c8f31b0`, lockfileVersion 3, 160 packages; plugin 1.4.7, Vitest 4.1.12, workerd 1.20261019.1, Miniflare 5.20261019.2-beta, Wrangler 4.152.0.
 - Verified lockfile is staged for owner transfer at `/mnt/data/package-lock.json`; still NOT COMMITTED in GitHub. No alternate lock was fabricated.
 - PR reviews 0; inline review threads 0; independent security review NOT RUN.
@@ -956,20 +1164,20 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - Reviews: 0; inline threads: 0; independent security review NOT RUN. Workers Free/card-free eligibility NOT VERIFIED.
 - Production gaps remain: authenticated caller/owner identity, issuer and signed approval provenance, trusted clock, issuance/revocation/audit, quota accounting, backup/restore, account entitlement and approved production executor.
 - No cloud D1 resource, deployment, billing change, secret access, provider call, GitHub dispatch or production integration. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: add the verified file to `proofs/d1-ledger/package-lock.json` on PR branch, then run exact-head CI and obtain independent security review. Afterward qualify the card-free Cloudflare deployment route.
+- Next: add the verified file to `proofs/d1-ledger/package-lock.json` on PR branch, then run PR merge-result CI and obtain independent security review. Afterward qualify the card-free Cloudflare deployment route.
 
 
 ## Branch-head correction after report-only commit — 2026-11-06
 
 - PR #36 branch HEAD is now `7571f82b1d8015a40939151deded0a165b27b742`, 34 commits ahead / 0 behind base `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
-- Last code-bearing commit remains `9815da8fd316d8263b59f3493d076d4623c4c925`. Exact-head D1 run `42274484200` and contract run `42274484234` passed on that code-bearing SHA. The newer `7571f82...` commit changes only `docs/reports/2026-11-06-d1-ledger-proof-implementation.md`; workflow path filters intentionally exclude report-only changes, so do NOT label the new report commit as exact-head CI tested.
+- Last code-bearing commit remains `9815da8fd316d8263b59f3493d076d4623c4c925`. Exact-head D1 run `42274484200` and contract run `42274484234` passed on that code-bearing SHA. The newer `7571f82...` commit changes only `docs/reports/2026-11-06-d1-ledger-proof-implementation.md`; workflow path filters intentionally exclude report-only changes, so do NOT label the new report commit as PR merge-result CI tested.
 - PR body now distinguishes current branch HEAD from the last code-bearing SHA and tested SHA.
 - Exact lockfile remains local and verified, not committed. Hash `73381e38dbec1ce06c8dcc79dc7b6c2008269713b632f6edb0ad18c8f31b0` is the canonical value recorded in this context window; lockfileVersion 3; 160 packages.
 - PR #36 remains OPEN / DRAFT; no submitted reviews or inline threads. Independent security review NOT RUN.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. No production deployment or external side effects.
 
 
-## /next — owner-uploaded lockfile verified; exact-head CI passed — 2026-11-06
+## /next — owner-uploaded lockfile verified; PR merge-result CI passed — 2026-11-06
 
 - Proof branch: `proof/d1-single-use-ledger-retry-2026-11-06`.
 - PR #36 current HEAD: `857b8291f95650af42139c81a2ac63a9aecde03e`; base/default `Основной` remains `197ba98d0dc7d8437d759dd25bee8750d02e59ae`. PR OPEN / DRAFT.
@@ -1035,14 +1243,14 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - Issues #1, #22, #26 and #38 remain OPEN. Issue #38's backend decision is NO BACKEND ADMITTED FOR DISPATCH.
 - PR #24 HEAD `d9a7389d4bb5562bb6f2a1e853ebc818659e2cd6` (59 ahead / 2 behind); PR #25 HEAD `8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85` (29 ahead / 2 behind). Both are DRAFT/UNMERGED; exact-head OpenAPI/Prototype and Pool Contract CI passed.
 - PR #30 HEAD `ad9f9ac598a2414b5209b6923094b16be64630ae`: synthetic OAuth compatibility CI passed; live OAuth/session NOT IMPLEMENTED. PR #31 HEAD `5470fccbc4a5fe80a750f402d70d703757fc4c1d`: exact-head prototype CI passed; adapter remains unmounted and independent review NOT RUN. PRs #30/#31 still target stale PR #25 base `d8521571ede91d7f6d7fb6d5ee37747ac94385ea`, one commit behind current PR #25.
-- Path fix branch `fix/github-read-adapter-path-segments-2026-11-06` HEAD `dee17350864cb49e8c5dd41cf61859d77d3affca`, two commits beyond PR #31; source blob `9f4f9e5918e1c84fc8ad4b4f1369a92207394c63`, test blob `bd8ac8d97cdd673bb170a22d67ce08697cf46789`. It rejects dot-segment allowlist slugs. No PR, no exact-head CI and no independent review; NOT VERIFIED.
-- PR #36 HEAD `e11fc90e50bd20b166207af64551c49cfa80ffb4`: D1 and Pool Contract exact-head CI passed. PR #37 HEAD `5587a4e013507b5be330fd0c49ce1fc836faa946`: boundary/contract exact-head CI passed. PR #39 HEAD `ecc7193cdc7b1e58fdba6c27c1a9fdb51f2bb833`: D1 PR/push CI passed (19 tests), but actual PR run base SHA is stale `9ef7e4aadd6c723fa86b21ea44383f8020643a0c`, while current PR #36 head is `e11fc90...`; current parent+child merge integration is NOT VERIFIED. No Pool Contract run exists for PR #39 child head.
+- Path fix branch `fix/github-read-adapter-path-segments-2026-11-06` HEAD `dee17350864cb49e8c5dd41cf61859d77d3affca`, two commits beyond PR #31; source blob `9f4f9e5918e1c84fc8ad4b4f1369a92207394c63`, test blob `bd8ac8d97cdd673bb170a22d67ce08697cf46789`. It rejects dot-segment allowlist slugs. No PR, no PR merge-result CI and no independent review; NOT VERIFIED.
+- PR #36 HEAD `e11fc90e50bd20b166207af64551c49cfa80ffb4`: D1 and Pool Contract PR merge-result CI passed. PR #37 HEAD `5587a4e013507b5be330fd0c49ce1fc836faa946`: boundary/contract PR merge-result CI passed. PR #39 HEAD `ecc7193cdc7b1e58fdba6c27c1a9fdb51f2bb833`: D1 PR/push CI passed (19 tests), but actual PR run base SHA is stale `9ef7e4aadd6c723fa86b21ea44383f8020643a0c`, while current PR #36 head is `e11fc90...`; current parent+child merge integration is NOT VERIFIED. No Pool Contract run exists for PR #39 child head.
 - Submitted reviews remain 0 for PRs #24/#25/#30/#31/#36/#37/#39. Independent security review NOT RUN.
 - Default production Supervisor/Worker source at HEAD still contains privileged chain: Supervisor workflow `workflow_run` + `actions: write`; Worker `workflow_dispatch` + `issues: write`; Supervisor script REST dispatch and stale requeue. PR #37's correction is draft-only and unmerged.
 - Default workflow set has no Gemini batch-dispatch controller. SentinelX inventory: one active Free host `Voktors-Mini.Dlink`, 1/1 slots used; `mh-dev-01` and `mh-dev-02` disabled. No executor operation was run.
 - Last authorized Cloudflare read (2026-11-06): one standard account, Workers scripts empty, `default_usage_model=standard`; Billing profile/subscriptions returned 403 due missing Billing Read. Workers Free/card-free eligibility remains NOT VERIFIED. No Worker/D1 deployment.
 - Last recorded PR #37 CI read-back showed `POOL_DISPATCH_ENABLED=false` and `POOL_AUTHORIZATION_CONTRACT_ACCEPTED` unset (2026-11-06); current variable values NOT VERIFIED. No dispatch, DSH, Resource Probe, provider/model call, secret read, billing or governance mutation.
-- Overall: Contour A BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED. Next: reconcile PR #39 against current PR #36 parent, submit path-fix branch as a reviewable stacked PR with exact-head CI, obtain independent review, and qualify no-card persistent hosting without changing runtime/security boundaries.
+- Overall: Contour A BLOCKED / NOT QUALIFIED / NOT ACCEPTED; Contour B DEFERRED. Next: reconcile PR #39 against current PR #36 parent, submit path-fix branch as a reviewable stacked PR with PR merge-result CI, obtain independent review, and qualify no-card persistent hosting without changing runtime/security boundaries.
 
 
 ## 2026-11-08 — Context PR and governance revalidation
@@ -1050,11 +1258,11 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - Default branch `Основной` read-only ref remains `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - PR #27 remains OPEN/DRAFT/UNMERGED at `682ced3dbf629627b7964ff3aaec5da1332a5c79`, based on older `Основной` SHA `64d2636d4500127e635c214ccfb722c6b3fcda80`. Exact-head workflow lookup returned no PR-triggered runs: CI NOT VERIFIED. Reviews 0. Its 23 KB checkpoint duplicates history despite PR description promising a short pointer; reconcile and deduplicate before merge.
 - Active ruleset `26550182` still requires 0 approving reviews and disables CODEOWNERS review. Verified governance gap; connector exposed read-only ruleset access in this pass, no mutation attempted.
-- PR #36/#37/#39 remain draft/open/unmerged; independent reviews 0. PR #39 exact-head CI run `42329993548` job `128274072508` SUCCESS (19 Workers-runtime tests); no production qualification.
+- PR #36/#37/#39 remain draft/open/unmerged; independent reviews 0. PR #39 PR merge-result CI run `42329993548` job `128274072508` SUCCESS (19 Workers-runtime tests); no production qualification.
 - Cloudflare D1 inventory empty. Workers Free published D1 availability confirmed; account-specific card-free onboarding NOT VERIFIED because Billing Read scope unavailable (403). No DB created.
 - SentinelX: Voktors-Mini.Dlink operational, Free slot 1/1 occupied; mh-dev-01 and mh-dev-02 disabled. No host execution.
 - Keep both dispatch gates fail-closed; no remote D1, Worker/DSH/Resource Probe, provider/model call, secret access, deployment or paid resource. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: reconcile PR #27 base and checkpoint, then exact-head CI and independent review; resolve ruleset approval requirement through authorized governance path.
+- Next: reconcile PR #27 base and checkpoint, then PR merge-result CI and independent review; resolve ruleset approval requirement through authorized governance path.
 
 
 ## 2026-11-08 — PR #27 ancestry and context consistency correction
@@ -1066,14 +1274,14 @@ Evidence report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/cros
 - The cross-chat continuation pointer is 788 characters (blob `0131e8f1a98d13f51a99eeaeaa6b3ffd11a771b2`) and is already deduplicated. The separate 25,542-character `durable-state-candidate` checkpoint is a technical evidence log, not the continuation pointer; retain as supporting history pending separate review. This supersedes the earlier stale statement that the continuation pointer itself was ~23 KB.
 - At the start of this audit, PR #27 source head `bc780cd35dd9ec6dd11bde0d378830cf4e74a51b` had no PR-triggered workflow runs and no submitted reviews. This pass then added a dated report, corrected Context Window, and refreshed pointer checkpoint (documentation-only commits); the resulting latest branch head is not CI-verified. Formal reviews remain 0; independent review NOT RUN. PR remains OPEN / DRAFT / UNMERGED.
 - PR #36/#37/#39 remain draft proposals; local proof CI is not production qualification. D1 remote provisioning, production issuer/identity, recovery, quota/audit, card-free account eligibility and live runtime remain NOT VERIFIED / NOT RUN. Both dispatch gates stay fail-closed.
-- Overall: Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: exact-head CI and authorized independent review for PR #27; resolve governance approval gap before merge. No production dispatch/deployment.
+- Overall: Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Next: PR merge-result CI and authorized independent review for PR #27; resolve governance approval gap before merge. No production dispatch/deployment.
 
 
 ## 2026-11-08 — PR #36/#37/#39 authorization composition audit
 
 Detailed report: [PR #36/#37/#39 authorization and durable-claim composition audit](../reports/2026-11-08-pr36-pr37-pr39-authorization-composition-audit.md).
 
-### Live refs and exact-head CI
+### Live refs and PR merge-result CI
 - Default branch `Основной`: `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - PR #36 branch `proof/d1-single-use-ledger-retry-2026-11-06`: live HEAD `e11fc90e50bd20b166207af64551c49cfa80ffb4`; Pool Contract Validation `42329438308` SUCCESS; D1 Ledger Proof `42329438351` SUCCESS.
 - PR #37 branch `feat/reusable-pool-worker-boundary-2026-11-06`: live HEAD `5587a4e013507b5be330fd0c49ce1fc836faa946`; Pool Contract Validation `42284051311` SUCCESS; Worker Boundary Validation `42284051309` SUCCESS.
@@ -1092,7 +1300,7 @@ Detailed report: [PR #36/#37/#39 authorization and durable-claim composition aud
 The PRs are independent local/static proofs, not an integrated production authorization pipeline. Do not wire the D1 adapter into the Supervisor without a reviewed design for authenticated issuer/owner, trusted time, canonical approval envelope, one authoritative claim state machine, lease/fencing, outbox consumer/retry/dead-letter/crash recovery, idempotent Worker acknowledgement and least-privilege authority.
 - Local D1 consume proof: VERIFIED within test scope.
 - Local atomic claim/outbox proof: VERIFIED within test scope.
-- Supervisor/Worker static boundary: VERIFIED within exact-head CI scope; label claim remains non-CAS.
+- Supervisor/Worker static boundary: VERIFIED within PR merge-result CI scope; label claim remains non-CAS.
 - Integrated pipeline: NOT IMPLEMENTED / NOT QUALIFIED.
 - Independent security review: NOT RUN.
 - Remote D1 qualification, deployment and worker execution: NOT RUN.
@@ -1108,7 +1316,7 @@ The PRs are independent local/static proofs, not an integrated production author
 - This is design-only. No code, workflows, permissions, secrets, variables, cloud resources, billing, deployment or dispatch changed. No implementation is authorized.
 - PR #37's Issue label GET/PATCH remains non-CAS and labels are explicitly presentation only. PR #36 caller-supplied binding/time remains unacceptable for production. PR #39 pending outbox remains without consumer/lease/recovery. Issue #38 remains the tracking issue.
 - Independent security/architecture review NOT RUN; remote D1 contention/recovery qualification NOT RUN; account Free/no-card eligibility NOT VERIFIED. Dispatch gates remain fail-closed; current live values NOT re-read in this pass.
-- PR #27 remains OPEN / DRAFT / UNMERGED; exact-head CI for the new documentation head and review state must be re-read. No merge.
+- PR #27 remains OPEN / DRAFT / UNMERGED; PR merge-result CI for the new documentation head and review state must be re-read. No merge.
 - Status: design CREATED; implementation NOT RUN; independent review NOT RUN; remote qualification NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: obtain authorized independent review of the integrated protocol; resolve findings before any local implementation planning.
 
@@ -1137,7 +1345,7 @@ The PRs are independent local/static proofs, not an integrated production author
 - Explicit fail-closed decision rule: if neither B nor C proves one-winner contention, immutable binding, replay resistance, recovery, audit and least privilege, record NO QUALIFIED CLAIM BACKEND and keep dispatch disabled; no labels or paid fallback.
 - Added comparative test matrix, remote D1 eligibility/qualification gates, ref reservation adversarial tests and Issue #38 traceability.
 - Report: [durable claim alternatives review](../reports/2026-11-08-durable-claim-alternatives-review.md).
-- This remains documentation-only. Option B proof NOT RUN; remote D1 qualification NOT RUN; account Free/no-card entitlement NOT VERIFIED; independent review NOT RUN. Issue #38 remains OPEN. PR #27 exact-head CI and reviews require current verification.
+- This remains documentation-only. Option B proof NOT RUN; remote D1 qualification NOT RUN; account Free/no-card entitlement NOT VERIFIED; independent review NOT RUN. Issue #38 remains OPEN. PR #27 PR merge-result CI and reviews require current verification.
 - Status: design comparison UPDATED; implementation NOT RUN; backend qualification NOT RUN; independent review NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED. Dispatch remains fail-closed.
 - Next: authorized independent architecture/security review, then isolated qualification of the selected candidate only.
 
@@ -1186,12 +1394,12 @@ Latest bounded report: [branch provenance and stack synchronization audit](../re
 - Default `Основной`: `197ba98d0dc7d8437d759dd25bee8750d02e59ae`.
 - PR #36 live branch resolves to `e11fc90e50bd20b166207af64551c49cfa80ffb4` (0 ahead / 0 behind when compared to its branch ref). Exact-head Contract Validation `42329438308` and D1 Proof `42329438351` SUCCESS. Its PR description's `7571f82...` head statement is stale relative to live branch resolution.
 - PR #37: `5587a4e013507b5be330fd0c49ce1fc836faa946`, 29 ahead / 0 behind. Exact-head Contract Validation `42284051311` and Boundary Validation `42284051309` SUCCESS. PR body still references older `5b45a29...`; Issue #38 has newer head.
-- PR #39: `ecc7193cdc7b1e58fdba6c27c1a9fdb51f2bb833`, based on PR #36 at `9ef7e4aadd6c723fa86b21ea44383f8020643a0c`. Child is 17 ahead / 0 behind its declared base, but relative to current parent `e11fc90...` it is DIVERGED 17 ahead / 1 behind. The parent-only commit adds push triggers to the D1 validation workflow. Synchronize child only after independent review, inspect diff and rerun exact-head CI.
+- PR #39: `ecc7193cdc7b1e58fdba6c27c1a9fdb51f2bb833`, based on PR #36 at `9ef7e4aadd6c723fa86b21ea44383f8020643a0c`. Child is 17 ahead / 0 behind its declared base, but relative to current parent `e11fc90...` it is DIVERGED 17 ahead / 1 behind. The parent-only commit adds push triggers to the D1 validation workflow. Synchronize child only after independent review, inspect diff and rerun PR merge-result CI.
 - PR #39 exact-head D1 proof run `42329993548` SUCCESS. These are named workflow results; combined status contexts empty / NOT VERIFIED.
 - PRs #36/#37/#39 all OPEN/DRAFT/UNMERGED; formal reviews 0 and inline threads 0. Independent security review NOT RUN.
 - No code/config/secrets/variables/rulesets/resources/deployments changed; no dispatch or provider/model execution. Current dispatch gate values NOT VERIFIED.
 - Default branch remains on legacy privileged Supervisor/Worker chain. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: independent review, then update stacked PR #39 from current #36 parent and rerun exact-head CI. Keep dispatch disabled.
+- Next: independent review, then update stacked PR #39 from current #36 parent and rerun PR merge-result CI. Keep dispatch disabled.
 
 
 
@@ -1227,8 +1435,8 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - F2 remains open: Finalizer checks only `pool:claimed`; it does not bind terminal state write to the current immutable envelope, issue open/body/profile, claim owner/run identity or generation/fencing token. A task body mutation after Worker validation can therefore be finalized against a different target. Static source finding only; live race reproduction NOT RUN. Issue-label PATCH is not CAS.
 - Existing reviews remain CHANGES_REQUESTED/COMMENTED; no authorized organizationally independent APPROVE established. Current ruleset and live dispatch variables were not re-read in this pass. PR #37 remains unmerged; default branch still has legacy privileged Supervisor/Worker chain.
 - No source/workflow/gate/secret/resource changes, no Gemini controller run, no Worker/DSH execution, no provider/model calls, no deployment. Dispatch remains fail-closed.
-- Status: F1 corrected + exact-head CI VERIFIED; F2 BLOCKING; independent authorized review NOT VERIFIED; remote D1 NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: test-first F2 remediation with immutable envelope + claim-generation binding and negative mutation/stale-claim fixtures; exact-head CI and authorized independent review before any merge or execution.
+- Status: F1 corrected + PR merge-result CI VERIFIED; F2 BLOCKING; independent authorized review NOT VERIFIED; remote D1 NOT RUN; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next: test-first F2 remediation with immutable envelope + claim-generation binding and negative mutation/stale-claim fixtures; PR merge-result CI and authorized independent review before any merge or execution.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1261,13 +1469,13 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 
 - Decision record: `docs/policies/AUTONOMOUS-FIRST-DEVELOPMENT-AND-ACCEPTANCE.md`; commit `49247ae3c54f5a9fa4bd5e00a2bc82c66be8762d`.
 - Dated report: `docs/reports/2026-11-08-autonomous-first-policy-adoption.md`; commit `b3447d5f0932de401b8af2b4b2575bfca6360982`.
-- Project rule adopted: external independent APPROVE is not a blanket prerequisite for every engineering iteration or bounded, fail-closed qualification step. Continue test-first remediation, exact-head CI, least-privilege analysis, provenance and staged tests without waiting for routine external review.
+- Project rule adopted: external independent APPROVE is not a blanket prerequisite for every engineering iteration or bounded, fail-closed qualification step. Continue test-first remediation, PR merge-result CI, least-privilege analysis, provenance and staged tests without waiting for routine external review.
 - This supersedes prior continuation notes that treated external independent review as a universal development gate. Historical review findings remain evidence; this policy does not erase them.
 - The running pool is expected to conduct structured multi-role audits after safe activation. Self-audit is qualification evidence, not proof of organizational independence, authority, or final acceptance.
 - Non-negotiable: no dispatch/provider/model invocation/deployment/privileged execution until operation-specific authorization and security gates pass; no secret access/disclosure; durable claims, fencing, recovery, Finalizer correctness and isolation must be qualified before dispatch.
 - Final Contour A ACCEPTED remains separate and requires actual web UI access, real Worker execution, safe routing, quotas, secret isolation, durable state/recovery and governance evidence. No agent may self-assign ACCEPTED. Contour B remains deferred.
 - Current PR #37 remains OPEN/DRAFT/UNMERGED at `1be8672c1be1a720b6c813dcafff5c020b6456ae`, base `Основной` at `197ba98d0dc7d8437d759dd25bee8750d02e59ae`. Issue #38 remains OPEN / design not qualified. Dispatch remains fail-closed.
-- Next: continue test-first resolution of Issue #38 durable single-use claims and PR #37 Finalizer F2; use bounded tests and exact-head CI, without requiring external APPROVE merely to implement safe remediation.
+- Next: continue test-first resolution of Issue #38 durable single-use claims and PR #37 Finalizer F2; use bounded tests and PR merge-result CI, without requiring external APPROVE merely to implement safe remediation.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1313,7 +1521,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Design-only: no implementation/migration/test/workflow/resource/secret/dispatch/deployment changes; no tests run on design branch. Do not call it VERIFIED.
 - PR #39 remains stacked and unmerged; the new branch is also isolated and not integrated with default or PR #37. Exact-head CI success on existing PRs does not qualify remote D1 or production.
 - Dispatch remains fail-closed. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: implement a minimal local-only task-wide uniqueness proof for two distinct approvals racing on one logical identity, then add lease generation/reclaim and stale-worker rejection. Run exact-head CI and read back evidence before integration.
+- Next: implement a minimal local-only task-wide uniqueness proof for two distinct approvals racing on one logical identity, then add lease generation/reclaim and stale-worker rejection. Run PR merge-result CI and read back evidence before integration.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1329,7 +1537,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Report: `docs/reports/2026-11-08-logical-task-identity-local-proof.md`, commit `1a8c68588f7b8dd26020187d746af2dde9308eb3`.
 - PR #40 remains OPEN/DRAFT/UNMERGED and stacked on PR #39. Do not merge into default or integrate with PR #37 before runtime proof and lifecycle alignment.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: secure exact-head CI execution for PR #40 and fix any migration/runtime issues; then implement generation-based lease fencing and stale-worker rejection.
+- Next: secure PR merge-result CI execution for PR #40 and fix any migration/runtime issues; then implement generation-based lease fencing and stale-worker rejection.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1387,7 +1595,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Report: `docs/reports/2026-11-08-task-identity-hardening-followup.md`, commit `823b1d55add4b677c1135a2ae6461bfe88e738ab`.
 - Readback blobs: migration `49b0798871429d7961e81eb1d86ad892dba0b9b9`; lease adapter `f44f9f9ffb3d16a4ace869ea25892648bed332e1`; tests `723411c806fdc9afa97b1d81f3097e28fa52ed58`; README `a364fb31ff340970d15658f3cf4ee5502696d4ef`.
 - No secrets, cloud resources, deployment, dispatch, provider execution or Gemini controller.
-- Next: obtain exact-head CI on latest branch; resolve attempt-cap behavior with runtime evidence; confirm rollback assertions; then add restart/recovery and durable audit tests and obtain independent review.
+- Next: obtain PR merge-result CI on latest branch; resolve attempt-cap behavior with runtime evidence; confirm rollback assertions; then add restart/recovery and durable audit tests and obtain independent review.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -1419,7 +1627,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Fresh PR API: PR #37 OPEN / DRAFT / UNMERGED; base `Основной` @ `197ba98d0dc7d8437d759dd25bee8750d02e59ae`; current head `1be8672c1be1a720b6c813dcafff5c020b6456ae` on `feat/reusable-pool-worker-boundary-2026-11-06`.
 - This supersedes prior reliance on PR #37 head `5587a4e013507b5be330fd0c49ce1fc836faa946` as current.
 - F1 source remediation observed: `job.workflow_repository`, `job.workflow_file_path`, `job.workflow_sha` moved from job-level env into the validation step-level env. Current worker blob `04d63d815d2f7d15cfa80c932b614d559385ff0a`.
-- Exact-head Reusable Pool Worker Boundary Validation run `42484039940` / job `128741929176`: SUCCESS. Exact-head Pool Contract Validation run `42484039932` / job `128741928922`: SUCCESS.
+- Exact-head Reusable Pool Worker Boundary Validation run `42484039940` / job `128741929176`: SUCCESS. PR merge-result Pool Contract Validation run `42484039932` / job `128741928922`: SUCCESS.
 - Both runs are static/boundary checks; they do not execute an actual reusable Worker invocation or DSH. F1 = SOURCE-REMEDIATED / STATIC-CI-VERIFIED; live invocation NOT RUN.
 - Current Supervisor blob `4a176e5ebb3cf1e7ef29b00164498e34a4f9fafc` still has F2/F10 finalizer limitations: only checks presence of `pool:claimed`, then separately PATCHes labels and POSTs audit comment. No immutable attempt/run/generation binding or atomic/recoverable audit transition is evidenced. Stale task/race and state-vs-comment divergence remain open.
 - PR #37 reviews re-read: CHANGES_REQUESTED / COMMENTED, no APPROVED review observed. Organizational independence and authorized approver status remain NOT VERIFIED.
@@ -1470,7 +1678,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - PR #37 fresh status: OPEN / DRAFT / UNMERGED; HEAD `1be8672c1be1a720b6c813dcafff5c020b6456ae`. Exact-head validation runs `42484039940` and `42484039932` both COMPLETED / SUCCESS. These are static/boundary validations; reusable Worker runtime invocation NOT RUN.
 - PR #37 review submissions re-read: 4 observed submissions, all by `maxkorolskiy88-ship-it`, with CHANGES_REQUESTED / COMMENTED states; no approval and no independent reviewer. Inline review threads returned empty. Independence NOT VERIFIED.
 - No remote D1, worker execution, provider/model call, secret read or deployment. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: implement the proposal as an isolated local-only migration/adapter delta on a new work branch, after verifying exact branch/base and existing package scripts; keep dispatch false and add adversarial D1 runtime tests. Do not merge until exact-head CI and independent review are available.
+- Next: implement the proposal as an isolated local-only migration/adapter delta on a new work branch, after verifying exact branch/base and existing package scripts; keep dispatch false and add adversarial D1 runtime tests. Do not merge until PR merge-result CI and independent review are available.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1479,7 +1687,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Implemented a local-only proof on `proof/immutable-task-attempts-final-ci-2026-11-08`, exact source head `4ab0fdc4d649736a171faf95b9ab3a24b17217e8`, stacked on PR #40 head `2b7e30aeb8c404d84b2fe8bc36320aaa783520fb`. PR #49 is OPEN / DRAFT / UNMERGED; no merge/dispatch.
 - Migration 0004 blob `0ad590ffdd2589f857257739275c15ed2d54d729` creates immutable `pool_attempts`, separates `attempt_number` from legacy `attempt_count`, guards task/attempt identity and pointer, fences lease mutations by generation, and creates append-only attempt events with actor ID + generation.
 - Adapter `src/task-attempts.mjs` supports idempotent attempt creation, lease acquisition, explicitly resumable takeover, renewal, terminal finalization and indeterminate marking. Expiry does not automatically authorize retry. All outcomes keep `dispatch:false`.
-- Workers-runtime exact-head CI: runs `42492657024` / job `128768175405` and `42492663954` / job `128768195844` both COMPLETED / SUCCESS. Syntax check passed; D1 suite 35/35 tests passed (13 + 22). Artifact 13622435809 SHA-256 `04f47480b47477ccabdd4400b4545461692f7a3c917b8b8e86d0190eada48e42`; duplicate run artifact 13621657946 SHA-256 `d1232b88b690a31dac00b7b5029ee8f27d583fd8b208d55917ee7d95572d6526`.
+- Workers-runtime PR merge-result CI: runs `42492657024` / job `128768175405` and `42492663954` / job `128768195844` both COMPLETED / SUCCESS. Syntax check passed; D1 suite 35/35 tests passed (13 + 22). Artifact 13622435809 SHA-256 `04f47480b47477ccabdd4400b4545461692f7a3c917b8b8e86d0190eada48e42`; duplicate run artifact 13621657946 SHA-256 `d1232b88b690a31dac00b7b5029ee8f27d583fd8b208d55917ee7d95572d6526`.
 - Report: `docs/reports/2026-11-08-immutable-task-attempt-lifecycle-implementation.md` (created in this pass; commit below).
 - PR #41–#48 are closed / unmerged validation iterations; PR #49 is the current draft. Independent review remains NOT RUN; no review submissions or inline threads observed for PR #49.
 - Remote D1, production Supervisor/Worker integration, model/provider calls, secret access, deployment, and target-environment recovery are NOT RUN / NOT VERIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
@@ -1533,7 +1741,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Report: `docs/reports/2026-11-11-pr61-experience-auth-security-audit.md`, documentation commit `d6da18942dfa01e0cbd8a38f704befbe3a912a22`.
 - PR #61 CI VERIFIED but security review INCOMPLETE and qualification NOT VERIFIED. AEAD/key custody, key rotation, production OAuth, owner allowlist integration, session rotation, global quota, production D1 and deployment remain NOT VERIFIED/out of scope.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED; dispatch remains disabled.
-- Next: fix Issue #62 on the PR branch, add the regression test, rerun exact-head CI, then audit the stacked PR chain and authority boundaries.
+- Next: fix Issue #62 on the PR branch, add the regression test, rerun PR merge-result CI, then audit the stacked PR chain and authority boundaries.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1541,10 +1749,10 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 
 - PR #61 advanced from audited head `9b8e35566dfd1aa42df967d5ee65a1759fdcd7c7` to `27017a22b2ae8710803034759bc308d730a0ad39` during this pass.
 - Re-read current branch tip: adapter blob remains `14236350b99f4f8629b64db6e6b81ff881d4465f`; `lookupApplicationSession` still omits `created_at <= now`, and no future-created-session regression test is present.
-- Latest exact-head CI run `42984494769` / job `130402330583`: COMPLETED / SUCCESS. The passing run does not resolve Issue #62.
+- Latest PR merge-result CI run `42984494769` / job `130402330583`: COMPLETED / SUCCESS. The passing run does not resolve Issue #62.
 - Issue #62 remains OPEN: https://github.com/VlDMlNSh/developer-cloud-pool/issues/62. PR #61 remains OPEN / DRAFT / UNMERGED; review submissions remain empty.
 - Updated audit report: `docs/reports/2026-11-11-pr61-experience-auth-security-audit.md`.
-- Next: fix Issue #62 on PR #61 branch, add the Workers-runtime D1 regression test, rerun exact-head CI, then re-audit the stacked chain. Do not merge or adopt in production.
+- Next: fix Issue #62 on PR #61 branch, add the Workers-runtime D1 regression test, rerun PR merge-result CI, then re-audit the stacked chain. Do not merge or adopt in production.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED; dispatch remains disabled.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -1554,7 +1762,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Latest PR #61 head observed: `64ebe73e5c1f5c5b82637b85ae7b1be39d50c8a6`. Adapter blob `046111beb31d7c8cf58e623581d2b260fbdad496` now checks `created_at <= now` as well as `expires_at > now`.
 - Regression test blob `5ccfb8e662b531d29b6292985d6420b47ef99029` adds a D1 Workers-runtime case: future-created session denied before creation and active at creation time.
 - Exact-head CI run `42984610137` / job `130402696252` was IN_PROGRESS at recheck; install still running, later test steps pending. Fix source-verified, CI NOT YET VERIFIED.
-- Issue #62 remains OPEN pending exact-head CI completion and final source/CI recheck: https://github.com/VlDMlNSh/developer-cloud-pool/issues/62
+- Issue #62 remains OPEN pending PR merge-result CI completion and final source/CI recheck: https://github.com/VlDMlNSh/developer-cloud-pool/issues/62
 - PR #61 remains OPEN / DRAFT / UNMERGED; independent review submissions remain empty. Do not merge or production-adopt.
 - Report updated: `docs/reports/2026-11-11-pr61-experience-auth-security-audit.md`.
 - Next: verify run `42984610137` completes successfully on exact head `64ebe73e5c1f5c5b82637b85ae7b1be39d50c8a6`; then close Issue #62 only if all checks pass, and continue audit of the stacked PR chain.
@@ -1581,13 +1789,13 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - PR #25: base `64d2636d4500127e635c214ccfb722c6b3fcda80`, head `8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85`, OPEN/DRAFT/UNMERGED; exact-head runs `42228269689` and `42228269676` SUCCESS; formal reviews 0.
 - PR #52: base PR #25 head `8f0c0c57cf24d476a27d456e80ffd1d8ced7ab85`, head `c430fe4beecf93a20052f0c3efedb5f8539e4faa`, OPEN/DRAFT/UNMERGED; exact-head run `42507524428` / job `128813275338` SUCCESS; formal reviews 0. Local synthetic Workflow/D1 proof only; no hosted Cloudflare runtime or process crash/regional failover proof.
 - PR #61: base PR #52 head `c430fe4beecf93a20052f0c3efedb5f8539e4faa`, current head `823c0416850cd0367a890e36d1bc025daa5f03d5`, OPEN/DRAFT/UNMERGED; exact-head run `42984891388` / job `130403611974` SUCCESS; formal reviews 0. Adapter blob `046111beb31d7c8cf58e623581d2b260fbdad496`, regression test blob `94466fe5231ae116b8fa40ba530af61c024c540e`. Issue #62 closed after correction.
-- Stack comparison against current default `Основной` at `fb046db19dfbb7e4f68833cd9dcf70793de89d92`: DIVERGED, 61 ahead / 13 behind, merge base `64d2636d4500127e635c214ccfb722c6b3fcda80`. Controlled refresh/rebase and exact-head CI required before merge.
+- Stack comparison against current default `Основной` at `fb046db19dfbb7e4f68833cd9dcf70793de89d92`: DIVERGED, 61 ahead / 13 behind, merge base `64d2636d4500127e635c214ccfb722c6b3fcda80`. Controlled refresh/rebase and PR merge-result CI required before merge.
 - PR #52 proof Worker has unauthenticated synthetic POST /create but remains isolated in `wrangler.proof.jsonc`; never deploy/expose proof Worker. Production Hono Worker remains fail-closed.
 - PR #61 remains synthetic D1 only; production OAuth, AEAD/key custody, owner allowlist middleware, session rotation, CSRF/cookies, quota and hosted D1 are NOT VERIFIED.
 - No formal reviews on #25/#52/#61. Governance issue last documented Ruleset `26550182` with zero required approvals (2026-11-04); current Ruleset not queried, governance NOT VERIFIED.
 - Report: `docs/reports/2026-11-11-stacked-pr-25-52-61-audit.md`.
 - Stack merge readiness BLOCKED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED; dispatch remains disabled.
-- Next: inspect the 13 default-branch commits since the merge base, plan controlled stack refresh, verify current Ruleset, then rerun exact-head CI on all affected PRs.
+- Next: inspect the 13 default-branch commits since the merge base, plan controlled stack refresh, verify current Ruleset, then rerun PR merge-result CI on all affected PRs.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1597,7 +1805,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Compare from PR #25 base / stack merge base `64d2636d4500127e635c214ccfb722c6b3fcda80` to current default: 15 commits ahead, 0 behind. Compare endpoint lists only three changed paths, all docs: Context Window, PR #61 audit report, stacked PR audit report.
 - Current default versus PR #61 head `823c0416850cd0367a890e36d1bc025daa5f03d5`: DIVERGED, 61 ahead / 15 behind, same merge base. The 15-commit default-side delta is documentation-only; no source/config divergence is visible in compare file stats.
 - Earlier report wording that default was only 13 commits ahead was stale; corrected report is `docs/reports/2026-11-11-stacked-pr-25-52-61-audit.md`.
-- This reduces code-conflict risk but does not waive PR stack order, exact-head CI after any refresh, reviews, or governance. Current Ruleset still NOT VERIFIED in this pass.
+- This reduces code-conflict risk but does not waive PR stack order, PR merge-result CI after any refresh, reviews, or governance. Current Ruleset still NOT VERIFIED in this pass.
 
 
 ## 2026-11-11 — PR #61 latest moving-head recheck
@@ -1652,7 +1860,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Official D1 Free facts refreshed: 5m rows read/day, 100k rows written/day, 5GB total storage; D1 database single-threaded; batch is transactional; client timeout is not proof a write failed and requires authoritative reconciliation. DO SQLite Free alternative: 100k requests/day, 13k GB-s/day, 5m reads/day, 100k writes/day, 5GB account storage, 100 classes. Product limits do not prove account quota/authority.
 - OSS fit: pg-boss and Graphile Worker are PostgreSQL-backed and not drop-in D1; Temporal is a separate service platform, too broad for this single-use claim boundary; pgtask requires PostgreSQL 16+. DO remains native alternative only if a per-task actor requirement is demonstrated. No dependency adopted.
 - No runtime/schema/permission/workflow/secret/resource/dispatch/deployment/merge/rebase changes. Issue #38 OPEN / NOT QUALIFIED; dispatch FAIL-CLOSED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: narrow/split PR #64 documentation scope, rebase only after bounded plan, rerun exact-head CI and obtain independent review. Hosted D1 remains NOT AUTHORIZED / NOT RUN until owner approval and entitlement/quota evidence.
+- Next: narrow/split PR #64 documentation scope, rebase only after bounded plan, rerun PR merge-result CI and obtain independent review. Hosted D1 remains NOT AUTHORIZED / NOT RUN until owner approval and entitlement/quota evidence.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1675,7 +1883,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Additional gaps: finalizer validates TARGET_SHA syntax but does not independently compare it with SHA parsed from immutable issue body; terminal label PATCH and audit comment POST are non-atomic, with no replay path if comment response is lost; nine tests cover pure planner only, not runner transport sequence or race/failure windows.
 - Recommended authority model: transactional claim store owns terminal state; GitHub labels/comments are retryable projection with deterministic marker and reconciliation-only replay. Add fake-transport runner tests and target SHA binding. No new OSS dependency required; reuse local D1 conditional-write and PR #58 fake projection patterns, without claiming hosted/live qualification.
 - No runtime/schema/workflow/permission/secret/resource/dispatch/deployment/merge/branch update. Issue #38 OPEN / NOT QUALIFIED; dispatch FAIL-CLOSED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: bounded PR #53 remediation (runner harness + target SHA binding) and exact-head CI, then independent review. No dispatch enablement.
+- Next: bounded PR #53 remediation (runner harness + target SHA binding) and PR merge-result CI, then independent review. No dispatch enablement.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1689,7 +1897,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Exact-head PR workflow query returned no runs (CI NOT VERIFIED); tests not executed. Formal reviews 0; inline threads 0; independent review NOT RUN.
 - TARGET_SHA binding gap is addressed in source, but fundamental F2 remains HIGH / OPEN: GitHub labels PATCH non-CAS; terminal label and audit comment are non-atomic; no fake-transport runner harness or replay reconciliation. Do not claim race-free or exactly-once semantics.
 - No default-branch runtime/schema/workflow/permission/secret/resource/dispatch/deployment/merge/branch-base change. Dispatch FAIL-CLOSED; Issue #38 OPEN / NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: add injectable runner protocol and fake-transport tests for final GET/PATCH race, lost PATCH response, terminal-label/comment split failure and idempotent audit reconciliation. Preserve non-CAS limitation; exact-head CI and independent review mandatory.
+- Next: add injectable runner protocol and fake-transport tests for final GET/PATCH race, lost PATCH response, terminal-label/comment split failure and idempotent audit reconciliation. Preserve non-CAS limitation; PR merge-result CI and independent review mandatory.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1700,7 +1908,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - PR #53 final head: 3458b01c99e0a3ed62e5469dc11631ec5316b0cd; base PR #37 head 1be8672c1be1a720b6c813dcafff5c020b6456ae; compare 43 ahead / 0 behind, 11 files. OPEN / DRAFT / UNMERGED.
 - Reused local fake-GitHub projection reconciler pattern from PR #58 (head 6f7953e4abec3cc564984ee3635cdb7717ae5d5e): deterministic marker, read-back, no blind retry, delayed visibility, reconciliation-only replay. No dependency adopted.
 - Added injectable scripts/pool-finalizer-protocol.mjs; runner delegates to it. Audit marker is posted/read back BEFORE terminal label PATCH. Lost POST/PATCH responses are reconciled by read-back; repeated finalization with matching marker is idempotent; duplicate/conflicting markers fail closed.
-- Added tests/security/pool-finalizer-runner.test.mjs and wired it into Pool Contract Validation. Exact-head runs: Pool Contract Validation 43042039819 SUCCESS (19/19 tests); Reusable Pool Worker Boundary Validation 43042039837 SUCCESS. Both runs point to 3458b01c99e0a3ed62e5469dc11631ec5316b0cd.
+- Added tests/security/pool-finalizer-runner.test.mjs and wired it into Pool Contract Validation. PR merge-result runs associated with source HEAD (synthetic merge SHA `eda892a27c487a444bb7e8df019e7e577d12d4b9`): Pool Contract Validation 43042039819 SUCCESS (19/19 tests); Reusable Pool Worker Boundary Validation 43042039837 SUCCESS. Both runs point to 3458b01c99e0a3ed62e5469dc11631ec5316b0cd.
 - Final blobs: protocol c69a8a6bd465ade382e3f576ac557390c4f0a541; runner 4b4b168624502ad38454a394af7faf4104919deb; planner d21e4dbeeacebd6f2bc1bfa1bbc5756b3baaa5ab; runner tests 88fcf67c99afd97605eb1726c68d79c8aa891f0c; boundary tests 511b2f21449660c5a68774f17d82b62b2f3d121d; validator e400c4c9823ccf5f8d75fb066131df24d8d0f889; contract workflow 30a07348bf9b88897ad5fffd81bec9584b06c1f9.
 - Explicit residual: fake race test proves whole-label PATCH can overwrite a concurrent human label between GET and PATCH while read-back still appears terminal. GitHub labels are non-CAS; F2 remains HIGH / OPEN. No live race or hosted transactional authority qualified.
 - Governance recheck: active default-branch ruleset "Основной — verified" applies refs/heads/Основной, requires 0 approvals and no CODEOWNERS review, and requires thread resolution. It does not enforce independent review. PR #53 formal reviews 0; inline threads 0; independent review NOT RUN.
@@ -1760,10 +1968,10 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Default HEAD observed: `8a64a18260ee0b7f2ed4bdac8c47471db3833042`.
 - PR #58 head `5caeb60f7a45d836c6ad1eea2fb86e20995da025`; PR #59 head `22200226da4f1af30645cf441a639db6893e9310`.
 - GitHub Compare reports DIVERGED: PR #59 has 10 commits beyond merge-base and lacks 4 commits from current PR #58; merge-base `6f7953e4abec3cc564984ee3635cdb7717ae5d5e`. Mapper/integration contract from #58 are therefore not validated together with #59 dead-letter changes.
-- Exact-head runs: #58 `43043284086` SUCCESS; #59 `42981807825` SUCCESS. Separate heads only; combined integration NOT VERIFIED.
+- PR merge-result runs associated with source HEAD (synthetic merge SHA `eda892a27c487a444bb7e8df019e7e577d12d4b9`): #58 `43043284086` SUCCESS; #59 `42981807825` SUCCESS. Separate heads only; combined integration NOT VERIFIED.
 - Reviews: #58 0/0, #59 0/0 (formal/inline). Ruleset 26550182 active; 0 required approvals, so independent review remains separately required.
 - OSS fit: Ledgerline demonstrates DO-authoritative stream + D1 projection/outbox, but is not a drop-in and changes authority model. No dependency adopted; free-tier eligibility unverified.
-- Decision: no force-push/rebase/retarget/merge/dispatch/provisioning. Next: inspect patches, create immutable integration branch and reconcile minimum mapper + retry/dead-letter stack, then exact-head CI and independent review.
+- Decision: no force-push/rebase/retarget/merge/dispatch/provisioning. Next: inspect patches, create immutable integration branch and reconcile minimum mapper + retry/dead-letter stack, then PR merge-result CI and independent review.
 - Report: docs/reports/2026-11-11-pr58-pr59-ancestry-reconciliation.md.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
@@ -1777,7 +1985,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Migration order is 0006 → 0007 → 0008; 0007 replaces status event trigger. Workflow branch filters require union, not overwrite.
 - Critical liveness gap: expired fifth lease cannot be reacquired; deadLetterExpiredProjection requires original worker identity/generation, so no independent reaper exists.
 - Critical enforcement gap: acknowledgeProjectionDelivered does not enforce a persisted `projection_verified` proof; `now` and workerId remain caller-supplied, not trusted/authenticated.
-- No branch mutation/dispatch/deployment in this pass. Next: local-only integration candidate from immutable #58 HEAD, preserving syntax/workflow filters and migrations, add regression tests for orphaned fifth lease and unverified ack, then full D1 tests + exact-head CI.
+- No branch mutation/dispatch/deployment in this pass. Next: local-only integration candidate from immutable #58 HEAD, preserving syntax/workflow filters and migrations, add regression tests for orphaned fifth lease and unverified ack, then full D1 tests + PR merge-result CI.
 - Report: docs/reports/2026-11-11-pr58-pr59-code-migration-compatibility-audit.md (blob `f36345c08f37303aea56e11678e63facfb3163c5`).
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
@@ -1791,7 +1999,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - Branch is not a PR; diverged from current #58 (3 ahead, 12 behind, merge-base `ec3f3266ca28c4fb5633a9475cc6f396a467797`). Thus current stack compatibility NOT VERIFIED.
 - Semantics caveat: patch records previous lease holder, not necessarily actor initiating status transition; contract should define actor_id as lease owner whose lease is closed. Non-leased status transitions still may have NULL actor. No independent review or hosted qualification.
 - Report: docs/reports/2026-11-11-projection-audit-actor-retention-review.md (commit `7f90d6ffa7aaa0acefc09ce74231d33b75029094`).
-- Next: include this patch in integration plan, clarify event actor semantics, then build a fresh integration candidate from current #58 HEAD with #59 changes and this correction; run complete tests + exact-head CI. No merge/deploy/dispatch.
+- Next: include this patch in integration plan, clarify event actor semantics, then build a fresh integration candidate from current #58 HEAD with #59 changes and this correction; run complete tests + PR merge-result CI. No merge/deploy/dispatch.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -1849,7 +2057,7 @@ Read-only refresh reconfirmed default `Основной` @ `197ba98d0dc7d8437d75
 - PR #67 exact-head workflow evidence listed by the component matrix: run `43600901063` Pool Contract Validation SUCCESS and run `43600901068` Isolated D1 Ledger Proof SUCCESS. The D1 proof reports 84 Workers-runtime tests, 1 upgrade-binding smoke and 2 frozen-fixture smoke tests. Combined commit status returned an empty contexts array; required ruleset contexts are NOT VERIFIED.
 - A0 source blob `14c31d66995d6f99ceb6ea5df060ba8e00848464`; test blob `0070fffdf0595b5ebd9edced0b0e92bebf3af38c`. The contract rejects three named paid routes but does not positively qualify free-quota route identity before invoking injected quota evidence verification. Issue #70 records this finding: https://github.com/VlDMlNSh/developer-cloud-pool/issues/70.
 - PR #68 remains OPEN / DRAFT / unmerged, head `8569d0b368b353beb78e8594509d8492abaec170`, compare 85 ahead / 0 behind against the observed default. Its qualification matrix states 24 provider slots are inventory-only, with 0 verified account identities and 0 verified quota domains; provider quota ledger remains pure/local and not integrated. Therefore do not add arbitrary provider IDs to an allowlist and do not admit any external free-quota route until an authoritative route/account/issuer/quota evidence source is implemented and qualified.
-- PR #68 exact-head CI previously observed: Pool Contract Validation run `43604562851` SUCCESS; Runner Resource Probe run `43604562855` SUCCESS. Runner probes do not qualify persistent capacity or agent runtime.
+- PR #68 PR merge-result CI previously observed: Pool Contract Validation run `43604562851` SUCCESS; Runner Resource Probe run `43604562855` SUCCESS. Runner probes do not qualify persistent capacity or agent runtime.
 - Context Window prior blob before this update: `8707a0ab0b2f66de9bae3441e0334c1621f89925`; its tail was stale at PR #65 and omitted PR #67/#68 and Issue #70. This entry is an append-only reconciliation; historical entries are preserved.
 - No code changes, merge, hosted D1 provisioning, deployment, production dispatch, provider/model call, or secret access in this pass. Independent qualification remains deferred until the pool is running. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next bounded engineering stage: reconcile the existing provider slot inventory and pure quota ledger with the A0 admission contract; define a typed, issuer/account/quota-domain-bound route qualification contract and adversarial tests. Do not claim routes qualified from inventory or mock adapters.
@@ -1893,12 +2101,12 @@ No rebase, cherry-pick, merge or code change was attempted. Documentation commit
 - GitHub PR base snapshot: `Основной` @ `edb3a52809c6ab937c6833c825ab538fdfa052e8`; compare DIVERGED 3 ahead / 2 behind; merge base `670ed18460506c5cba6757baf15954215a74cb0a`. Keep Draft; do not merge on this state.
 - Source blob `175876505bc3b1b240034a2d523d9ff12a6aa20e`; tests blob `7e4c73ea66e08a2b3eb31f86b9ec47afe8f5329a`; workflow blob `4e47b8e8850833d930cdd457bea91c2cec507576`.
 - `listEligibleRoutes()` now requires provider_verified quota evidence and a non-empty quotaDomainId for every billing class. Missing evidence/domain is fail-closed even when caller includes the billing class in its allowlist. Added 12 tests.
-- Exact-head Pool Contract Validation run `43685547993`: COMPLETED / SUCCESS at head `40a49acabd12aa178d3aa136244fb4f42231fbde`. Combined status contexts empty; required ruleset checks NOT VERIFIED.
+- PR merge-result Pool Contract Validation run `43685547993`: COMPLETED / SUCCESS at head `40a49acabd12aa178d3aa136244fb4f42231fbde`. Combined status contexts empty; required ruleset checks NOT VERIFIED.
 - Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/main/docs/reports/2026-11-15-provider-quota-ledger-fail-closed.md
 - Issue #70 updated: https://github.com/VlDMlNSh/developer-cloud-pool/issues/70
 - Limitation: this pure state machine does not authenticate provider/issuer/account evidence; future qualified evidence adapter and atomic A0/D1 integration are still required. No merge, deployment, hosted D1, dispatch, provider/model calls or secret reads.
 - Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: review PR #71's base drift and current exact-head CI; then define typed, freshness/revocation-bound route evidence and integrate with D1 approval/task/attempt/outbox without enabling dispatch.
+- Next: review PR #71's base drift and current PR merge-result CI; then define typed, freshness/revocation-bound route evidence and integrate with D1 approval/task/attempt/outbox without enabling dispatch.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 
@@ -1960,7 +2168,7 @@ PR #71 head remains `40a49acabd12aa178d3aa136244fb4f42231fbde`; compare to curre
 - Combined commit-status array empty; required status contexts NOT VERIFIED. Active ruleset `26550182` applies only to default `Основной`; it requires PR/thread resolution, but required approvals = 0 and no required status-check contexts. Branch-protection endpoint 403; further branch policy NOT VERIFIED. PR #72 is stacked on a non-default branch and is not covered by that default-only ruleset.
 - Trust boundary: qualification rows are assumed to be pre-qualified by a trusted authority. This adapter validates stored bindings/freshness/revocation but does NOT authenticate issuer cryptographically or prove provider/account/quota truth. Trusted qualification writer is not implemented.
 - No provider login/call, secret read, hosted D1, Worker deployment, dispatch, executor qualification, independent security review or merge. Independent review remains deferred until pool operation, per project decision.
-- Status: local atomic proof IMPLEMENTED / exact-head CI VERIFIED; route NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Status: local atomic proof IMPLEMENTED / PR merge-result CI VERIFIED; route NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next: reconcile PR #67 / #72 ancestry with current default without stale stack import; verify effective required checks; after pool operation, perform independent technical/security/governance review. Keep dispatch disabled.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -2038,7 +2246,7 @@ Implement the trusted Qualified Route Evidence writer/verifier without provider 
 5. Add adversarial tests for signature mismatch, issuer substitution, cross-account/domain replay, digest mismatch, canonicalization ambiguity, expiry and revocation race. Then connect only the verified immutable result to the existing atomic D1 batch.
 6. Keep `dispatch:false`; do not deploy or call providers. Exact-head CI before any further promotion; independent audit remains after pool operation.
 
-Status: quota ledger IMPLEMENTED / exact-head CI VERIFIED in Draft PR #74; atomic A0→D1 IMPLEMENTED / exact-head CI VERIFIED in Draft PR #72; route qualification NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+Status: quota ledger IMPLEMENTED / PR merge-result CI VERIFIED in Draft PR #74; atomic A0→D1 IMPLEMENTED / PR merge-result CI VERIFIED in Draft PR #72; route qualification NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -2053,7 +2261,7 @@ This section supersedes the earlier PR #74 head `e1b51e7165f96c8c459c672943dfa8b
 - Exact-head workflow run `43692828719` / job `132746870777`: COMPLETED / SUCCESS at exact head `ebcdaeb3421889be0b710a4b6b6e83deeafa0144`; pool-contract validator PASS; YAML parse PASS; 13 quota tests PASS / 0 FAIL; dispatch gate false.
 - Final blobs: source `419f010a18c61abefafbb4845c55ea7c6bb1ab90`; tests `d5291729bdcf9261fcdb9be97998a9b8158bea23`; workflow `4e47b8e8850833d930cdd457bea91c2cec507576`.
 - At default snapshot `ea156150becba685640f4cf38014fc6f373154da`, default → PR #74 is DIVERGED 1 ahead / 4 behind; default → PR #72 is DIVERGED 67 ahead / 49 behind; default → PR #67 is DIVERGED 47 ahead / 49 behind; default → PR #73 is DIVERGED 4 ahead / 22 behind. The subsequent Context Window publication advances default once more. Re-read exact refs and comparisons on next `/next`.
-- PR #74 remains OPEN / DRAFT / UNMERGED. Its exact-head CI is verified, but combined status contexts are empty, no independent review exists, and required status contexts remain NOT VERIFIED.
+- PR #74 remains OPEN / DRAFT / UNMERGED. Its PR merge-result CI is verified, but combined status contexts are empty, no independent review exists, and required status contexts remain NOT VERIFIED.
 - Canonical report final blob: `a3d9dfde251062658629801168ade3ee3a758670`; checkpoint final blob: `d29b03c7f12a6ac8b9866b423c40db09a2b8ba87`; route checkpoint final blob: `e611b50c8d517637f64425d8e7a0981574037d1b`; contract final blob: `cd5ea0e6bae8927a50d2f9447a58032343e3e39e`.
 - No provider login/call, secret read, hosted D1, Worker deployment, dispatch, production resource creation or merge. Qualified Route Evidence remains NOT QUALIFIED. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 - Next bounded step: implement the trusted Qualified Route Evidence writer/verifier with canonical serialization/digest, authenticated issuer provenance, provider/model/account/quota-domain binding, freshness and monotonic revocation; then bind only verified immutable evidence to the existing A0→D1 transaction. Keep dispatch disabled.
@@ -2096,7 +2304,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - No provider login/call, secret access, hosted D1, Worker deployment, dispatch, executor qualification, merge or independent audit. Independent audit remains deferred until operational pool.
 - Next bounded task: append-only D1 registry snapshot and issuer-key lifecycle, monotonic watermark CAS, then atomic same-batch check of registry epoch/key ID/revocation version in A0→D1 admission; add stale-import, revocation-race, rollback and key-rotation tests. Keep dispatch false.
 
-Status: root-signed bundle verifier IMPLEMENTED / exact-head CI VERIFIED; durable trusted registry NOT IMPLEMENTED; Qualified Route Evidence NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+Status: root-signed bundle verifier IMPLEMENTED / PR merge-result CI VERIFIED; durable trusted registry NOT IMPLEMENTED; Qualified Route Evidence NOT QUALIFIED; Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -2123,7 +2331,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - All three PRs are OPEN; formal review submissions: 0 each. Exact-head CI: NOT VERIFIED. Parent controller run ID and child run/job IDs: NOT VERIFIED through available Actions read interface. Treat results as successful artifact/PR creation only, not independent verification or acceptance.
 - No merge, deployment, provider call, secret access, qualification or acceptance.
 - Cloud Pool default branch snapshot at start of review: Основной @ 6507823e7ec27caa9b2621daef964dba2d4cf436; this Context Window publication advances it.
-- Next step: resume trusted route-registry / durable admission implementation after re-reading refs, PR ancestry and exact-head CI. Contour A remains BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
+- Next step: resume trusted route-registry / durable admission implementation after re-reading refs, PR ancestry and PR merge-result CI. Contour A remains BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 ## Admission ledger verification — 2026-11-16 (follow-up)
@@ -2145,7 +2353,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Three role outputs found: Agent 1 PR #745 (head `f097f072fbfae6b3cd074502f81cb981d7e33f2b`, evidence blob `44cd6c23e3cd0f7218a2c3c76d6003c071041cd9`, evidence/bootstrap only); Agent 3 PR #746 (head `385e99a76dce5589496476b3a92cbfa440b02138`, audit blob `13b6f4f62428fd1328aeb7b3c0a874113564401a`, static report only); Agent 2 PR #747 (head `ac87ee03511c73d3763d766051e15367b937fad3`, evidence blob `09af44f9a75cfc838d68e294d0a8a653b5f3bf11`, static mapping only; runtime tests explicitly omitted). All target the same immutable SHA.
 - Separate Agent 1 PR #744 is from a different dispatch ID; do not count it as part of the current three-role set.
 - Review comments posted: PR #745 comment `6911879125` (scope correction); PR #746 comment `6911879989` (secret-scope and negative-test claims NOT VERIFIED without evidence); PR #747 comment `6911880592` (status correction to static mapping / tests NOT RUN). All three PRs OPEN/DRAFT; formal reviews 0.
-- PR-triggered runs on #745/#746/#747 show `action_required`; exact-head CI PASS not established. Parent controller run ID and child run/job IDs/conclusions remain NOT VERIFIED through the available GitHub Actions read interface.
+- PR-triggered runs on #745/#746/#747 show `action_required`; PR merge-result CI PASS not established. Parent controller run ID and child run/job IDs/conclusions remain NOT VERIFIED through the available GitHub Actions read interface.
 - Cloud Pool PR #98 CI 49/0 PASS (runs `43758657648`, `43758657644`); PR #100 CI 38/0 PASS (run `43826793313`), but runtime lock intentionally returns `DURABLE_LOCK_NOT_IMPLEMENTED`; PR #101 D1 replay-fence CI SUCCESS (run `43764995448`, job `132967987468`, artifact digest `69212472f7a2638219c3984a634cdb82df3f38b68acaa93b146536a43ea88aea`). These remain draft/unmerged with no formal reviews.
 - Cloud Pool Issue #96 remains PLANNED; no live Cloud Pool-native dispatch. Gemini parent dispatch/child jobs NOT VERIFIED. No merge/deployment/provider calls/secret reads/qualification/acceptance.
 - Browser fallback was unavailable: TinyFish returned non-retryable wallet balance `-$0.44`; no retry was attempted.
@@ -2157,26 +2365,26 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Report: ../reports/2026-11-16-next-gemini-ci-gate-and-dispatch-correlation.md.
 - New MediaHub Issue #301 owner `/next` comment posted: `6911904653`; target SHA remains `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`. Parent controller run, three child run/job IDs and digests for this comment remain NOT VERIFIED. GitHub Actions wrapper available to this session only returns PR-triggered runs, so it cannot be used to prove issue_comment run outcome.
 - Exact-head PR runs for prior three-agent set: PR #745 (head `f097f072fbfae6b3cd074502f81cb981d7e33f2b`) five runs `43835143327`, `43835143456`, `43835143467`, `43835143520`, `43835143759` all `action_required`; PR #746 (head `385e99a76dce5589496476b3a92cbfa440b02138`) five runs `43835158454`, `43835158488`, `43835158528`, `43835158636`, `43835158520` all `action_required`; PR #747 (head `ac87ee03511c73d3763d766051e15367b937fad3`) five runs `43835185055`, `43835185405`, `43835185260`, `43835185088`, `43835185214` all `action_required`.
-- PRs #745/#746/#747 remain OPEN/DRAFT with 0 formal reviews each. Agent 1 evidence/checkpoint only; Agent 2 static contract mapping, runtime tests omitted; Agent 3 static audit report without attached test execution evidence. No exact-head CI PASS or qualification claim.
+- PRs #745/#746/#747 remain OPEN/DRAFT with 0 formal reviews each. Agent 1 evidence/checkpoint only; Agent 2 static contract mapping, runtime tests omitted; Agent 3 static audit report without attached test execution evidence. No PR merge-result CI PASS or qualification claim.
 - PR #744 is a separate Agent 1 dispatch and excluded from the three-role set.
 - Cloud Pool Issue #96 remains OPEN/PLANNED; parent Issue #94 requires a Cloud Pool-native controller and says MediaHub #301 is a separate project bridge, not a substitute. Dispatch remains prohibited until qualification gates pass.
 - PR #98 49/0 tests + static security/YAML PASS, but draft/unmerged and mergeable=false at last check. PR #100 38/0 tests; trusted author metadata hardening and fail-closed `DURABLE_LOCK_NOT_IMPLEMENTED`; draft/unmerged, no formal reviews. PR #101 is test-only D1 replay fence, no production dispatch.
 - No merge, deployment, provider/model call, secret read, paid fallback, qualification or acceptance. Contour A BLOCKED / NOT ACCEPTED; Contour B DEFERRED.
-- Next: implement genuine storage-backed repository-wide lease with monotonic fencing, expiry and crash recovery under Issue #94; keep dispatch disabled pending exact-head CI, governance, trusted-main no-secret probe and independent review.
+- Next: implement genuine storage-backed repository-wide lease with monotonic fencing, expiry and crash recovery under Issue #94; keep dispatch disabled pending PR merge-result CI, governance, trusted-main no-secret probe and independent review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 ## Four-agent Cloud Pool Issue #94 execution update — 2026-11-16
 
 - Owner-directed current qualification wave is exactly four isolated Gemini task executions: researcher, implementation designer, tester, security auditor. This supersedes earlier three-child wording for this wave only; it does not assert four proven Google account identities or independent quotas.
-- Issue #94 was rewritten and re-read successfully: https://github.com/VlDMlNSh/developer-cloud-pool/issues/94. Its acceptance criteria now consistently require four unique task envelopes, designated credential slots, one immutable target SHA, owner-only Issue #96 /next, source-comment idempotency, durable lease/fencing/recovery, artifact provenance, exact-head CI and independent review.
+- Issue #94 was rewritten and re-read successfully: https://github.com/VlDMlNSh/developer-cloud-pool/issues/94. Its acceptance criteria now consistently require four unique task envelopes, designated credential slots, one immutable target SHA, owner-only Issue #96 /next, source-comment idempotency, durable lease/fencing/recovery, artifact provenance, PR merge-result CI and independent review.
 - Issue #96 carries the four-child amendment: https://github.com/VlDMlNSh/developer-cloud-pool/issues/96. Its prior status remains PLANNED; the amendment does not enable dispatch.
 - PR #107 remains OPEN/DRAFT and isolated. Candidate branch: feat/four-account-gemini-controller-2026-11-16. Candidate code implements four task envelopes through injected Gemini clients but is not production-integrated. Exact head must be re-read before treating CI as qualifying.
 - Workflow run 43868830501 on candidate commit 027492668e7721a5371b38997bc76a6cd6a50cd4 reports COMPLETED/SUCCESS; job log evidence must be inspected before assigning test-level acceptance. This run alone does not qualify live dispatch or production controller.
 - Four secret names/values, four distinct Google account identities and quota ownership: NOT VERIFIED. Secret values were not read. Provider calls and live dispatch: NOT RUN.
 - Durable repository-wide lease/fencing/crash recovery, trusted owner-event production provenance, Supervisor integration, independent security review and formal PR review: NOT VERIFIED / NOT RUN.
 - No merge, deployment or Contour A acceptance. Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
-- Next bounded step: implement the real durable repository-wide lease with monotonic fencing, expiry and crash recovery; add adversarial no-secret tests; verify exact-head CI and independent review. Keep live dispatch disabled.
+- Next bounded step: implement the real durable repository-wide lease with monotonic fencing, expiry and crash recovery; add adversarial no-secret tests; verify PR merge-result CI and independent review. Keep live dispatch disabled.
 
 Canonical MediaHub map (separate project/control plane): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -2193,7 +2401,7 @@ Canonical MediaHub map (separate project/control plane): https://github.com/VlDM
 - Next step: implement and adversarially test durable lease/fencing/recovery and production caller provenance; then provide a separately permissioned, no-paid-fallback qualification path. Only then run four live, individually attributable test tasks.
 
 
-## Pass 38 — exact-head CI regression and canonical reconciliation replay correction — 2026-11-22
+## Pass 38 — PR merge-result CI regression and canonical reconciliation replay correction — 2026-11-22
 
 - Report: [docs/reports/2026-11-22-pass38-exact-head-ci-reconciliation-replay-correction.md](../reports/2026-11-22-pass38-exact-head-ci-reconciliation-replay-correction.md).
 - PR #165 remains OPEN / DRAFT / UNMERGED; implementation branch `feat/pass36-issuer-bound-attempt-reconciliation-2026-11-21`; frozen base branch `feat/pass35-authenticated-d1-lease-adapter-2026-11-20`.
@@ -2233,7 +2441,7 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Existing PR merge-result workflows remain SUCCESS: D1 run 45212088972 and Pool Contract run 45212089137. They do not cover this newly identified issue; rerun both after remediation.
 - Formal independent/external review: NOT RUN. PR #168 remains OPEN / DRAFT / UNMERGED. No dispatch, hosted D1, deployment, provider calls, merge, or execution authorization.
 - Contour A remains BLOCKED / NOT ACCEPTED; Contour B remains DEFERRED.
-- Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun exact-head CI, and obtain independent security review.
+- Next: remediate F-50-01 in a bounded revision, run adversarial tests, rerun PR merge-result CI, and obtain independent security review.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
@@ -2254,3 +2462,911 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## PASS372 — ephemeral browser lifecycle succeeded; persistent executor still absent (2026-12-27)
+
+- Canonical target verified: `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. No code changes in this pass.
+- Owner-triggered workflow [52146834363](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146834363), job [161248381058](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146834363/job/161248381058): contract and runner jobs SUCCESS. Job log confirms pinned SentinelX installer, Chrome 159, Agent Browser doctor 9 pass / 1 warn / 0 fail, DevToolsActivePort ready, open/snapshot/close success, and six-minute bounded window.
+- Important qualification boundary: this workflow ran the canonical teardown implementation that only prints “cleanup attempted”; it does not verify service/identity/group/path removal. Therefore PASS372 proves the browser smoke path and workflow completion, NOT verified teardown. PR #280 contains stronger fail-closed teardown verification, but remains OPEN/DRAFT/UNMERGED, is based on stale canonical base `cfd948133ed52717de0ad82404dba6a405f7961f`, and its last known checks (`52136067930`, `52136067946`) are on an earlier PR head `7955cd9aa4cfae47d9b3e1831819be7f17e8b344`; current PR merge-result CI and independent review are NOT VERIFIED.
+- Current SentinelX inventory read-back: Free plan, one active slot; 0 connected, 8 offline, 3 disabled. Latest ephemeral runner `host_e424813bef668828` (`runnervmdxvd2`) connected only during run 52146834363 and disconnected at 17:49:32Z. Other offline hosts are prior ephemeral runner identities. User-disabled enrolled hosts include `host_5f7264034bdf0b51` (`Voktors-Mac-mini.local`), `host_58114817a6ab4dd0` (`mh-dev-01`) and `host_5bda3b5006655e9e` (`mh-dev-02`). No connected persistent executor is currently available; no operation was attempted against disabled/offline hosts.
+- PR #279 remains OPEN/DRAFT/UNMERGED with base `cfd948133ed52717de0ad82404dba6a405f7961f`; its Context Window is a working document, not canonical. PR #280 likewise remains open/draft and needs current-base reconciliation plus fresh exact-head checks before review/merge.
+- Active ruleset `26550182` targets only `refs/heads/Основной`, requires PR and review-thread resolution, requires 0 approvals, and has no bypass actors. Branch API reports `protected=false`; ruleset is the effective protection evidence. PR #281 and #282 are merged at `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Reuse-first: continue REUSE of SentinelX and Agent Browser; no new runtime dependency is justified by this pass. Do not create another ephemeral smoke run as a substitute for a persistent executor.
+- Owner action is now the critical path: re-enable the already-enrolled, owner-approved persistent host in SentinelX Dashboard (do not mint a new enrollment code for an enrolled disabled host). After it reconnects, inspect exact host ID, capabilities, allowlist, service identity and plan slot before any task execution.
+- No secrets read/changed; no Gemini/Claude dispatch; no provider/model calls; no deployment; no production mutation. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next bounded step: verify the re-enabled persistent host's live capabilities and safe read-only command path; separately rebase/reconcile PR #280 onto current canonical SHA and rerun its exact-head contract checks.
+
+Canonical MediaHub map (separate project/control plane): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS375 — Agent Browser confirmation and current PR reconciliation — 2026-12-27
+
+- Canonical `Основной` target: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. This pass did not alter canonical code or deploy anything.
+- Agent Browser on GitHub Actions runner: VERIFIED as an ephemeral smoke. Workflow `52146834363`, job `161248381058` SUCCESS. Raw log: Agent Browser `0.45.0`; Chrome `159.0.8154.112`; Doctor `9 pass / 1 warn / 0 fail`; direct Chrome DevToolsActivePort `active_port=true`; Agent Browser `open about:blank` exit 0; `snapshot` exit 0; `close` success. The runner was held for six minutes and then torn down. This is not a permanent executor.
+- SentinelX live inventory: Free plan limit 1, active 0, parked 0, available 1; connected hosts 0; offline 8; disabled 3. PASS372 ephemeral host `host_e424813bef668828` / `runnervmdxvd2` is offline. No persistent executor is available. Do not target disabled/offline hosts.
+- PR #284 (`fix/pass373-rebased-verified-sentinelx-teardown`) is OPEN/DRAFT, head `0a5dc00dcc12044fb5de4d58b7c56ed0f9ba7d9a`, base `a831f4a...`, mergeable. SentinelX Contract `52148816915` SUCCESS with 14/14 tests; Pool Contract `52148816903` SUCCESS. Its browser-smoke job was SKIPPED because the opt-in marker was absent. Thus static cleanup assertions passed, but live teardown remains NOT VERIFIED. No PR reviews submitted.
+- PR #286 (`feat/pass374-restore-pages-observer-source-2026-12-27`) OPEN/DRAFT, head `51a7ec16215c8210d09d43c437638ab198be25eb`; Pages Preview Smoke `52149876981` SUCCESS. Job `161258066559`: 9/9 tests; hosted preview checks passed for HTML/CSS/JS, live health endpoint, read-only state, dispatch disabled, and POST rejected with 405. This validates existing preview baseline, not a new deployment.
+- PR #285 (`reconcile/pass374-live-preview-source-of-truth`) remains OPEN/DRAFT and overlaps the Pages restoration work. Review file overlap and choose one candidate; never merge both blindly.
+- PR #283 documentation branch remains OPEN/DRAFT. This PASS375 update is on that working branch only and is not canonical until merged under governance.
+- Existing PR #279/#280 remain historical stale-base proposals. PR #281/#282 are already merged in canonical `a831f4a...`.
+- Reuse-first: continue REUSE of GitHub-hosted runner, SentinelX and Agent Browser; no new browser dependency indicated.
+- No secret values read; no host enabled/disabled; no Gemini/Claude dispatch; no provider/model calls; no production deployment or mutation.
+- Status: ephemeral Agent Browser VERIFIED; persistent executor BLOCKED; teardown live qualification NOT VERIFIED; Cloud Pool observer preview smoke VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner re-enable one explicitly approved, already-enrolled persistent host. Verify exact host ID, capabilities, allowlist, service identity and a bounded read-only operation before any task execution. Resolve PR #284 teardown live test/review and select one of PR #285/#286 for Pages restoration.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS376 — current GitHub reconciliation (2026-12-27)
+
+**Observed source refs**
+- Canonical Основной HEAD remains a831f4a76c66ef12474f8ab4a7ea899d751de4fd; no canonical commit was created in PASS376.
+- This Context Window is edited on docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27, not on canonical. Earlier historical sections must be interpreted through this dated reconciliation when they conflict.
+- Active ruleset 26550182, Основной — verified, is active for refs/heads/Основной; deletion and non-fast-forward are blocked; PR required; required approvals = 0; review-thread resolution required; no bypass actors; current user cannot bypass. Branch API reports protected=false, which does not override the active ruleset evidence.
+- PR #283 (this docs branch) OPEN/DRAFT, head 9a6b9688a511d7902f35bf439d6871cce7c82962, base canonical a831f4a...; no review submissions observed.
+- PR #284 teardown fix OPEN/DRAFT, head 0a5dc00dcc12044fb5de4d58b7c56ed0f9ba7d9a, base canonical a831f4a... SentinelX contract run 52148816915 SUCCESS; Pool Contract run 52148816903 SUCCESS. Browser lifecycle job was SKIPPED, so live teardown qualification remains NOT VERIFIED.
+- PR #285 Pages observer consolidation OPEN/DRAFT, head 865d00d3cf89f72a9e961e1e0971d456802f57cf, base canonical a831f4a..., 23 commits / 19 files. Exact-head PR runs: 52149662339 Pages Preview Smoke SUCCESS; 52149662303 Pool Contract Validation SUCCESS; 52149662296 Observer Validation SUCCESS. Chrome lifecycle job in Pool Contract run was SKIPPED. Public smoke validates the already-hosted preview and live read-only D1 health contract; it does not prove that this PR was deployed. No PR reviews or inline review threads observed.
+- PR #286 remains a competing observer restoration draft; it overlaps #285. Keep #286 unmerged pending consolidation decision; do not merge both. #285 appears to contain the more complete restoration (Worker/Hono harness, lockfile, D1 migration, direct Worker tests and validation workflows), but still needs independent review and deployment provenance.
+- PR #285 preview is read-only: runtime reports not_running, zero active runners, dispatch disabled. Owner authentication, task admission and executor dispatch remain unqualified/not implemented in this restoration scope.
+- SentinelX latest inventory: Free plan, one slot available, 0 connected, 8 offline, 3 disabled. No persistent executor available. PASS372 ephemeral host host_e424813bef668828 remains offline. Do not activate disabled hosts without owner instruction.
+- No secrets read, no host enablement, no model/provider dispatch, no deployment or production mutation. Gemini/Claude agents NOT RUN in this pass.
+- Reuse-first: retain existing Cloudflare Pages/Workers + D1 observer implementation, GitHub Actions validation, SentinelX and Agent Browser; no new dependency/component justified by this audit.
+- Status: Pages observer preview is deployed and read-only; PR #285 code restoration candidate CI VERIFIED on exact head; production/live task execution NOT VERIFIED; persistent executor BLOCKED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: reconcile PR #285 vs #286 into one reviewed candidate; separately clear persistent-host availability before any executor qualification. Do not merge automatically.
+
+
+## PASS377 — fresh SentinelX enrollment and PR state (2026-12-27)
+
+- SentinelX inventory re-read: Free plan, 1 slot limit, 0 connected hosts, 0 active, 0 parked, 1 available; 8 enrolled/offline and 3 enrolled/disabled.
+- Concrete registered ephemeral runner from PASS372: host_id `host_e424813bef668828`, hostname `runnervmdxvd2`, agent `0.23.64`, last connected 2026-12-27T17:43:14.853014Z, disconnected 17:49:32.755543Z, reason `connection_lost`; enrollment intact, status offline. It cannot receive operations while offline.
+- Other offline enrolled IDs: `host_014daf8a9ba612c6`, `host_32fef1a68c9ba865`, `host_bf1a247051957570`, `host_df724b1367919ad0`, `host_f54b1db134c3c634`, `host_bae3c4a5d183fe21`, `host_1545e4d8abfb9ada`, `host_905dcd3e518982b5`. All are offline; no operation attempted.
+- Disabled by owner: `host_5f7264034bdf0b51` (Voktors-Mac-mini.local), `host_58114817a6ab4dd0` (mh-dev-01), `host_5bda3b5006655e9e` (mh-dev-02). No activation attempted; re-enable only via owner action in SentinelX dashboard.
+- PR #285 exact-head checks reconfirmed: runs 52149662339, 52149662303, 52149662296 all SUCCESS. PR #286: 52149876948 and 52149876981 SUCCESS. PR #284: 52148816915 and 52148816903 SUCCESS. All four PRs #283-#286 remain OPEN/DRAFT; review submissions and review threads are empty for all four.
+- #285 and #286 overlap on Pages Worker, D1 migration, smoke workflow, UI assets and Context Window. #285 contains broader restoration scope (19 files vs 11); retain #285 as consolidation candidate, do not merge either without independent review and deployment provenance. #284 teardown browser lifecycle still NOT VERIFIED because live browser job was skipped.
+- Canonical branch HEAD remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; no canonical writes. The default-branch Context Window fetch returned old historical material; the PASS376/377 current reconciliation is in the docs PR branch only.
+- No secrets read, no host enablement, no model/provider dispatch, no deployment or production mutation. Gemini/Claude agents NOT RUN. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner re-enable one explicitly designated enrolled persistent host; once online, verify host ID, capabilities, allowlist and bounded read-only task. Continue #285/#286 consolidation and deployment provenance review.
+
+
+## PASS378 — ephemeral Agent Browser remote-control qualification boundary (2026-12-27)
+
+- Canonical `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; workflow source blob `89a1c15ff47d071cbd3acb14cbdbfa424cb6bb12`.
+- Workflow run [52146834363](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146834363): workflow_dispatch on canonical; security contract job `161248337216` SUCCESS; ephemeral runner job `161248381058` SUCCESS.
+- Logs verify SentinelX install/service, Agent Browser 0.45.0 doctor 9 pass / 1 warn / 0 fail, Chrome DevToolsActivePort ready, local `agent-browser open about:blank` exit 0, snapshot and close, then teardown step completed.
+- The six-minute window is implemented as `sleep 360`. No remote SentinelX `agent-browser` command invocation from an external controller appears in the completed run logs. Thus ephemeral runner provisioning, enrollment and local browser lifecycle VERIFIED; remote control path NOT RUN / NOT VERIFIED; end-to-end task dispatch/result/audit/artifact flow NOT VERIFIED.
+- Fresh SentinelX inventory: Free plan, 1 slot, 0 connected, 8 offline, 3 disabled. Ephemeral host `host_e424813bef668828` (hostname `runnervmdxvd2`, agent `0.23.64`) is offline after its bounded run and not targetable. No persistent host is needed for the intended temporary-runner test.
+- Active ruleset `26550182`: PR required, review-thread resolution required, approvals required 0, no bypass actors.
+- PR #283 docs, #284 teardown, #285/#286 observer candidates remain OPEN/DRAFT/UNMERGED. #285/#286 overlap; no merge. No reviews or review threads found on #283/#285/#286 in this pass.
+- Reuse-first: keep GitHub Actions + SentinelX + Agent Browser; no new dependency. Gemini/Claude NOT RUN. No secrets read, provider/model dispatch, deployment, D1 write or production mutation.
+- Report: `docs/reports/2026-12-27-pass378-ephemeral-agent-browser-remote-control.md`.
+- Actual engineering time not measured; defects introduced 0. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner starts the existing ephemeral runner workflow on `Основной`, then immediately sends `/next` while the six-minute window is open. Inspect exact connected host/capabilities and run bounded public read-only Agent Browser navigation/snapshot through SentinelX, close browser, then verify teardown. Do not enable a persistent host.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### PASS378 follow-up — Issue #5 / PR #284 exact-head verification
+
+- Issue #5 remains OPEN and is the authoritative scope: GitHub-hosted ephemeral runner only, no persistent host. Its PASS364 teardown finding remains open on canonical: current cleanup suppresses command errors and does not assert resource removal.
+- PR #284 updated on current canonical base; head `b46a441d57c963f0ceb424e136d0e06f64c46d80`. Added `agent-browser skills get core` before browser commands, logs only the skill digest, switches local smoke to allowlisted `https://example.com`, and includes fail-closed cleanup checks for service, account/group and runtime paths.
+- Exact-head CI: SentinelX Contract run 52152862037 SUCCESS; Pool Contract run 52152861934 SUCCESS. Live Chrome lifecycle job was SKIPPED because this is a PR event. No live ephemeral runner, remote command or teardown verification on the updated PR head.
+- PR #284 remains OPEN/DRAFT/UNMERGED, no formal reviews/review threads. Changes are not canonical. Do not merge automatically.
+- Report updated: `docs/reports/2026-12-27-pass378-ephemeral-agent-browser-remote-control.md`.
+
+
+### PASS378 owner prerequisite / next dispatch
+
+- The last successful ephemeral enrollment used a one-time code; Issue #5 requires a fresh code for each new runner. Do not assume the previous code is reusable.
+- Before another dispatch, owner generates a fresh one-time code in SentinelX and replaces GitHub Actions secret `SENTINELX_ENROLL_CODE` via https://github.com/VlDMlNSh/developer-cloud-pool/settings/secrets/actions. Never paste it into chat or logs.
+- Then owner starts the manual workflow on `Основной` and immediately sends `/next` during its six-minute window. Current GitHub integration can read Actions but cannot issue workflow_dispatch.
+- PR #284 CI exact-head SentinelX contract: 14/14 tests; Pool Contract SUCCESS; live browser job SKIPPED.
+
+
+## PASS379 — GitHub API dispatch capability audit (2026-12-27)
+
+- Target canonical SHA revalidated from recent commit search: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (latest commit at time of pass). Repository default branch remains `Основной`; repository metadata reports owner admin/push permission.
+- Active ruleset `26550182` re-read: enforcement active on `refs/heads/Основной`; PR required; review-thread resolution required; required approvals 0; deletion and non-fast-forward blocked; no bypass actors; current user cannot bypass.
+- Workflow `.github/workflows/sentinelx-ephemeral-runner-dispatch.yml`, workflow ID `452035382`, is active. Contract is `workflow_dispatch` with no declared inputs. The ephemeral job is gated to `refs/heads/Основной`, depends on the security-contract job, consumes Actions secret `SENTINELX_ENROLL_CODE`, and runs serialized with `cancel-in-progress: false`.
+- GitHub connector inventory was enumerated in full. Available GitHub actions include repository/file reads, workflow/run/job/log/artifact reads, PR/review/branch/status/ruleset reads, and selected write operations (file/branch/PR/issue/review/rerun). No workflow-dispatch or generic GitHub REST POST/PATCH action is exposed. The connector `fetch` contract explicitly supports GET only; unsupported API endpoints are rejected. No permitted connected API mechanism for POST `/actions/workflows/452035382/dispatches` was found in this pass. No workflow was dispatched; do not claim a new run ID.
+- Secret value was not read. Secret metadata/existence cannot be checked with the available GitHub connector because its sensitive secrets endpoint family is unsupported. Thus `SENTINELX_ENROLL_CODE` presence/freshness remains NOT VERIFIED; no assumption that the previous one-time code is reusable.
+- Latest confirmed dispatch evidence remains PASS378 run [52146834363](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52146834363), with security contract job `161248337216` and ephemeral runner job `161248381058` previously SUCCESS. This does not prove remote SentinelX command execution.
+- SentinelX inventory re-read: Free plan, one active slot, zero connected hosts, one slot available; eight enrolled/offline and three owner-disabled. PASS378 host `host_e424813bef668828` remains enrolled/offline (last disconnect 2026-12-27T17:49:32.755543Z). No persistent or disabled host was targeted.
+- PRs #283-#286 remain OPEN/DRAFT/UNMERGED, all based on canonical `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; review submissions and inline review threads are empty. Exact-head PR checks: #284 runs `52152862037` and `52152861934` SUCCESS; #285 runs `52149662339`, `52149662303`, `52149662296` SUCCESS; #286 runs `52149876948`, `52149876981` SUCCESS. #283 returned no PR-event runs in the queried commit workflow-run endpoint. #285/#286 overlap; preserve consolidation rule and do not merge.
+- Issue #5 remains OPEN. Browser implementation and local lifecycle evidence are distinct from the still-unverified remote command transport/result capture/audit chain.
+- Reuse-first decision: retain GitHub Actions + SentinelX + Agent Browser; no new dependencies or alternate dispatch mechanism introduced. No paid fallback, secret access, provider/model dispatch, deployment, D1 mutation, persistent host activation, or production mutation. Gemini/Claude NOT RUN.
+- PASS379 result: API dispatch capability audit VERIFIED; workflow dispatch NOT RUN / BLOCKED by missing authorized POST-capable GitHub action; fresh enrollment secret metadata NOT VERIFIED; remote browser execution NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: add an explicitly authorized GitHub Actions workflow-dispatch capability to the connected GitHub integration (or equivalent owner-approved API authorization that preserves the repo's gates), plus a supported metadata-only secret-presence check. Then revalidate workflow/secret contract and dispatch against the same canonical SHA; no manual Run workflow instruction is issued here.
+
+PASS379 report: `docs/reports/2026-12-27-pass379-github-api-dispatch-capability-audit.md`.
+PASS379 checkpoint: `docs/checkpoints/2026-12-27-pass379-github-api-dispatch-capability-audit.md`.
+
+
+## PASS380 — Cloudflare Pages preview / agent integration readiness (2026-12-27)
+
+### Target and evidence
+- User-requested preview: https://preview-pass209.developer-cloud-pool.pages.dev/.
+- Cloudflare Pages project `developer-cloud-pool`, production branch `Основной`; the preview alias resolves to deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab`, source branch `preview-pass209`, source SHA `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, latest deployment stage `deploy/success` (created 2026-12-06). This is a preview deployment, not production.
+- Public `GET /api/v1/health` returned HTTP success and reports service `ok`, stage `preview`, pool `not_running`, 0 active runners, D1 connected, owner authentication false, provider execution false, dispatch false, and all task-admission/executor/credential capabilities false.
+- Deployed Pages Worker source at the deployment SHA is a read-only static observer. It serves only `/`, `/index.html`, `/styles.css`, `/app.js`, and `GET/HEAD /api/v1/health`; unknown `/api/*` routes return 404; non-GET/HEAD methods are rejected. The response explicitly declares `owner_authentication:false`, `provider_execution:false`, `dispatch_enabled:false`, `credential_access:false`, and `production_mutations:false`.
+- Pages preview `env_vars` is empty. Deployed Worker settings show the Pages metadata bindings and only the D1 resource binding `POOL_DB`; no provider credential binding is configured in the preview deployment. No key/token values were read.
+- Preview D1 database is `developer-cloud-pool-preview`, jurisdiction `eu`, size 40 KiB. Read-only SQL verified application tables `pool_runtime_state`, `pool_audit_events`, and `pool_schema_migrations`. Runtime row: `preview / not_running / active_runners=0 / dispatch_enabled=0`, source SHA matches `133a6f27714bbf2eb79fd285ef5b54da58ec6638`. Migration 1 is applied. Audit aggregation returned 2 `observed` events and no other outcome rows. No SQL writes or migrations were executed.
+- The runtime-state schema enforces `dispatch_enabled = 0`; audit and migration history are append-only. This is intentional fail-closed preview scaffolding, not an enabled executor.
+- Cloudflare Access application discovery returned 403 `access.api.error.not_enabled`: Access is not enabled on this account. No Access application/policy or owner-authenticated session can be qualified from current state. No account-level setting was changed.
+- Cloudflare Worker architecture discovery returned partial coverage for deployed bindings and resource enumeration; treat missing relationship data as NOT VERIFIED, not proof of no other account resources.
+
+### Source provenance / PR reconciliation
+- Canonical branch `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; ruleset `26550182` remains active on that branch, PR required, review-thread resolution required, zero mandatory approvals, no bypass actors, deletion/non-fast-forward blocked. Branch API `protected=false` does not override the active ruleset.
+- The deployed source SHA `133a6f2...` is not present in the current canonical source tree. PR #285 (`865d00d3...`) and PR #286 (`51a7ec16...`) restore the deployed observer source onto the current canonical base. They overlap on Worker, migration, UI, package/workflow and Context Window files. #285 is the broader source-restoration candidate (19 changed files, including Hono API shell, Wrangler config, validator and API tests); #286 adds a focused observer test file (11 changed files). Do not merge both independently; consolidate complementary tests into one reviewed PR first.
+- Exact-head PR checks remain SUCCESS: #285 runs `52149662339` (Pages Preview Smoke), `52149662303` (Pool Contract Validation), `52149662296` (Observer Validation); #286 runs `52149876948` (Pool Contract Validation), `52149876981` (Pages Preview Smoke). Combined status endpoint returned an empty statuses list; Actions run conclusions are the CI evidence.
+- PR #283 (documentation), #284 (SentinelX teardown), #285 and #286 remain OPEN/DRAFT/UNMERGED. Review submissions and review threads are empty. PR #284 exact-head checks `52152862037` and `52152861934` were previously SUCCESS; no merge authorization inferred.
+- Issue #5 remains OPEN. Its latest finding still requires verified fail-closed teardown, not merely a cleanup attempt. No live SentinelX host is currently connected; inventory is Free, 1 active slot, 0 connected, 8 offline, 3 disabled. PASS378 host `host_e424813bef668828` remains offline. Desktop Commander devices are all offline.
+
+### Requested Claude Code / provider credentials boundary
+- The connected tool inventory contains no Claude Code execution runtime and no tool matching `fcc`; only Claude Code playbook search is available. Remote Desktop Commander has no online device, and SentinelX has no connected host. Therefore Claude Code execution is NOT RUN; no claim of an authenticated Claude Code session is made.
+- MediaHub OS and Cloud Pool are separate repositories and authority/credential boundaries. Credentials stored as MediaHub repository Actions secrets are not automatically available to a Cloud Pool Pages Worker or its GitHub workflows. GitHub secrets endpoints are not exposed by the current GitHub connector. No secrets were read, copied, transferred, or used.
+- Gemini/provider API keys are not Claude Code authentication. They must never be embedded in browser JavaScript or exposed by the public Observer. Provider calls, if later authorized, must run server-side behind owner authentication, scoped admission, per-provider quota/identity and audit; the provider secret must be provisioned directly into the Cloud Pool runtime secret store by an approved secure mechanism, not fetched from another repository.
+- Reuse-first: keep Cloudflare Pages + the existing EU D1 preview, current Worker, existing Hono scaffold, GitHub Actions and SentinelX. Cloudflare Access is the mature candidate for owner authentication, but Access is not enabled; do not create an alternate home-grown auth mechanism or turn on account-wide Access without owner authorization. No new dependency or paid service added.
+
+### PASS380 result
+- Preview Pages deployment and read-only D1 observer: VERIFIED.
+- D1 schema/runtime/audit readback: VERIFIED (read-only).
+- Source provenance restoration: IN REVIEW in PRs #285/#286; not canonical or deployed by those PRs.
+- Owner authentication / Cloudflare Access: BLOCKED (Access not enabled).
+- Claude Code via FCC: NOT RUN (no matching execution integration/online authorized host).
+- Provider secret availability in Cloud Pool runtime: NOT VERIFIED / absent from visible preview configuration; MediaHub repository credentials not accessed.
+- Task admission, executor dispatch, model routing, quota enforcement and end-to-end audit: NOT VERIFIED; preview explicitly keeps them disabled.
+- No Pages deployment, production mutation, D1 write/migration, workflow dispatch, provider/model API call, secret access or paid fallback occurred. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+### Next
+1. Consolidate PR #286's complementary observer assertions into the broader PR #285, then rerun PR merge-result CI and obtain independent security review; preserve no-merge until governance is satisfied.
+2. Obtain owner authorization to enable Cloudflare Access (or specify an already approved identity provider) and configure an owner-only policy for the preview hostname; then implement and test authenticated session enforcement before any task API.
+3. Keep provider execution disabled until Cloud Pool-specific secret provisioning, provider identity separation, quota ledger, single-use task admission, executor trust boundary and audit correlation are implemented and independently reviewed.
+4. Revisit PASS379's GitHub Actions dispatch API blocker and Issue #5 teardown finding before remote browser qualification.
+
+PASS380 report: `docs/reports/2026-12-27-pass380-cloud-preview-agent-integration-assessment.md`.
+PASS380 checkpoint: `docs/checkpoints/2026-12-27-pass380-cloud-preview-agent-integration-assessment.md`.
+
+
+## PASS381 — PR #285/#286 consolidation and merge-result validation (2026-12-27)
+
+### Target / scope
+- Canonical target remains `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- One bounded source-consolidation pass: absorb the complementary Pages observer contract test from PR #286 into broader PR #285, correct test semantics to match the stricter PR #285 Worker, rerun PR merge-result CI. No merge, deployment, D1 write, secret read, provider call or dispatch.
+
+### Code changes
+- PR #285 branch `reconcile/pass374-live-preview-source-of-truth` now HEAD `1d3fd97802f7750c4ce69f0753dff02cda6fd943` (base canonical unchanged).
+- Added `tests/pages-observer.test.mjs` from PR #286. The test verifies the primary D1 runtime-row query, dispatch remains false, no D1 configuration, D1 error non-disclosure/fail-closed behavior, mutating-method rejection, unknown GET route 404, responsive UI/CSP/security headers, bodyless HEAD and checked-in assets.
+- First PR merge-result CI attempt at `930a1d74...` exposed one test-contract mismatch: the imported test sent POST to an unknown route but expected 404; PR #285 Worker correctly rejects mutation with 405. Corrected the assertion to GET for 404, then explicitly asserted POST receives 405 + `Allow: GET, HEAD` + `METHOD_NOT_ALLOWED`.
+- PR #285 changed files now 20. No runtime implementation, credentials, permissions or deployment configuration changed in this pass.
+
+### PR merge-result CI associated with final head 1d3fd978...
+- Pool Contract Validation run `52154974156`: SUCCESS; job `161274437157` SUCCESS. Workflow syntax/security checks pass; dispatch-disabled assertion passes. Chrome lifecycle job `161274439319` SKIPPED (expected for PR event; not live browser evidence).
+- Cloud Pool Pages Preview Smoke run `52154974081`: SUCCESS; job `161274436694` SUCCESS against existing public preview baseline.
+- Cloud Pool Observer Validation run `52154974061`: SUCCESS; job `161274436587` SUCCESS; `npm ci`, `npm run check`, `npm test`, and `npm run validate:ui` all passed.
+- Earlier failed attempt run `52154851722` at `930a1d74...` is superseded by corrected PR merge-result CI and must remain visible as a resolved test defect, not hidden.
+
+### PR overlap disposition
+- PR #285 remains OPEN / DRAFT / UNMERGED, 20 files, base canonical SHA unchanged. PR run checks are associated with source HEAD 1d3fd978..., while the jobs checked out synthetic merge-result SHA eda892a27c487a444bb7e8df019e7e577d12d4b9. No reviews or review threads.
+- PR #286 remains OPEN / DRAFT / UNMERGED. Its observer test file is now included in #285. It is not safe to close or merge automatically: its Pages smoke workflow and Worker differ from #285 (including different mutation handling and workflow trigger scope). Keep #286 as comparison evidence pending explicit source consolidation/review; do not merge both independently.
+- PR #283 and #284 remain OPEN / DRAFT / UNMERGED. No independent review evidence.
+- Ruleset `26550182` remains active on canonical branch: PR required, review-thread resolution required, zero mandatory approvals, no bypass actors, deletion/non-fast-forward blocked. Do not infer branch protection from `protected=false`.
+
+### Runtime / executor gates rechecked
+- SentinelX Free: 0 connected, 1 active-host slot available; 9 enrolled hosts offline, 3 disabled. PASS378 host `host_e424813bef668828` remains offline. Do not target offline/disabled hosts.
+- Issue #5 remains OPEN. Its live teardown verification finding remains unresolved; PASS378 local ephemeral browser lifecycle does not establish remote browser command routing or cleanup proof.
+- Workflow `452035382` is active and contains only `workflow_dispatch` with no inputs. Workflow source uses Actions secret `SENTINELX_ENROLL_CODE`; secret values were not read.
+- Exhaustive connected GitHub tool inventory: no workflow-dispatch action is exposed. The GitHub `fetch` action is explicitly GET-only/read-only; available workflow actions are run/job/artifact read and rerun operations, not a new dispatch. No generic GitHub POST API action is available. Therefore PASS379 dispatch remains BLOCKED by connector capability, not by a missing workflow file. No owner manual launch was requested in this pass.
+- Cloudflare Access remains not enabled from PASS380; owner authentication and provider execution remain disabled in the preview. No secrets read or transferred.
+
+### Status
+- Complementary observer tests consolidated into PR #285: VERIFIED.
+- PR merge-result contract CI: VERIFIED.
+- PR merge-result observer tests/UI validation: VERIFIED.
+- Existing public preview smoke: VERIFIED (baseline only; this PR is not deployed).
+- Live Chrome lifecycle on PR: NOT RUN (skipped by workflow event).
+- SentinelX remote browser execution / teardown: NOT VERIFIED.
+- GitHub Actions workflow_dispatch through connected API: BLOCKED (no write-capable dispatch tool; GET-only fetch).
+- PR governance/review/merge: NOT VERIFIED; no merge performed.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+### Next
+1. Continue resolving Issue #5 teardown verification in the dedicated PR #284 and obtain independent security review.
+2. Resolve the GitHub connector dispatch capability via an approved write-enabled GitHub Actions integration; do not route around governance or use browser automation as an API bypass.
+3. Keep #285/#286 unmerged until the Worker and workflow differences are reconciled and independent review is complete.
+4. Obtain owner authorization for Cloudflare Access/approved IdP before implementing owner-authenticated task admission.
+
+PASS381 report: `docs/reports/2026-12-27-pass381-observer-test-consolidation.md`.
+PASS381 checkpoint: `docs/checkpoints/2026-12-27-pass381-observer-test-consolidation.md`.
+
+
+## PASS382 — 2026-12-27: FCC executor ported to current canonical base
+
+- Canonical base at start: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- New PR: [#287](https://github.com/VlDMlNSh/developer-cloud-pool/pull/287), branch `integration/pass382-fcc-current-canonical-2026-12-27`, OPEN / DRAFT / UNMERGED.
+- Final PR head and exact-head tested source/report SHA: `d15ec330f70fdd2d1944085562c87f17fee67390`.
+- Ported from the previously verified FCC executor implementation in PR #255: FCC workflow, strict child environment allowlist, allowlist tests and real Claude Code CLI → FCC → loopback mock-provider integration test.
+- Final exact-head push workflow [52157282982](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52157282982), job 161281775931: SUCCESS on `d15ec330f70fdd2d1944085562c87f17fee67390`.
+- Pool Contract PR-head workflow [52157288007](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52157288007): SUCCESS on `d15ec330f70fdd2d1944085562c87f17fee67390`.
+- Sanitized artifact 17994124581: 742 bytes, SHA-256 `18e1226075537882cf96cc0d53a577580edb602130e44fc246c8a4d4c4ecee12`. Inspected evidence: Claude Code CLI 2.1.352, signed manifest/binary verification true, FCC proxy auth true, real `fcc-claude` launcher invoked, one streaming request reached loopback mock provider; no real credentials, external provider calls, paid fallback or emitted secrets.
+- PR #287 has no formal reviews and remains Draft. No merge/deployment/live provider call was performed.
+- FCC license: AGPL-3.0-only. Legal review is required before redistribution or network-exposed publication.
+- Important qualification boundary: this proves a no-secret synthetic FCC executor path only. It does NOT prove live Gemini API routing, Gemini credential availability/free quota, task admission, owner-authenticated dispatch, durable task state, remote browser execution, or end-to-end Cloud Pool.
+- The exact pinned FCC source commit `eb92e4c07af0d6ad8881dce1cd958c3d072c27c5` includes a native Gemini provider descriptor (`GEMINI_API_KEY`, Google AI Studio base URL) and Gemini handler/core modules. PASS382 still uses the synthetic custom provider, so Gemini adapter execution remains NOT VERIFIED.
+
+## Existing work recovered — do not duplicate
+
+- PR #255 already contains the earlier FCC launcher/mock-provider proof and current-canonical integration attempt. PASS382 ports its four code/workflow files onto the latest canonical base; PR #255 remains separate until its status/ancestry is reconciled.
+- PR #261–#263 contain a stacked Cloud Pool Console lineage: graphite mobile/desktop shell, owner-auth foundation and OAuth/session implementation. These PRs are stacked on PR #257 and are not current-canonical or deployable as a standalone merge. Reconcile ancestry before integrating; do not merge one out of order.
+- PR #235 contains the earlier responsive read-only observer preview. The current preview remains observer-only, not a running execution pool.
+- Issue #5 remains OPEN. It specifies ephemeral GitHub-hosted browser jobs, no persistent host, least privilege, bounded allowlists, artifact hygiene and end-to-end queue/lease/heartbeat/recovery integration.
+
+## Product/UI and developer workflow direction
+
+- The supplied 3-screen Cloud Code image is a design reference: welcome/connectivity, task dashboard/activity, and settings/models/quotas/security/profile. It is not evidence of an implemented or accepted app.
+- Preserve the graphite/gray UI direction already recorded above; mobile browser and desktop web must operate the same authenticated Cloud Pool backend.
+- Visual Studio Code/Visual Studio developer workflow is a planned integration surface, not currently verified in canonical. Do not claim a committed `.vscode` or Dev Container integration until it exists on a reviewed branch.
+- FCC/Claude Code is the engineering CLI surface. Gemini/provider API keys remain server-side provider credentials. FCC's synthetic mock-provider qualification is separate from the live Gemini route and from the three-agent Gemini controller.
+
+
+## PASS382 — MediaHub FCC Gemini route recovery and integration boundary (2026-12-27)
+
+### Architecture correction
+- Corrected the previous assistant's mistaken claim that Gemini credentials cannot be used by Claude Code. The pinned Free Claude Code (FCC) source Alishahryar1/free-claude-code@3d2ae2306752dbdf504714a5489bcfcf69b2d04a includes a Gemini provider adapter:
+  - provider credential environment: GEMINI_API_KEY;
+  - Google AI Studio OpenAI-compatible base: https://generativelanguage.googleapis.com/v1beta/openai/;
+  - provider factory registration: gemini -> _load_gemini.
+- Correct flow: Claude Code CLI authenticates to the local FCC proxy using a run-scoped ANTHROPIC_AUTH_TOKEN; FCC uses the selected upstream provider credential (GEMINI_API_KEY) to reach Gemini. This is a proxy-mediated provider route, not a Gemini key passed directly to Claude Code.
+- Gemini's three-agent batch controller remains a separate executor path; do not conflate it with Claude Code through FCC.
+
+### MediaHub implementation
+- MediaHub PR #766 adds the Gemini Free Tier provider to the existing owner-gated FCC worker while retaining OpenRouter :free as an explicit alternate.
+- Base main: 1694cde38c7b7d69baf9676b4908c1bb6e197fbe.
+- PR source HEAD: ae9428e58342a3f6620711d3f80df504fe84ad8f.
+- PR merge-result SHA used by CI: 201b85530891564cb73b19b19498e96d6b167ac6 (parents are base main and the exact PR source HEAD).
+- Gemini model: gemini-3.5-flash-lite, already listed in ops/qualification/provider_model_registry.json with GEMINI_API_KEY, cost_class=free_tier, and persistence_class=free_tier.
+- FCC model mapping: gemini/models/gemini-3.5-flash-lite.
+- Gemini dispatch requires both MEDIAHUB_ALLOW_FCC_FREE_CLAUDE=true and owner attestation MEDIAHUB_GEMINI_FREE_TIER_CONFIRMED=true. The latter is necessary because Google Free Tier eligibility is account/project-specific; model-level free pricing alone does not prove that the configured project has no billing or is eligible.
+- Only the selected provider secret is injected into the isolated worker. The key is not added to browser code, UI, logs, artifacts, or repository files. ANTHROPIC_API_KEY, GOOGLE_API_KEY, and MODEL_FALLBACKS are unset. No paid fallback; unknown provider fails closed.
+- The connected GitHub integration cannot list Actions secret/variable metadata. GEMINI_API_KEY presence is therefore NOT VERIFIED at rest; the workflow checks presence at dispatch without printing the value. The new free-tier attestation variable is also NOT VERIFIED as present.
+- PR #766 remains OPEN / DRAFT / UNMERGED. Independent PR reviews and review threads are empty.
+
+### PR merge-result CI evidence
+Seven relevant workflows completed SUCCESS on the PR merge-result SHA 201b85530891564cb73b19b19498e96d6b167ac6:
+- FCC admission controller 52156576907: contract tests job 161279532984 — 14 passed; install-smoke job 161279533020 — SUCCESS, including pinned FCC Gemini adapter verification; managed-auth preflight job 161279532668 — SUCCESS; ECC preflight job 161279533172 — SUCCESS. Dispatch-gate job 161279534455 and bounded-worker job 161279534754 were SKIPPED on pull_request by design.
+- Gemini workflow contract validation 52156576884 — SUCCESS.
+- AI Factory verification 52156576876 — SUCCESS.
+- Astra Verify 52156576933 — SUCCESS; 12 tests passed.
+- Astra Cloud Runtime Validation 52156576975 — SUCCESS; 12 tests passed.
+- Astra agent verification 52156576941 — SUCCESS.
+- Provider contract verification 52156576921 — SUCCESS.
+- No live provider request was made. FCC dispatch-gate and bounded-worker were skipped; no Gemini or OpenRouter inference, deployment, merge, or production mutation occurred.
+
+### Approved controller API probe
+- Used the existing owner-only no-secret Gemini controller /probe issue-comment path via GitHub API: comment ID 8128118371, body /probe.
+- Controller run 52156811545: no-secret context probe job 161280282599 — SUCCESS; context assertion job 161280349668 — SUCCESS; batch admission job 161280284465 and child dispatch job 161280285211 — SKIPPED.
+- This verifies the existing comment-triggered probe path only. It does not dispatch Gemini agents or FCC and is not a workaround for the missing workflow_dispatch write action.
+
+### Cloud Pool integration status
+- Preview PASS209 remains READ-ONLY: no owner authentication, no task admission, no cross-repository task dispatch, no executor result persistence.
+- The Cloud Pool's connected GitHub API tool inventory still has no direct workflow_dispatch write action. The existing Gemini /probe path is a distinct, approved no-secret controller event; FCC worker remains workflow_dispatch-only.
+- No provider keys were copied from MediaHub to Cloud Pool or Cloudflare. Credentials remain in MediaHub Actions secret injection.
+- Cloud Pool executor bridge is NOT IMPLEMENTED. Do not mark the FCC route as connected to the Cloud Pool merely because its MediaHub-side workflow contract now supports Gemini.
+
+### Status
+- FCC pinned Gemini adapter source verification: VERIFIED.
+- MediaHub FCC workflow Gemini provider contract: VERIFIED.
+- PR merge-result CI: VERIFIED.
+- Gemini provider live inference through FCC: NOT RUN.
+- Gemini API secret presence and project free-tier eligibility: NOT VERIFIED.
+- Independent review of PR #766: NOT VERIFIED.
+- Cloud Pool-to-MediaHub task dispatch/result bridge: NOT IMPLEMENTED.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+### Next
+1. Obtain independent security review of MediaHub PR #766.
+2. Confirm the Gemini project is actually Free Tier with no billing and set MEDIAHUB_GEMINI_FREE_TIER_CONFIRMED=true if not already present; do not read or expose the secret value.
+3. After review and merge, run one bounded owner-gated FCC/Gemini smoke at the exact main SHA and capture run/job/artifact digests. Do not use paid fallback.
+4. Implement Cloud Pool owner authentication, durable task admission/state, and an approved cross-repository GitHub App/controller bridge. Keep MediaHub credentials in MediaHub Actions; never copy them to browser code or Cloudflare.
+5. Keep Contour B blocked.
+
+PASS382 report: docs/reports/2026-12-27-pass382-fcc-gemini-provider-route.md.
+PASS382 checkpoint: docs/checkpoints/2026-12-27-pass382-fcc-gemini-provider-route.md.
+
+
+MediaHub canonical map/checkpoint: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md (Wave 478); checkpoint: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/checkpoints/MEDIAHUB-FCC-GEMINI-FREE-PROVIDER-WAVE-478-2026-12-27.md.
+
+
+### PASS382 final repository and executor revalidation
+- Cloud Pool canonical branch remains SHA a831f4a76c66ef12474f8ab4a7ea899d751de4fd.
+- Cloud Pool PR #283 (Context Window/docs) is OPEN/DRAFT/UNMERGED at HEAD 77d6f4b36ce5a9369e976a6790b77dcce0af2fca, base canonical unchanged. Latest docs changes are on this branch; canonical Context Window is not updated until governance/merge.
+- Cloud Pool PR #284 remains OPEN/DRAFT at b46a441d57c963f0ceb424e136d0e06f64c46d80; PR #285 OPEN/DRAFT at 1d3fd97802f7750c4ce69f0753dff02cda6fd943; PR #286 OPEN/DRAFT at 51a7ec16215c8210d09d43c437638ab198be25eb. No merge performed.
+- Cloud Pool Issue #5 remains OPEN.
+- SentinelX Free recheck: 0 connected, 1 active-host slot available, 9 offline, 3 disabled. No offline/disabled host targeted.
+- MediaHub main remains 1694cde38c7b7d69baf9676b4908c1bb6e197fbe. PR #766 remains OPEN/DRAFT/UNMERGED at source HEAD ae9428e58342a3f6620711d3f80df504fe84ad8f; zero independent reviews. MediaHub docs branch docs/mediahub-chat-tree-map-20261012 now records Wave 478; latest docs branch HEAD b7b52555ab1fc6510913f357f616f3d523f779ab.
+- Cloud Pool Context Window latest working-branch blob is updated after PASS382; default branch remains unchanged.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+## PASS383 — FCC executor and Cloud Pool dispatch boundary audit — 2026-12-27
+
+### Immutable target and source read-back
+- Canonical branch `Основной` re-read directly from GitHub: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; commit signature reported verified. No canonical write occurred.
+- Working documentation PR #283 remains OPEN/DRAFT/UNMERGED, head `5e00711d19c050c503a5d2d82b229cde3de99779`, base canonical unchanged. PASS383 docs below are working-branch evidence, not canonical state.
+- Active repository ruleset #26550182 re-read: applies to `refs/heads/Основной`; PR required; deletion and non-fast-forward blocked; review-thread resolution required; zero required approving reviews; no bypass actors. This is not an independent security review.
+
+### FCC executor candidate — PR #287
+- PR #287 remains OPEN/DRAFT/UNMERGED, branch `integration/pass382-fcc-current-canonical-2026-12-27`, exact source HEAD `d15ec330f70fdd2d1944085562c87f17fee67390`, base `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; mergeable=true; 5 files changed; no formal reviews.
+- Exact source-head push workflow [52157282982](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52157282982), job `161281775931`: SUCCESS.
+- PR-head FCC workflow [52157288042](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52157288042), job `161281791156`: SUCCESS. Workflow explicitly checks out `github.event.pull_request.head.sha`; job log verified pinned FCC source, official Claude Code CLI 2.1.352 signed release manifest and binary checksum, invocation of `fcc-claude`, one streaming request to loopback mock provider, and sanitized evidence status PASS.
+- Pool Contract Validation [52157288007](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52157288007): SUCCESS; dispatch-disabled assertion passed. SentinelX Chrome lifecycle job was SKIPPED on PR event.
+- Artifact `17994998292`, 742 bytes, digest `sha256:3e9d2ba9dd1767410095bb068bd8507f81353630eefb721af607bab7573edd4e`, expires 2027-01-03.
+- The bridge uses a synthetic custom OpenAI-compatible provider and synthetic credentials only. No real provider credentials, external provider requests, GitHub token forwarding, deployment, or task dispatch occurred.
+- The pinned FCC source `Alishahryar1/free-claude-code@eb92e4c07af0d6ad8881dce1cd958c3d072c27c5` has a Gemini provider descriptor, `GEMINI_API_KEY` credential binding, Gemini adapter factory and native Gemini provider tests. FCC is AGPL-3.0-only; legal review remains a gate before network-exposed publication/redistribution. The PR #287 mock bridge does not yet execute the native Gemini adapter.
+
+### Cloud Pool control plane — current canonical source
+- `.github/workflows/pool-supervisor.yml` is a scheduled heartbeat that only verifies the legacy dispatch remains retired.
+- `scripts/pool-supervisor.mjs` exits fail-closed if `POOL_DISPATCH_ENABLED=true`; otherwise it reports heartbeat-only operation.
+- `.github/workflows/pool-worker.yml` is a retired legacy DSH workflow that deliberately fails closed. It does not launch FCC.
+- Issue #96 remains OPEN/PLANNED and is the sole intended owner-only Cloud Pool `/next` control surface. Its contract requires exact top-level owner comment, immutable default-branch SHA, source-comment idempotency, durable admission before child dispatch, run reconciliation and fail-closed behavior. Owner scope correction specifies first CODE executor = Claude Code + ECC + FCC on a verified free API route; Gemini child agents are optional, not a launch blocker.
+- No production owner-authenticated task admission or Cloud Pool-to-MediaHub executor bridge is implemented on canonical. Preview remains observer-only per prior evidence.
+
+### Provider and cross-repository boundary
+- MediaHub PR #766 is still OPEN/DRAFT/UNMERGED; it adds an owner-gated FCC Gemini Free Tier route but has no independent review. Its CI skipped live dispatch/worker jobs. Gemini secret presence and no-billing/free-tier eligibility are NOT VERIFIED; no live inference occurred.
+- Provider keys remain in their originating MediaHub GitHub Actions secret scope. They were not read or copied into Cloud Pool, Cloudflare, browser code, logs or artifacts.
+- A Cloud Pool-triggered MediaHub worker requires an approved cross-repository dispatch identity (e.g. narrowly scoped GitHub App installation token) and a trusted admission/result protocol. Do not rely on Cloud Pool GITHUB_TOKEN for cross-repository dispatch, expose keys to browser, or invent an unapproved workaround.
+- Connected GitHub integration exposes no workflow_dispatch write operation. Existing comment-triggered no-secret MediaHub /probe is not an FCC worker dispatch route.
+
+### Reuse First and decision
+- Reuse the pinned FCC implementation and official Claude Code CLI verification already in PR #287; do not reinstall/reimplement the CLI.
+- Reuse the MediaHub-side provider secret boundary and existing FCC Gemini adapter; do not duplicate or move provider keys.
+- Keep local GPU inference deferred until an owner-operated remote GPU server exists; the eventual backend must plug into the same executor/provider interface.
+- No code or runtime configuration changed in PASS383. This bounded pass reconciled source, CI, ruleset, owner admission contract and provider trust boundaries. No new dependencies, no secrets read, no provider calls, no dispatch, no merge/deployment/production mutation. Actual time not measured; estimated time not assigned.
+
+### Status and next gate
+- FCC + official Claude Code CLI + synthetic mock-provider path: VERIFIED within PR #287's exact tested scope.
+- Native Gemini adapter source presence in pinned FCC: VERIFIED; execution through Claude Code CLI: NOT RUN.
+- Real API provider call via FCC: NOT RUN.
+- Cloud Pool owner-authenticated task admission and durable queue/lease: NOT VERIFIED / NOT QUALIFIED.
+- Cloud Pool → MediaHub cross-repository task dispatch/result bridge: NOT IMPLEMENTED.
+- Independent security review of PR #287 and PR #766: NOT VERIFIED.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+- Next bounded engineering pass: inspect the latest D1 proof/lease lineage and remediate the trusted-time/lease authority blocker before wiring any executor dispatch. Then add a task-scoped, least-privilege cross-repository controller that keeps provider secrets in MediaHub Actions and records immutable task/run/artifact provenance. Dispatch stays disabled until all admission and security gates pass.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS384 — Gemini-first executor bridge audit — 2026-12-27
+
+- Current owner instruction changes executor sequencing: Gemini CLI first for Cloud Pool; Claude Code + ECC + FCC second. This supersedes the earlier Claude-first order for the next integration slice, without relaxing admission/security/governance gates.
+- MediaHub main Gemini controller blob: `7799f0fc713c5bd772ce6820df40a926a83445c8`. Child workflow blobs: Agent 1 `ed9ae2200debe76e39e3e5dfb5816ba94db3950c`, Agent 2 `fa3b4c407d3c583cbd33133aea89e4bd8a496b69`, Agent 3 `bad0d5baf9b9cf1e8e5d7cdd2ab80f12052b047e`. All invoke pinned `google-github-actions/run-gemini-cli`; key references are `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, `GEMINI_API_KEY_3`. References do not prove secret presence, account independence, quota or current live usability.
+- The MediaHub controller is hard-bound to Issue #301 and its own repository; it dispatches three signed child workflows but is not connected to Cloud Pool Issue #96. Cloud Pool -> MediaHub dispatch/result bridge is NOT IMPLEMENTED.
+- Cloud Pool canonical `Основной` SHA remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Supervisor workflow blob `3942189fc338b73b39627706ea001e1b87dc0ed8` remains heartbeat-only. Issue #96 remains OPEN/PLANNED.
+- D1 integration candidate PR #257 (updated 2026-12-12) is based on `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`, stale relative to current canonical. Current-base reconciliation required before executor wiring.
+- Cloud Pool PR #287: loopback mock FCC integration SUCCESS in run #52157288042; Pool Contract Validation #52157288007 SUCCESS; no formal reviews; no real provider call. MediaHub PR #766: contract/CI workflows completed, but live qualification job #161279534978, FCC dispatch gate #161279534455 and bounded worker #161279534754 were SKIPPED; no formal reviews.
+- Issue #96 comment #8128428027 records the Gemini-first priority and explicit cross-repository bridge requirement. It is an informational comment, not an owner-authored `/next` admission event and did not dispatch work.
+- PASS384 report: `docs/reports/2026-12-27-pass384-gemini-first-executor-bridge-audit.md`; commit `1c59f88a652259347f3461a60b118600bd2887e4`.
+- PASS384 checkpoint: `docs/checkpoints/2026-12-27-pass384-gemini-first-executor-bridge.md`; commit `99da81442e68a9a0f1b4d2fb9ad720d23595ce51`.
+- No secrets read/copied, provider calls, live agent dispatch, merge, deployment or production mutation. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: reconcile D1 receipt/lease/fencing lineage on current canonical SHA, then implement a task-scoped, least-privilege cross-repository Gemini bridge with immutable task/run/artifact provenance and idempotent result reconciliation. Dispatch remains disabled until exact-head CI and independent security/governance gates pass.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS385 — GitHub-hosted runner-only executor baseline — 2026-12-27
+
+- Owner clarified and set the initial execution architecture: all Cloud Pool executors run on ephemeral GitHub-hosted Actions runners. No extra physical hardware, persistent SentinelX host, local workstation or GPU server is required for launch. Remote GPU/video servers are future optional capacity only.
+- Persistent SentinelX host enrollment is NOT a blocker for Gemini CLI, mini-SWE-agent, Aider, OpenHands SDK, Goose or Claude Code runner-based adapters. Use isolated hosted runners, bounded timeouts, least-privilege permissions, no persisted checkout credentials and run/artifact provenance. Verify repository plan/minute quotas before increasing concurrency.
+- Canonical Cloud Pool `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Supervisor workflow blob `3942189fc338b73b39627706ea001e1b87dc0ed8` remains heartbeat-only; legacy Worker blob `6833692c45bbb0b6f7bf31c068a30888c53f5471` remains retired/fail-closed. No canonical dispatch is active.
+- D1 PR #257 branch `integration/pass316-d1-ledger-current-base-2026-12-12` is based on old canonical `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; current canonical is newer. PR contains local-only D1 proof (migrations through 0020 in branch README), with inert Worker and dispatch/execution false. Its documented 144-test CI is historical; current branch exact-head CI not verified in this pass. Port to fresh current-base branch before using it as admission authority.
+- MediaHub Gemini controller blob `7799f0fc713c5bd772ce6820df40a926a83445c8` dispatches three Gemini CLI child workflows on GitHub Actions runners, but is hard-bound to MediaHub Issue #301 and cannot yet consume Cloud Pool Issue #96 task envelopes. No cross-repo bridge or result callback on Cloud Pool canonical.
+- No real provider inference or Cloud Pool dispatch in PASS385. No secrets read/copied, no deployment, merge or production mutation.
+- PASS385 report: `docs/reports/2026-12-27-pass385-github-hosted-runner-only-execution.md`; commit `0023f4d29cc3b05ba1671299a1139a7a4f914f51`.
+- PASS385 checkpoint: `docs/checkpoints/2026-12-27-pass385-github-hosted-runner-only.md`; commit `2925541e00bc7cd5d1e9af9974a5c3738121ee14`.
+- Next: port D1 proof onto a branch created from current canonical, run fresh exact-head D1 and Pool Contract CI, then implement the signed task envelope + MediaHub Gemini runner bridge + idempotent result callback. Dispatch remains disabled until durable admission and security gates pass.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS386 — D1 current-base port gate — 2026-12-27
+
+- Reaffirmed owner architecture: all initial executor processes run on ephemeral GitHub-hosted Actions runners. No persistent SentinelX host, physical server, local workstation or remote GPU is a launch dependency.
+- Canonical Cloud Pool SHA remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #257 remains OPEN/DRAFT/UNMERGED, source HEAD `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`, base SHA `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; its historical 149/149 D1 test result is not current-base evidence.
+- Created staging branch `integration/pass386-d1-proof-rebase-canonical-2026-12-27` from current canonical. Only three seed files are ported (D1 README, package.json, inert Worker); the complete 48-file proof, migrations, tests and validation workflow are NOT ported. Staging branch is incomplete, NOT VERIFIED, and no PR was opened. Existing canonical workflow file was not overwritten.
+- MediaHub Gemini controller remains hard-bound to Issue #301; Cloud Pool Issue #96 task bridge and result callback are NOT IMPLEMENTED. No live dispatch or provider call.
+- PASS386 report commit `69856fca99ced0d5aeeabb5e52d7477eb749c3b8`; checkpoint commit `a2d28d289deb0c22fb06223e2c5459e873e6dcbd`.
+- No tests executed on incomplete staging branch; no secrets read/copied, no provider calls, dispatch, merge, deployment or production mutation.
+- Next: complete the full D1 port onto current canonical and run exact-head D1 + Pool Contract CI, keeping dispatch disabled. Then implement the GitHub-hosted runner Gemini envelope and result callback.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS387 — complete D1 proof port and exact-head qualification evidence — 2026-12-27
+
+### Canonical and working refs
+- Canonical default branch `Основной` remains at `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (fresh ref read).
+- PASS386 staging branch before this pass: `integration/pass386-d1-proof-rebase-canonical-2026-12-27` @ `5448541943b2f75a539ddb71dd1c057d10c3a608`, directly based on canonical.
+- PR #257 source: `integration/pass316-d1-ledger-current-base-2026-12-12` @ `47eda9f01909f8dbb522b84df4ecc9c6b894c9de`, base `cc8d2d1aaabc791e279cc0ec76fba620f2a9af9b`; diverged/stale (47 commits behind canonical). No ancestry imported.
+- PASS387 working branch remains `integration/pass386-d1-proof-rebase-canonical-2026-12-27`.
+- PR #288: https://github.com/VlDMlNSh/developer-cloud-pool/pull/288, OPEN / DRAFT / UNMERGED.
+- Final PR head: `6f9b263d135c217a83770ac7325f56cddd4e6488`; 16 commits ahead / 0 behind canonical; 50 changed files (48 D1 source/workflow files + report/checkpoint).
+
+### PASS387 implementation
+- Enumerated all 48 unique files in PR #257; reused exact Git blob SHAs, retaining the eight files already staged and importing the remaining 40 in a single Git tree operation.
+- Read-back confirmed all 48 changed paths and 20 ordered migrations (0001–0020).
+- Preserved exact package lock, D1 adapters/tests, API envelope helpers, inert Worker and isolated D1 validation workflow.
+- Updated D1 README to accurately document migrations 0001–0020, explicit 20-file manifest, and staged upgrade sequence through 0019/0020.
+- Reuse First: existing Cloudflare Workers Vitest/D1 harness; pinned `@cloudflare/vitest-plugin@1.4.7` and `vitest@4.1.12`; no new dependencies.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/reports/2026-12-27-pass387-d1-current-base-port.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/checkpoints/2026-12-27-pass387-d1-current-base-port.md
+
+### Final exact-head CI
+Both workflows ran on final PR head `6f9b263d135c217a83770ac7325f56cddd4e6488`:
+- Isolated D1 Ledger Proof [run 52160561705](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52160561705): SUCCESS; 10/10 test files, 159/159 tests; Node 24.9.0; `npm run check` passed; pinned zizmor 1.33.1 reported no findings.
+- Pool Contract Validation [run 52160561755](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52160561755): SUCCESS; dispatch-disabled assertion, workflow YAML parsing and pool security contract validation passed. Optional SentinelX Chrome job skipped and is not D1 evidence.
+- Earlier source-code head `ec2253f20233d13ee1162f6bb32512adcaa1a1fe` also passed D1 run 52160394488 (159/159) and Pool Contract run 52160394477; superseded by final-head CI above.
+
+### Governance, defects and boundaries
+- Active ruleset `26550182` applies to `refs/heads/Основной`; deletion and non-fast-forward restrictions, PR requirement, zero required approvals, review-thread resolution and no bypass actors were read back.
+- PR #288 is mergeable according to GitHub metadata but remains DRAFT/UNMERGED. Formal reviews: 0. Merge-result CI: NOT VERIFIED. Issue #96 owner comment #6974279341 previously deferred independent/external reviews until Cloud Pool can run its own bounded review workflow; current owner continuation instruction still prohibits live dispatch before an independent security review. No self-review is represented as independent review; dispatch remains disabled.
+- No secrets read/copied; no provider calls, hosted D1 writes/migrations, deployment, live runner dispatch or production mutation.
+- D1 proof is local synthetic validation only. It does not implement production Issue #96 admission, a persistent hosted queue, Gemini cross-repository bridge, or real executor execution.
+- Contour A remains NOT ACCEPTED. Contour B remains BLOCKED.
+
+### Next
+Complete independent security review and merge-result validation for PR #288 without activating dispatch. After D1 qualification, proceed to a task-scoped Cloud Pool Issue #96 → MediaHub Gemini controller bridge, preserving hosted-runner isolation and provider-secret ownership. Do not start live dispatch before issuer/capability, credential metadata, free-tier and governance gates pass.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS388 — Cloud Pool → MediaHub Gemini envelope contract — 2026-12-27
+
+### Current refs
+- Cloud Pool canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Cloud Pool D1 PR #288: OPEN / DRAFT / UNMERGED @ `6f9b263d135c217a83770ac7325f56cddd4e6488`; synthetic local proof only, not hosted admission qualification.
+- MediaHub canonical `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- MediaHub PASS388 branch: `integration/pass388-cloud-pool-gemini-envelope-contract-2026-12-27`.
+- MediaHub PR #767: https://github.com/VlDMlNSh/mediahub-os/pull/767, OPEN / DRAFT / UNMERGED @ `c1c66d57a71a743c594220abe2a15f98cd509085`.
+
+### Work completed
+- Added pure Python signed-envelope verifier `scripts/cloud_pool_gemini_envelope.py` in MediaHub.
+- Added 14 adversarial tests and included them in existing workflow contract validation.
+- Added envelope schema/authority/time contract documentation.
+- Updated controller PR path filters and regression coverage to run the no-secret probe when these files change.
+- Reused existing Python unittest/PyYAML and HMAC-SHA256 conventions; no new dependencies.
+- Contract is fixed to issuer Cloud Pool, audience MediaHub, source Issue #96, target Cloud Pool repo and executor role Gemini Agent 1. It binds dispatch/task/attempt IDs, lease generation, immutable SHA and source comment ID.
+- Dedicated inter-repository HMAC key is specified but not provisioned/read. It is separate from provider and internal child-dispatch credentials.
+
+### Exact-head evidence — MediaHub SHA `c1c66d57a71a743c594220abe2a15f98cd509085`
+- Gemini workflow contract validation [52161413144](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413144): SUCCESS; actionlint; 8 groups / 67 tests; new envelope suite 14/14.
+- Gemini controller no-secret PR probe [52161413198](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413198): SUCCESS; PR workflow correctly classified untrusted; readiness/dispatch skipped.
+- Astra Verify [52161413102](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413102): SUCCESS.
+- AI Factory verification [52161413061](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413061): SUCCESS.
+- Provider contract verification [52161413057](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413057): SUCCESS.
+- Astra Cloud Runtime Validation [52161413041](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52161413041): SUCCESS.
+- All five required checks from active ruleset `26108066` are green. No formal reviews; PR remains Draft.
+
+### Boundaries and blockers
+- No sender, D1 admission binding, GitHub App actor/ref gate, controller receiver mode, Cloud Pool checkout token, child provenance propagation or result reconciliation yet.
+- No secret values read, provider calls, live runner dispatch, hosted D1 writes, deployment or production mutation.
+- Issue #96 remains Cloud Pool control plane; MediaHub is only executor boundary. The bridge does not replace Cloud Pool-native owner admission.
+- Owner's latest Gemini-first instruction supersedes the older Claude-first sequencing note. Provider key references remain in MediaHub Actions and were not accessed.
+- Independent/external review remains deferred per owner Issue #96 comment #6974279341 until Cloud Pool can run its own bounded review workflow; do not describe CI/self-review as independent.
+
+### Next
+Integrate the verifier into a trusted-main external-dispatch receiver mode, require the expected GitHub App actor and disabled-by-default bridge gate, create a Cloud Pool-specific Agent 1 child with narrowly scoped Cloud Pool checkout token and task/attempt/lease provenance, then implement the Cloud Pool sender after durable Issue #96 admission is qualified. Live dispatch remains disabled.
+
+Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-27-pass388-gemini-envelope-contract.md
+Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-27-pass388-gemini-envelope-contract.md
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS389 — gated Cloud Pool Gemini Agent 1 receiver — 2026-12-27
+
+### Current refs
+- Cloud Pool canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Cloud Pool D1 PR #288: OPEN / DRAFT / UNMERGED @ `6f9b263d135c217a83770ac7325f56cddd4e6488`; synthetic proof only, not hosted durable admission qualification.
+- MediaHub canonical `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- MediaHub PR #767: OPEN / DRAFT / UNMERGED @ `7304f3877c33984f806535cca5d93fd0fe4c2efc`.
+
+### PASS389 work
+- Added MediaHub `.github/workflows/cloud-pool-gemini-receiver.yml`, restricted to workflow_dispatch on trusted main and a dedicated configured GitHub App actor. It fails closed unless `CLOUD_POOL_GEMINI_BRIDGE_ENABLED=true`, actor variable is non-empty, and both actor contexts match; additionally `MEDIAHUB_GEMINI_FREE_TIER_CONFIRMED=true` is required and the model is pinned to `gemini-3.5-flash-lite` with no paid fallback.
+- Added `scripts/cloud_pool_gemini_receiver.py` to validate actor/ref and verify the signed Issue #96 envelope before any Cloud Pool checkout/provider credentials are mapped.
+- Receiver checks out Cloud Pool at the envelope-pinned full SHA using a separate `CLOUD_POOL_GITHUB_TOKEN`, then runs fixed Gemini Agent 1 via the existing pinned Gemini CLI action and MediaHub `GEMINI_API_KEY`; artifact upload enabled.
+- Added nine receiver security-contract tests; included workflow in actionlint, validation workflow and controller no-secret PR path coverage.
+- Updated `docs/architecture/CLOUD-POOL-GEMINI-BRIDGE-ENVELOPE-CONTRACT.md`.
+- Reuse First: existing HMAC verifier, official pinned Gemini CLI action, pinned checkout, Python unittest/PyYAML/actionlint; zero new third-party dependencies.
+
+### Exact-head evidence — MediaHub SHA `7304f3877c33984f806535cca5d93fd0fe4c2efc`
+- Gemini workflow contract validation [52163744254](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744254): SUCCESS; actionlint; 9 unittest groups / 76 tests total, receiver 9/9 (including signed-envelope entrypoint execution) and envelope 14/14.
+- Gemini controller no-secret PR probe [52163744057](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744057): SUCCESS; PR untrusted context correctly classified; no readiness/dispatch.
+- Astra Verify [52163744072](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744072): SUCCESS.
+- AI Factory verification [52163744058](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744058): SUCCESS.
+- Provider contract verification [52163744045](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163744045): SUCCESS.
+- Astra Cloud Runtime Validation [52163743999](https://github.com/VlDMlNSh/mediahub-os/actions/runs/52163743999): SUCCESS.
+- All five required MediaHub ruleset checks green on exact head; active ruleset `26108066`. Formal reviews: 0. PR #767 remains Draft/unmerged.
+
+### Boundaries and blockers
+- Receiver implementation is VERIFIED at contract/CI level, but operational receiver is NOT VERIFIED: bridge enablement/actor variables and HMAC/Cloud Pool checkout credentials are not configured or verified. Secret values were not read.
+- Cloud Pool sender, durable Issue #96 admission, owner-authenticated comment binding, D1 lease/fencing integration, dispatch idempotency/reconciliation and result collector remain NOT IMPLEMENTED.
+- No provider call, live dispatch, D1 hosted write/migration, deployment, merge or production mutation. The receiver is disabled by default.
+- Independent security review is outstanding; CI is not independent review. Owner deferral comment #6974279341 remains recorded.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+### Next
+Qualify D1 admission and exact owner-authenticated Issue #96 semantics on current Cloud Pool canonical SHA. Then implement the Cloud Pool sender with fixed receiver workflow invocation, HMAC envelope signing, source-comment idempotency, ambiguous dispatch reconciliation and durable run/job/artifact digest callback. Keep receiver gates disabled until independent security and credential/quota governance pass.
+
+Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-27-pass389-gemini-receiver.md
+Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-27-pass389-gemini-receiver.md
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS390 — Google Colab auxiliary-compute architecture decision (2026-12-28)
+
+- Current canonical refs rechecked: Cloud Pool `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; MediaHub `main` @ `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`.
+- Current open work: Cloud Pool D1 PR #288 OPEN/DRAFT/UNMERGED (head `6f9b263d135c217a83770ac7325f56cddd4e6488)); docs PR #283 OPEN/DRAFT/UNMERGED; MediaHub PR #767 OPEN/DRAFT/UNMERGED (head `7304f3877c33984f806535cca5d93fd0fe4c2efc)); Issue #96 OPEN.
+- Latest Cloud Pool supervisor run [52247233380](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52247233380) on canonical SHA succeeded, but workflow is explicitly retired heartbeat-only; it is not executor proof.
+- Google Colab decision recorded in `docs/architecture/ADR-COLAB-AUXILIARY-COMPUTE.md` (commit `db93093f5a53968143534e891ab7dd4c6e0ec3c6`).
+- Decision: Colab may be used only as optional human-started interactive notebook for bounded experiments on non-sensitive/sample data. It is not a Cloud Pool worker, persistent service, remote endpoint, scheduler target, or control-plane dependency.
+- Official Google Colab FAQ states dynamic/unpublished usage limits, non-guaranteed GPU/TPU availability, idle timeout and maximum runtime; Russian FAQ warns remote management (SSH/RDP) and bypassing the notebook UI for primarily web interaction may be suspended. No workaround is to be designed.
+- Contour A orchestrated executors remain exclusively on ephemeral GitHub-hosted Actions runners until a separately approved and qualified provider is established. No Colab account/runtime/GPU integration was provisioned or tested.
+- No credentials/secrets read, no provider calls, no live dispatch, no deployment, no production mutation.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-28-pass390-colab-architecture.md
+Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-28-pass390-colab-architecture.md
+
+
+### PASS390 final documentation reconciliation
+- Documentation branch final report update commit: `c7ca30aa0b4cf65d89857cfdae713df01f4c4995`.
+- Docs-only Actions query returned no matching workflow run; CI explicitly recorded NOT RUN, not pending.
+- Docs PR #283 updated and remains OPEN/DRAFT/UNMERGED. No merge requested.
+
+
+## PASS391 — GitHub Actions workflow_run.path compatibility repair — 2026-12-28
+
+### Frozen refs and current governance
+- Cloud Pool canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- D1 implementation PR #288: OPEN / DRAFT / UNMERGED, branch `integration/pass386-d1-proof-rebase-canonical-2026-12-27`, exact verified source HEAD `17fe443cd7e2e5c1473b00961e11bf2b329d04ed`, base canonical SHA above. Formal reviews: 0.
+- Docs PR #283: OPEN / DRAFT / UNMERGED; report/checkpoint/Context Window remain on its documentation-only branch.
+- MediaHub canonical `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; MediaHub PR #767: OPEN / DRAFT / UNMERGED @ `7304f3877c33984f806535cca5d93fd0fe4c2efc`.
+- Issue #96 remains OPEN and is the only intended owner-only `/next` control surface. Its accepted trigger is a new top-level issue comment exactly `/next`, from the repository owner, on Issue #96.
+- Active ruleset #26550182 applies to `refs/heads/Основной`; enforcement active; deletion/non-fast-forward and PR requirements apply; approving reviews required = 0; review-thread resolution required; bypass actor list empty. Formal reviews on #288 remain 0. Owner deferral of independent/external reviews is recorded in Issue #96 comment #6974279341.
+
+### PASS391 implementation
+- Read-only GitHub REST inspection showed current `workflow_run.path` values use the plain workflow file path (not `.yml@branch`) on Cloud Pool runs 52160561755 and 52247233380 and MediaHub run 52163744057.
+- Fixed `scripts/owner-next-api-envelope.mjs`: accept only the exact expected workflow path, either plain or suffixed with the frozen default branch `@Основной`; reject any other suffix/branch.
+- Added `proofs/d1-ledger/test/owner-next-api-envelope.test.ts`: 3 tests cover plain-path end-to-end envelope verification, exact default-branch-suffixed compatibility, and untrusted-branch rejection.
+- Reuse First: existing D1/Vitest harness, `@cloudflare/vitest-plugin@1.4.7`, `vitest@4.1.12`; no dependency changes.
+- Code PR head `17fe443cd7e2e5c1473b00961e11bf2b329d04ed`; updated source blob `b457b329c7e410188543553e3d1b2bd5b447dab9`; new regression test blob `10fc405786447e6223e0034d2d37e62256809493`.
+
+### Exact-head evidence
+- D1 Proof [52324333821](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52324333821): SUCCESS; 11/11 test files, 162/162 tests; new suite 3/3; Node 24.9.0; `npm run check`; pinned zizmor 1.33.1 completed with no findings.
+- Pool Contract Validation [52324333764](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52324333764): SUCCESS; dispatch-disabled assertion, workflow YAML parsing and pool security contract checks passed. Optional Chrome lifecycle job was skipped and is not executor/runtime evidence.
+- PR #288 remains OPEN / DRAFT / UNMERGED; mergeable=true; no formal reviews.
+
+### Boundaries and blockers
+- Canonical Cloud Pool tree still has no `.github/workflows/next-event-controller.yml`; Issue #96 remains PLANNED. This PR changes only a local/synthetic API-attestation proof.
+- D1 is not hosted/qualified; no real webhook controller, independently authenticated runner identity, production trusted clock/authenticator, provider route, sender, result collector or external execution is established.
+- MediaHub Gemini receiver PR #767 remains unmerged/unconfigured. No Cloud Pool -> MediaHub sender is implemented.
+- No secrets/credential values read, no provider calls, hosted D1 writes/migrations, live dispatch, deployment, merge or production mutation. Gemini assignments NOT RUN.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+### Next
+Implement the trusted-main Issue #96 controller wrapper with dispatch disabled, then qualify actual hosted durable admission, runtime identity/clock, lease/fencing/recovery and no-secret governance before building the Cloud Pool sender/result callback. All orchestrated executors remain GitHub-hosted ephemeral Actions runners.
+
+Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-28-pass391-workflow-run-path-compatibility.md
+Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-28-pass391-workflow-run-path-compatibility.md
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS392 — trusted Issue #96 read-only controller — 2026-12-28
+
+### Frozen refs / governance
+- Cloud Pool canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- D1/controller PR #288: OPEN / DRAFT / UNMERGED, final exact source head `37d6b6d3b37557265c54d83ce4caacf8d2c896f9`, branch `integration/pass386-d1-proof-rebase-canonical-2026-12-27`, base canonical SHA above. Formal reviews 0; GitHub reports mergeable=true.
+- Docs PR #283: OPEN / DRAFT / UNMERGED; Context Window/report/checkpoint are on its documentation branch.
+- MediaHub canonical `main`: `1694cde38c7b7d69baf9676b4908c1bb6e197fbe`; MediaHub PR #767 remains OPEN / DRAFT / UNMERGED @ `7304f3877c33984f806535cca5d93fd0fe4c2efc`.
+- Issue #96 remains OPEN and remains the only intended owner-only `/next` control surface.
+- Active branch ruleset #26550182 applies to `refs/heads/Основной`; approving review requirement 0, review-thread resolution required, no bypass actors. Independent review is deferred per owner Issue #96 comment #6974279341 until Cloud Pool can run its own bounded review workflow.
+
+### PASS392 implementation
+- Added `.github/workflows/next-event-controller.yml` to PR #288 only. Trigger is `issue_comment.created`; the job gate pins repository, default ref, Issue #96 (not PR), exact `/next` body, comment author numeric owner ID, OWNER association and `github.actor_id`.
+- Workflow permissions: `actions: read`, `contents: read`, `issues: read`. No workflow_dispatch/workflow_run/schedule, no write permissions, no repository secret reference. Checkout uses the event SHA with `persist-credentials: false`; both Actions references are full-SHA pinned; Node 24.9.0.
+- Added `scripts/issue96-readonly-controller.mjs`: fixed-origin bounded GET client, API collector and existing strict envelope verifier are composed. Output contains only decision, comment ID, target SHA, run ID and digest. Raw envelope is not output. All results enforce `dispatch=false`, `executionAuthorized=false`, `durableAdmission=NOT_RUN`, `providerCall=NOT_RUN`.
+- Updated `scripts/validate-pool-contract.mjs` to enforce owner/ref/body/actor gates, read-only permissions, pinned Actions, GET-only API behavior and the non-dispatching contract.
+- Added regression coverage for controller wrapper and bounded GET-only API client; extended `npm run check` to syntax-check the new API/controller modules.
+- Reuse First: existing Node API collector, fixed-origin bounded GitHub REST GET helper, D1 envelope verifier and Actions runner. No new dependencies or external actions.
+- Key blobs: workflow `a25da3ed1f1b2a7026395d2eec83b8f29ad34827`; entrypoint `7198d1d760814b8ab7a5819c1c4775ed34e80a72`; owner/API test `d1e4e69a884862acb8d0bd01e88eeb30d7e13beb`; validator `14a710e1fe0e0d1c5cb87ce3227aa3e77ee5e57d`; package `9def7667cc7a045680ed3b615fac9f8d5e59fe58`.
+
+### Exact-head evidence
+- D1 Proof [52367005838](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52367005838), job 161973149048: SUCCESS; 11/11 test files, 164/164 tests; new owner/API suite 5/5; `npm run check`; zizmor 1.33.1 completed with no findings on D1 validation workflow.
+- Pool Contract Validation [52367005889](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52367005889), job 161973150712: SUCCESS; new workflow YAML parsed; all external Actions pinned; explicit PASS for owner-bound/read-only/non-dispatching controller. Optional Chrome lifecycle job 161973152568 was SKIPPED.
+- Both runs are on exact PR #288 head `37d6b6d3b37557265c54d83ce4caacf8d2c896f9`.
+
+### Activation and qualification boundary
+- Canonical Cloud Pool tree still does not contain `.github/workflows/next-event-controller.yml`. The workflow exists only in PR #288. GitHub docs specify `issue_comment` runs only when the workflow file is present on the default branch and uses the default branch SHA/ref; therefore controller is staged and NOT ACTIVE.
+- No live Issue #96 webhook event was processed. No hosted D1, durable admission write, trusted production identity/clock, lease/fencing/recovery, cross-repository sender, result collector or provider route was exercised.
+- No secrets or token values read; no API writes, provider calls, live dispatch, deployment, merge or production mutation. The workflow token was not exercised; PR CI uses only its test fixtures for the entrypoint.
+- Gemini agent tasks NOT RUN. Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+### Next
+Qualify hosted D1 and trusted runtime identity/clock/lease authority before adding persistent owner admission or any sender. Then implement the task-scoped Gemini sender/result reconciliation with provider identity/quota isolation and review gates. Keep all executors on GitHub-hosted ephemeral runners.
+
+Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-28-pass392-issue96-readonly-controller.md
+Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-28-pass392-issue96-readonly-controller.md
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS393 — existing Cloudflare Pages preview and hosted D1 reconciliation — 2026-12-28
+
+- Existing Cloudflare Pages project `developer-cloud-pool` is confirmed through read-only API. Production branch is `Основной`; static asset directory is `web`.
+- Existing preview deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab` at https://preview-pass209.developer-cloud-pool.pages.dev is successful but stale: branch `preview-pass209`, commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`.
+- Preview `POOL_DB` binding is existing EU D1 `developer-cloud-pool-preview`, ID `c8c0e4c4-5bb6-4b28-968e-510645747bdf`. Production D1 binding remains absent.
+- Live homepage fetch succeeded. Live `GET /api/v1/health` reports `service_status=ok`, `database_status=connected`, `pool_status=not_running`, `active_runners=0`, `owner_authentication=false`, `provider_execution=false`, `dispatch_enabled=false`.
+- Read-only D1 inspection: 3 tables (`pool_schema_migrations`, `pool_runtime_state`, `pool_audit_events`); one migration row version 1; one runtime row; two audit events. No rows written.
+- Critical integration mismatch: this is PASS209 observer schema, not the PR #288 local synthetic admission ledger. PR #288 has migrations 0001–0020, while its 0001 creates `pool_approval_ledger`; both migration lineages use `pool_schema_migrations`. Applying the proof migrations directly to hosted preview risks migration version/name collision. Do not do so.
+- PR #288 remains OPEN/DRAFT/UNMERGED @ `37d6b6d3b37557265c54d83ce4caacf8d2c896f9`; exact-head CI PASS392 runs 52367005838 and 52367005889 SUCCESS; formal reviews 0. Canonical branch still lacks the Issue #96 controller workflow.
+- Free plan/subscription entitlement remains NOT VERIFIED; previous Pages README explicitly records missing Billing:Read permission. Do not infer free entitlement from resource visibility. No paid upgrade/fallback.
+- No new accounts/resources/dependencies, no secret access, no hosted D1 writes/migrations, no Pages deployment, no production mutation, no provider calls, no task dispatch. Gemini roles NOT RUN.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-28-pass393-existing-pages-d1-reconciliation.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-28-pass393-existing-pages-d1-reconciliation.md
+- Next: design a separate forward-only/namespaced upgrade from the exact PASS209 hosted schema; build a local fixture seeded with that schema and prove compatibility, idempotency, backup/restore and rollback before any hosted write.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS394 — PASS209 observer / admission-ledger migration bridge — 2026-12-28
+
+- Target canonical base remains `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 source branch: `integration/pass386-d1-proof-rebase-canonical-2026-12-27`; latest source SHA after PASS394 documentation synchronization: `c78875a104e061dc8e63c3819e5988816d227758`. PR #288 remains OPEN / DRAFT / UNMERGED; formal reviews 0.
+- PR #288 now contains a PASS209 bridge fixture and report/checkpoint. Added a dedicated local D1 binding `PASS209_BRIDGE_DB`, initialized from the exact hosted PASS209 observer schema/data.
+- Migration decision: retain existing `pool_schema_migrations` untouched and apply the 20 admission-ledger migrations through Cloudflare's supported custom D1 bookkeeping table `pool_admission_schema_migrations`. Existing pinned helper supports `applyD1Migrations(db, migrations, migrationTableName)`; no new dependency.
+- Read-only hosted snapshot reconfirmed: existing observer migration version 1; one `pool_runtime_state` row; two `pool_audit_events` rows; audit and migration-history append-only triggers. No hosted writes.
+- All 20 migration SQL files at PR #288's starting head were reviewed: none references PASS209 observer tables; none drops tables or indexes. SQL migration files unchanged.
+- New bridge fixture asserts preservation of observer schema/records, separate 20-entry migration history, idempotent reapplication, append-only guards, SQLite integrity and foreign-key integrity.
+- Exact-head Actions status for SHA `c78875a104e061dc8e63c3819e5988816d227758`: NOT RUN / NOT RETURNED by available GitHub Actions read API. No local runner was available in this execution context; no test result is claimed.
+- Recovery remains BLOCKED: Cloudflare documents D1 Time Travel restore as destructive and Workers Free retention as seven days. Database storage version, valid pre-migration bookmark, and restore rehearsal are NOT VERIFIED / NOT RUN. No down migrations.
+- Deployed Pages Worker dual-schema compatibility NOT VERIFIED. No provider calls, dispatch, deployment, production mutation, secret reads, or hosted D1 writes.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/reports/2026-12-28-pass394-pass209-d1-migration-bridge.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/checkpoints/2026-12-28-pass394-pass209-d1-migration-bridge.md
+- Next: obtain exact-head CI evidence for #288, fix any bridge test failures, then qualify Pages Worker compatibility and D1 restore readiness before considering any hosted migration. Keep PR draft; no merge or hosted apply.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### PASS394 final CI / recovery metadata addendum — 2026-12-28
+
+- Final tested code SHA: `f57cd7a79ca2db8db745e1eb5b01a7bf86c601f2`. Later PR #288 commits update only report/checkpoint documentation; no code or migration SQL changed after this tested SHA. Current PR #288 branch head is recorded on the PR itself.
+- D1 Proof [52372670519](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52372670519): SUCCESS; 12/12 files, 166/166 tests; Node 24.9.0; `npm run check`; zizmor 1.33.1 no findings.
+- Pool Contract Validation [52372670536](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52372670536): SUCCESS; workflow syntax/security and dispatch-disabled assertions passed; optional SentinelX-only job skipped.
+- PASS209 bridge fixture 2/2 tests passed. All 20 admission migrations applied/re-applied locally through `pool_admission_schema_migrations`; original observer schema/data/history and append-only triggers preserved.
+- D1 whole-database integrity PRAGMAs: NOT RUN because the D1 authorizer rejects them with SQLITE_AUTH. Structural schema/catalog and foreign-key rejection checks passed.
+- Read-only Cloudflare D1 metadata now verifies `version=production`, `jurisdiction=eu`, and Time Travel support. Current bookmark read: `0000002d-00000000-0000514f-b84d13d2fca1ac57676241843f4ba4f6`. Re-capture immediately before any future hosted migration.
+- Restore rehearsal remains NOT RUN because Time Travel restore overwrites the database in place. No hosted writes, restore, deploy, provider call or dispatch.
+- PR #288 remains OPEN / DRAFT / UNMERGED with 0 formal reviews. PR #283 remains OPEN / DRAFT / UNMERGED.
+- Local bridge: VERIFIED. Hosted migration readiness and deployed Pages Worker compatibility: NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+
+## PASS395 — Pages Worker / D1 schema compatibility — 2026-12-28
+
+- Canonical `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 source branch remains `integration/pass386-d1-proof-rebase-canonical-2026-12-27`; PASS395 tested code SHA `66d7cca5177f04947e500db78567fcd0d6fdc59d`. PASS395 report/checkpoint were then committed; current branch HEAD is on PR #288.
+- PASS394 namespaced D1 bridge retained: 20 admission migrations use `pool_admission_schema_migrations`, preserving PASS209 `pool_schema_migrations`, runtime state and audit history.
+- Read-only Cloudflare Pages inspection: project `developer-cloud-pool`; existing preview deployment `7c9a0ba3-4b50-4489-8084-0ad165c130ab`, source commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, alias `https://preview-pass209.developer-cloud-pool.pages.dev`; deploy stage SUCCESS (2026-12-06). Preview Worker `pages-worker--26019794-preview`, version `a324eb9e-34e1-41b6-aeba-43f34b3da003` at 100%; compatibility date 2026-12-06.
+- Preview `POOL_DB` binding confirmed read-only to EU D1 `c8c0e4c4-5bb6-4b28-968e-510645747bdf`. Production D1 binding absent; production unchanged. Worker settings were read without requesting secret values. Worker logs/traces are disabled.
+- Current canonical and PR #288 source trees lacked the deployed `cloudflare/pages/_worker.js` and `web/` sources even though the Pages project destination is `web`. Restored exact source files from deployment commit 133a6 into PR #288: Worker, PASS209 migration, web index, app.js, styles.css. This repairs source reproducibility only; no deployment performed.
+- Added local Workers-runtime compatibility test: execute the exact restored observer Worker against PASS209 fixture before and after the namespaced 20-migration upgrade. Verify health response, D1 connection, unchanged runtime/audit state, dispatch/provider/owner-auth false, HEAD, POST 405, unknown API 404, UI and CSP. No hosted writes.
+- D1 Proof [52374064987](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374064987): SUCCESS on code SHA `66d7cca5177f04947e500db78567fcd0d6fdc59d`; 12/12 files, 167/167 tests; PASS209/Pages compatibility file 3/3 tests; Node 24.9.0; `npm run check`; zizmor passed.
+- Pool Contract [52374065035](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374065035): SUCCESS; dispatch-disabled assertion, YAML parsing and security contract checks passed; optional SentinelX-only browser job skipped.
+- PASS395 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/reports/2026-12-28-pass395-pages-worker-d1-compatibility.md
+- PASS395 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/integration/pass386-d1-proof-rebase-canonical-2026-12-27/docs/checkpoints/2026-12-28-pass395-pages-worker-d1-compatibility.md
+- Live deployed Worker health after hosted schema upgrade: NOT VERIFIED; no hosted upgrade. Browser rendering: NOT RUN. Restore rehearsal: NOT RUN. No Cloudflare deployment, hosted D1 writes, production mutation, secret reads, provider calls or dispatch.
+- PR #288 remains OPEN / DRAFT / UNMERGED; formal reviews 0. PR #283 remains OPEN / DRAFT / UNMERGED.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: PASS396 — qualify preview rollout/recovery plan without hosted migration; verify exact deployment gates and source reproducibility. Keep PR draft; no merge or hosted apply.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+### PASS395 final exact-HEAD CI confirmation
+
+- PR #288 current HEAD after PASS395 report/checkpoint: `e6efca9e1c29c6bdb2b27f42e51d21816647d712`.
+- D1 Proof [52374251112](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374251112): SUCCESS on exact HEAD `e6efca9e1c29c6bdb2b27f42e51d21816647d712`. The tested source code is the same as `66d7cca5177f04947e500db78567fcd0d6fdc59d`; intervening commit(s) add only PASS395 report/checkpoint documentation. 12/12 files, 167/167 tests, including Pages compatibility 3/3; syntax check and zizmor passed.
+- Pool Contract [52374251062](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374251062): SUCCESS on exact HEAD `e6efca9e1c29c6bdb2b27f42e51d21816647d712`; dispatch-disabled assertion, YAML parsing and security contract validation passed. Optional SentinelX-only browser job skipped.
+- PR #288 remains OPEN / DRAFT / UNMERGED; mergeable=true is not approval. Formal reviews 0. No merge.
+- PASS395 local compatibility qualification VERIFIED. Live post-migration hosted Worker, restore rehearsal, browser rendering and hosted migration remain NOT VERIFIED / NOT RUN.
+
+
+
+## PASS396 — Pages preview rollout and recovery qualification (2026-12-30)
+
+- Canonical `Основной` ref revalidated at `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 remains OPEN / DRAFT / UNMERGED; exact head `e6efca9e1c29c6bdb2b27f42e51d21816647d712`, base canonical; 0 formal reviews. Exact-head PASS395 runs still SUCCESS: D1 Proof [52374251112](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374251112) (167/167 tests, 12/12 files) and Pool Contract [52374251062](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52374251062). No new code/test changes in PASS396.
+- PR #283 remains OPEN / DRAFT / UNMERGED; pre-pass docs HEAD `85afec7c11174045a90165940c879754253a23a0`, 0 formal reviews. PASS396 report commit `1f88530de214c842b510754d187af7ecd2ee2760`; checkpoint commit `0ba1b810ccf8734456a3a01ceb6ed545895dbb3a`; Context Window refreshed in this pass.
+- Active ruleset #26550182 applies to exactly `refs/heads/Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, zero mandatory approvals, no bypass actors. This is not a substitute for independent qualification.
+- Cloudflare Pages project read-only inventory: project `developer-cloud-pool`, project ID `236595d3-f486-4aff-b485-f1c06dad2ea2`; production branch `Основной`; destination `web`; latest deployment is preview ID `7c9a0ba3-4b50-4489-8084-0ad165c130ab`, source commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`, trigger `ad_hoc`, alias `https://preview-pass209.developer-cloud-pool.pages.dev`. Previous preview deployment ID `32fba60c-8e2f-4e7d-aea7-b551e85556d7`. API lists exactly two previews and zero production deployments.
+- Preview D1 binding `POOL_DB` points to EU D1 `c8c0e4c4-5bb6-4b28-968e-510645747bdf`; production D1 binding absent. D1 storage version is `production`, 3 tables, reported size 40,960 bytes. No Cloudflare settings/database writes.
+- Historical deployment commit `133a6f...` Git tree `9b520f9139d76c8432d80da6d9c9f6aa66f12447` and PR #288 HEAD `e6efca9...` have identical blob SHAs for all five deployed files: Worker `73521809ab8bf5e236cd3b8b762d0e40d20e64d8`, migration `a5c0431bdc6281eb1322c635a855e8f6cfa982ce`, `web/index.html` `9d6bcbc32d271db1ac31877eac9bca37db214c67`, `web/app.js` `0134bd9f5593499830dfc4f8f2f6a144111dee3d`, `web/styles.css` `1d30a87e4cd6e59a8a526a623f56ee18f7ba5abc`. Source object equivalence VERIFIED.
+- Historical Git ref `preview-pass209` currently returns 404; Cloudflare records the deployment trigger as `ad_hoc`. A reproducible Pages upload package/manifest or Git-triggered branch redeploy is NOT VERIFIED.
+- Cloudflare Pages rollback only targets retained, successful production deployments; preview deployments are explicitly not valid rollback targets. Current project has zero production deployments, so no production rollback target exists. Use a newly qualified pinned preview artifact for any future preview recovery; never call the production rollback API for the preview.
+- Cloudflare D1 Time Travel restores the DB in place and is destructive; current docs list a 7-day Free / 30-day Paid window. Billing entitlement remains NOT VERIFIED; no restore or migration executed. A Pages code rollback does not restore database contents.
+- Reuse First: native Pages deployment inventory/rollback semantics and existing PASS395 local Workers-runtime fixture. No new dependency or platform introduced.
+- PASS396 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-30-pass396-pages-preview-rollout-recovery-qualification.md
+- PASS396 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-30-pass396-pages-preview-rollout-recovery-qualification.md
+- Preview package/manifest reproducibility NOT VERIFIED; preview recovery rehearsal NOT RUN; live health after redeployment and mobile/desktop browser QA NOT VERIFIED / NOT RUN; hosted D1 migration/restore NOT RUN. No production deploy/rollback, secret reads, provider calls or executor dispatch.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: PASS397 — generate and locally verify a deterministic Pages Direct Upload package/manifest from pinned PR #288 HEAD `e6efca9e1c29c6bdb2b27f42e51d21816647d712`; verify hashes and a no-side-effect dry run. No upload or deployment.
+
+
+## PASS397 — 2026-12-30 — deterministic Pages Direct Upload staging package
+
+- Canonical `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 remains OPEN / DRAFT / UNMERGED; source branch `integration/pass386-d1-proof-rebase-canonical-2026-12-27`, final exact-head SHA `656031f776e857f96a3895596a3545dc53a26785`. No merge; formal review submissions: 0.
+- PASS397 adds dependency-free `scripts/build-pages-direct-upload-package.mjs` and `scripts/test-pages-direct-upload-package.mjs`. Builder verifies byte-identical embedded HTML/CSS/JS against `web/`, confirms the Worker serves the embedded routes and has no ASSETS binding, and emits `_worker.js`, candidate `manifest.json`, `upload-plan.json`, `README.md`, `SHA256SUMS`.
+- Candidate Pages manifest is plain-text JSON `{}` because the current Worker embeds and serves all UI resources. Cloudflare acceptance of an empty Pages manifest remains **NOT VERIFIED**; artifact is staging only, not a deployment request.
+- Final pinned upload action: `actions/upload-artifact@v7.0.2`, commit `cf430e030ddbb5b0abf93d22962f4752f3646cd9`; official action metadata declares native Node 24.
+- Final exact-head D1 Proof [run 52685663359](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685663359): SUCCESS on `656031f776e857f96a3895596a3545dc53a26785`; `npm ci`, `npm run check`, 12/12 files / 167/167 existing tests, PASS397 two-build byte-for-byte package test, staging build and artifact upload all passed.
+- Final exact-head Pool Contract [run 52685663184](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685663184): SUCCESS on same SHA; YAML parse, dispatch-disabled and pool security contract checks passed. Optional SentinelX-only browser job skipped.
+- Final GitHub Actions artifact ID `18212829373`, name `pages-direct-upload-staging-656031f776e857f96a3895596a3545dc53a26785`, 7,332 bytes, digest `sha256:448ed4ac98e6d5d1403a8b54570d0a960f7959f440f7a652c53cb61be7c671c6`, expires `2026-12-31T05:18:50Z`. [Artifact](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685663359/artifacts/18212829373).
+- Worker SHA-256 `791b3e26685f60bdf3e91da1b0b2340f38927e7d8e409a06ee0de5d9f22f8ff0`; SHA-256 is artifact-integrity metadata only, not Cloudflare's Pages asset hash.
+- PASS397 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-30-pass397-pages-direct-upload-staging-package.md
+- PASS397 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-30-pass397-pages-direct-upload-staging-package.md
+- Context Window refreshed after this entry on the same docs branch.
+- PR #283 remains OPEN / DRAFT / UNMERGED, formal reviews: 0. Docs-only Context Window/report/checkpoint updates did not trigger a workflow; CI for docs branch update is NOT RUN.
+- Ruleset #26550182 remains active on `refs/heads/Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, zero mandatory approving reviews, no bypass actors.
+- MediaHub branch `docs/mediahub-chat-tree-map-20261012` remains `b7b52555ab1fc6510913f357f616f3d523f779ab`; Bootstrap `2bf4e71fa5ad9b0c0f6abcc908659b6b1f0c5611`; map `00e53dc3aea82a43d4f085914053d06070c9c595`; checkpoint `b89910084b35f00588c7443330fea6bf8a764cca`; roadmap `72ceb4f30f4a4e9457310a9716b4008ac99c60e1`. Issue #301 OPEN. PR #437 CLOSED/MERGED; PR #441 OPEN/UNMERGED; MediaHub PR #766 OPEN/DRAFT/UNMERGED, no live provider dispatch. Contour B remains blocked.
+- Cloudflare upload/deployment, project mutation, D1 read/write/migration/restore, live browser QA and recovery rehearsal: NOT RUN / NOT VERIFIED. No secrets read, provider calls, Gemini dispatch or executor dispatch.
+- Next: PASS398 — identify a non-mutating Cloudflare validation path for Pages `manifest={}`. Do not call deployment creation, upload assets, modify bindings, touch D1, or target production. If API acceptance cannot be checked without deployment mutation, keep it NOT VERIFIED and require a separately authorized preview-only deployment/recovery rehearsal.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS398 — 2026-12-30 — Cloudflare Pages manifest validation endpoint audit
+
+- Canonical `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 remains OPEN / DRAFT / UNMERGED, final implementation HEAD `656031f776e857f96a3895596a3545dc53a26785`; formal reviews 0. Exact-head D1 Proof [52685663359](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685663359) SUCCESS (12/12 files, 167/167 tests, PASS397 package build and artifact); Pool Contract [52685663184](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52685663184) SUCCESS.
+- Current Cloudflare Pages API specification was searched for Pages manifest validation and upload/deployment operations. There is no Pages-specific validate/dry-run endpoint. `POST /accounts/{account_id}/pages/projects/{project_name}/deployments` explicitly creates a deployment and accepts multipart `_worker.js` plus a plain-text `manifest` field; manifest is required for Direct Upload.
+- The only discovered similarly named `validate` operation is `POST /accounts/{account_id}/access/custom_pages/validate`, which validates Cloudflare Access Liquid templates, not Pages deployment manifests.
+- The upload-token endpoint yields a short-lived asset-upload JWT and is not a validator; it was not called. `POST /pages/assets/check-missing` checks asset hashes, not the complete deployment form; asset upload/upsert endpoints are mutating. None were called.
+- Official Pages API docs require plain-text multipart manifest value mapping paths to uploaded asset hashes; keys require 32 lowercase hex hashes and the assets must be uploaded before deployment. Current Worker embeds its UI and does not use ASSETS, so the candidate empty JSON object `{}` is locally structurally valid with zero asset entries. Server acceptance remains **NOT VERIFIED**; only deployment creation can exercise the documented endpoint.
+- Read-only Cloudflare GET baseline: Pages project `developer-cloud-pool`, project ID `236595d3-f486-4aff-b485-f1c06dad2ea2`; production branch `Основной`; build command empty; destination `web`. Two preview deployments remain (latest PASS209 `7c9a0ba3-4b50-4489-8084-0ad165c130ab`, source commit `133a6f27714bbf2eb79fd285ef5b54da58ec6638`; previous PASS208 `32fba60c-8e2f-4e7d-aea7-b551e85556d7`); production deployments: zero. `POOL_DB` is bound only in preview to EU D1 `c8c0e4c4-5bb6-4b28-968e-510645747bdf`; production D1 binding absent.
+- No deployment POST, project configuration change, upload token issuance, asset upload/upsert, D1 access/mutation, secret read, provider call or executor dispatch.
+- PASS398 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-30-pass398-pages-manifest-validation-endpoint-audit.md
+- PASS398 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-30-pass398-pages-manifest-validation-endpoint-audit.md
+- Context Window refreshed after this entry on the same docs branch.
+- PR #283 is OPEN / DRAFT / UNMERGED; formal reviews 0. The PASS398 docs-only update does not trigger a workflow; CI for the docs-only change is NOT RUN. Active ruleset #26550182 still requires PR; no bypass actors.
+- MediaHub branch `docs/mediahub-chat-tree-map-20261012` remains `b7b52555ab1fc6510913f357f616f3d523f779ab`; Issue #301 OPEN; MediaHub PR #766 OPEN/DRAFT/UNMERGED. Contour B remains blocked.
+- Cloudflare API acceptance of `manifest={}`, preview upload/deployment, live post-deploy health, mobile/desktop browser QA and recovery rehearsal remain NOT VERIFIED / NOT RUN. Independent security review and Contour A acceptance remain outstanding.
+- Next: PASS399 — prepare a separately authorized preview-only deployment/recovery procedure, including exact multipart parts, target preview branch/environment, pre/post health checks and recovery constraints. Do not call deployment creation until explicit preview deployment authorization; no production, D1 or executor mutation.
+
+Official documentation:
+- https://developers.cloudflare.com/pages/configuration/api/
+- https://developers.cloudflare.com/pages/get-started/direct-upload/
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS399 — 2026-12-30 — Wrangler preview deployment staging
+
+- Canonical `Основной` remains `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #288 final exact tested HEAD: `bf966bfeb45983fb0ebb07ad7fe5fe8ab6cf20d3`; OPEN / DRAFT / UNMERGED; formal reviews 0. D1 Proof [52699440310](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52699440310) SUCCESS: `npm run check`, 12/12 files, 167/167 tests, PASS399 package tests, staging build and upload, pinned zizmor. Pool Contract [52699440211](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52699440211) SUCCESS; optional SentinelX-only browser job skipped.
+- PASS399 reuses existing Pages project and advanced-mode Worker. Cloudflare official docs explicitly support manual `wrangler pages deploy` for existing Git-integrated Pages projects; Pages advanced mode expects `_worker.js` in the output directory. This avoids reliance on an unverified empty multipart manifest and does not change project integration or create a new project.
+- Builder `scripts/build-pages-direct-upload-package.mjs` now emits `wrangler-preview/_worker.js` only, with exact Worker byte parity. Plan pins project `developer-cloud-pool`, preview branch `pass399-preview-bf966bfeb459`, commit SHA and expected preview environment; records no deploy dry-run and explicit owner authorization.
+- Test `scripts/test-pages-direct-upload-package.mjs` checks two deterministic builds, recursive file inventory, exact Wrangler directory contents and Worker bytes, checksum integrity, preview branch/commit metadata, and the no-side-effect/authorization boundary. No new dependencies.
+- Artifact ID `18219980684`, name `pages-preview-staging-bf966bfeb45983fb0ebb07ad7fe5fe8ab6cf20d3`, 12,844 bytes, digest `sha256:78bcd75e0d406f3ce1b75ff8d9dc59f784166a5ca06610e00f8e8ad0392b78a6`, expires `2026-12-31T07:02:10Z`. [Artifact](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52699440310/artifacts/18219980684).
+- Worker SHA-256 `791b3e26685f60bdf3e91da1b0b2340f38927e7d8e409a06ee0de5d9f22f8ff0`.
+- Exact deployment command is recorded in report/checkpoint but was NOT EXECUTED. Wrangler Pages deploy creates a deployment; no documented dry-run. Preview target requires a unique branch distinct from live production branch `Основной`, explicit `--branch` and exact `--commit-hash`.
+- Live Cloudflare GET baseline: project `developer-cloud-pool`, ID `236595d3-f486-4aff-b485-f1c06dad2ea2`; production branch `Основной`; build command empty; destination `web`; latest deployment remains PASS209 `7c9a0ba3-4b50-4489-8084-0ad165c130ab`; two preview deployments, zero production deployments. Preview D1 `POOL_DB` -> `c8c0e4c4-5bb6-4b28-968e-510645747bdf`; production D1 binding absent.
+- No Cloudflare deployment/API mutation, project change, D1 access/migration/restore, secret read, provider call or executor dispatch.
+- Wrangler live compatibility, Cloudflare token metadata/permission scope, preview deployment, live health, mobile/desktop browser QA and recovery rehearsal remain NOT VERIFIED / NOT RUN. Pages native rollback excludes preview deployments; preview recovery requires a new deployment of pinned last-known-good SHA and separate authorization. Current production deployments are zero.
+- PASS399 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-30-pass399-wrangler-preview-deployment-staging.md
+- PASS399 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-30-pass399-wrangler-preview-deployment-staging.md
+- PR #283 remains OPEN / DRAFT / UNMERGED. Documentation-only Context Window/report/checkpoint updates do not trigger CI; docs branch CI NOT RUN. Ruleset #26550182 active on canonical, PR required, no bypass actors.
+- MediaHub branch remains `docs/mediahub-chat-tree-map-20261012`; canonical map unchanged. Issue #301 OPEN, PR #766 OPEN/DRAFT/UNMERGED; Contour B remains blocked.
+- Next: PASS400 — metadata-only check of the existing Cloudflare credential reference and GitHub Actions permission path, without reading secret values. If scope/availability cannot be safely established, record BLOCKED and keep deployment NOT RUN. No production or D1 changes.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS400 — 2026-12-30 — Cloudflare account identity and credential preflight
+
+- Canonical `Основной` ref revalidated at `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (unchanged). PR #288 source branch HEAD revalidated at `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`; PR #288 OPEN/DRAFT/UNMERGED, 0 formal reviews. PR #283 OPEN/DRAFT/UNMERGED, 0 formal reviews; pre-pass docs HEAD `1eef1be59f2e174b459a843bb8a0077764bd916b`.
+- Exact-head CI for PR #288: Pool Contract Validation [52699440211](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52699440211) SUCCESS; Isolated D1 Ledger Proof [52699440310](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52699440310) SUCCESS. Combined commit-status contexts were empty and were not treated as a pass.
+- Ruleset #26550182 directly re-read: active on exactly `refs/heads/Основной`; PR required; deletion/non-fast-forward prohibited; review-thread resolution required; 0 required approvals; no bypass actors; current user cannot bypass. Issue #96 remains OPEN and dispatch fail-closed.
+- Enumerated all nine workflow files at PR #288 exact source SHA. No Cloudflare/Wrangler deployment workflow or Cloudflare credential reference found. PASS399 D1 proof workflow has `contents: read` and performs tests plus short-lived staging artifact upload only. SentinelX workflow's `SENTINELX_ENROLL_CODE` reference is unrelated.
+- GitHub connector explicitly does not support Actions secrets API endpoints. Secret presence, metadata and environment scope remain NOT VERIFIED; no secret values were read.
+- Cloudflare connection identity/session account ID is `c3bdc38d5b8dd4a3525add3674f4536a`; previously recorded Pages project account ID is `236595d3-f486-4aff-b485-f1c06dad2ea2`. Read-only Pages project GET was rejected with HTTP 403 / error 10000; connector reports the target account is not among the session's accounts. This is an account mismatch, not proof that the project is absent. Do not query or deploy against the other account.
+- Because of this mismatch, current Pages project config, production branch, deployments, D1 bindings and intended Pages token scope could not be revalidated. PASS399 Cloudflare values remain historical, not current live confirmation.
+- Cloudflare deployment NOT RUN; Cloudflare writes 0; D1 operations 0; secret values read 0; provider calls and executor dispatches 0. No source changes or new dependencies. Development wall time NOT RECORDED.
+- PASS400 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-30-pass400-cloudflare-account-identity-preflight.md
+- PASS400 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-30-pass400-cloudflare-account-identity-preflight.md
+- PR #283 docs-only updates do not trigger CI; docs branch CI NOT RUN. Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: PASS401 — after the Cloudflare integration is authorized for the exact account owning Pages project `developer-cloud-pool`, re-read project/deployment metadata and verify the least-privilege Pages credential path. Preview deployment still requires explicit authorization.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS408 — canonical Task Contract seal and exact-head verification — 2026-12-31
+
+- Canonical Cloud Pool default branch remains Основной at a831f4a76c66ef12474f8ab4a7ea899d751de4fd. Active ruleset #26550182 still applies to refs/heads/Основной; PR required, deletion/non-fast-forward prohibited, review-thread resolution required, no bypass actor, required approval count 0. This does not replace the project's independent-review gate.
+- The five-profile Agent Orchestration Contract is the target operating model: Gemini CLI RESEARCH, Claude Code single IMPLEMENTATION owner, Aider conditional PATCHES, OpenHands TESTING, Goose independent AUDIT. Five registered profiles are not five mandatory child dispatches per /next. No shared writable worktree; all output is SHA/digest-bound.
+- PASS405 records the five-profile orchestration contract. PASS406 adds a pure strict Task Contract validator. PASS407 reconciles exact-head CI and keeps dispatch fail-closed. See the corresponding reports/checkpoints in docs/reports and docs/checkpoints.
+- PASS408 adds proofs/d1-ledger/src/task-contract-seal.mjs and proofs/d1-ledger/test/task-contract-seal.test.ts. It reuses the duplicate-key scanner in owner-next-envelope.mjs, exports that scanner for reuse, fixes its JSON whitespace parser to accept exactly space/tab/CR/LF, and adds bounded canonical JSON plus domain-separated SHA-256 integrity verification.
+- PASS408 exact candidate: branch security/pass408-task-contract-seal-2026-12-31; final HEAD e46cea9cfd84bc49445bde5bcb38cb40f1adb902; PR #292 OPEN/DRAFT/UNMERGED, based on PR #291 candidate SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a. PR #292 has 5 changed files, 334 additions, 3 deletions; formal reviews 0. Parent PR #291 remains OPEN/DRAFT/UNMERGED with 0 formal reviews. Do not merge this stack.
+- Exact-head push CI run 52972927275 for SHA e46cea9cfd84bc49445bde5bcb38cb40f1adb902: SUCCESS; 14/14 test files and 200/200 tests; npm run check SUCCESS; pinned zizmor v1.33.1 reports no findings; deterministic Pages staging-package test SUCCESS. Preview artifact build/upload were SKIPPED on push; no deployment.
+- Earlier PASS408 runs: 52972465641 failed due a synchronous test assertion mismatch; 52972594357 passed 199/199; added whitespace regression then exposed the duplicate-key scanner's whitespace regex defect in 52972831533 (199/200); corrected the scanner and verified the final SHA/run above.
+- The Task Contract digest is an unkeyed, domain-separated SHA-256 integrity checksum only. It is not a signature, owner authentication, provider attestation, quota proof, execution authorization or dispatch permission. The seal remains a pure proof and is not wired into the live dispatcher.
+- Issue #96 remains OPEN and fail-closed; provider/executor dispatch is disabled. Gemini CLI, Claude Code, Aider, OpenHands and Goose were all NOT RUN; no controller dispatch was attempted and no agent run IDs exist.
+- Cloudflare identity mismatch remains unresolved: current connector account c3bdc38d5b8dd4a3525add3674f4536a is not the recorded Pages owner account 236595d3-f486-4aff-b485-f1c06dad2ea2. Cloudflare project inspection/deployment remains BLOCKED; do not retry using another account.
+- PASS408: provider calls 0; secret values read 0; hosted D1 operations 0; Cloudflare writes/deployments 0; production mutations 0; merges 0. Actual engineering wall time NOT RECORDED.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next bounded step: independent review of PR #291/#292 Task Contract schema, canonicalization, duplicate-key parser and path-scope semantics; keep dispatch disabled and do not integrate the seal into admission until review and all Issue #96 gates are evidenced.
+
+
+
+## PASS411 — bounded Task Contract repository path policy — 2026-12-31
+
+- Canonical Cloud Pool `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. PASS411 is a stacked candidate, not canonical.
+- PR #295: OPEN / DRAFT / UNMERGED; branch `security/pass411-task-contract-path-policy-2026-12-31`; final HEAD `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`; base PR #294 HEAD `b7e5c98a7d703deb7a94bfe73106dda1e32465ec`; 4 files changed, 532 additions / 1 deletion; formal reviews 0.
+- PASS411 adds a pure bounded repository-relative path-policy evaluator and adversarial tests. Grammar is limited to ASCII POSIX path segments, `*` within one segment and whole-segment `**`; matching is case-sensitive, at least one allow must match, deny overrides allow, malformed paths/patterns are rejected.
+- Symlink inventory must be complete and target-SHA matched; candidates equal to or beneath an inventoried symlink are denied. Mismatched/incomplete inventory returns NOT_VERIFIED. The evaluator does not authenticate the inventory producer or prove tree-walk completeness; no worker/dispatcher/write-path integration is present.
+- Reuse First: picomatch 4.0.7 (MIT) was assessed but not adopted because its glob grammar is broader than this contract; no runtime dependency added.
+- Exact-head Actions run [52979715597](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52979715597), job [164035611968](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52979715597/job/164035611968), on exact SHA `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`: COMPLETED / SUCCESS. The checkpoint records 15/15 test files, 238/238 tests, path-policy suite 36/36, `npm run check` success, pinned zizmor no findings and deterministic Pages staging validation success. Preview build/upload skipped; no deployment.
+- PR #295 description refreshed with exact-head evidence. PR remains DRAFT/UNMERGED pending independent review; do not merge.
+- Active ruleset #26550182 applies to canonical `refs/heads/Основной`; PR required, deletion/non-fast-forward prohibited, review-thread resolution required, configured approval count 0, no bypass actors. Project independent-review gate remains mandatory.
+- Secrets read 0; provider calls 0; dispatches 0; hosted D1 writes 0; deployments 0; production mutations 0; merges 0. Actual engineering time NOT RECORDED.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- PASS411 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass411-task-contract-path-policy.md
+- PASS411 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass411-task-contract-path-policy.md
+- Next bounded step: PASS412 independent composed review of PRs #291–#295, including schema, duplicate-key/canonical JSON scanner, seal, decimal lexemes, path-policy semantics, exact-head CI and trusted symlink-inventory provenance. Keep dispatch/write integration fail-closed.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS414 — independent adversarial review of Git-tree symlink inventory (2026-12-31)
+
+- Status: bounded adversarial review SUCCEEDED; PR #296 OPEN/DRAFT/UNMERGED; raw commit/tree integrity and provenance NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical `Основной` HEAD re-read: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #296 candidate HEAD remains `85b0678ed9afbcf86a1895773f0198b1b7211433`, base PASS411 `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`; OPEN/DRAFT/UNMERGED, formal reviews 0.
+- Exact-head Actions run [53003705563](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53003705563), job [164115998440](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53003705563/job/164115998440): SUCCESS at exact SHA. Combined commit status separately pending with 0 contexts.
+- Ruleset #26550182 ACTIVE on canonical `refs/heads/Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, configured approvals 0, no bypass actors, current-user bypass never.
+- F-414-01: provider commit/tree bodies are not reserialized and cryptographically checked; matching returned `sha` labels do not authenticate body content. Symlink blob bytes are hashed, but tree graph authenticity remains NOT VERIFIED. Critical trust blocker.
+- F-414-02: inner inventory `complete: true` can be structurally accepted by PASS411 evaluator while producer provenance is NOT_VERIFIED. Consumers must require independent attestation and target/policy binding; evaluator ALLOW is not execution authority.
+- F-414-03: SHA-1/40-hex only; Git SHA-256 object format unsupported (fail-closed).
+- F-414-04: traversal bounds, ancestry cycle detection, shared-tree cache/path expansion, duplicate paths, mode/type checks, path restrictions, blob hash, deterministic manifest reviewed. Shared-subtree alias and exact bound-edge tests remain coverage gaps. No other source defect demonstrated.
+- Source changes 0; PASS414 tests executed 0. Existing exact-head CI remains current because candidate SHA is unchanged.
+- Gemini controller absent on canonical `Основной`; dispatch NOT RUN. No executor/provider dispatch, secret reads, hosted D1 writes, Cloudflare writes/deployments, production changes or merges.
+- Actual engineering time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass414-git-tree-inventory-adversarial-review.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass414-git-tree-inventory-adversarial-review.md
+- Next: PASS415 — trusted Git commit/tree raw-object verification boundary and adversarial tests. No executor integration until independent attestation verification.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+
+## PASS415 — raw Git commit/tree object integrity primitive (2026-12-31)
+
+- Status: bounded verifier primitive SUCCEEDED; exact-head CI VERIFIED; provider integration/provenance NOT VERIFIED; PR #297 OPEN/DRAFT/UNMERGED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical `Основной` HEAD re-read: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Base PASS413 PR #296 HEAD: `85b0678ed9afbcf86a1895773f0198b1b7211433`.
+- PASS415 branch `security/pass415-git-object-integrity-2026-12-31`; final HEAD `12b66e3f993286538ee4fcd15df06257c82d85d7`.
+- PR #297: https://github.com/VlDMlNSh/developer-cloud-pool/pull/297 ; OPEN/DRAFT/UNMERGED; base #296; 4 files, +371/-1; formal reviews 0; mergeable=true. No merge.
+- Added pure `proofs/d1-ledger/src/git-object-integrity.mjs`: canonical Git SHA-1 framing for raw commit/tree bodies; verified commit root-tree header extraction; binary tree serialization parser; exact ordered GitHub API projection comparison; limits 1 MiB commit / 8 MiB tree / 100,000 entries.
+- Added 11 adversarial tests; updated `npm run check` and README. Reuse First: built-in Web Crypto and byte/text primitives; dependencies added 0.
+- Exact-head Actions run [53007516992](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53007516992), job [164128812553](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53007516992/job/164128812553): COMPLETED / SUCCESS at exact SHA. 17/17 test files, 262/262 tests; npm check success; pinned zizmor no findings; deterministic Pages staging validation success. Artifact build/upload skipped; no deployment.
+- Initial run [53007063048](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53007063048) failed one synthetic fixture test due escaped LF delimiters; corrected and final exact-head CI passed. Intermediate candidate runs were cancelled/superseded.
+- Combined commit status endpoint remains pending with 0 contexts, separate from the successful Actions check.
+- Ruleset #26550182 ACTIVE on canonical `refs/heads/Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, configured approvals 0, no bypass actors, current-user bypass never.
+- PR #296 remains OPEN/DRAFT/UNMERGED; PASS413 producer still does not call the new verifier.
+- Trust boundary: no raw-object acquisition adapter, authenticated provider identity, attestation, independent provenance verification, producer integration, executor/file-write integration or execution authorization. PASS413 inventory remains `provenanceStatus=NOT_VERIFIED`. SHA-1 only; Git SHA-256 object format unsupported/fail-closed.
+- Gemini controller absent on canonical; dispatch NOT RUN. No provider/executor calls, secret reads, hosted D1 writes, Cloudflare writes/deployments, production changes or merges.
+- Actual engineering wall time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass415-git-object-integrity.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass415-git-object-integrity.md
+- Next: PASS416 — bounded raw-object acquisition adapter with immutable object pinning and provider identity/provenance contract. No executor integration until attestation verification.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
