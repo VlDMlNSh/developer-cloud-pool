@@ -23,7 +23,7 @@ The exported `buildGitTreeSymlinkInventory` accepts injected read-only `getCommi
 2. Traverses Git trees non-recursively, checking every returned tree SHA and requiring explicit `truncated === false`.
 3. Enforces limits: 10,000 tree occurrences, 100,000 entries, depth 128, 4,096 symlinks, and 4,096 bytes per symlink blob.
 4. Validates tree entry names, SHA values, and Git mode/type combinations; rejects duplicate materialized paths and tree cycles.
-5. Detects symlinks only by Git mode `120000`; fetches each referenced blob, verifies the API object SHA/size, decodes its base64 bytes and recomputes the Git blob SHA-1 over the canonical `blob <size>\\0<bytes>` object framing.
+5. Detects symlinks only by Git mode `120000`; fetches each referenced blob, verifies the API object SHA/size, decodes its base64 bytes and recomputes the Git blob SHA-1 over the canonical `blob <size>\0<bytes>` object framing.
 6. Rejects symlink paths that cannot be represented by PASS411's ASCII path grammar rather than silently omitting them.
 7. Emits the PASS411-compatible inventory `{ targetSha, complete, paths }`, plus a deterministic sorted manifest and SHA-256 digest.
 
