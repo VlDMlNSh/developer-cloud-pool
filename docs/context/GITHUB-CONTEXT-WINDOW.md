@@ -1,3 +1,33 @@
+# CURRENT CONTEXT — PASS426 SECURITY REVIEW (2027-01-01)
+
+> PASS426 completed a bounded static security review of PASS425. This header supersedes prior continuation snapshots below. No source code was changed. Documentation commits have advanced the branch beyond the code SHA whose CI was previously verified; exact-head CI must be checked for the final documentation-updated head.
+
+## Current GitHub state
+- Repository: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Working branch: `security/pass425-authenticated-expected-context-2026-12-31`.
+- PR #305: OPEN / DRAFT / UNMERGED; 0 formal reviews.
+- PR head before PASS426 documentation: `4d9c5129f874634862ee423d320297494b74c6f9`.
+- Prior exact-head CI at that code SHA: [53036411264](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53036411264) SUCCESS.
+- Ruleset #26550182 ACTIVE; required approvals 0; no required status checks in returned configuration; bypass actors none.
+- No merge, signing, dispatch or production operation.
+
+## PASS426 review disposition
+- Internal static review completed with findings; this is not an independent review.
+- F-01 MEDIUM: event.repository and PR head/base repository IDs/names are not all explicitly cross-bound to the fixed repository identity. Required next: add strict checks and adversarial tests.
+- F-02 HIGH integration blocker: PASS425 expected-context file is securely written but not consumed by a downstream attestation verifier. End-to-end cryptographic verification NOT VERIFIED.
+- F-03 BLOCKER for qualification: independent reviewer evidence NOT RUN; PR reviews 0.
+- Positive controls observed: fixed-origin authenticated Runs API; bearer token; redirect rejection; generic failures; immutable run identity; called workflow identity; exclusive 0600 expected-context file; actions:read + contents:read; no OIDC/signing.
+- Reuse First: no extra dependency; retain native GitHub Actions contexts/API and Node.js built-ins.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2027-01-01-pass426-pass425-security-review.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2027-01-01-pass426-pass425-security-review.md
+- No source changes and no new tests in PASS426. Prior exact-head CI does not apply to subsequent documentation commits until a fresh exact-head run completes.
+- Actual/estimated engineering time NOT RECORDED.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next bounded step: PASS427 fixes F-01 only; add adversarial tests; exact-head CI. Do not combine F-02 consumer integration in that pass.
+
+---
+
 # CURRENT CONTEXT — PASS425 RECOVERY (2026-12-31)
 
 > This recovery header supersedes historical PASS424/PASS423 snapshots below. Current branch state and CI were rechecked through GitHub API. Documentation commits below this header may have advanced the branch beyond the code SHA whose CI is cited; recheck exact-head CI before claiming the documentation-updated head is verified.
