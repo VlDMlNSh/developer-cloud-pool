@@ -1,7 +1,7 @@
 # PASS406 — immutable Development Task Contract validator
 
 **Date:** 2026-12-31  
-**Status:** implementation SUCCEEDED in isolated draft PR; prior candidate exact-head D1 CI VERIFIED; final hardened HEAD exact-head CI NOT VERIFIED (GitHub Actions pending); runtime dispatch NOT RUN; Contour A NOT ACCEPTED.
+**Status:** implementation SUCCEEDED in isolated draft PR; final hardened HEAD exact-head D1 CI VERIFIED on run 52936855830 (13/13 test files, 190/190 tests); runtime dispatch NOT RUN; Contour A NOT ACCEPTED.
 
 ## Target and scope
 
@@ -72,7 +72,7 @@ This is a pure structural/policy validator. It does NOT authenticate GitHub even
 - Actual elapsed time: not instrumented.
 - New dependencies: 0. Migrations: 0. Workflow permission changes: 0.
 - New validator/test/doc scope: 4 files changed in PR #291; 596 additions and 1 deletion per current GitHub PR metadata.
-- Test evidence: 189/189 VERIFIED on prior candidate SHA 1acf12ae591843ddfa4bf7520dbfc7a90b64454c. Final SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a remains NOT VERIFIED pending run 52936855830.
+- Test evidence: final SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a VERIFIED by run 52936855830: 13/13 files, 190/190 tests, npm run check, pinned zizmor and staging-package validation SUCCESS.
 - Defects discovered: 1 test-fixture merge defect, fixed; final repository/path hardening added after successful prior candidate.
 - Critical path: final exact-head CI; formal review/normal stack integration; end-to-end admission/lease/fencing/recovery and executor qualification; restore Cloudflare owner-account connection; UI/state/quota/audit acceptance.
 
