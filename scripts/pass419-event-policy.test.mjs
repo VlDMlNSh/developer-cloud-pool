@@ -3,17 +3,23 @@ import assert from "node:assert/strict";
 import { evaluatePass419EventPolicy } from "./pass419-event-policy.mjs";
 
 const repository = "VlDMlNSh/developer-cloud-pool";
+const repositoryId = 1445644538;
 const head = "1".repeat(40);
 const base = "2".repeat(40);
 const merge = "3".repeat(40);
 
+function repoIdentity(overrides = {}) {
+  return { id: repositoryId, full_name: repository, ...overrides };
+}
+
 function prEvent(overrides = {}) {
   return {
     action: "synchronize",
+    repository: repoIdentity(),
     pull_request: {
       number: 421,
-      head: { sha: head, repo: { full_name: repository } },
-      base: { sha: base, ref: "Основной", repo: { full_name: repository } }
+      head: { sha: head, repo: repoIdentity() },
+      base: { sha: base, ref: "Основной", repo: repoIdentity() }
     },
     ...overrides
   };
@@ -34,17 +40,39 @@ test("PR binds candidate to head SHA, not synthetic merge SHA", () => {
 
 test("PR rejects fork head repository", () => {
   const event = prEvent();
-  event.pull_request.head.repo.full_name = "attacker/fork";
+  event.pull_request.head.repo = repoIdentity({ id: 7, full_name: "attacker/fork" });
   assert.throws(() => evaluate("pull_request", event), /TRUST_BOUNDARY_REJECTED/);
 });
 
 test("PR rejects wrong base repository and branch", () => {
   const wrongRepo = prEvent();
-  wrongRepo.pull_request.base.repo.full_name = "attacker/repo";
+  wrongRepo.pull_request.base.repo = repoIdentity({ id: 7, full_name: "attacker/repo" });
   assert.throws(() => evaluate("pull_request", wrongRepo), /TRUST_BOUNDARY_REJECTED/);
   const wrongBranch = prEvent();
   wrongBranch.pull_request.base.ref = "other";
   assert.throws(() => evaluate("pull_request", wrongBranch), /TRUST_BOUNDARY_REJECTED/);
+});
+
+test("PR requires numeric ID and full name on root, head and base repository objects", () => {
+  const targets = [
+    (event) => { event.repository.id = 7; },
+    (event) => { event.repository.full_name = "attacker/repo"; },
+    (event) => { delete event.repository.id; },
+    (event) => { event.repository = null; },
+    (event) => { event.pull_request.head.repo.id = 7; },
+    (event) => { event.pull_request.head.repo.full_name = "attacker/repo"; },
+    (event) => { delete event.pull_request.head.repo.id; },
+    (event) => { event.pull_request.head.repo = null; },
+    (event) => { event.pull_request.base.repo.id = 7; },
+    (event) => { event.pull_request.base.repo.full_name = "attacker/repo"; },
+    (event) => { delete event.pull_request.base.repo.id; },
+    (event) => { event.pull_request.base.repo = null; }
+  ];
+  for (const mutate of targets) {
+    const event = prEvent();
+    mutate(event);
+    assert.throws(() => evaluate("pull_request", event), /TRUST_BOUNDARY_REJECTED/);
+  }
 });
 
 test("PR rejects unsupported action and missing envelope", () => {
@@ -62,16 +90,26 @@ test("PR rejects malformed head/base SHA and invalid number", () => {
   assert.throws(() => evaluate("pull_request", badNumber), /SHA_OR_NUMBER_INVALID/);
 });
 
-test("push accepts only canonical repository/ref and matching after SHA", () => {
-  const event = { repository: { full_name: repository }, ref: "refs/heads/Основной", after: head, deleted: false };
+test("push accepts only canonical repository identity/ref and matching after SHA", () => {
+  const event = { repository: repoIdentity(), ref: "refs/heads/Основной", after: head, deleted: false };
   assert.deepEqual(evaluate("push", event, { githubSha: head, githubRef: event.ref }), {
     targetSha: head, baseSha: "", candidateSha: head
   });
 });
 
-test("push rejects repository, ref, after mismatch and deleted refs", () => {
-  const baseEvent = { repository: { full_name: repository }, ref: "refs/heads/Основной", after: head, deleted: false };
-  assert.throws(() => evaluate("push", { ...baseEvent, repository: { full_name: "attacker/repo" } }, { githubSha: head, githubRef: baseEvent.ref }), /TRUST_BOUNDARY_REJECTED/);
+test("push rejects repository identity, ref, after mismatch and deleted refs", () => {
+  const baseEvent = { repository: repoIdentity(), ref: "refs/heads/Основной", after: head, deleted: false };
+  for (const badRepository of [
+    { id: 7, full_name: repository },
+    { id: repositoryId, full_name: "attacker/repo" },
+    { full_name: repository },
+    null
+  ]) {
+    assert.throws(
+      () => evaluate("push", { ...baseEvent, repository: badRepository }, { githubSha: head, githubRef: baseEvent.ref }),
+      /TRUST_BOUNDARY_REJECTED/
+    );
+  }
   assert.throws(() => evaluate("push", { ...baseEvent, ref: "refs/heads/other" }, { githubSha: head, githubRef: "refs/heads/other" }), /TRUST_BOUNDARY_REJECTED/);
   assert.throws(() => evaluate("push", { ...baseEvent, after: "0".repeat(40) }, { githubSha: head, githubRef: baseEvent.ref }), /TRUST_BOUNDARY_REJECTED/);
   assert.throws(() => evaluate("push", { ...baseEvent, deleted: true }, { githubSha: head, githubRef: baseEvent.ref }), /TRUST_BOUNDARY_REJECTED/);
