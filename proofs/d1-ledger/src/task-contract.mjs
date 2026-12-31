@@ -237,8 +237,6 @@ export function validateTaskContract(input) {
       }
       add(errors, new Set(outputPaths).size === outputPaths.length,
         "contract.roleAssignments: output paths must be unique");
-      input.__enabledRoleCount = enabledCount;
-      delete input.__enabledRoleCount;
     }
 
     if (exactKeys(input.patchTask, PATCH_KEYS, "contract.patchTask", errors)) {
