@@ -114,7 +114,7 @@ function parseOutput(output) {
 
 function validateExpected(expected) {
   const keys = [
-    "repositoryId", "repository", "eventAction", "candidateSha", "baseSha",
+    "repositoryId", "repository", "eventAction", "candidateSha", "baseSha", "sourceRepositorySha",
     "sourceRef", "signerWorkflowSha", "workflowRunId", "workflowRunAttempt",
     "subjectSha256", "manifestSha256"
   ];
@@ -123,7 +123,7 @@ function validateExpected(expected) {
     reject("ATTESTATION_EXPECTED_REPOSITORY_INVALID");
   }
   if (!ALLOWED_PR_ACTIONS.has(expected.eventAction)) reject("ATTESTATION_EXPECTED_EVENT_ACTION_INVALID");
-  if (![expected.candidateSha, expected.baseSha, expected.signerWorkflowSha].every((v) => typeof v === "string" && SHA1.test(v))) {
+  if (![expected.candidateSha, expected.baseSha, expected.sourceRepositorySha, expected.signerWorkflowSha].every((v) => typeof v === "string" && SHA1.test(v))) {
     reject("ATTESTATION_EXPECTED_COMMIT_SHA_INVALID");
   }
   const sourceRef = expected.sourceRef;
@@ -187,7 +187,7 @@ function validateCertificate(certificate, expected) {
   if (certificate.sourceRepositoryIdentifier !== String(REPOSITORY_ID)) {
     reject("ATTESTATION_SOURCE_REPOSITORY_ID_MISMATCH");
   }
-  if (certificate.sourceRepositoryDigest !== expected.candidateSha) {
+  if (certificate.sourceRepositoryDigest !== expected.sourceRepositorySha) {
     reject("ATTESTATION_SOURCE_DIGEST_MISMATCH");
   }
   // Git refs are case-sensitive. Deliberately use strict equality.
@@ -219,7 +219,7 @@ function validateTimestamps(timestamps) {
 function validatePredicate(predicate, expected) {
   const keys = [
     "schemaVersion", "policyVersion", "repositoryId", "repository",
-    "eventName", "eventAction", "candidateSha", "baseSha", "targetSha",
+    "eventName", "eventAction", "candidateSha", "baseSha", "targetSha", "sourceRepositorySha",
     "trustedWorkflowPath", "trustedWorkflowSha", "workflowRunId",
     "workflowRunAttempt", "evidenceSubjectSha256", "manifestSha256",
     "commitObjectsVerified", "uniqueTreeObjectsVerified",
@@ -241,7 +241,8 @@ function validatePredicate(predicate, expected) {
   }
   if (predicate.candidateSha !== expected.candidateSha ||
       predicate.targetSha !== expected.candidateSha ||
-      predicate.baseSha !== expected.baseSha) {
+      predicate.baseSha !== expected.baseSha ||
+      predicate.sourceRepositorySha !== expected.sourceRepositorySha) {
     reject("ATTESTATION_PREDICATE_COMMIT_BINDING_MISMATCH");
   }
   if (predicate.trustedWorkflowPath !== SIGNER_WORKFLOW_PATH ||
