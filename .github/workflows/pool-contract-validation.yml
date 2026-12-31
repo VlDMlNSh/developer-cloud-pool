@@ -57,6 +57,12 @@ jobs:
           set -euo pipefail
           node scripts/validate-pool-contract.mjs
 
+  trusted-runner-proof:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@9dc1456c821b1f2768c9f9023dc9e3f28cac165c
+    permissions:
+      contents: read
+
   browser-smoke:
     name: Chrome lifecycle as isolated SentinelX service user
     if: github.event_name == 'pull_request' && contains(github.event.pull_request.body, '[run-agent-browser-smoke]')
