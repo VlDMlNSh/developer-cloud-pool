@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest run --config vitest.config.ts",
-    "check": "node --check src/worker.mjs && node --check ../../cloudflare/pages/_worker.js && node --check ../../web/app.js && node --check ../../scripts/owner-next-api-envelope.mjs && node --check ../../scripts/issue96-readonly-controller.mjs && node --check ../../scripts/build-pages-direct-upload-package.mjs && node --check ../../scripts/test-pages-direct-upload-package.mjs"
+    "check": "node --check src/worker.mjs && node --check src/task-contract.mjs && node --check ../../cloudflare/pages/_worker.js && node --check ../../web/app.js && node --check ../../scripts/owner-next-api-envelope.mjs && node --check ../../scripts/issue96-readonly-controller.mjs && node --check ../../scripts/build-pages-direct-upload-package.mjs && node --check ../../scripts/test-pages-direct-upload-package.mjs"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "1.4.7",
