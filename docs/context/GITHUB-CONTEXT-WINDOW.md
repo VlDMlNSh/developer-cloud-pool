@@ -1,3 +1,19 @@
+## PASS411 — bounded Task Contract repository path policy (2026-12-31)
+
+- Status: implementation SUCCEEDED; exact-head CI VERIFIED; PR #295 OPEN/DRAFT/UNMERGED; independent review NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical `Основной` SHA `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; base PASS410 / PR #294 HEAD `b7e5c98a7d703deb7a94bfe73106dda1e32465ec`.
+- PR #295: https://github.com/VlDMlNSh/developer-cloud-pool/pull/295 ; branch `security/pass411-task-contract-path-policy-2026-12-31`; final candidate HEAD `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`; 4 files, 532 additions / 1 deletion, 0 formal reviews.
+- Implemented pure bounded repository path evaluator. Canonical relative POSIX paths only; fixed glob grammar: `*` within one segment, `**` only as complete segment; case-sensitive; allow match required; deny-overrides; unsupported constructs rejected.
+- Symlink inventory required, complete and target-SHA matched. Candidate equal to or beneath symlink is DENY; incomplete/mismatched inventory is NOT_VERIFIED. Inventory provenance/exhaustiveness is not authenticated by this helper; no worker/dispatcher/write integration. All results retain dispatch=false and executionAuthorized=false.
+- Reuse First: picomatch 4.0.7 is transitive MIT test dependency only; no direct runtime dependency. A small fixed matcher avoids wider semantics and dependency changes.
+- Exact-head push run [52979715597](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52979715597) SUCCESS at exact candidate SHA: 15/15 files, 238/238 tests; new suite 36/36; npm run check success; pinned zizmor no findings; deterministic Pages staging validation success. Preview build/upload skipped; no deployment.
+- PR #295 remains DRAFT/UNMERGED; 0 formal reviews. PR #291/#292/#294 remain OPEN/DRAFT/UNMERGED; PR #293 CLOSED/UNMERGED. Issues #94/#96 OPEN; ruleset #26550182 active/no bypass.
+- Gemini controller NOT FOUND on canonical; dispatch NOT RUN. Provider calls 0, secret values read 0, hosted D1 operations 0, Cloudflare writes/deployments 0, production mutations 0, merges 0. Cloudflare account mismatch remains.
+- Actual engineering wall time NOT RECORDED.
+- Next: independent review of PR #295, then trusted complete Git-tree symlink inventory/provenance design; no executor write integration until reviewed.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass411-task-contract-path-policy.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass411-task-contract-path-policy.md
+
 ## PASS410 — fix Task Contract JSON numeric lexeme scanner (2026-12-31)
 
 - Status: implementation SUCCEEDED; exact-head D1 CI VERIFIED; PR #294 OPEN/DRAFT/UNMERGED; independent review NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
