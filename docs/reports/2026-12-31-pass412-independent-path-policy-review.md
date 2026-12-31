@@ -16,6 +16,13 @@ Status: adversarial review SUCCEEDED WITH NO CONFIRMED IMPLEMENTATION DEFECT; in
 - Ruleset 26550182 re-read: ACTIVE on refs/heads/Основной; PR required; deletion and non-fast-forward prohibited; review-thread resolution required; configured required approvals 0; no bypass actors; current-user bypass never.
 - Issues #94 and #96 remain OPEN.
 
+## Read-only Git-tree inventory probe for the reviewed immutable candidate
+
+- Commit object fetched for exact candidate `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`; returned root tree SHA `561ee8e746735606912e060f2c411816657cb118`.
+- GitHub Git Trees API recursive response for that root tree reported `truncated=false`, 163 entries, and zero entries with mode `120000`; therefore the observed candidate tree snapshot contains no Git symlinks.
+- This is a read-only Git object inspection result for this exact SHA, not a persisted signed inventory artifact and not an attested producer workflow. It does not qualify a reusable runtime inventory producer, prove provenance beyond the GitHub API source, or authorize executor integration.
+- A second independent non-recursive per-subtree traversal was attempted but could not be completed because the orchestration tool's per-invocation call limit was reached. Cross-check status: NOT RUN. The recursive API result is retained as scoped evidence only.
+
 ## Adversarial review performed
 
 Reviewed bounded glob grammar and matching, candidate path validation, allow/deny precedence, malformed inputs, Unicode and separator handling, symlink inventory shape, target-SHA binding, incomplete/mismatched inventory behavior, and explicit non-authorization outputs.
