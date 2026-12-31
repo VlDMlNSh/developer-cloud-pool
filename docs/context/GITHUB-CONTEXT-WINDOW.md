@@ -12,6 +12,14 @@
 - Ruleset #26550182 ACTIVE; required approvals 0; no required status checks in returned configuration; bypass actors none.
 - No merge, signing, dispatch or production operation.
 
+## PASS426 final documentation-head CI
+- Final documentation-updated head before this Context Window refresh: `cb23f0ccd4c825e5f483a7feed90ffa9cfca8c6d`.
+- Exact-head PR run [53037865833](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53037865833): SUCCESS.
+- Validation job [164229814783](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53037865833/job/164229814783): SUCCESS.
+- Trusted runner proof job [164229815423](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53037865833/job/164229815423): SUCCESS; expected-context derivation SUCCESS.
+- Intermediate docs commit SHA `53ee609107a9811906f6ef0f64fe4ec935b247c7` had a failed trusted-runner proof at expected-context derivation (run 53037837690); exact failure detail was not retrievable. A later exact-head run on `cb23f0...` succeeded; do not infer the intermediate failure cause.
+- Run 53037865833 confirms workflow regression status after the PASS426 documentation commits; it does not change the F-01/F-02/F-03 findings or replace independent review.
+
 ## PASS426 review disposition
 - Internal static review completed with findings; this is not an independent review.
 - F-01 MEDIUM: event.repository and PR head/base repository IDs/names are not all explicitly cross-bound to the fixed repository identity. Required next: add strict checks and adversarial tests.
