@@ -126,7 +126,15 @@ function validateExpected(expected) {
   if (![expected.candidateSha, expected.baseSha, expected.signerWorkflowSha].every((v) => typeof v === "string" && SHA1.test(v))) {
     reject("ATTESTATION_EXPECTED_COMMIT_SHA_INVALID");
   }
-  if (!nonEmpty(expected.sourceRef) || !/^refs\/(heads|pull)\//.test(expected.sourceRef)) {
+  const sourceRef = expected.sourceRef;
+  const validPullRef = /^refs\/pull\/[1-9][0-9]*\/merge$/.test(sourceRef);
+  const branchName = sourceRef.startsWith("refs/heads/") ? sourceRef.slice("refs/heads/".length) : "";
+  const branchSegments = branchName.split("/");
+  const validBranchRef = nonEmpty(branchName) &&
+    /^[A-Za-z0-9._/-]+$/.test(branchName) &&
+    !branchSegments.some((segment) => segment === "" || segment === "." || segment === "..") &&
+    !branchName.endsWith(".");
+  if (!nonEmpty(sourceRef) || !(validPullRef || validBranchRef)) {
     reject("ATTESTATION_EXPECTED_SOURCE_REF_INVALID");
   }
   if (!positiveSafeInteger(expected.workflowRunId) ||
