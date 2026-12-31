@@ -127,6 +127,13 @@ test("rejects a changed run ID, attempt, event, status or workflow path", () => 
   }
 });
 
+test("uses the authenticated event base SHA even if the live PR API snapshot has moved", () => {
+  const input = fixture();
+  input.event.pull_request.base.sha = "f".repeat(40);
+  input.runMetadata.pull_requests[0].base.sha = BASE;
+  assert.equal(deriveTrustedAttestationRunContext(input).baseSha, "f".repeat(40));
+});
+
 test("accepts live PR pointers that advanced after this immutable run started", () => {
   const input = fixture();
   input.runMetadata.pull_requests[0].head.sha = "d".repeat(40);
@@ -146,7 +153,7 @@ test("rejects changed PR head/base, branch or run API pull request mapping", () 
     (x) => { x.runMetadata.head_sha = BASE; },
     (x) => { x.runMetadata.head_branch = "attacker"; },
     (x) => { x.event.pull_request.head.sha = BASE; },
-    (x) => { x.event.pull_request.base.sha = HEAD; },
+    (x) => { x.event.pull_request.base.ref = "attacker-base"; },
     (x) => { x.runMetadata.pull_requests[0].number = 302; },
     (x) => { x.runMetadata.pull_requests = []; },
     (x) => { x.runMetadata.pull_requests.push(x.runMetadata.pull_requests[0]); }
