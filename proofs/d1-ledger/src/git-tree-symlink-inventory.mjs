@@ -41,6 +41,29 @@ function validatePolicySymlinkPath(path) {
   }
 }
 
+
+async function gitBlobSha(bytes) {
+  const header = new TextEncoder().encode("blob " + bytes.length + "\0");
+  const objectBytes = new Uint8Array(header.length + bytes.length);
+  objectBytes.set(header, 0);
+  objectBytes.set(bytes, header.length);
+  const digest = await globalThis.crypto.subtle.digest("SHA-1", objectBytes);
+  return Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, "0")
+  ).join("");
+}
+
+function decodeBase64(value) {
+  if (typeof atob !== "function") fail("BASE64_DECODER_UNAVAILABLE");
+  let binary;
+  try {
+    binary = atob(value.replace(/[\t\n\r ]/g, ""));
+  } catch {
+    fail("SYMLINK_BLOB_BASE64_INVALID");
+  }
+  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+}
+
 function validateTreeEntry(entry) {
   if (entry === null || typeof entry !== "object" || Array.isArray(entry)) {
     fail("TREE_ENTRY_INVALID");
@@ -147,8 +170,13 @@ export async function buildGitTreeSymlinkInventory({
             blob.size !== entry.size ||
             blob.size > MAX_SYMLINK_BLOB_BYTES ||
             typeof blob.content !== "string" ||
-            !["base64", "utf-8"].includes(blob.encoding)) {
+            blob.encoding !== "base64") {
           fail("SYMLINK_BLOB_OBJECT_MISMATCH");
+        }
+        const blobBytes = decodeBase64(blob.content);
+        if (blobBytes.length !== blob.size ||
+            await gitBlobSha(blobBytes) !== entry.sha) {
+          fail("SYMLINK_BLOB_CONTENT_HASH_MISMATCH");
         }
         symlinks.push({ path, blobSha: entry.sha });
         if (symlinks.length > MAX_SYMLINKS) fail("SYMLINK_COUNT_LIMIT");
@@ -160,15 +188,18 @@ export async function buildGitTreeSymlinkInventory({
     left.path < right.path ? -1 : left.path > right.path ? 1 : 0
   );
 
-  const manifest = {
+  const immutableSymlinks = Object.freeze(symlinks.map((entry) =>
+    Object.freeze({ path: entry.path, blobSha: entry.blobSha })
+  ));
+  const manifest = Object.freeze({
     version: 1,
     targetCommitSha,
     rootTreeSha,
     complete: true,
     treeObjectsVisited: visitedTreeOccurrences,
     treeEntriesVisited: visitedEntries,
-    symlinks
-  };
+    symlinks: immutableSymlinks
+  });
   const canonicalManifest = JSON.stringify(manifest);
   if (!globalThis.crypto?.subtle || typeof TextEncoder !== "function") {
     fail("SHA256_UNAVAILABLE");
