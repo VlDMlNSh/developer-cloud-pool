@@ -16,11 +16,49 @@ const resource = read(".github/workflows/runner-resource-probe.yml");
 
 const workflows = [
   ".github/workflows/pool-contract-validation.yml",
+  ".github/workflows/pass419-trusted-runner-proof.yml",
   ".github/workflows/pool-supervisor.yml",
   ".github/workflows/pool-worker.yml",
   ".github/workflows/dsh-runtime-evaluation.yml",
   ".github/workflows/runner-resource-probe.yml"
 ].map((path) => [path, read(path)]);
+
+const callerWorkflow = workflows.find(([path]) => path === ".github/workflows/pool-contract-validation.yml")?.[1] ?? "";
+const trustedWorkflow = read(".github/workflows/pass419-trusted-runner-proof.yml");
+const eventPolicy = read("scripts/pass419-event-policy.mjs");
+const eventPolicyTests = read("scripts/pass419-event-policy.test.mjs");
+const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@9a385d122500d2a7e4481b2cdd115d7d9e11410c";
+
+if (!/^  trusted-runner-proof:\s*$/m.test(callerWorkflow)) {
+  fail("Pool Contract Validation must retain the trusted-runner-proof job");
+}
+if (!/^    if: github\.event_name == 'pull_request' && github\.event\.pull_request\.head\.repo\.full_name == github\.repository\s*$/m.test(callerWorkflow)) {
+  fail("Trusted runner proof must be limited to same-repository pull requests");
+}
+if (!callerWorkflow.split(/\r?\n/).some((line) => line.trim() === "uses: " + trustedWorkflowRef)) {
+  fail("Trusted runner proof must call the approved immutable reusable-workflow revision");
+}
+if (!/^    permissions:\s*\n      contents: read\s*$/m.test(callerWorkflow)) {
+  fail("Trusted runner proof must declare contents: read only");
+}
+if (!/workflow_call:/.test(trustedWorkflow) ||
+    !/node --test scripts\/pass419-event-policy\.test\.mjs/.test(trustedWorkflow) ||
+    !/scripts\/pass419-event-policy\.mjs/.test(trustedWorkflow)) {
+  fail("Trusted reusable workflow must run the pinned event-policy evaluator and adversarial tests");
+}
+if (!/export function evaluatePass419EventPolicy/.test(eventPolicy) ||
+    !/PASS419_EVENT_TYPE_UNSUPPORTED/.test(eventPolicy) ||
+    !/PASS419_PUSH_TRUST_BOUNDARY_REJECTED/.test(eventPolicy) ||
+    !/PASS419_PULL_REQUEST_TRUST_BOUNDARY_REJECTED/.test(eventPolicy)) {
+  fail("PASS419 event-policy evaluator must expose fail-closed event branches");
+}
+if (!/fork head repository/.test(eventPolicyTests) ||
+    !/unsupported action/.test(eventPolicyTests) ||
+    !/push rejects repository/.test(eventPolicyTests) ||
+    !/synthetic merge SHA/.test(eventPolicyTests)) {
+  fail("PASS419 event-policy adversarial regression cases are missing");
+}
+if (failures.length === 0) pass("trusted runner job, immutable pin, read-only permissions and event-policy tests are enforced");
 
 for (const [path, source] of workflows) {
   const lines = source.split(/\r?\n/);

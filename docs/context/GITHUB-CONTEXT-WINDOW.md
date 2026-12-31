@@ -1,3 +1,124 @@
+# CURRENT CONTEXT — PASS421 (2026-12-31)
+
+> Latest continuation snapshot. Re-read GitHub refs, PRs, CI and governance before each subsequent pass. Historical context follows.
+
+## Current repository and governance
+- Cloud Pool: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS420 audit branch: `security/pass420-pass419-adversarial-audit-2026-12-31`, HEAD `eb58bc57e8ef13f7dda1c9e7deb2a0d1dd51e61c`; audit was completed documentation-only and verified from report/checkpoint. No source changes in PASS420.
+- PASS421 branch: `security/pass421-event-policy-and-validator-2026-12-31`; exact tested candidate SHA `e385a7d26352fadca5bda5cdf56f4dc3a8576c50`; subsequent report/checkpoint commits follow.
+- PR #301: https://github.com/VlDMlNSh/developer-cloud-pool/pull/301 — OPEN/DRAFT/UNMERGED; exact tested source SHA above; formal reviews 0. No merge.
+- PR #299: https://github.com/VlDMlNSh/developer-cloud-pool/pull/299 — OPEN/DRAFT/UNMERGED at `727155e9db3bc638fc60bb4f20baa82abc771ee1`; reviews 0.
+- PRs #294–#298 were rechecked OPEN/DRAFT/UNMERGED, with candidate heads matching their historical PASS410/411/413/415/417 records; see individual PRs for current details.
+- Ruleset #26550182 ACTIVE on canonical `Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals configured 0, no required status checks in returned rules, no bypass actors, current-user bypass never.
+- Gemini controller on canonical remains previously observed absent; dispatch NOT RUN. No executor agents dispatched.
+- Cloudflare connector account mismatch remains a hard block on writes/deployments. No paid fallback; public GitHub Free only.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+## PASS421 — event policy and validator hardening
+- Status: implementation SUCCEEDED; exact-head CI VERIFIED; event policy 8/8 PASS; PASS419 object verifier 5/5 PASS.
+- Target PASS420 SHA: `eb58bc57e8ef13f7dda1c9e7deb2a0d1dd51e61c`.
+- Exact tested PASS421 candidate SHA: `e385a7d26352fadca5bda5cdf56f4dc3a8576c50`.
+- Immutable called reusable workflow SHA: `9a385d122500d2a7e4481b2cdd115d7d9e11410c`; caller is pinned to it.
+- Added pure `scripts/pass419-event-policy.mjs` and 8 adversarial tests in `scripts/pass419-event-policy.test.mjs`.
+- PR policy restricts actions to opened/synchronize/reopened, same-repository head/base, base branch `Основной`, positive PR number and valid head/base SHA; candidate subject is PR head SHA, not synthetic merge SHA.
+- Push policy requires exact repository/ref, matching event ref and after/github.sha; deleted refs fail closed.
+- Trusted reusable workflow invokes evaluator from immutable trusted checkout and executes the new tests.
+- `scripts/validate-pool-contract.mjs` enforces trusted-runner job presence, same-repository PR condition, exact immutable pin, contents:read permission, workflow_call, evaluator and test integration. Reusable workflow is included in full-SHA action scan.
+- Exact-head run [53023119238](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53023119238) SUCCESS at `e385a7d26352fadca5bda5cdf56f4dc3a8576c50`.
+- Pool Contract Validation job [164180941783](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53023119238/job/164180941783) SUCCESS; trusted proof job [164180942412](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53023119238/job/164180942412) SUCCESS; browser smoke [164180945082](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53023119238/job/164180945082) SKIPPED by design.
+- Evidence artifact ID `18353053278`, 716 bytes, 7-day retention; unsigned/non-authoritative. `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass421-event-policy-and-validator-2026-12-31/docs/reports/2026-12-31-pass421-event-policy-and-validator-hardening.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass421-event-policy-and-validator-2026-12-31/docs/checkpoints/2026-12-31-pass421-event-policy-and-validator-hardening.md
+- No secrets, permissions escalation, signing, dispatch, D1, Cloudflare, deployment, production mutation or merge.
+- Actual engineering wall time NOT RECORDED; estimated effort NOT RECORDED.
+- Remaining: governance does not require approval/status checks; no independent PR review; no signed inner-evidence attestation; no consumer verifier; no atomic replay ledger; gitlinks not traversed; SHA-256 Git object format unsupported/fail-closed.
+- Next: PASS422 — independent consumer-side attestation policy and replay-state design review; do not enable signing or dispatch.
+
+# CURRENT CONTEXT — PASS420 (2026-12-31)
+
+> Latest continuation snapshot. Re-read GitHub refs, PRs, CI and governance before each subsequent pass. Historical project context remains below.
+
+## Current repository and governance
+- Cloud Pool: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS419 branch `security/pass419-trusted-runner-workflow-2026-12-31`: HEAD `727155e9db3bc638fc60bb4f20baa82abc771ee1`; PR #299 OPEN/DRAFT/UNMERGED; 0 formal reviews.
+- PASS420 audit branch: `security/pass420-pass419-adversarial-audit-2026-12-31`; based on PASS419 HEAD above.
+- PR #294–#299 remain OPEN/DRAFT/UNMERGED in latest audit read. PR #299 latest observed run `53021165013` SUCCESS; reusable job `164174519557` SUCCESS; contract validator job `164174519007` SUCCESS; browser smoke SKIPPED.
+- Ruleset #26550182 ACTIVE on canonical: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals 0, no required status checks in returned rules, no bypass actors, current-user bypass never.
+- PR #299's trusted workflow identity was checked against actual runner logs and matched immutable called workflow SHA `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`.
+- PASS420 identified missing isolated event-policy adversarial tests and missing PASS419 trusted-job assertions in `scripts/validate-pool-contract.mjs`. These are documented gaps, not fixed in PASS420.
+- Evidence remains unsigned; ZIP digest is not the inner JSON subject digest; no consumer verifier or atomic replay ledger. `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`.
+- Gemini controller on canonical was not rechecked in PASS420; dispatch NOT RUN. No secrets read, executor dispatch, merge or deployment.
+- Cloudflare account mismatch remains a hard block on writes/deployments. No paid fallback; public GitHub Free only.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+## PASS420 audit result
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass420-pass419-adversarial-audit-2026-12-31/docs/reports/2026-12-31-pass420-pass419-adversarial-audit.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass420-pass419-adversarial-audit-2026-12-31/docs/checkpoints/2026-12-31-pass420-pass419-adversarial-audit.md
+- Findings F420-01 through F420-06: workflow identity VERIFIED against runner logs; event-policy test coverage GAP; validator trusted-job enforcement GAP; governance required approvals/status checks GAP; unsigned evidence/replay GAP; gitlink/SHA-256 limitations documented.
+- PASS420 changed documentation only; source changes 0; new tests 0; existing PASS419 suite observed at 5/5 PASS; actual engineering wall time NOT RECORDED.
+- Next PASS421: implement pure event-policy evaluator and adversarial fixtures; add validator regression assertions for trusted-runner job presence/pin/condition/permissions. Keep authority disabled.
+
+## MediaHub OS boundary
+- Contour B remains BLOCKED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
+# CURRENT CONTEXT — PASS419 (2026-12-31)
+
+> Latest continuation snapshot. Re-read GitHub refs, PRs, CI and governance before each subsequent pass. Historical project context remains below.
+
+## Current repository and governance
+- Cloud Pool: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS419 branch: `security/pass419-trusted-runner-workflow-2026-12-31`; latest docs-only head before this Context Window update: `a00fe0cb392ac48768f848a743728935854247ae`.
+- PR #299: https://github.com/VlDMlNSh/developer-cloud-pool/pull/299 — OPEN/DRAFT/UNMERGED; tested source SHA `3fed32f4144524b05f1066863783de33c6f42417`; subsequent branch commits are documentation-only. Formal reviews 0; mergeable true at last read.
+- PR #298 PASS417 remains OPEN/DRAFT/UNMERGED. PRs #297–#294 remain open/unmerged per latest read; recheck all before next pass.
+- Ruleset #26550182 ACTIVE on canonical `Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, configured approvals 0, no bypass actors, current-user bypass never.
+- Gemini controller `.github/workflows/gemini-batch-dispatch-controller.yml` absent on canonical (404); dispatch NOT RUN. No executor agents dispatched.
+- Cloudflare connector account mismatch remains a hard block on writes/deployments. No paid fallback; public GitHub Free only.
+- Contour B remains BLOCKED until Contour A ACCEPTED.
+
+## PASS417 baseline
+- PASS417 candidate `67758615cf8b082cef51d621c5687e57aab04f84`, PR #298.
+- Immutable target PASS415 SHA `12b66e3f993286538ee4fcd15df06257c82d85d7`.
+- Raw commit/tree SHA-1 integrity on GitHub-hosted runner VERIFIED; root tree `014ea25bf374d869c8d3092547cf72c01f4eed06`; 24 unique trees, 167 entries, 0 symlinks; manifest SHA-256 `77c1c7adac68c86c506dbf53dcb9eaf425dc695b262cec26fe9e1378859b121d`.
+- PASS417 provenance NOT VERIFIED; candidate-controlled workflow/script; no independent attestation or consumer verification. Keep dispatch and execution authorization false.
+
+## PASS418 baseline
+- GitHub Artifact Attestations are documented for GitHub Free on public repositories; Cloud Pool is public.
+- Reuse selected: `actions/attest`/Sigstore/in-toto and `gh attestation verify`; action v4 resolved to `1e69f48acb82d1966a394da916b4c1698aa569d6`.
+- Do not attest candidate-controlled PASS417 output. A signature binds signer workflow and subject digest, not truth of arbitrary predicate claims.
+- Future attestation requires reviewed reusable workflow in protected canonical revision, consumer-side signer/subject/predicate checks and application-level anti-replay state.
+
+## PASS419 — trusted reusable runner proof workflow
+- Status: implementation SUCCEEDED; exact tested source SHA CI VERIFIED; raw object graph VERIFIED; provenance NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- PR #299 branch: `security/pass419-trusted-runner-workflow-2026-12-31`; tested source SHA `3fed32f4144524b05f1066863783de33c6f42417`.
+- Called reusable workflow immutable SHA: `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`. Existing `.github/workflows/pool-contract-validation.yml` invokes it by full SHA.
+- Reusable workflow obtains called-workflow identity from GitHub `job.workflow_repository`, `job.workflow_file_path`, `job.workflow_ref`, `job.workflow_sha`; it checks exact repo/path/ref/SHA, checks out source at that SHA, and verifies checkout HEAD. Candidate-provided verifier code is not executed.
+- PR target and base SHAs are extracted from GitHub event payload; same-repo PRs targeting `Основной` only. Push is accepted only on canonical `Основной`. Forks/other events fail closed.
+- Self-contained Node verifier uses native Git object database/`git cat-file`, recomputes Git SHA-1 for commit, every reachable tree and every reachable blob, and enforces bounded traversal. Gitlinks are recorded but submodule objects are not traversed. SHA-256 Git object format fails closed.
+- Limits: commit 1 MiB, tree 8 MiB, blob 16 MiB, total 128 MiB, 100,000 objects/entries, 10,000 tree occurrences, depth 64, path 4,096 bytes.
+- Reuse First: Node built-ins; pinned checkout `11bd71901bbe5b1630ceea73d27597364c9af683`; pinned upload-artifact `ea165f8d65b6e75b540449e92b4886f43607fa02`; zero added dependencies.
+- Exact-head run [53020891147](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53020891147) SUCCESS at tested source SHA `3fed32f4144524b05f1066863783de33c6f42417`.
+- Reusable job [164173603523](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53020891147/job/164173603523) SUCCESS; Pool Contract Validation job [164173602606](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53020891147/job/164173602606) SUCCESS; browser smoke SKIPPED by design.
+- Synthetic Node tests: 5/5 PASS. Called workflow identity, checkout SHA, event target/base binding, immutable target acquisition, full object graph, evidence assertions and artifact upload all PASS.
+- Evidence: target/candidate SHA `3fed32f4144524b05f1066863783de33c6f42417`; base SHA `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; workflow SHA `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`; root tree `d91cea60c26eda476d649e11dde99a2f825dbaf9`; 17 unique trees / 17 occurrences; 74 unique blobs; 90 entries; 0 symlinks; 0 gitlinks; 837,982 bytes; manifest SHA-256 `26ac6b01a2f57d962170798b18fa6373d8fa954c4418a5f78e8ca08ff6586e70`.
+- Evidence artifact ID `18352098017`, 714 bytes, 7-day retention, ZIP digest `sha256:dbb554f956b329bb92a909fe0a4a0c4ce38f2d9b9f5d1dfd8fdd467de1f3d853`. ZIP digest is not a signed inner-JSON subject digest.
+- No OIDC or attestation permissions, no secrets. Evidence remains `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`.
+- Earlier candidate runs were cancelled by concurrency supersession; final run above completed SUCCESS. No merge or deploy.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass419-trusted-runner-workflow-2026-12-31/docs/reports/2026-12-31-pass419-trusted-runner-proof-workflow.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass419-trusted-runner-workflow-2026-12-31/docs/checkpoints/2026-12-31-pass419-trusted-runner-proof-workflow.md
+- Next: PASS420 — independent adversarial review; test event spoofing, fork/base mismatch, replay, object graph edge cases and consumer-side attestation policy. No signing until PASS419 is merged into canonical after review.
+
+## MediaHub OS boundary
+- Contour B remains BLOCKED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 # GITHUB CONTEXT WINDOW — DEVELOPER CLOUD POOL / CLOUD DEVELOPMENT ENVIRONMENT
 
 > **Единый источник восстановления контекста проекта.** Этот файл объединяет текущее состояние облачного пула, облачной среды разработки, удалённого веб-доступа, исполнителей, маршрутизации моделей, квот, безопасности, GitHub governance, CI, решений, доказательств и очередности работ. При конфликте кратких checkpoint/report с этим файлом сначала сверяй первичные GitHub refs, Issues, PR, CI и contracts; затем обновляй этот файл. Остальные документы служат подробными доказательствами/контрактами и навигацией, а не параллельными окнами контекста.
