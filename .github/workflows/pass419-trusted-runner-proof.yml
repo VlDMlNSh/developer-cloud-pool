@@ -65,36 +65,20 @@ jobs:
           PASS419_GITHUB_REF: ${{ github.ref }}
         run: |
           set -euo pipefail
-          node <<'NODE'
-          const fs = require("node:fs");
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import { evaluatePass419EventPolicy } from "./scripts/pass419-event-policy.mjs";
           const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
-          const repository = process.env.PASS419_REPOSITORY;
-          let targetSha;
-          let baseSha = "";
-          if (process.env.PASS419_EVENT_NAME === "pull_request") {
-            const pr = event.pull_request;
-            if (!pr || pr.base?.repo?.full_name !== repository ||
-                pr.head?.repo?.full_name !== repository || pr.base?.ref !== "Основной") {
-              throw new Error("PASS419_PULL_REQUEST_TRUST_BOUNDARY_REJECTED");
-            }
-            targetSha = pr.head.sha;
-            baseSha = pr.base.sha;
-            if (!/^[a-f0-9]{40}$/.test(baseSha)) throw new Error("PASS419_BASE_SHA_INVALID");
-          } else if (process.env.PASS419_EVENT_NAME === "push") {
-            if (event.repository?.full_name !== repository ||
-                process.env.PASS419_GITHUB_REF !== "refs/heads/Основной" ||
-                event.after !== process.env.PASS419_GITHUB_SHA) {
-              throw new Error("PASS419_PUSH_TRUST_BOUNDARY_REJECTED");
-            }
-            targetSha = event.after;
-          } else {
-            throw new Error("PASS419_EVENT_TYPE_UNSUPPORTED");
-          }
-          if (!/^[a-f0-9]{40}$/.test(targetSha ?? "")) {
-            throw new Error("PASS419_TARGET_SHA_INVALID");
-          }
-          fs.appendFileSync(process.env.GITHUB_ENV, `PASS419_TARGET_SHA=${targetSha}\nPASS419_CANDIDATE_SHA=${targetSha}\nPASS419_BASE_SHA=${baseSha}\n`);
-          console.log("Event-bound target SHA accepted: " + targetSha);
+          const result = evaluatePass419EventPolicy({
+            eventName: process.env.PASS419_EVENT_NAME,
+            event,
+            repository: process.env.PASS419_REPOSITORY,
+            githubSha: process.env.PASS419_GITHUB_SHA,
+            githubRef: process.env.PASS419_GITHUB_REF
+          });
+          fs.appendFileSync(process.env.GITHUB_ENV,
+            `PASS419_TARGET_SHA=${result.targetSha}\nPASS419_CANDIDATE_SHA=${result.candidateSha}\nPASS419_BASE_SHA=${result.baseSha}\n`);
+          console.log("Event-bound target SHA accepted: " + result.targetSha);
           NODE
 
       - name: Acquire immutable target objects
