@@ -8,6 +8,7 @@
 - PASS421 PR #301: OPEN/DRAFT/UNMERGED, base `Основной`, reviews 0. Exact-head run `53023228192` SUCCESS at `e9e7a7bb6b00d7af5032a554bcd3ca41b3271a61`; validation job `164181324994` SUCCESS; trusted proof job `164181325718` SUCCESS; browser lifecycle job `164181327085` SKIPPED.
 - PASS419 immutable reusable workflow SHA currently pinned by PASS421: `9a385d122500d2a7e4481b2cdd115d7d9e11410c`.
 - PASS422 working branch: `security/pass422-consumer-attestation-replay-contract-2026-12-31`, created from PASS421 exact head above. PASS422 is documentation/design only.
+- PASS422 PR #302: https://github.com/VlDMlNSh/developer-cloud-pool/pull/302 — OPEN/DRAFT/UNMERGED, stacked on PASS421 branch at base SHA `e9e7a7bb6b00d7af5032a554bcd3ca41b3271a61`; initial PR head `ca90c4427d365f772ae5ef8f6a144cb32e805c11`; GitHub initially reported mergeable=false, so mergeability NOT VERIFIED pending refresh. No merge.
 - PR #299: OPEN/DRAFT/UNMERGED, head `727155e9db3bc638fc60bb4f20baa82abc771ee1`, base `Основной`, reviews 0.
 - PR #300: OPEN/DRAFT/UNMERGED, head `eb58bc57e8ef13f7dda1c9e7deb2a0d1dd51e61c`, base PASS419 branch.
 - PRs #294–#298 remain OPEN/DRAFT per latest open-PR listing; refresh exact state/CI before any merge/integration decision.
