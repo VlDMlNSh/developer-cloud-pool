@@ -94,6 +94,14 @@ Official references:
 - Trusted reusable workflow is pinned to immutable revision `a1fb6ebfea0d366ebf38a802c30a802d748d509c`.
 - Exact PR-head CI at `2020e4984aafe6dfc0e0eb684d83f33aa8605372` passed after the correction. The earlier failed run is retained as a known historical failure; it is not erased by the successful rerun.
 
+## Documentation CI coverage
+
+- `.github/workflows/pool-contract-validation.yml` now includes `docs/context/**`, `docs/checkpoints/**`, and `docs/reports/**` in both pull-request and push path filters.
+- `scripts/validate-pool-contract.mjs` enforces these path filters, so Context Window/checkpoint/report changes are not silently omitted from the pool validation workflow.
+- Exact PR-head run [53043468276](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043468276) at `2fc11471eb2d47f421a4c2d2cd583da2cccc4699`: SUCCESS.
+- Validation job [164248310311](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043468276/job/164248310311): SUCCESS.
+- Trusted runner proof job [164248310597](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043468276/job/164248310597): SUCCESS; 18 tests passed, 0 failed, 0 skipped.
+
 ## Executor state
 
 - Gemini dispatch controller on canonical `Основной`: NOT FOUND (404); dispatch NOT RUN.
