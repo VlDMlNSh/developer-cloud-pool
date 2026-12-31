@@ -7,7 +7,7 @@
 - Canonical branch Основной: a831f4a76c66ef12474f8ab4a7ea899d751de4fd.
 - PASS421 branch security/pass421-event-policy-and-validator-2026-12-31, HEAD e9e7a7bb6b00d7af5032a554bcd3ca41b3271a61; PR #301 OPEN/DRAFT/UNMERGED, base canonical, exact-head CI 53023228192 SUCCESS.
 - PASS422 branch security/pass422-consumer-attestation-replay-contract-2026-12-31, head 5e4b699194759c73c6650f85edac13e8ccb01d41; PR #302 OPEN/DRAFT/UNMERGED, stacked on PASS421, mergeable true, reviews 0. Docs-only design pass.
-- PASS423 branch security/pass423-consumer-attestation-policy-adapter-2026-12-31, current HEAD eeafdbfab59c0512f569d5ab6620038e7ec0f68d; stacked on PASS422 SHA above.
+- PASS423 branch security/pass423-consumer-attestation-policy-adapter-2026-12-31, current HEAD before this Context Window correction 53f3b2539715f75d6cd8ce625a2e3e3634f732c8; stacked on PASS422 SHA above.
 - PR #303: https://github.com/VlDMlNSh/developer-cloud-pool/pull/303 — OPEN/DRAFT/UNMERGED, base PASS422 SHA 5e4b699194759c73c6650f85edac13e8ccb01d41; head before this Context Window correction 7acdfdb83bcae5bd99f9d6867c40670f21957ae3, GitHub mergeable=true, formal reviews 0. This Context Window commit advances the branch head. No merge.
 - PASS423 code/test exact SHA: dbe8edd588d4530e4da2430fc9351e9de4f1ce60. Later docs-only commits added report, checkpoint and this Context Window.
 - Exact-head run 53025376182 SUCCESS at tested code SHA dbe8edd588d4530e4da2430fc9351e9de4f1ce60; Pool Contract Validation job 164188468628 SUCCESS.
