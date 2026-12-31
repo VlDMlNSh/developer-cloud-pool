@@ -264,7 +264,7 @@ The traversal uses the GitHub Git Trees/Blobs object model through an injected a
 ## PASS415 — raw Git commit/tree object integrity primitive
 
 - Added `src/git-object-integrity.mjs`, a pure verifier for raw Git commit and tree object bodies. It recomputes SHA-1 over the canonical Git object framing (`<type> <size>\\0<body>`) and rejects a body whose digest does not equal the immutable expected object ID.
-- Commit verification extracts exactly one root `tree` header from the hash-verified commit header bytes. It decodes only the header region; commit message bytes are not incorrectly required to be UTF-8.
+- Commit verification extracts exactly one root `tree` header from the hash-verified commit header bytes. It parses header lines as bytes and decodes only the ASCII tree header, so non-UTF-8 identity metadata and commit message bytes do not block verification.
 - Tree verification parses binary tree serialization (mode, space, raw name bytes, NUL, 20-byte object ID), checks supported mode/type mappings, and compares every ordered entry against the decoded API projection. This detects a provider/API projection that disagrees with the verified raw tree object.
 - Default bounds: commit body 1 MiB, tree body 8 MiB, tree entries 100,000. Bounds are caller-overridable only with positive safe integers; no implicit recursive GitHub tree response is trusted.
 - Added adversarial tests for forged commit/tree bodies with copied expected SHA labels, duplicate/malformed commit tree headers, API projection substitution/reordering/count mismatch, malformed tree serialization, unsupported modes, byte/entry limits, and unsupported object IDs.
