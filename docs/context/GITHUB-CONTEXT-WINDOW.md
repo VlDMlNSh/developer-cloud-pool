@@ -1,3 +1,24 @@
+## PASS406 — immutable Development Task Contract validator (2026-12-31)
+
+- Status: implementation SUCCEEDED in PR #291; prior candidate exact-head D1 CI VERIFIED 189/189; final hardened HEAD exact-head CI NOT VERIFIED (GitHub Actions pending); runtime dispatch NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical Cloud Pool default branch: Основной @ a831f4a76c66ef12474f8ab4a7ea899d751de4fd. Parent PR #290: 6efcc3b45a74d8afeb7720f3526b246e26f10999.
+- PR #291: OPEN/DRAFT/UNMERGED; branch security/pass406-task-contract-validator-2026-12-31; final HEAD bc2c97f7bc3bde38cf1eadb3ededdf895e22327a; base PR #290; 4 files, 596 additions / 1 deletion; formal reviews 0.
+- Added pure validator proofs/d1-ledger/src/task-contract.mjs, adversarial tests proofs/d1-ledger/test/task-contract.test.ts, package node syntax check and README boundary documentation. No dependencies, migrations, workflow permissions or dispatch paths added.
+- Validator enforces exact Cloud Pool repository identity, owner Issue #96 event fields as supplied contract data, lowercase Git SHA syntax, bounded scope/safe relative paths, five fixed tool-to-role mappings, Claude as sole primary implementation owner, one active source writer, Aider disabled unless a distinct explicit patch-task is approved, mandatory QA/security/provenance checks, disabled merge/deploy/secret-admin/permission-change/sibling-dispatch/production mutation, strict unknown-field rejection and bounded budgets.
+- Structural validator only; it does not authenticate GitHub event provenance, resolve trusted refs, acquire durable leases, attest quota/account identity, inspect secrets, dispatch workers, invoke providers or authorize execution.
+- Issues #94/#96 updated and re-read on 2026-12-31: five registered profiles; one Dispatcher; no fixed five-child fan-out per /next; Aider conditional; OpenHands read-only QA; Goose read-only audit; existing security/admission gates preserved; dispatch remains fail-closed.
+- Initial run 52936492227 on SHA a0e88d518a0b7e48474f8ab4a7ea899d751de4fd FAILED because the test fixture builder shallow-replaced a role object. Fixed the test helper to deep-merge partial role overrides.
+- Exact-head D1 run 52936653373 on prior candidate SHA 1acf12ae591843ddfa4bf7520dbfc7a90b64454c SUCCESS: 13/13 test files, 189/189 tests; npm run check and pinned zizmor passed; deterministic Pages staging validation passed. This success is NOT for the final SHA.
+- Final hardening pinned repository identity and added a single raw-backslash path regression. Run 52936855830 for final SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a remained PENDING at last recheck; preceding run 52936849855 on e306255b2e411476c9954af27c6cf28659d7846a was IN_PROGRESS without job steps. Final exact-head CI NOT VERIFIED.
+- PR #288, #289, #290 remain OPEN/DRAFT/UNMERGED with 0 formal reviews. PR #283 docs remains OPEN/DRAFT/UNMERGED. Ruleset #26550182 ACTIVE on canonical: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals configured 0, no bypass actors, current-user bypass never.
+- Issue #96 remains OPEN/fail-closed. next-event-controller is read-only attestation only; pool-supervisor is retired/heartbeat-only; Gemini batch dispatch workflow remains NOT FOUND in the canonical Cloud Pool workflows.
+- Cloudflare identity profile user:9ca093e37f1ded64fa12e38f61b9cf8e; visible account c3bdc38d5b8dd4a3525add3674f4536a; existing Pages owner account 236595d3-f486-4aff-b485-f1c06dad2ea2 remains unavailable.
+- No secrets read, provider calls, agent dispatch, hosted D1 writes, Cloudflare writes, preview deployment, merge or production mutation. Actual elapsed time not instrumented.
+- Report: [PASS406](../reports/2026-12-31-pass406-task-contract-validator.md); checkpoint: [PASS406 checkpoint](../checkpoints/2026-12-31-pass406-task-contract-validator.md).
+- Next: verify final SHA run 52936855830; after exact-head CI, continue bounded admission/lease/fencing/recovery qualification. Do not enable dispatch.
+- MediaHub canonical map (separate project): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
 ## PASS405 — five-profile Agent Orchestration Contract v1 (2026-12-31)
 
 - Status: specification SUCCEEDED on the docs branch; runtime NOT IMPLEMENTED; agent dispatch NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
