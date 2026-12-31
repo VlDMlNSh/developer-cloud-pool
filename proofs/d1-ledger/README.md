@@ -259,3 +259,14 @@ The producer emits:
 **Trust boundary:** `provenanceStatus` is always `NOT_VERIFIED`. A digest detects manifest changes but is not an authenticated attestation. The producer does not grant dispatch or execution authority; both flags remain false. A future caller must independently authenticate the provider/run identity and verify a trusted attestation before consuming the inventory. No dispatcher, worker or file-write integration is included.
 
 The traversal uses the GitHub Git Trees/Blobs object model through an injected adapter and adds no runtime dependency. Tests use synthetic object fixtures; they do not prove a live GitHub provider adapter or provenance.
+
+
+## PASS415 — raw Git commit/tree object integrity primitive
+
+- Added `src/git-object-integrity.mjs`, a pure verifier for raw Git commit and tree object bodies. It recomputes SHA-1 over the canonical Git object framing (`<type> <size>\\0<body>`) and rejects a body whose digest does not equal the immutable expected object ID.
+- Commit verification extracts exactly one root `tree` header from the hash-verified commit header bytes. It parses header lines as bytes and decodes only the ASCII tree header, so non-UTF-8 identity metadata and commit message bytes do not block verification.
+- Tree verification parses binary tree serialization (mode, space, raw name bytes, NUL, 20-byte object ID), checks supported mode/type mappings, and compares every ordered entry against the decoded API projection. This detects a provider/API projection that disagrees with the verified raw tree object.
+- Default bounds: commit body 1 MiB, tree body 8 MiB, tree entries 100,000. Bounds are caller-overridable only with positive safe integers; no implicit recursive GitHub tree response is trusted.
+- Added adversarial tests for forged commit/tree bodies with copied expected SHA labels, duplicate/malformed commit tree headers, API projection substitution/reordering/count mismatch, malformed tree serialization, unsupported modes, byte/entry limits, and unsupported object IDs.
+- Reuse First: Web Crypto SHA-1 and built-in TextEncoder/TextDecoder/Uint8Array only; no new dependencies.
+- **Not integrated:** PASS413 producer still uses its injected metadata provider and does not call this verifier. No live raw-object provider adapter, authenticated provider identity, attestation, consumer provenance check, executor integration or write authorization is implemented. PASS413 inventory remains `provenanceStatus=NOT_VERIFIED`; dispatch and execution authorization remain false. SHA-1 object format only.
