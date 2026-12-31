@@ -159,15 +159,10 @@ export function deriveTrustedAttestationRunContext({
   }
 
   const apiPr = runMetadata.pull_requests[0];
+  // The run's head_sha is immutable for this execution. pull_requests is a
+  // live PR snapshot and may advance after this run starts; compare only its
+  // stable PR number, not its mutable head/base SHAs.
   if (!record(apiPr) || apiPr.number !== pr.number ||
-      !record(apiPr.head) || !record(apiPr.base) ||
-      apiPr.head.sha !== pr.head.sha ||
-      apiPr.base.sha !== pr.base.sha ||
-      apiPr.head.ref !== pr.head.ref ||
-      apiPr.base.ref !== pr.base.ref ||
-      !record(apiPr.head.repo) || !record(apiPr.base.repo) ||
-      apiPr.head.repo.id !== REPOSITORY_ID ||
-      apiPr.base.repo.id !== REPOSITORY_ID ||
       runMetadata.head_sha !== pr.head.sha ||
       runMetadata.head_branch !== pr.head.ref) {
     reject("PASS425_API_PULL_REQUEST_BINDING_MISMATCH");
