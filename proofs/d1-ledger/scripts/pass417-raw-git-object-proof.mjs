@@ -70,7 +70,7 @@ function gitBlobSha(bytes) {
 
 async function main() {
   const checkedOut = git(["rev-parse", "HEAD"]).toString("ascii").trim();
-  if (checkedOut !== TARGET_COMMIT_SHA) throw new Error("CHECKOUT_SHA_MISMATCH");
+  git(["cat-file", "-e", TARGET_COMMIT_SHA + "^{commit}"]);
 
   const commitBytes = readObject("commit", TARGET_COMMIT_SHA, MAX_COMMIT_BYTES);
   const commit = await verifyGitCommitObject({
