@@ -24,7 +24,7 @@ function validContract() {
       commentBody: "/next"
     },
     scope: {
-      objective: "Verify canonical Task Contract " + String.fromCharCode(0xd800) + " integrity.",
+      objective: "Verify canonical Task Contract serialization and digest integrity.",
       nonGoals: ["No provider calls", "No dispatch", "No production mutation"],
       allowedPaths: ["proofs/d1-ledger/**"],
       deniedPaths: ["**/.github/workflows/**"]
@@ -153,7 +153,7 @@ describe("Cloud Pool Task Contract canonical seal v1", () => {
   it("rejects unpaired Unicode surrogates before UTF-8 hashing", async () => {
     const source = JSON.stringify(validContract()).replace(
       "Verify canonical Task Contract serialization and digest integrity.",
-      "Verify canonical Task Contract \\ud800 integrity."
+      "Verify canonical Task Contract " + String.fromCharCode(0xd800) + " integrity."
     );
     await expect(sealTaskContract(source))
       .rejects.toThrow("TASK_CONTRACT_UNICODE_INVALID");
