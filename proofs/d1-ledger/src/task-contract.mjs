@@ -1,3 +1,5 @@
+const POOL_REPOSITORY = "VlDMlNSh/developer-cloud-pool";
+
 const CONTRACT_KEYS = [
   "schemaVersion",
   "runId",
@@ -152,9 +154,8 @@ export function validateTaskContract(input) {
     add(errors, nonEmptyString(input.taskId, 3, 64) &&
       /^[A-Z][A-Z0-9_-]+$/.test(input.taskId), "contract.taskId: invalid identifier");
     add(errors, input.runId !== input.taskId, "contract: runId and taskId must differ");
-    add(errors, nonEmptyString(input.repository, 3, 200) &&
-      /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(input.repository),
-    "contract.repository: expected owner/name");
+    add(errors, input.repository === POOL_REPOSITORY,
+      "contract.repository: expected the Cloud Pool repository identity");
     add(errors, typeof input.targetSha === "string" &&
       /^[a-f0-9]{40}$/.test(input.targetSha),
     "contract.targetSha: expected a lowercase 40-character Git SHA");
