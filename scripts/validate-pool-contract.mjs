@@ -27,7 +27,7 @@ const callerWorkflow = workflows.find(([path]) => path === ".github/workflows/po
 const trustedWorkflow = read(".github/workflows/pass419-trusted-runner-proof.yml");
 const eventPolicy = read("scripts/pass419-event-policy.mjs");
 const eventPolicyTests = read("scripts/pass419-event-policy.test.mjs");
-const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@ded7a62770471ddec98b735eadf01acc2e68bf83";
+const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@9a385d122500d2a7e4481b2cdd115d7d9e11410c";
 
 if (!/^  trusted-runner-proof:\s*$/m.test(callerWorkflow)) {
   fail("Pool Contract Validation must retain the trusted-runner-proof job");
