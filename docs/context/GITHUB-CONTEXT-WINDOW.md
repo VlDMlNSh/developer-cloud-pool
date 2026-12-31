@@ -1,3 +1,40 @@
+# CURRENT CONTEXT — PASS421 (2026-12-31)
+
+> Latest continuation snapshot. Re-read GitHub refs, PRs, CI and governance before each subsequent pass. Historical context follows.
+
+## Current repository and governance
+- Cloud Pool: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS420 audit branch: `security/pass420-pass419-adversarial-audit-2026-12-31`, HEAD `eb58bc57e8ef13f7dda1c9e7deb2a0d1dd51e61c`; audit was completed documentation-only and verified from report/checkpoint. No source changes in PASS420.
+- PASS421 branch: `security/pass421-event-policy-and-validator-2026-12-31`; exact tested candidate SHA `e385a7d26352fadca5bda5cdf56f4dc3a8576c50`; subsequent report/checkpoint commits follow.
+- PR #301: https://github.com/VlDMlNSh/developer-cloud-pool/pull/301 — OPEN/DRAFT/UNMERGED; exact tested source SHA above; formal reviews 0. No merge.
+- PR #299: https://github.com/VlDMlNSh/developer-cloud-pool/pull/299 — OPEN/DRAFT/UNMERGED at `727155e9db3bc638fc60bb4f20baa82abc771ee1`; reviews 0.
+- PRs #294–#298 were rechecked OPEN/DRAFT/UNMERGED, with candidate heads matching their historical PASS410/411/413/415/417 records; see individual PRs for current details.
+- Ruleset #26550182 ACTIVE on canonical `Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals configured 0, no required status checks in returned rules, no bypass actors, current-user bypass never.
+- Gemini controller on canonical remains previously observed absent; dispatch NOT RUN. No executor agents dispatched.
+- Cloudflare connector account mismatch remains a hard block on writes/deployments. No paid fallback; public GitHub Free only.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+## PASS421 — event policy and validator hardening
+- Status: implementation SUCCEEDED; exact-head CI VERIFIED; event policy 8/8 PASS; PASS419 object verifier 5/5 PASS.
+- Target PASS420 SHA: `eb58bc57e8ef13f7dda1c9e7deb2a0d1dd51e61c`.
+- Exact tested PASS421 candidate SHA: `e385a7d26352fadca5bda5cdf56f4dc3a8576c50`.
+- Immutable called reusable workflow SHA: `9a385d122500d2a7e4481b2cdd115d7d9e11410c`; caller is pinned to it.
+- Added pure `scripts/pass419-event-policy.mjs` and 8 adversarial tests in `scripts/pass419-event-policy.test.mjs`.
+- PR policy restricts actions to opened/synchronize/reopened, same-repository head/base, base branch `Основной`, positive PR number and valid head/base SHA; candidate subject is PR head SHA, not synthetic merge SHA.
+- Push policy requires exact repository/ref, matching event ref and after/github.sha; deleted refs fail closed.
+- Trusted reusable workflow invokes evaluator from immutable trusted checkout and executes the new tests.
+- `scripts/validate-pool-contract.mjs` enforces trusted-runner job presence, same-repository PR condition, exact immutable pin, contents:read permission, workflow_call, evaluator and test integration. Reusable workflow is included in full-SHA action scan.
+- Exact-head run [53023119238](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53023119238) SUCCESS at `e385a7d26352fadca5bda5cdf56f4dc3a8576c50`.
+- Pool Contract Validation job [164180941783](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53023119238/job/164180941783) SUCCESS; trusted proof job [164180942412](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53023119238/job/164180942412) SUCCESS; browser smoke [164180945082](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53023119238/job/164180945082) SKIPPED by design.
+- Evidence artifact ID `18353053278`, 716 bytes, 7-day retention; unsigned/non-authoritative. `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass421-event-policy-and-validator-2026-12-31/docs/reports/2026-12-31-pass421-event-policy-and-validator-hardening.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass421-event-policy-and-validator-2026-12-31/docs/checkpoints/2026-12-31-pass421-event-policy-and-validator-hardening.md
+- No secrets, permissions escalation, signing, dispatch, D1, Cloudflare, deployment, production mutation or merge.
+- Actual engineering wall time NOT RECORDED; estimated effort NOT RECORDED.
+- Remaining: governance does not require approval/status checks; no independent PR review; no signed inner-evidence attestation; no consumer verifier; no atomic replay ledger; gitlinks not traversed; SHA-256 Git object format unsupported/fail-closed.
+- Next: PASS422 — independent consumer-side attestation policy and replay-state design review; do not enable signing or dispatch.
+
 # CURRENT CONTEXT — PASS420 (2026-12-31)
 
 > Latest continuation snapshot. Re-read GitHub refs, PRs, CI and governance before each subsequent pass. Historical project context remains below.
