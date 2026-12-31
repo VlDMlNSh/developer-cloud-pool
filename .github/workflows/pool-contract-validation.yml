@@ -13,6 +13,7 @@ on:
       - "Основной"
       - "security/pass423-consumer-attestation-policy-adapter-2026-12-31"
       - "security/pass424-gh-attestation-invocation-contract-2026-12-31"
+      - "security/pass425-authenticated-expected-context-2026-12-31"
     paths:
       - ".github/workflows/**"
       - "scripts/**"
@@ -60,11 +61,13 @@ jobs:
           node scripts/validate-pool-contract.mjs
           node --test scripts/attestation-consumer-policy.test.mjs
           node --test scripts/attestation-verify-invocation.test.mjs
+          node --test scripts/attestation-expected-context.test.mjs
 
   trusted-runner-proof:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    uses: VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@9a385d122500d2a7e4481b2cdd115d7d9e11410c
+    uses: VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@d39ff192f2f4da703e31e2b27f762a5d1fc8f340
     permissions:
+      actions: read
       contents: read
 
   browser-smoke:
