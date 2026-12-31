@@ -53,7 +53,7 @@ REUSE Git object model and GitHub Git Trees/Blobs APIs through an injected provi
 - PR #296 is OPEN/DRAFT/UNMERGED, base PASS411 branch at `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`, head exact `85b0678ed9afbcf86a1895773f0198b1b7211433`; mergeable=true after CI; formal reviews 0.
 - Ruleset #26550182 re-read ACTIVE on canonical `Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, configured approvals 0, no bypass actors, current-user bypass never.
 - GitHub combined commit-status endpoint reports `pending` with zero status contexts; this is separate from the successful Actions check run and is not represented as a green combined status.
-- No executor integration, provenance attestation, agent dispatch, secrets access, provider calls, hosted D1, Cloudflare writes/deployments, production changes or merges.
+- Gemini controller `.github/workflows/gemini-batch-dispatch-controller.yml` was not found on canonical `Основной`; Gemini dispatch NOT RUN. No executor integration, provenance attestation, agent dispatch, secrets access, provider calls, hosted D1, Cloudflare writes/deployments, production changes or merges.
 
 ## Metrics and remaining risks
 
