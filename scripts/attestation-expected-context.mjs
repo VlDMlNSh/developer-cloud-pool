@@ -168,8 +168,6 @@ export function deriveTrustedAttestationRunContext({
       !record(apiPr.head.repo) || !record(apiPr.base.repo) ||
       apiPr.head.repo.id !== REPOSITORY_ID ||
       apiPr.base.repo.id !== REPOSITORY_ID ||
-      apiPr.head.repo.full_name !== REPOSITORY ||
-      apiPr.base.repo.full_name !== REPOSITORY ||
       runMetadata.head_sha !== pr.head.sha ||
       runMetadata.head_branch !== pr.head.ref) {
     reject("PASS425_API_PULL_REQUEST_BINDING_MISMATCH");
