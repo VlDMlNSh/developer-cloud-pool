@@ -3385,3 +3385,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass416-raw-object-acquisition-provider-provenance-2026-12-31/docs/checkpoints/2026-12-31-pass416-raw-object-acquisition-provider-provenance.md
 - Next: PASS417 — bounded read-only GitHub-hosted-runner proof using native Git plumbing, immutable SHA pinning, PASS415 verification and provenance investigation. No executor integration or dispatch.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS417 — GitHub-hosted runner raw Git object proof (2026-12-31)
+
+- Status: raw Git object acquisition on ephemeral GitHub-hosted runner SUCCEEDED; PASS415 raw commit/tree integrity VERIFIED for pinned target graph; provider provenance/independent attestation/consumer verification NOT VERIFIED. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Target PASS415 SHA `12b66e3f993286538ee4fcd15df06257c82d85d7`. Candidate branch `security/pass417-runner-raw-git-object-proof-2026-12-31`; final HEAD `67758615cf8b082cef51d621c5687e57aab04f84`; PR #298 OPEN/DRAFT/UNMERGED, reviews 0 at last read. Base PR #297 remains OPEN/DRAFT/UNMERGED.
+- Added `proofs/d1-ledger/scripts/pass417-raw-git-object-proof.mjs` and `.github/workflows/pass417-raw-git-object-proof.yml`. Read-only `contents: read`, ephemeral ubuntu-24.04, pinned actions, no secrets, checkout credentials not persisted. Candidate code checkout separated from immutable target SHA fetch. Uses native Git `cat-file`/`ls-tree -z` and PASS415 verifier; no pack parser or new dependencies.
+- Final exact branch-head run [53018808688](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53018808688), job 164166605215: SUCCESS at exact SHA `67758615cf8b082cef51d621c5687e57aab04f84`. PR merge-ref run 53018816222/job 164166630811 SUCCESS. Pool Contract Validation 53018808679 SUCCESS at exact final SHA. Browser smoke SKIPPED.
+- Runtime result: commit verified `12b66e3f993286538ee4fcd15df06257c82d85d7`; root tree `014ea25bf374d869c8d3092547cf72c01f4eed06`; 24 unique tree objects verified; 24 tree occurrences; 167 entries; 0 symlinks; manifest SHA-256 `77c1c7adac68c86c506dbf53dcb9eaf425dc695b262cec26fe9e1378859b121d`.
+- Initial run 53018404541 FAILED because target-only checkout omitted proof script; corrected. Earlier candidate 53018528197 SUCCESS. D1 ledger proof 53018521507 SUCCESS at earlier source candidate, not claimed exact-final-head.
+- Trust boundary: workflow source and proof script are candidate-controlled; run metadata is not an independently verified attestation. Consumer-side signature/issuer/repository/workflow identity verification, anti-replay and artifact digest checks NOT VERIFIED. Symlink branch was not exercised (target contains none). Git SHA-256 object format unsupported/fail-closed. Keep `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`.
+- Ruleset #26550182 ACTIVE on canonical `Основной` HEAD `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; Gemini controller absent; dispatch NOT RUN. No secrets, hosted D1, Cloudflare writes/deployments, production changes, merges or executor integration.
+- Actual engineering wall time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass417-runner-raw-git-object-proof-2026-12-31/docs/reports/2026-12-31-pass417-runner-raw-git-object-proof.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass417-runner-raw-git-object-proof-2026-12-31/docs/checkpoints/2026-12-31-pass417-runner-raw-git-object-proof.md
+- Next: PASS418 — implement independently verifiable runner provenance/attestation and consumer-side verification. No executor integration or dispatch.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
