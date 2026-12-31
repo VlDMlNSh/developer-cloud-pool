@@ -5,8 +5,8 @@
 - Reusable workflow implementation: **SUCCEEDED** (candidate branch).
 - Candidate-source separation: **IMPLEMENTED** — verifier is checked out from the called reusable workflow's immutable revision, not from caller candidate code.
 - Event binding: **IMPLEMENTED** for same-repository PRs targeting `Основной` and pushes to canonical `Основной`.
-- Adversarial unit tests: **IMPLEMENTED; runtime NOT YET VERIFIED** pending exact-head GitHub Actions.
-- End-to-end runner execution: **PENDING CI**.
+- Adversarial unit tests: **VERIFIED — 5/5 PASS**.
+- End-to-end runner execution: **VERIFIED** at exact candidate SHA by GitHub-hosted runner.
 - Attestation generation / independent consumer verification / anti-replay: **NOT RUN / NOT IMPLEMENTED**.
 - Provenance: **NOT VERIFIED**; dispatch=false; executionAuthorized=false.
 - Contour A: **NOT ACCEPTED**. Contour B: **BLOCKED**.
@@ -17,7 +17,7 @@
 - Candidate branch: `security/pass419-trusted-runner-workflow-2026-12-31`.
 - Candidate branch final tested HEAD: `3fed32f4144524b05f1066863783de33c6f42417`; PR #299.
 - Called reusable workflow immutable candidate revision: `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`.
-- Caller test workflow pins the called workflow by this full SHA.
+- Existing Pool Contract Validation workflow pins the called workflow by this full SHA.
 - Scope: build a read-only reusable workflow that independently checks out its own code at the called-workflow SHA, binds the target commit to the GitHub event payload, verifies bounded raw Git commit/tree/blob object hashes, runs synthetic adversarial tests and uploads a non-authoritative evidence artifact.
 - No signing, OIDC, attestation permission, executor, dispatcher, file-write integration, secret, hosted D1, Cloudflare write/deploy, production change or merge.
 
@@ -73,9 +73,9 @@ Added:
 ## Verification plan and current evidence
 
 - Source/workflow files and tests are committed to the candidate branch.
-- The PR caller is pinned to the reusable workflow commit `9dc1456c821b1f2768c9f9023dc9e3f28cac165c`, not a mutable branch/tag.
+- The existing `Pool Contract Validation` PR workflow invokes the reusable workflow pinned to immutable commit `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`, not a mutable branch/tag.
 - Synthetic tests cover canonical Git object framing, forged SHA rejection, commit root-tree cardinality/shape, valid file/directory/symlink/gitlink modes, malformed tree records, unsupported modes, duplicate/unsafe names, invalid UTF-8 and truncated object IDs.
-- PR run `53020745038` was created for exact candidate SHA `c1ba887ac325a1c5c0e560f098666a4fcb9d1265`. At initial read, reusable proof job `164173090425` and workflow validation job `164173089799` were QUEUED; exact-head runtime, called-workflow identity, object traversal, artifact upload and YAML/security outcomes remain PENDING until final readback.
+- Exact-head run [53020891147](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53020891147) completed SUCCESS at candidate SHA `3fed32f4144524b05f1066863783de33c6f42417`. Reusable job [164173603523](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53020891147/job/164173603523) and workflow/security validation job [164173602606](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53020891147/job/164173602606) both SUCCESS; browser smoke SKIPPED by design.
 - Node adversarial tests: 5/5 PASS. Reusable workflow identity checks, checkout-at-called-workflow-SHA, checkout HEAD equality, event target/base SHA binding, immutable target acquisition, full bounded object graph, evidence assertions and artifact upload all PASS.
 - Evidence: target/candidate SHA `3fed32f4144524b05f1066863783de33c6f42417`; base SHA `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; called workflow SHA `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`; root tree `d91cea60c26eda476d649e11dde99a2f825dbaf9`; 17 unique trees / 17 occurrences; 74 unique blobs; 90 entries; 0 symlinks; 0 gitlinks; 837,982 unique object bytes; manifest SHA-256 `26ac6b01a2f57d962170798b18fa6373d8fa954c4418a5f78e8ca08ff6586e70`.
 - Evidence artifact ID `18352098017`, 714 bytes, 7-day retention, artifact ZIP digest `sha256:dbb554f956b329bb92a909fe0a4a0c4ce38f2d9b9f5d1dfd8fdd467de1f3d853`. This digest is for the uploaded ZIP, not the inner JSON subject. No attestation binds it.
@@ -101,7 +101,7 @@ Added:
 
 ## Next
 
-PASS420 — finish exact-head CI for run `53020745038`, inspect reusable-workflow job logs and evidence artifact, correct runtime defects, then test independent consumer policy. Do not add signing permissions until workflow is merged into canonical after review. Do not add signing permissions until PASS419 reusable workflow is merged into canonical after review. Do not merge this PR without independent review and complete governance/CI checks.
+PASS420 — independently adversarially review PASS419 workflow, add tests for event spoofing/fork/base mismatch, replay and object-graph edge cases; determine consumer-side attestation policy and digest binding. Do not enable signing until PASS419 is merged into canonical after review. Do not merge this PR without independent review and complete governance/CI checks.
 
 ## References
 
