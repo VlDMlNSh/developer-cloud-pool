@@ -24,7 +24,7 @@ function validContract() {
       commentBody: "/next"
     },
     scope: {
-      "Verify canonical Task Contract " + String.fromCharCode(0xd800) + " integrity."
+      objective: "Verify canonical Task Contract " + String.fromCharCode(0xd800) + " integrity.",
       nonGoals: ["No provider calls", "No dispatch", "No production mutation"],
       allowedPaths: ["proofs/d1-ledger/**"],
       deniedPaths: ["**/.github/workflows/**"]
