@@ -201,7 +201,6 @@ export function validateTaskContract(input) {
 
     if (exactKeys(input.roleAssignments, ROLE_NAMES, "contract.roleAssignments", errors)) {
       const outputPaths = [];
-      let enabledCount = 0;
 
       for (const name of ROLE_NAMES) {
         const assignment = input.roleAssignments[name];
@@ -223,7 +222,6 @@ export function validateTaskContract(input) {
           "contract.roleAssignments." + name + ".required: invalid required-role policy");
         add(errors, assignment.required !== true || assignment.enabled === true,
           "contract.roleAssignments." + name + ": required role must be enabled");
-        if (assignment.enabled === true) enabledCount += 1;
         outputPaths.push(assignment.outputPath);
       }
 
