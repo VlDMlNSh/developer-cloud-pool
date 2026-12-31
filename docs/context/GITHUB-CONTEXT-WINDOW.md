@@ -1,3 +1,19 @@
+## PASS410 — fix Task Contract JSON numeric lexeme scanner (2026-12-31)
+
+- Status: implementation SUCCEEDED; exact-head D1 CI VERIFIED; PR #294 OPEN/DRAFT/UNMERGED; independent review NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical Cloud Pool branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Parent PR #292 head: `e46cea9cfd84bc49445bde5bcb38cb40f1adb902`.
+- PR #294 final head `b7e5c98a7d703deb7a94bfe73106dda1e32465ec`, branch `security/pass410-task-contract-json-number-lexemes-2026-12-31`, base PR #292, 2 files changed, 24 additions / 1 deletion, 0 formal reviews.
+- Corrected the over-escaped decimal-point regex in the shared duplicate-key JSON scanner. Added positive regression for schemaVersion 1.0 + budget 1800.0 and negative control 1800.5 reaching schema validation and failing with TASK_CONTRACT_SCHEMA_INVALID.
+- Exact-head run [52978154838](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52978154838) SUCCESS: 14/14 test files, 202/202 tests, seal suite 12/12; npm run check success; pinned zizmor v1.33.1 no findings; deterministic Pages staging-package validation success. Preview build/upload skipped; no deployment.
+- PR #292 remains OPEN/DRAFT/UNMERGED @ e46cea9cfd84bc49445bde5bcb38cb40f1adb902; PR #291 remains OPEN/DRAFT/UNMERGED @ bc2c97f7bc3bde38cf1eadb3ededdf895e22327a; formal reviews 0. PR #294 also has 0 formal reviews.
+- PR #293 was closed without merge as a duplicate alternate seal implementation created from a stale pre-PASS409 context snapshot. It must not be reopened or merged.
+- PASS409 F-409-02 remains a pre-integration blocker: glob grammar, normalization, overlapping allow/deny and deny-overrides precedence are not defined. No executor may consume those path scopes pending a separate bounded pass.
+- Ruleset #26550182 ACTIVE; PR required; deletion/non-fast-forward prohibited; review-thread resolution required; no bypass. Issues #94/#96 retain five-profile owner direction; dispatch remains disabled. Gemini controller remains NOT FOUND on canonical.
+- No agent/controller runs, provider calls, secret reads, hosted D1 operations, Cloudflare writes/deployments, production mutations or merges. Cloudflare visible account mismatch unchanged. Actual engineering wall time NOT RECORDED.
+- PASS410 report: [2026-12-31-pass410-json-number-lexeme-fix.md](../reports/2026-12-31-pass410-json-number-lexeme-fix.md); checkpoint: [2026-12-31-pass410-json-number-lexeme-fix.md](../checkpoints/2026-12-31-pass410-json-number-lexeme-fix.md).
+- Next: define and adversarially test deterministic repository-relative path-policy semantics with deny-overrides; do not wire dispatch or executor writes.
+- MediaHub canonical map (separate project): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
 ## PASS409 — Task Contract and canonical-seal review — 2026-12-31
 
 - Review activity SUCCEEDED WITH FINDINGS. PR #292 has one correctness blocker: the reused duplicate-key JSON scanner over-escapes the decimal-point regex and rejects valid number spellings such as 1.0 / 1800.0 even though JSON.parse and Task Contract validation accept the resulting integers. Fix and exact-head CI required before PR #292 is qualified.
