@@ -10,7 +10,7 @@
 - Issues #94/#96 updated and re-read: five registered profiles; one Dispatcher; no fixed five-child fan-out per /next; Aider conditional; existing gates retained; dispatch remains disabled.
 - Initial run 52936492227 failed due test-fixture shallow role override. Fixed by deep merge.
 - Successful previous candidate run 52936653373 on SHA 1acf12ae591843ddfa4bf7520dbfc7a90b64454c: 13/13 files, 189/189 tests; npm run check and pinned zizmor succeeded; deterministic Pages staging validation succeeded. This is NOT the final SHA.
-- Final hardening added exact repository pin and single raw-backslash path test. Run 52936855830 for final SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a remained PENDING at last check; run 52936849855 on prior hardening commit e306255b2e411476c9954af27c6cf28659d7846a was IN_PROGRESS without started steps. Final exact-head CI NOT VERIFIED.
+- Final hardening added exact repository pin and single raw-backslash path test. Exact-head D1 run 52936855830 for final SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a completed SUCCESS: 13/13 test files, 190/190 tests, npm run check, pinned zizmor and deterministic staging-package validation all passed; push-only artifact build/upload steps were skipped. Final exact-head D1 CI VERIFIED.
 - PR #288/#289/#290 remain OPEN/DRAFT/UNMERGED; PR #283 docs remains OPEN/DRAFT/UNMERGED.
 - Ruleset #26550182 ACTIVE; PR required; deletion/non-fast-forward blocked; review-thread resolution required; no bypass; current-user bypass never.
 - Cloudflare connector sees only c3bdc38d5b8dd4a3525add3674f4536a; intended Pages owner account 236595d3-f486-4aff-b485-f1c06dad2ea2 unavailable.
