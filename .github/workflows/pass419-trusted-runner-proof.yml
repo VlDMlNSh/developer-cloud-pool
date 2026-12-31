@@ -82,7 +82,7 @@ jobs:
           console.log("Event-bound target SHA accepted: " + result.targetSha);
           NODE
 
-      - name: Derive attestation context from authenticated GitHub run metadata
+      - name: Derive attestation context from immutable run metadata and event payload
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
