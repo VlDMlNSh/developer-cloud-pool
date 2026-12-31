@@ -1,3 +1,23 @@
+## PASS413 — bounded Git-tree symlink inventory producer (2026-12-31)
+
+- Status: implementation SUCCEEDED; exact-head Actions CI VERIFIED; PR #296 OPEN/DRAFT/UNMERGED; independent review NOT VERIFIED; provenance NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical default branch `Основной` HEAD re-read: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Target/base PASS411 candidate: `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`.
+- Work branch: `security/pass413-trusted-git-tree-symlink-inventory-2026-12-31`; resulting HEAD `6b66cf0e53f46c2aec85b6fcbaa796d9fb40d699`.
+- PR #296: https://github.com/VlDMlNSh/developer-cloud-pool/pull/296 ; OPEN/DRAFT/UNMERGED; base PASS411 branch; 4 files; 449 additions / 1 deletion; formal reviews 0; mergeable=true after CI.
+- Added `proofs/d1-ledger/src/git-tree-symlink-inventory.mjs`: injected read-only Git object readers; immutable commit/tree/blob SHA checks; non-recursive traversal; fail-closed truncated/malformed responses; limits for tree objects, entries, depth, symlink count and symlink blob size; Git mode/type validation; duplicate path/cycle checks; policy-compatible symlink path checks; deterministic sorted manifest and SHA-256 digest.
+- PASS411-compatible inventory `{targetSha, complete, paths}`; `provenanceStatus=NOT_VERIFIED`; `dispatch=false`; `executionAuthorized=false`. Digest is not attestation. No provider adapter, authenticated provenance, dispatcher/worker/executor integration or file-write authorization is claimed.
+- Added synthetic tests in `proofs/d1-ledger/test/git-tree-symlink-inventory.test.ts`; updated `npm run check`; documented trust boundary in README. No dependency added.
+- Exact-head Actions run [53002896428](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53002896428) SUCCESS at exact candidate SHA; job [164113352296](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53002896428/job/164113352296) SUCCESS. Pinned zizmor workflow audit, Node setup, exact lockfile install, inert Worker check, fresh local D1 migration/authority tests and deterministic Pages staging validation succeeded. Artifact build/upload SKIPPED; no deployment. Individual test totals NOT VERIFIED from job summary.
+- GitHub combined commit-status endpoint separately reports pending with zero status contexts; it is not represented as a green combined status.
+- Ruleset #26550182 re-read ACTIVE on canonical `Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals configured 0, no bypass actors, current-user bypass never.
+- No formal review/approval; no agent dispatch, secrets access, provider calls, hosted D1, Cloudflare writes/deployments, production changes or merges.
+- Actual engineering wall time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass413-trusted-git-tree-symlink-inventory.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass413-trusted-git-tree-symlink-inventory.md
+- Next: PASS414 — independent adversarial review PR #296; assess traversal bounds, object/provider contract, mode/type semantics, path-byte assumptions, blob verification, and provenance boundary. No executor integration or dispatch.
+- MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
 ## PASS412 — independent adversarial review of Task Contract path policy (2026-12-31)
 
 - Status: adversarial review SUCCEEDED WITH NO CONFIRMED IMPLEMENTATION DEFECT within documented evaluator scope; trusted Git-tree inventory/provenance design SPECIFIED; inventory implementation NOT RUN; formal independent GitHub review NOT VERIFIED; PR #295 OPEN/DRAFT/UNMERGED; Contour A NOT ACCEPTED; Contour B BLOCKED.
