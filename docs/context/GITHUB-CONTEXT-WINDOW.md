@@ -12,7 +12,7 @@
 - Earlier candidate `adad5027de45ea2b7fc6546c296a2a074507d05e` failed 3 new-suite tests due a fixture byte-size mismatch; fixed in final candidate and verified by the exact-head successful run. Superseded run [53003622574](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53003622574).
 - GitHub combined commit-status endpoint separately reports pending with zero status contexts; it is not represented as a green combined status.
 - Ruleset #26550182 re-read ACTIVE on canonical `Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals configured 0, no bypass actors, current-user bypass never. Issues #94/#96 OPEN. Open PR #288–#296 chain re-read; #293 remains closed and not reused.
-- No formal review/approval; no agent dispatch, secrets access, provider calls, hosted D1, Cloudflare writes/deployments, production changes or merges.
+- Gemini controller `.github/workflows/gemini-batch-dispatch-controller.yml` is absent from canonical `Основной`; Gemini dispatch NOT RUN. No executor agent was dispatched; Claude/Aider/OpenHands/Goose not used. No formal review/approval, secrets access, provider calls, hosted D1, Cloudflare writes/deployments, production changes or merges.
 - Actual engineering wall time NOT RECORDED.
 - Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass413-trusted-git-tree-symlink-inventory.md
 - Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass413-trusted-git-tree-symlink-inventory.md
