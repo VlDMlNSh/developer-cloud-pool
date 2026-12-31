@@ -72,15 +72,15 @@ if (!/export function evaluateGhAttestationConsumerPolicy/.test(attestationConsu
     !/executionAuthorized: false/.test(attestationConsumerPolicy)) {
   fail("PASS423 consumer policy must validate the verified result and preserve no-authority output");
 }
-if (!/version: "2\\.108\\.0"/.test(attestationConsumerPolicy) ||
+if (!/version: "2\.108\.0"/.test(attestationConsumerPolicy) ||
     !/platformAssetSha256: "09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e"/.test(attestationConsumerPolicy)) {
   fail("PASS423 must pin the reviewed GitHub CLI v2.108.0 Linux x86_64 archive digest");
 }
-if (!/signer SAN, suffix/.test(attestationConsumerPolicyTests) ||
+if (!/rejects signer SAN prefix/.test(attestationConsumerPolicyTests) ||
     !/case-sensitively/.test(attestationConsumerPolicyTests) ||
     !/inner JSON digest/.test(attestationConsumerPolicyTests) ||
-    !/workflow run ID and attempt/.test(attestationConsumerPolicyTests) ||
-    !/authority/.test(attestationConsumerPolicyTests)) {
+    !/run invocation URI to exact run ID and attempt/.test(attestationConsumerPolicyTests) ||
+    !/predicate attempts to escalate/.test(attestationConsumerPolicyTests)) {
   fail("PASS423 consumer policy adversarial regression tests are incomplete");
 }
 if (failures.length === 0) pass("PASS423 consumer policy pins gh v2.108.0 and denies authority escalation");
