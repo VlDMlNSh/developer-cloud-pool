@@ -83,6 +83,16 @@ if (!/rejects signer SAN prefix/.test(attestationConsumerPolicyTests) ||
     !/predicate attempts to escalate/.test(attestationConsumerPolicyTests)) {
   fail("PASS423 consumer policy adversarial regression tests are incomplete");
 }
+
+if (!/node --test scripts\/attestation-consumer-policy\.test\.mjs/.test(callerWorkflow)) {
+  fail("Pool Contract Validation must execute the PASS423 consumer policy adversarial suite");
+}
+if (/id-token:\s*write|attestations:\s*write|artifact-metadata:\s*write|actions\/attest@/i.test(callerWorkflow)) {
+  fail("PASS423 must not enable signing permissions or invoke an attestation producer");
+}
+if (/Sigstore.*verify|DSSE.*verify|Rekor.*verify/i.test(attestationConsumerPolicy)) {
+  fail("PASS423 helper must remain a post-cryptographic policy adapter, not claim cryptographic verification");
+}
 if (failures.length === 0) pass("PASS423 consumer policy pins gh v2.108.0 and denies authority escalation");
 
 for (const [path, source] of workflows) {
