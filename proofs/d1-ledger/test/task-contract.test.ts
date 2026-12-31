@@ -300,20 +300,20 @@ describe("Cloud Pool immutable Task Contract v1", () => {
     expect(() => canonicalizeTaskContractJson(oversized))
       .toThrow("32768-byte limit");
 
-    it("rejects UTF-8 byte overflow even when JavaScript string length is below the limit", () => {
-      const multibyte = JSON.stringify({
-        ...validContract(),
-        padding: "🙂".repeat(9000)
-      });
-      expect(multibyte.length).toBeLessThan(MAX_TASK_CONTRACT_JSON_BYTES);
-      expect(new TextEncoder().encode(multibyte).byteLength).toBeGreaterThan(MAX_TASK_CONTRACT_JSON_BYTES);
-      expect(() => canonicalizeTaskContractJson(multibyte)).toThrow("32768-byte limit");
-    });
-
     const invalid = validContract();
     invalid.providerApiKey = "must-not-leak";
     expect(() => canonicalizeTaskContractJson(JSON.stringify(invalid)))
       .toThrow("INVALID_TASK_CONTRACT:");
+  });
+
+  it("rejects UTF-8 byte overflow even when JavaScript string length is below the limit", () => {
+    const multibyte = JSON.stringify({
+      ...validContract(),
+      padding: "🙂".repeat(9000)
+    });
+    expect(multibyte.length).toBeLessThan(MAX_TASK_CONTRACT_JSON_BYTES);
+    expect(new TextEncoder().encode(multibyte).byteLength).toBeGreaterThan(MAX_TASK_CONTRACT_JSON_BYTES);
+    expect(() => canonicalizeTaskContractJson(multibyte)).toThrow("32768-byte limit");
   });
 
   it("does not echo credential values when rejecting unknown contract fields", () => {
