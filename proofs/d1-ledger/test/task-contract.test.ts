@@ -81,15 +81,17 @@ function validContract(overrides = {}) {
     }
   };
 
+  const roleAssignments = { ...base.roleAssignments };
+  for (const [name, assignment] of Object.entries(overrides.roleAssignments || {})) {
+    roleAssignments[name] = { ...(base.roleAssignments[name] || {}), ...assignment };
+  }
+
   return {
     ...base,
     ...overrides,
     sourceEvent: { ...base.sourceEvent, ...(overrides.sourceEvent || {}) },
     scope: { ...base.scope, ...(overrides.scope || {}) },
-    roleAssignments: {
-      ...base.roleAssignments,
-      ...(overrides.roleAssignments || {})
-    },
+    roleAssignments,
     patchTask: { ...base.patchTask, ...(overrides.patchTask || {}) },
     writePolicy: { ...base.writePolicy, ...(overrides.writePolicy || {}) },
     verification: { ...base.verification, ...(overrides.verification || {}) },
