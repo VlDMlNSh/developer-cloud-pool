@@ -50,7 +50,7 @@ function parseLsTree(buffer) {
     const match = /^(040000|100644|100755|120000|160000) (tree|blob|commit) ([a-f0-9]{40})$/.exec(header);
     if (!match) throw new Error("LS_TREE_HEADER_INVALID");
     const name = decoder.decode(record.subarray(tab + 1));
-    if (!name || name.includes("/") || name.includes("\\\\") || name === "." || name === "..") {
+    if (!name || name.includes("/") || name.includes(String.fromCharCode(92)) || name === "." || name === "..") {
       throw new Error("LS_TREE_NAME_INVALID");
     }
     const [, mode, type, sha] = match;
