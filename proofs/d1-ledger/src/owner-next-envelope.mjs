@@ -38,7 +38,7 @@ function sha(value) {
   return typeof value === "string" && SHA.test(value);
 }
 
-function assertNoDuplicateJsonKeys(source) {
+export function assertNoDuplicateJsonKeys(source) {
   let i = 0;
   const ws = () => { while (/[\\u0009\\u000a\\u000d\\u0020]/.test(source[i] ?? "")) i++; };
   function stringToken() {
