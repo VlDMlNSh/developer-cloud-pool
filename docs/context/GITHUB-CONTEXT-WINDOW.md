@@ -3325,3 +3325,24 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next bounded step: PASS412 independent composed review of PRs #291–#295, including schema, duplicate-key/canonical JSON scanner, seal, decimal lexemes, path-policy semantics, exact-head CI and trusted symlink-inventory provenance. Keep dispatch/write integration fail-closed.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS414 — independent adversarial review of Git-tree symlink inventory (2026-12-31)
+
+- Status: bounded adversarial review SUCCEEDED; PR #296 OPEN/DRAFT/UNMERGED; raw commit/tree integrity and provenance NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical `Основной` HEAD re-read: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #296 candidate HEAD remains `85b0678ed9afbcf86a1895773f0198b1b7211433`, base PASS411 `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`; OPEN/DRAFT/UNMERGED, formal reviews 0.
+- Exact-head Actions run [53003705563](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53003705563), job [164115998440](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53003705563/job/164115998440): SUCCESS at exact SHA. Combined commit status separately pending with 0 contexts.
+- Ruleset #26550182 ACTIVE on canonical `refs/heads/Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, configured approvals 0, no bypass actors, current-user bypass never.
+- F-414-01: provider commit/tree bodies are not reserialized and cryptographically checked; matching returned `sha` labels do not authenticate body content. Symlink blob bytes are hashed, but tree graph authenticity remains NOT VERIFIED. Critical trust blocker.
+- F-414-02: inner inventory `complete: true` can be structurally accepted by PASS411 evaluator while producer provenance is NOT_VERIFIED. Consumers must require independent attestation and target/policy binding; evaluator ALLOW is not execution authority.
+- F-414-03: SHA-1/40-hex only; Git SHA-256 object format unsupported (fail-closed).
+- F-414-04: traversal bounds, ancestry cycle detection, shared-tree cache/path expansion, duplicate paths, mode/type checks, path restrictions, blob hash, deterministic manifest reviewed. Shared-subtree alias and exact bound-edge tests remain coverage gaps. No other source defect demonstrated.
+- Source changes 0; PASS414 tests executed 0. Existing exact-head CI remains current because candidate SHA is unchanged.
+- Gemini controller absent on canonical `Основной`; dispatch NOT RUN. No executor/provider dispatch, secret reads, hosted D1 writes, Cloudflare writes/deployments, production changes or merges.
+- Actual engineering time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass414-git-tree-inventory-adversarial-review.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass414-git-tree-inventory-adversarial-review.md
+- Next: PASS415 — trusted Git commit/tree raw-object verification boundary and adversarial tests. No executor integration until independent attestation verification.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
