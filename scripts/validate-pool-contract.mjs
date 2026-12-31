@@ -31,7 +31,7 @@ const attestationConsumerPolicy = read("scripts/attestation-consumer-policy.mjs"
 const attestationConsumerPolicyTests = read("scripts/attestation-consumer-policy.test.mjs");
 const attestationExpectedContext = read("scripts/attestation-expected-context.mjs");
 const attestationExpectedContextTests = read("scripts/attestation-expected-context.test.mjs");
-const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@ac403b4c9780ee4866cde12a0fcbb65236b24779";
+const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@acb36618b0907273ba525804be60abdc1141cc58";
 
 if (!/^  trusted-runner-proof:\s*$/m.test(callerWorkflow)) {
   fail("Pool Contract Validation must retain the trusted-runner-proof job");
