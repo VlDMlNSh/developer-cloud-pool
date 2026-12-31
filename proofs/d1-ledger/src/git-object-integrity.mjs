@@ -47,27 +47,44 @@ export async function verifyGitCommitObject({
   const actualSha = await hashGitObject("commit", rawBytes, maxBytes);
   if (actualSha !== expectedSha) fail("COMMIT_CONTENT_HASH_MISMATCH");
 
+  const headerLines = [];
+  let lineStart = 0;
   let separator = -1;
-  for (let index = 0; index + 1 < rawBytes.byteLength; index += 1) {
-    if (rawBytes[index] === 0x0a && rawBytes[index + 1] === 0x0a) {
+  for (let index = 0; index < rawBytes.byteLength; index += 1) {
+    if (rawBytes[index] !== 0x0a) continue;
+    if (index === lineStart) {
       separator = index;
       break;
     }
+    headerLines.push(rawBytes.subarray(lineStart, index));
+    lineStart = index + 1;
   }
-  if (separator < 0) fail("COMMIT_HEADER_INVALID");
-  let headerText;
-  try {
-    headerText = new TextDecoder("utf-8", { fatal: true }).decode(rawBytes.subarray(0, separator));
-  } catch {
-    fail("COMMIT_HEADER_ENCODING_INVALID");
+  if (separator < 0 || headerLines.length === 0) fail("COMMIT_HEADER_INVALID");
+
+  const treeHeaders = [];
+  for (const line of headerLines) {
+    if (line.length >= 5 &&
+        line[0] === 0x74 && line[1] === 0x72 &&
+        line[2] === 0x65 && line[3] === 0x65 && line[4] === 0x20) {
+      let value;
+      try {
+        value = new TextDecoder("ascii", { fatal: true }).decode(line);
+      } catch {
+        fail("COMMIT_TREE_HEADER_INVALID");
+      }
+      if (!/^tree [a-f0-9]{40}$/.test(value)) fail("COMMIT_TREE_HEADER_INVALID");
+      treeHeaders.push(value.slice(5));
+    }
   }
-  const headers = headerText.split("\n");
-  if (!headers[0] || !/^tree [a-f0-9]{40}$/.test(headers[0])) {
+  if (treeHeaders.length !== 1 || !headerLines[0] ||
+      treeHeaders[0] === undefined) fail("COMMIT_TREE_HEADER_INVALID");
+  const firstHeader = headerLines[0];
+  if (firstHeader.length !== 45 || firstHeader[0] !== 0x74 ||
+      firstHeader[1] !== 0x72 || firstHeader[2] !== 0x65 ||
+      firstHeader[3] !== 0x65 || firstHeader[4] !== 0x20) {
     fail("COMMIT_TREE_HEADER_INVALID");
   }
-  const treeHeaders = headers.filter((line) => line.startsWith("tree "));
-  if (treeHeaders.length !== 1) fail("COMMIT_TREE_HEADER_INVALID");
-  const rootTreeSha = headers[0].slice(5);
+  const rootTreeSha = treeHeaders[0];
   return Object.freeze({ objectType: "commit", objectSha: actualSha, rootTreeSha });
 }
 
