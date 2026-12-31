@@ -48,6 +48,14 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Verify checked-out reusable workflow source SHA
+        shell: bash
+        env:
+          PASS419_WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C trusted-source rev-parse HEAD)" = "$PASS419_WORKFLOW_SHA"
+
       - name: Bind target commit to authenticated GitHub event
         shell: bash
         env:
@@ -69,6 +77,7 @@ jobs:
               throw new Error("PASS419_PULL_REQUEST_TRUST_BOUNDARY_REJECTED");
             }
             targetSha = pr.head.sha;
+            if (!/^[a-f0-9]{40}$/.test(pr.base?.sha ?? "")) throw new Error("PASS419_BASE_SHA_INVALID");
           } else if (process.env.PASS419_EVENT_NAME === "push") {
             if (event.repository?.full_name !== repository ||
                 process.env.PASS419_GITHUB_REF !== "refs/heads/Основной" ||
@@ -121,6 +130,7 @@ jobs:
             e.repository === process.env.PASS419_REPOSITORY,
             e.targetCommitSha === process.env.PASS419_TARGET_SHA,
             e.candidateSha === process.env.PASS419_CANDIDATE_SHA,
+            e.baseCommitSha === (process.env.PASS419_BASE_SHA || null),
             e.trustedWorkflowRepository === process.env.PASS419_WORKFLOW_REPOSITORY,
             e.trustedWorkflowFilePath === process.env.PASS419_WORKFLOW_FILE_PATH,
             e.trustedWorkflowRef === process.env.PASS419_WORKFLOW_REF,
