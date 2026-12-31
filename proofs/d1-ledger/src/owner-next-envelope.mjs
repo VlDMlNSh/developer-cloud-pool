@@ -40,7 +40,7 @@ function sha(value) {
 
 export function assertNoDuplicateJsonKeys(source) {
   let i = 0;
-  const ws = () => { while (/[\\u0009\\u000a\\u000d\\u0020]/.test(source[i] ?? "")) i++; };
+  const ws = () => { while (/[ \t\r\n]/.test(source[i] ?? "")) i++; };
   function stringToken() {
     const start = i;
     if (source[i++] !== '"') reject("INVALID_JSON");
