@@ -61,9 +61,18 @@ if (!/export function evaluatePass419EventPolicy/.test(eventPolicy) ||
 }
 if (!/fork head repository/.test(eventPolicyTests) ||
     !/unsupported action/.test(eventPolicyTests) ||
-    !/push rejects repository/.test(eventPolicyTests) ||
-    !/synthetic merge SHA/.test(eventPolicyTests)) {
-  fail("PASS419 event-policy adversarial regression cases are missing");
+    !/push rejects repository identity/.test(eventPolicyTests) ||
+    !/synthetic merge SHA/.test(eventPolicyTests) ||
+    !/PR requires numeric ID and full name/.test(eventPolicyTests) ||
+    !/REPOSITORY_ID = 1445644538/.test(eventPolicy) ||
+    !/function repositoryIdentityMatches/.test(eventPolicy) ||
+    !/repositoryIdentityMatches\\(event\\.repository\\)/.test(eventPolicy) ||
+    !/repositoryIdentityMatches\\(pr\\.head\\?\\.repo\\)/.test(eventPolicy) ||
+    !/repositoryIdentityMatches\\(pr\\.base\\?\\.repo\\)/.test(eventPolicy)) {
+  fail("PASS419 event-policy repository identity binding or adversarial regression cases are missing");
+}
+if (!callerWorkflow.includes("node --test scripts/pass419-event-policy.test.mjs")) {
+  fail("Pool Contract Validation must execute PASS419 repository identity adversarial tests");
 }
 if (failures.length === 0) pass("trusted runner job, immutable pin, read-only permissions and event-policy tests are enforced");
 
