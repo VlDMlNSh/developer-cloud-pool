@@ -67,7 +67,7 @@ jobs:
           set -euo pipefail
           node --input-type=module <<'NODE'
           import fs from "node:fs";
-          import { evaluatePass419EventPolicy } from "./scripts/pass419-event-policy.mjs";
+          import { evaluatePass419EventPolicy } from "./trusted-source/scripts/pass419-event-policy.mjs";
           const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
           const result = evaluatePass419EventPolicy({
             eventName: process.env.PASS419_EVENT_NAME,
