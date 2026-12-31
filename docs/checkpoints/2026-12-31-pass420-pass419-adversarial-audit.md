@@ -1,0 +1,21 @@
+# PASS420 checkpoint — independent PASS419 adversarial audit (2026-12-31)
+
+- Status: audit findings VERIFIED; no source-code changes; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Audit base: PASS419 branch HEAD `727155e9db3bc638fc60bb4f20baa82abc771ee1`.
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #299 remains OPEN/DRAFT/UNMERGED; formal reviews 0.
+- Latest exact-head run `53021165013`: SUCCESS; reusable job `164174519557` SUCCESS; contract validator job `164174519007` SUCCESS; browser smoke SKIPPED by design.
+- PASS419 called-workflow identity was checked against actual logs: repo/path/ref/SHA all match immutable called revision `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`; checkout at that SHA and HEAD equality passed.
+- F420-01: workflow identity binding consistent with observed runner context — VERIFIED.
+- F420-02: inline event policy lacks isolated adversarial tests for fork/base mismatch, malformed payloads, unsupported events/actions, push mismatch and replay — VERIFIED GAP.
+- F420-03: `scripts/validate-pool-contract.mjs` does not assert presence/pin/condition/permissions of the PASS419 trusted-runner job — VERIFIED GAP.
+- F420-04: ruleset `26550182` ACTIVE but approvals required 0 and no required status checks; PR #299 has 0 formal reviews — VERIFIED GOVERNANCE GAP.
+- F420-05: evidence unsigned; ZIP digest is not inner JSON subject digest; no consumer verifier or atomic replay ledger — VERIFIED.
+- F420-06: Gitlinks recorded, submodule objects not traversed; SHA-256 Git object format unsupported/fail-closed — VERIFIED LIMITATION.
+- Reuse First: native GitHub job context, Artifact Attestations, `gh attestation verify`; no new dependencies or permissions.
+- No code, secrets, permissions, attestation, merge, deployment, D1 write, Cloudflare write or executor dispatch changed.
+- Actual engineering wall time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass420-pass419-adversarial-audit-2026-12-31/docs/reports/2026-12-31-pass420-pass419-adversarial-audit.md
+- PASS419 PR: https://github.com/VlDMlNSh/developer-cloud-pool/pull/299
+- Canonical MediaHub OS map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+- Next: PASS421 — pure event-policy evaluator/tests and validator coverage regression assertions; all authority remains disabled.
