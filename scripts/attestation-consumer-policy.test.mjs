@@ -10,6 +10,7 @@ import {
 
 const candidateSha = "a".repeat(40);
 const baseSha = "b".repeat(40);
+const sourceRepositorySha = "f".repeat(40);
 const signerWorkflowSha = "c".repeat(40);
 const subjectSha256 = "d".repeat(64);
 const manifestSha256 = "e".repeat(64);
@@ -27,6 +28,7 @@ const expected = Object.freeze({
   eventAction: "synchronize",
   candidateSha,
   baseSha,
+  sourceRepositorySha,
   sourceRef,
   signerWorkflowSha,
   workflowRunId,
@@ -46,6 +48,7 @@ function validEntry() {
     candidateSha,
     baseSha,
     targetSha: candidateSha,
+    sourceRepositorySha,
     trustedWorkflowPath: signerWorkflowPath,
     trustedWorkflowSha: signerWorkflowSha,
     workflowRunId,
@@ -74,7 +77,7 @@ function validEntry() {
           buildSignerDigest: signerWorkflowSha,
           runnerEnvironment: "github-hosted",
           sourceRepositoryURI: repoUri,
-          sourceRepositoryDigest: candidateSha,
+          sourceRepositoryDigest: sourceRepositorySha,
           sourceRepositoryRef: sourceRef,
           sourceRepositoryIdentifier: "1445644538",
           sourceRepositoryOwnerURI: "https://github.com/VlDMlNSh",
@@ -98,7 +101,7 @@ function validEntry() {
 
 function evaluate(entry = validEntry(), overrides = {}) {
   return evaluateGhAttestationConsumerPolicy({
-    output: [entry],
+    output: (typeof entry === "string" || Array.isArray(entry)) ? entry : [entry],
     verifierExitCode: 0,
     ghVersion: GH_CLI_PIN.version,
     ghArchiveSha256: GH_CLI_PIN.platformAssetSha256,
@@ -153,7 +156,7 @@ test("requires cryptographic CLI verifier exit code zero", () => {
 });
 
 test("accepts JSON string output and rejects malformed or non-array output", () => {
-  assert.equal(evaluate(JSON.stringify(validEntry())).policyStatus, "PASS");
+  assert.equal(evaluate(JSON.stringify([validEntry()])).policyStatus, "PASS");
   assert.throws(() => evaluate("not-json"), /GH_ATTESTATION_JSON_INVALID/);
   assert.throws(() => evaluate({}), /GH_ATTESTATION_RESULT_NOT_ARRAY/);
 });
@@ -223,7 +226,7 @@ test("requires GitHub-hosted runner and exact repository / owner identity", () =
 
 test("requires exact source commit digest", () => {
   const wrong = mutate(validEntry(), (x) => {
-    x.verificationResult.signature.certificate.sourceRepositoryDigest = "f".repeat(40);
+    x.verificationResult.signature.certificate.sourceRepositoryDigest = "0".repeat(40);
   });
   assert.throws(() => evaluate(wrong), /ATTESTATION_SOURCE_DIGEST_MISMATCH/);
 });
