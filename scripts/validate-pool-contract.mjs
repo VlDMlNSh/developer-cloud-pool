@@ -42,8 +42,11 @@ if (!/^    if: github\.event_name == 'pull_request' && github\.event\.pull_reque
 if (!callerWorkflow.split(/\r?\n/).some((line) => line.trim() === "uses: " + trustedWorkflowRef)) {
   fail("Trusted runner proof must call the approved immutable reusable-workflow revision");
 }
-if (!/^    permissions:\s*\n      contents: read\s*$/m.test(callerWorkflow)) {
-  fail("Trusted runner proof must declare contents: read only");
+if (!/^    permissions:\\s*\\n      actions: read\\s*\\n      contents: read\\s*$/m.test(callerWorkflow)) {
+  fail("Trusted runner proof must declare only actions: read and contents: read");
+}
+if (!/^permissions:\\s*\\n  actions: read\\s*\\n  contents: read\\s*$/m.test(trustedWorkflow)) {
+  fail("Trusted reusable workflow must declare only actions: read and contents: read");
 }
 if (!/workflow_call:/.test(trustedWorkflow) ||
     !/node --test scripts\/pass419-event-policy\.test\.mjs/.test(trustedWorkflow) ||
@@ -117,28 +120,28 @@ if (!/builds exact CLI selectors as an argv vector/.test(attestationInvocationTe
 }
 if (failures.length === 0) pass("PASS424 gh attestation invocation contract is present and fail-closed");
 
-if (!/export async function fetchAuthenticatedWorkflowRun/.test(attestationExpectedContext) ||
-    !/https:\\/\\/api\\.github\\.com\\/repos\\/VlDMlNSh\\/developer-cloud-pool\\/actions\\/runs\\//.test(attestationExpectedContext) ||
-    !/redirect: "error"/.test(attestationExpectedContext) ||
-    !/Authorization: "Bearer " \+ token/.test(attestationExpectedContext) ||
-    !/export function deriveTrustedAttestationRunContext/.test(attestationExpectedContext) ||
-    !/evaluatePass419EventPolicy/.test(attestationExpectedContext) ||
-    !/sourceRepositorySha: githubSha/.test(attestationExpectedContext) ||
-    !/candidateSha: eventBinding\.candidateSha/.test(attestationExpectedContext)) {
+if (!attestationExpectedContext.includes("export async function fetchAuthenticatedWorkflowRun") ||
+    !attestationExpectedContext.includes("https://api.github.com/repos/VlDMlNSh/developer-cloud-pool/actions/runs/") ||
+    !attestationExpectedContext.includes('redirect: "error"') ||
+    !attestationExpectedContext.includes('Authorization: "Bearer " + token') ||
+    !attestationExpectedContext.includes("export function deriveTrustedAttestationRunContext") ||
+    !attestationExpectedContext.includes("evaluatePass419EventPolicy") ||
+    !attestationExpectedContext.includes("sourceRepositorySha: githubSha") ||
+    !attestationExpectedContext.includes("candidateSha: eventBinding.candidateSha")) {
   fail("PASS425 must derive event-bound expected context from the authenticated GitHub run API");
 }
-if (!/rejects changed PR head\/base/.test(attestationExpectedContextTests) ||
-    !/changed run ID, attempt/.test(attestationExpectedContextTests) ||
-    !/forked head or base/.test(attestationExpectedContextTests) ||
-    !/fixed GitHub run endpoint/.test(attestationExpectedContextTests) ||
-    !/does not reflect transport/.test(attestationExpectedContextTests)) {
+if (!attestationExpectedContextTests.includes("rejects changed PR head/base") ||
+    !attestationExpectedContextTests.includes("changed run ID, attempt") ||
+    !attestationExpectedContextTests.includes("forked head or base") ||
+    !attestationExpectedContextTests.includes("fixed GitHub run endpoint") ||
+    !attestationExpectedContextTests.includes("does not reflect transport")) {
   fail("PASS425 authenticated context adversarial tests are incomplete");
 }
-if (!/node --test scripts\\/attestation-expected-context\\.test\\.mjs/.test(callerWorkflow) ||
-    !/node --test scripts\\/attestation-expected-context\\.test\\.mjs/.test(trustedWorkflow) ||
-    !/GITHUB_TOKEN: \\$\\{\\{ github\\.token \\}\\}/.test(trustedWorkflow) ||
-    !/pass425-expected-context\\.json/.test(trustedWorkflow) ||
-    !/mode: 0o600/.test(trustedWorkflow)) {
+if (!callerWorkflow.includes("node --test scripts/attestation-expected-context.test.mjs") ||
+    !trustedWorkflow.includes("node --test scripts/attestation-expected-context.test.mjs") ||
+    !trustedWorkflow.includes("GITHUB_TOKEN: ${{ github.token }}") ||
+    !trustedWorkflow.includes("pass425-expected-context.json") ||
+    !trustedWorkflow.includes("mode: 0o600")) {
   fail("PASS425 expected-context suite and protected trusted-runner integration are incomplete");
 }
 if (/id-token:\\s*write|attestations:\\s*write|artifact-metadata:\\s*write/.test(trustedWorkflow)) {
