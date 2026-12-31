@@ -45,8 +45,10 @@ Official references:
   - called workflow SHA `acb36618b0907273ba525804be60abdc1141cc58`
   - run ID `53041564425`, attempt `1`
   - PASS425 authenticated event/run context: PASS.
-- PASS425 trusted-workflow adversarial test run: 17 passed, 0 failed, 0 skipped.
-- PASS419 event-policy tests, immutable object acquisition, and bounded Git object graph verification also passed in the trusted proof job.
+- PASS425 trusted-workflow adversarial test run on the review baseline: 17 passed, 0 failed, 0 skipped.
+- PASS428 correction exact PR-head run [53043159163](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043159163): SUCCESS at `2020e4984aafe6dfc0e0eb684d83f33aa8605372`.
+- Validation job [164247306126](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043159163/job/164247306126): SUCCESS.
+- Trusted runner proof job [164247306436](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043159163/job/164247306436): SUCCESS; PASS425 suite 18 passed, 0 failed, 0 skipped; immutable object acquisition, event-bound verification, and bounded Git object graph verification passed.
 - Browser smoke: SKIPPED by explicit condition; not part of this review.
 
 ## Review findings
@@ -79,6 +81,16 @@ Official references:
 - This PASS428 is an internal implementation review, not independent security review.
 - Do not merge the stacked PRs or start F-02 until independent review and required governance controls are established.
 
+## PASS428 runtime-state correction
+
+- A trusted-runner execution at head `1692ef142f8dd1285ff5e98ee0e0a0a9ae83fe86` failed at `PASS425_API_RUN_BINDING_MISMATCH` during expected-context derivation.
+- The guard accepted only `runMetadata.status === "in_progress"`. The API status value at the exact failure instant was not captured in the job output; therefore the precise historical status is **NOT VERIFIED**.
+- The adapter now accepts only `queued` or `in_progress`, while retaining exact run ID, attempt, event, repository, caller workflow path, and trusted workflow identity checks.
+- Added an adversarial regression test proving that `queued` is accepted; completed/other status remains rejected.
+- The static pool validator now enforces the narrow allowed-status contract and regression-test marker.
+- Trusted reusable workflow is pinned to immutable revision `a1fb6ebfea0d366ebf38a802c30a802d748d509c`.
+- Exact PR-head CI at `2020e4984aafe6dfc0e0eb684d83f33aa8605372` passed after the correction. The earlier failed run is retained as a known historical failure; it is not erased by the successful rerun.
+
 ## Executor state
 
 - Gemini dispatch controller on canonical `Основной`: NOT FOUND (404); dispatch NOT RUN.
@@ -89,7 +101,7 @@ Official references:
 ## Metrics and disposition
 
 - PASS427 exact-head CI remains green at the reviewed source head.
-- PASS428 introduced no source-code changes; this report/checkpoint are documentation artifacts.
+- PASS428 includes a narrow source correction to tolerate the GitHub Actions run-status startup transition, plus one regression test and validator enforcement. Report/checkpoint/context are documentation artifacts.
 - Actual engineering time: NOT RECORDED.
 - Estimated engineering time: NOT RECORDED.
 - Defects: no new code defect confirmed in this review; F-02 remains a material integration gap.
