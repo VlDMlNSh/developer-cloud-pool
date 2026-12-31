@@ -167,6 +167,7 @@ function main(targetSha) {
     repository: process.env.PASS419_REPOSITORY ?? null,
     targetCommitSha: targetSha,
     candidateSha: process.env.PASS419_CANDIDATE_SHA ?? null,
+    baseCommitSha: process.env.PASS419_BASE_SHA || null,
     callerEvent: process.env.GITHUB_EVENT_NAME ?? null,
     runId: process.env.GITHUB_RUN_ID ?? null,
     runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null,
