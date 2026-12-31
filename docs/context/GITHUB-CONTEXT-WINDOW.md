@@ -1,3 +1,24 @@
+## PASS405 — five-profile Agent Orchestration Contract v1 (2026-12-31)
+
+- Status: specification SUCCEEDED on the docs branch; runtime NOT IMPLEMENTED; agent dispatch NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical Cloud Pool default branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Candidate code baseline inspected: PR #290 @ `6efcc3b45a74d8afeb7720f3526b246e26f10999`. Exact-head Pool Contract Validation run 52714797886 SUCCESS and Isolated D1 Ledger Proof run 52714797858 SUCCESS, both push events on that exact SHA.
+- Documentation branch `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27` started at `2d8cc278f3920afa7645287fc66122aa61335cc2`; PASS405 contract/report/checkpoint published in commit `0fc14b320e026ff7132e8a4cea902650f2aa35e4`. PR #283 remains OPEN/DRAFT/UNMERGED with 0 formal reviews.
+- PR #288: OPEN/DRAFT/UNMERGED, head `bf966bfeb4598bc0f8d23e38560489e0f3c110f4`; PR #289: OPEN/DRAFT/UNMERGED, head `12e2cbee5326ad910d468e96c214193f520184e1`; PR #290: OPEN/DRAFT/UNMERGED, head `6efcc3b45a74d8afeb7720f3526b246e26f10999`; all formal reviews 0.
+- Issue #96 OPEN/fail-closed. Current `.github/workflows/next-event-controller.yml` is read-only owner-event attestation; it reports dispatch/execution false, durable admission NOT RUN and provider call NOT RUN. `pool-supervisor.yml` is retired/heartbeat-only. `.github/workflows/gemini-batch-dispatch-controller.yml` was NOT FOUND on the canonical Cloud Pool default branch.
+- Issues #94/#96 contain historical four-child/four-agent topology language. The new five-profile design does not silently amend them and does not imply five dispatches per run. A reviewed issue/schema migration must settle role mapping and fan-out before dispatcher implementation. Aider is conditional and is never auto-dispatched.
+- Role map: Gemini CLI = read-only RESEARCH; Claude Code = sole IMPLEMENTATION owner per task; Aider = conditional PATCHES in its own worktree/task; OpenHands = TESTING with no tracked source writes; Goose = read-only AUDIT, not global dispatcher.
+- One dispatcher, immutable Task Contract, unique Development Run, one writer lease per task, isolated worktrees, SHA-bound evidence, idempotency, fencing/recovery, quota bounds and acceptance gates are specified in `docs/architecture/AGENT-ORCHESTRATION-CONTRACT-V1.md`.
+- Reuse First checked official upstream docs for Gemini CLI, Claude Code, Aider, OpenHands and Goose. No runtime or dependency installed; no source vendored.
+- Ruleset #26550182 ACTIVE on canonical `refs/heads/Основной`: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals configured 0, no bypass actors, current-user bypass never.
+- Cloudflare connector sees only account `c3bdc38d5b8dd4a3525add3674f4536a`; existing Pages owner account `236595d3-f486-4aff-b485-f1c06dad2ea2` remains unavailable.
+- Documentation-only: no code/workflow/schema changes. Markdown fenced-block/content checks and manual consistency review passed. Code tests and docs-branch CI: NOT RUN.
+- No dispatch/provider calls/secrets reads/D1 writes/Cloudflare writes/deployments/merges/production mutations. Actual elapsed time not instrumented.
+- Report: [PASS405](../reports/2026-12-31-pass405-agent-orchestration-contract-v1.md); checkpoint: [PASS405 checkpoint](../checkpoints/2026-12-31-pass405-agent-orchestration-contract-v1.md).
+- Next: reconcile Issue #96 role/fan-out semantics, then implement a pure immutable Task Contract schema/validator with adversarial no-secret tests on an isolated branch; preserve all dispatch-off gates.
+- MediaHub canonical map (separate project): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
 ## PASS404 — stacked security branch exact-head CI (2026-12-30)
 
 - Canonical Cloud Pool default branch `Основной` confirmed in repository branch listing @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
