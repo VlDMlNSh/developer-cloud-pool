@@ -127,6 +127,7 @@ function validateExpected(expected) {
     reject("ATTESTATION_EXPECTED_COMMIT_SHA_INVALID");
   }
   const sourceRef = expected.sourceRef;
+  if (!nonEmpty(sourceRef)) reject("ATTESTATION_EXPECTED_SOURCE_REF_INVALID");
   const validPullRef = /^refs\/pull\/[1-9][0-9]*\/merge$/.test(sourceRef);
   const branchName = sourceRef.startsWith("refs/heads/") ? sourceRef.slice("refs/heads/".length) : "";
   const branchSegments = branchName.split("/");
