@@ -111,6 +111,12 @@ test("rejects forked head or base repositories", () => {
   }
 });
 
+test("accepts queued status while the Actions run metadata is becoming visible", () => {
+  const input = fixture();
+  input.runMetadata.status = "queued";
+  assert.equal(deriveTrustedAttestationRunContext(input).workflowRunId, Number(input.runId));
+});
+
 test("rejects a changed run ID, attempt, event, status or workflow path", () => {
   const mutations = [
     (x) => { x.runMetadata.id += 1; },
