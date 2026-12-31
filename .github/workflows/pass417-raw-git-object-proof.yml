@@ -1,6 +1,13 @@
 name: PASS417 Raw Git Object Acquisition Proof
 
 on:
+  push:
+    branches:
+      - "security/pass*"
+    paths:
+      - ".github/workflows/pass417-raw-git-object-proof.yml"
+      - "proofs/d1-ledger/scripts/pass417-raw-git-object-proof.mjs"
+      - "proofs/d1-ledger/src/git-object-integrity.mjs"
   pull_request:
     paths:
       - ".github/workflows/pass417-raw-git-object-proof.yml"
