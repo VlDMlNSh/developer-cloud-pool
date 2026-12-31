@@ -33,6 +33,12 @@ const attestationExpectedContext = read("scripts/attestation-expected-context.mj
 const attestationExpectedContextTests = read("scripts/attestation-expected-context.test.mjs");
 const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@a1fb6ebfea0d366ebf38a802c30a802d748d509c";
 
+if (!callerWorkflow.includes('"docs/context/**"') ||
+    !callerWorkflow.includes('"docs/checkpoints/**"') ||
+    !callerWorkflow.includes('"docs/reports/**"')) {
+  fail("Pool Contract Validation must run for Context Window, checkpoint and report updates");
+}
+
 if (!/^  trusted-runner-proof:\s*$/m.test(callerWorkflow)) {
   fail("Pool Contract Validation must retain the trusted-runner-proof job");
 }
