@@ -15,8 +15,8 @@
 
 - Canonical target SHA: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (`Основной`).
 - Candidate branch: `security/pass419-trusted-runner-workflow-2026-12-31`.
-- Candidate branch HEAD at PR creation: `d8e9ad6f4fc218206c3db2a8e136cf6a5d8069e0`; current reviewed candidate is tracked by PR #299.
-- Called reusable workflow immutable candidate revision: `9dc1456c821b1f2768c9f9023dc9e3f28cac165c`.
+- Candidate branch final tested HEAD: `3fed32f4144524b05f1066863783de33c6f42417`; PR #299.
+- Called reusable workflow immutable candidate revision: `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`.
 - Caller test workflow pins the called workflow by this full SHA.
 - Scope: build a read-only reusable workflow that independently checks out its own code at the called-workflow SHA, binds the target commit to the GitHub event payload, verifies bounded raw Git commit/tree/blob object hashes, runs synthetic adversarial tests and uploads a non-authoritative evidence artifact.
 - No signing, OIDC, attestation permission, executor, dispatcher, file-write integration, secret, hosted D1, Cloudflare write/deploy, production change or merge.
@@ -34,7 +34,7 @@
 
 Added:
 - `.github/workflows/pass419-trusted-runner-proof.yml` — reusable workflow, `workflow_call` only, top-level `contents: read`, Ubuntu 24.04, 8-minute timeout.
-- `.github/workflows/pool-contract-validation.yml` — existing PR validation workflow now invokes the reusable workflow pinned to `9dc1456c821b1f2768c9f9023dc9e3f28cac165c`. A separate new caller workflow was removed because GitHub did not schedule newly introduced workflow files before merge.
+- `.github/workflows/pool-contract-validation.yml` — existing PR validation workflow now invokes the reusable workflow pinned to `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`. A separate new caller workflow was removed because GitHub did not schedule newly introduced workflow files before merge.
 - `scripts/pass419-trusted-runner-proof.mjs` — self-contained bounded Git object verifier.
 - `scripts/pass419-trusted-runner-proof.test.mjs` — synthetic parser/hash adversarial tests.
 
@@ -76,7 +76,9 @@ Added:
 - The PR caller is pinned to the reusable workflow commit `9dc1456c821b1f2768c9f9023dc9e3f28cac165c`, not a mutable branch/tag.
 - Synthetic tests cover canonical Git object framing, forged SHA rejection, commit root-tree cardinality/shape, valid file/directory/symlink/gitlink modes, malformed tree records, unsupported modes, duplicate/unsafe names, invalid UTF-8 and truncated object IDs.
 - PR run `53020745038` was created for exact candidate SHA `c1ba887ac325a1c5c0e560f098666a4fcb9d1265`. At initial read, reusable proof job `164173090425` and workflow validation job `164173089799` were QUEUED; exact-head runtime, called-workflow identity, object traversal, artifact upload and YAML/security outcomes remain PENDING until final readback.
-- No local/remote test result is claimed in this report yet.
+- Node adversarial tests: 5/5 PASS. Reusable workflow identity checks, checkout-at-called-workflow-SHA, checkout HEAD equality, event target/base SHA binding, immutable target acquisition, full bounded object graph, evidence assertions and artifact upload all PASS.
+- Evidence: target/candidate SHA `3fed32f4144524b05f1066863783de33c6f42417`; base SHA `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; called workflow SHA `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`; root tree `d91cea60c26eda476d649e11dde99a2f825dbaf9`; 17 unique trees / 17 occurrences; 74 unique blobs; 90 entries; 0 symlinks; 0 gitlinks; 837,982 unique object bytes; manifest SHA-256 `26ac6b01a2f57d962170798b18fa6373d8fa954c4418a5f78e8ca08ff6586e70`.
+- Evidence artifact ID `18352098017`, 714 bytes, 7-day retention, artifact ZIP digest `sha256:dbb554f956b329bb92a909fe0a4a0c4ce38f2d9b9f5d1dfd8fdd467de1f3d853`. This digest is for the uploaded ZIP, not the inner JSON subject. No attestation binds it.
 
 ## Governance and project state
 
@@ -92,7 +94,7 @@ Added:
 - New reusable workflow: 1; existing validation workflow modified: 1. A separate caller file was created then removed after the PR trigger limitation was observed.
 - Dependencies added: 0.
 - Attestation generation / independent verification: 0 (NOT RUN).
-- Tests executed and verified: pending exact-head workflow run.
+- Tests: 5/5 synthetic tests PASS; exact-head workflow and Pool Contract Validation PASS; artifact upload PASS.
 - Dispatches / merges / deployments: 0.
 - Actual engineering wall time: NOT RECORDED.
 - Critical path: validate called-workflow identity and object proof on exact PR head → independent review/merge into canonical → update/pin callers to canonical trusted SHA → add signed subject and consumer verification → anti-replay ledger → dispatcher/safe-write integration.
