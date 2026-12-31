@@ -1,0 +1,62 @@
+name: PASS417 Raw Git Object Acquisition Proof
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/pass417-raw-git-object-proof.yml"
+      - "proofs/d1-ledger/scripts/pass417-raw-git-object-proof.mjs"
+      - "proofs/d1-ledger/src/git-object-integrity.mjs"
+      - "proofs/d1-ledger/package.json"
+      - "proofs/d1-ledger/package-lock.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pass417-raw-git-object-proof-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-immutable-objects:
+    name: Verify raw commit and tree objects on ephemeral runner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Checkout the immutable PASS415 target without credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 12b66e3f993286538ee4fcd15df06257c82d85d7
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up pinned Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.9.0
+          check-latest: false
+          package-manager-cache: false
+
+      - name: Verify exact checkout and Git object database
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "12b66e3f993286538ee4fcd15df06257c82d85d7"
+          git cat-file -e "12b66e3f993286538ee4fcd15df06257c82d85d7^{commit}"
+          node proofs/d1-ledger/scripts/pass417-raw-git-object-proof.mjs | tee "$RUNNER_TEMP/pass417-evidence.json"
+          node -e 'const fs=require("node:fs");const p=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(p.provenanceStatus!=="NOT_VERIFIED"||p.dispatch!==false||p.executionAuthorized!==false||p.commitObjectShaVerified!==p.targetCommitSha||p.checkoutSha!==p.targetCommitSha)process.exit(1);console.log("PASS417 bounded object integrity assertions: PASS")' "$RUNNER_TEMP/pass417-evidence.json"
+
+      - name: Publish non-authoritative evidence summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## PASS417 raw Git object proof"
+            echo "- Target: `12b66e3f993286538ee4fcd15df06257c82d85d7`"
+            echo "- This job is a bounded acquisition/integrity experiment only."
+            echo "- Provenance remains NOT_VERIFIED; dispatch and execution authorization remain false."
+            if [ -f "$RUNNER_TEMP/pass417-evidence.json" ]; then
+              echo '~~~json'
+              cat "$RUNNER_TEMP/pass417-evidence.json"
+              echo '~~~'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
