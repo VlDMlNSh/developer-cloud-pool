@@ -1,3 +1,21 @@
+## PASS412 — independent adversarial review of Task Contract path policy (2026-12-31)
+
+- Status: adversarial review SUCCEEDED WITH NO CONFIRMED IMPLEMENTATION DEFECT within documented evaluator scope; trusted Git-tree inventory/provenance design SPECIFIED; inventory implementation NOT RUN; formal independent GitHub review NOT VERIFIED; PR #295 OPEN/DRAFT/UNMERGED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical Cloud Pool default branch `Основной` re-read @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Reviewed PR #295 exact candidate SHA `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`; base PASS410 `b7e5c98a7d703deb7a94bfe73106dda1e32465ec`. PR OPEN/DRAFT/UNMERGED, mergeable=true, 4 files, 532 additions / 1 deletion, formal reviews 0, review threads 0.
+- Re-read full PR diff, implementation blob `7316a4cae4b558f2a736f98f2d298384c6e61e25`, test blob `824fe6aca02056efa941e02bda1685a3966a5084`, PASS411 report/checkpoint. Adversarial review covered glob matching, path normalization, allow/deny precedence, malformed/Unicode paths, separators, inventory shape, same-SHA binding, incomplete inventory and non-authorization. No confirmed false-ALLOW or traversal defect found within documented ASCII path contract.
+- Scope limitations: helper trusts caller-supplied inventory assertions; it does not authenticate producer, prove exhaustive traversal, protect filesystem races/hardlinks/mounts, constrain symlink creation during a multi-file task, or integrate with executor writes.
+- Exact-head Actions run [52979715597](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52979715597) and job [164035611968](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52979715597/job/164035611968) SUCCESS at exact candidate SHA; 15/15 files, 238/238 tests, path policy suite 36/36, npm check, pinned zizmor and Pages staging validation successful; no deployment. GitHub combined commit-status endpoint separately returned pending with zero status contexts; do not conflate it with Actions run.
+- Ruleset #26550182 re-read ACTIVE on canonical: PR required; deletion/non-fast-forward blocked; review-thread resolution required; configured approvals 0; no bypass actors; current-user bypass never. Issues #94/#96 OPEN.
+- Trusted inventory design: pin immutable commit and root tree SHA; traverse all Git objects completely; identify symlinks by mode 120000; preserve lossless path encoding; reject truncation/missing objects/unsupported entries; produce deterministic manifest/digest; authenticate producer and verify attestation independently; fail closed on any incomplete evidence.
+- Reuse First: Git plumbing/object database for enumeration; GitHub Actions provenance/attestation only after entitlement and trust constraints are verified. No dependencies added.
+- No source/workflow changes; no formal PR review/approval; no agent dispatch, provider calls, secret reads, hosted D1, Cloudflare writes/deployments, production mutations or merges.
+- Actual engineering wall time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass412-independent-path-policy-review.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass412-independent-path-policy-review.md
+- Next: PASS413 — implement a read-only deterministic Git-tree symlink inventory producer pinned to immutable commit/tree SHA, with fail-closed traversal completeness and manifest tests. No executor integration or dispatch.
+- MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
 ## PASS411 — bounded Task Contract repository path policy (2026-12-31)
 
 - Status: implementation SUCCEEDED; exact-head CI VERIFIED; PR #295 OPEN/DRAFT/UNMERGED; independent review NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
