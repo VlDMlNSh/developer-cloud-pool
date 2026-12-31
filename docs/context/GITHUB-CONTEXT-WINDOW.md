@@ -1,3 +1,34 @@
+# CURRENT CONTEXT — PASS420 (2026-12-31)
+
+> Latest continuation snapshot. Re-read GitHub refs, PRs, CI and governance before each subsequent pass. Historical project context remains below.
+
+## Current repository and governance
+- Cloud Pool: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS419 branch `security/pass419-trusted-runner-workflow-2026-12-31`: HEAD `727155e9db3bc638fc60bb4f20baa82abc771ee1`; PR #299 OPEN/DRAFT/UNMERGED; 0 formal reviews.
+- PASS420 audit branch: `security/pass420-pass419-adversarial-audit-2026-12-31`; based on PASS419 HEAD above.
+- PR #294–#299 remain OPEN/DRAFT/UNMERGED in latest audit read. PR #299 latest observed run `53021165013` SUCCESS; reusable job `164174519557` SUCCESS; contract validator job `164174519007` SUCCESS; browser smoke SKIPPED.
+- Ruleset #26550182 ACTIVE on canonical: PR required, deletion/non-fast-forward prohibited, review-thread resolution required, approvals 0, no required status checks in returned rules, no bypass actors, current-user bypass never.
+- PR #299's trusted workflow identity was checked against actual runner logs and matched immutable called workflow SHA `6264e1ed69aa5adb5982ae1c12fa3b7a4c61de44`.
+- PASS420 identified missing isolated event-policy adversarial tests and missing PASS419 trusted-job assertions in `scripts/validate-pool-contract.mjs`. These are documented gaps, not fixed in PASS420.
+- Evidence remains unsigned; ZIP digest is not the inner JSON subject digest; no consumer verifier or atomic replay ledger. `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`.
+- Gemini controller on canonical was not rechecked in PASS420; dispatch NOT RUN. No secrets read, executor dispatch, merge or deployment.
+- Cloudflare account mismatch remains a hard block on writes/deployments. No paid fallback; public GitHub Free only.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+## PASS420 audit result
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass420-pass419-adversarial-audit-2026-12-31/docs/reports/2026-12-31-pass420-pass419-adversarial-audit.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass420-pass419-adversarial-audit-2026-12-31/docs/checkpoints/2026-12-31-pass420-pass419-adversarial-audit.md
+- Findings F420-01 through F420-06: workflow identity VERIFIED against runner logs; event-policy test coverage GAP; validator trusted-job enforcement GAP; governance required approvals/status checks GAP; unsigned evidence/replay GAP; gitlink/SHA-256 limitations documented.
+- PASS420 changed documentation only; source changes 0; new tests 0; existing PASS419 suite observed at 5/5 PASS; actual engineering wall time NOT RECORDED.
+- Next PASS421: implement pure event-policy evaluator and adversarial fixtures; add validator regression assertions for trusted-runner job presence/pin/condition/permissions. Keep authority disabled.
+
+## MediaHub OS boundary
+- Contour B remains BLOCKED.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 # CURRENT CONTEXT — PASS419 (2026-12-31)
 
 > Latest continuation snapshot. Re-read GitHub refs, PRs, CI and governance before each subsequent pass. Historical project context remains below.
