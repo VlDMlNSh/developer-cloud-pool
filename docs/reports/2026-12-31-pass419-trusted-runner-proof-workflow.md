@@ -15,7 +15,7 @@
 
 - Canonical target SHA: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (`Основной`).
 - Candidate branch: `security/pass419-trusted-runner-workflow-2026-12-31`.
-- Candidate branch HEAD before documentation commits: `b060980e558601dc8225b3509b6813211397fef9`.
+- Candidate branch HEAD at PR creation: `d8e9ad6f4fc218206c3db2a8e136cf6a5d8069e0`; current reviewed candidate is tracked by PR #299.
 - Called reusable workflow immutable candidate revision: `9dc1456c821b1f2768c9f9023dc9e3f28cac165c`.
 - Caller test workflow pins the called workflow by this full SHA.
 - Scope: build a read-only reusable workflow that independently checks out its own code at the called-workflow SHA, binds the target commit to the GitHub event payload, verifies bounded raw Git commit/tree/blob object hashes, runs synthetic adversarial tests and uploads a non-authoritative evidence artifact.
@@ -34,7 +34,7 @@
 
 Added:
 - `.github/workflows/pass419-trusted-runner-proof.yml` — reusable workflow, `workflow_call` only, top-level `contents: read`, Ubuntu 24.04, 8-minute timeout.
-- `.github/workflows/pass419-trusted-runner-proof-caller.yml` — PR test caller pinned to immutable called-workflow SHA `9dc1456c821b1f2768c9f9023dc9e3f28cac165c`.
+- `.github/workflows/pool-contract-validation.yml` — existing PR validation workflow now invokes the reusable workflow pinned to `9dc1456c821b1f2768c9f9023dc9e3f28cac165c`. A separate new caller workflow was removed because GitHub did not schedule newly introduced workflow files before merge.
 - `scripts/pass419-trusted-runner-proof.mjs` — self-contained bounded Git object verifier.
 - `scripts/pass419-trusted-runner-proof.test.mjs` — synthetic parser/hash adversarial tests.
 
@@ -75,7 +75,7 @@ Added:
 - Source/workflow files and tests are committed to the candidate branch.
 - The PR caller is pinned to the reusable workflow commit `9dc1456c821b1f2768c9f9023dc9e3f28cac165c`, not a mutable branch/tag.
 - Synthetic tests cover canonical Git object framing, forged SHA rejection, commit root-tree cardinality/shape, valid file/directory/symlink/gitlink modes, malformed tree records, unsupported modes, duplicate/unsafe names, invalid UTF-8 and truncated object IDs.
-- Exact-head runtime test, called-workflow identity context behavior, object graph traversal, artifact upload, YAML/security audit and merge-result CI are **PENDING**. Do not mark them successful until run IDs and exact SHA are read back.
+- PR run `53020745038` was created for exact candidate SHA `c1ba887ac325a1c5c0e560f098666a4fcb9d1265`. At initial read, reusable proof job `164173090425` and workflow validation job `164173089799` were QUEUED; exact-head runtime, called-workflow identity, object traversal, artifact upload and YAML/security outcomes remain PENDING until final readback.
 - No local/remote test result is claimed in this report yet.
 
 ## Governance and project state
@@ -89,7 +89,7 @@ Added:
 ## Metrics
 
 - New source files: 2.
-- New workflow files: 2.
+- New reusable workflow: 1; existing validation workflow modified: 1. A separate caller file was created then removed after the PR trigger limitation was observed.
 - Dependencies added: 0.
 - Attestation generation / independent verification: 0 (NOT RUN).
 - Tests executed and verified: pending exact-head workflow run.
@@ -99,7 +99,7 @@ Added:
 
 ## Next
 
-PASS420 — inspect exact-head and merge-ref CI for PASS419, correct any runtime defects, independently verify artifact evidence and called-workflow identity, then harden consumer-side attestation policy design. Do not add signing permissions until PASS419 reusable workflow is merged into canonical after review. Do not merge this PR without independent review and complete governance/CI checks.
+PASS420 — finish exact-head CI for run `53020745038`, inspect reusable-workflow job logs and evidence artifact, correct runtime defects, then test independent consumer policy. Do not add signing permissions until workflow is merged into canonical after review. Do not add signing permissions until PASS419 reusable workflow is merged into canonical after review. Do not merge this PR without independent review and complete governance/CI checks.
 
 ## References
 
