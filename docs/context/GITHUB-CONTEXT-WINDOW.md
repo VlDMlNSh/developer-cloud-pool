@@ -15,7 +15,7 @@
 - CI evidence: PASS423 consumer suite 22/22; PASS424 invocation suite 8/8; 0 failed/skipped; all 8 workflow YAML files parsed; `POOL_CONTRACT_VALIDATION=PASS`. Trusted runner proof and browser smoke skipped for the push event.
 - Ruleset #26550182 ACTIVE on canonical. PR required; deletion/non-fast-forward prohibited; conversation resolution required; approvals configured 0; no required status checks; bypass actors none; current-user bypass never.
 - Gemini controller `.github/workflows/gemini-batch-dispatch-controller.yml` absent on canonical: dispatch NOT RUN.
-- SentinelX dispatch NOT RUN; no executor qualified in PASS424. Cloudflare writes/deploy remain BLOCKED by previously observed account identity mismatch.
+- SentinelX recheck: 0 connected, 8 offline, 3 disabled; Free plan, one active slot. Capabilities query returned agent_offline, so host capabilities/allowlists are NOT VERIFIED; executor dispatch NOT RUN. Cloudflare writes/deploy remain BLOCKED by previously observed account identity mismatch.
 - Contour A NOT ACCEPTED. Contour B BLOCKED.
 
 ## PASS424 — GitHub CLI attestation invocation contract
