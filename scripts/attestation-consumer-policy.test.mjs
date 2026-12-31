@@ -158,7 +158,7 @@ test("requires cryptographic CLI verifier exit code zero", () => {
 test("accepts JSON string output and rejects malformed or non-array output", () => {
   assert.equal(evaluate(JSON.stringify([validEntry()])).policyStatus, "PASS");
   assert.throws(() => evaluate("not-json"), /GH_ATTESTATION_JSON_INVALID/);
-  assert.throws(() => evaluate({}), /GH_ATTESTATION_RESULT_NOT_ARRAY/);
+  assert.throws(() => evaluate(validEntry(), { output: {} }), /GH_ATTESTATION_RESULT_NOT_ARRAY/);
 });
 
 test("rejects zero, multiple and ambiguous attestation results", () => {
@@ -179,7 +179,7 @@ test("rejects missing bundle or unrecognised CLI JSON schema", () => {
 
 test("requires a certificate and the exact GitHub OIDC issuer", () => {
   const noCert = mutate(validEntry(), (x) => { delete x.verificationResult.signature.certificate; });
-  assert.throws(() => evaluate(noCert), /ATTESTATION_CERTIFICATE_SCHEMA_INVALID/);
+  assert.throws(() => evaluate(noCert), /GH_ATTESTATION_SIGNATURE_SCHEMA_INVALID/);
   const badIssuer = mutate(validEntry(), (x) => {
     x.verificationResult.signature.certificate.issuer = "https://attacker.example";
   });
