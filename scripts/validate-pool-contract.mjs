@@ -42,10 +42,10 @@ if (!/^    if: github\.event_name == 'pull_request' && github\.event\.pull_reque
 if (!callerWorkflow.split(/\r?\n/).some((line) => line.trim() === "uses: " + trustedWorkflowRef)) {
   fail("Trusted runner proof must call the approved immutable reusable-workflow revision");
 }
-if (!/^    permissions:\\s*\\n      actions: read\\s*\\n      contents: read\\s*$/m.test(callerWorkflow)) {
+if (!callerWorkflow.includes("    permissions:\n      actions: read\n      contents: read")) {
   fail("Trusted runner proof must declare only actions: read and contents: read");
 }
-if (!/^permissions:\\s*\\n  actions: read\\s*\\n  contents: read\\s*$/m.test(trustedWorkflow)) {
+if (!trustedWorkflow.includes("permissions:\n  actions: read\n  contents: read")) {
   fail("Trusted reusable workflow must declare only actions: read and contents: read");
 }
 if (!/workflow_call:/.test(trustedWorkflow) ||
@@ -144,7 +144,9 @@ if (!callerWorkflow.includes("node --test scripts/attestation-expected-context.t
     !trustedWorkflow.includes("mode: 0o600")) {
   fail("PASS425 expected-context suite and protected trusted-runner integration are incomplete");
 }
-if (/id-token:\\s*write|attestations:\\s*write|artifact-metadata:\\s*write/.test(trustedWorkflow)) {
+if (trustedWorkflow.includes("id-token: write") ||
+    trustedWorkflow.includes("attestations: write") ||
+    trustedWorkflow.includes("artifact-metadata: write")) {
   fail("PASS425 must not enable OIDC or attestation signing permissions");
 }
 if (failures.length === 0) pass("PASS425 authenticated expected context is fail-closed and read-only");
