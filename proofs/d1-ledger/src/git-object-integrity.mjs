@@ -17,15 +17,6 @@ function hex(bytes) {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-function fromHex(value) {
-  if (!SHA40.test(value)) fail("OBJECT_SHA_INVALID");
-  const bytes = new Uint8Array(20);
-  for (let index = 0; index < 20; index += 1) {
-    bytes[index] = Number.parseInt(value.slice(index * 2, index * 2 + 2), 16);
-  }
-  return bytes;
-}
-
 async function hashGitObject(type, payload, maxBytes) {
   if (type !== "commit" && type !== "tree") fail("OBJECT_TYPE_UNSUPPORTED");
   if (!isBytes(payload)) fail("OBJECT_BYTES_INVALID");
@@ -56,15 +47,21 @@ export async function verifyGitCommitObject({
   const actualSha = await hashGitObject("commit", rawBytes, maxBytes);
   if (actualSha !== expectedSha) fail("COMMIT_CONTENT_HASH_MISMATCH");
 
-  let text;
+  let separator = -1;
+  for (let index = 0; index + 1 < rawBytes.byteLength; index += 1) {
+    if (rawBytes[index] === 0x0a && rawBytes[index + 1] === 0x0a) {
+      separator = index;
+      break;
+    }
+  }
+  if (separator < 0) fail("COMMIT_HEADER_INVALID");
+  let headerText;
   try {
-    text = new TextDecoder("utf-8", { fatal: true }).decode(rawBytes);
+    headerText = new TextDecoder("utf-8", { fatal: true }).decode(rawBytes.subarray(0, separator));
   } catch {
     fail("COMMIT_HEADER_ENCODING_INVALID");
   }
-  const separator = text.indexOf("\n\n");
-  if (separator < 0) fail("COMMIT_HEADER_INVALID");
-  const headers = text.slice(0, separator).split("\n");
+  const headers = headerText.split("\n");
   if (!headers[0] || !/^tree [a-f0-9]{40}$/.test(headers[0])) {
     fail("COMMIT_TREE_HEADER_INVALID");
   }
