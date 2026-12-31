@@ -72,7 +72,7 @@ This is a pure structural/policy validator. It does NOT authenticate GitHub even
 - Actual elapsed time: not instrumented.
 - New dependencies: 0. Migrations: 0. Workflow permission changes: 0.
 - New validator/test/doc scope: 4 files changed in PR #291; exact additions/deletions taken from GitHub PR metadata at final review.
-- Test evidence: 189/189 VERIFIED on SHA 1acf12ae591843ddfa4bf7520dbfc7a90d964f4? No — use exact SHA above. Final SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a remains NOT VERIFIED pending run 52936855830.
+- Test evidence: 189/189 VERIFIED on prior candidate SHA 1acf12ae591843ddfa4bf7520dbfc7a90b64454c. Final SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a remains NOT VERIFIED pending run 52936855830.
 - Defects discovered: 1 test-fixture merge defect, fixed; final repository/path hardening added after successful prior candidate.
 - Critical path: final exact-head CI; formal review/normal stack integration; end-to-end admission/lease/fencing/recovery and executor qualification; restore Cloudflare owner-account connection; UI/state/quota/audit acceptance.
 
