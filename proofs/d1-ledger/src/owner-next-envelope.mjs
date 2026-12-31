@@ -95,7 +95,7 @@ export function assertNoDuplicateJsonKeys(source) {
     const rest = source.slice(i);
     const literal = /^(?:true|false|null)(?![A-Za-z0-9_$])/.exec(rest);
     if (literal) { i += literal[0].length; return; }
-    const number = /^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/.exec(rest);
+    const number = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/.exec(rest);
     if (number) { i += number[0].length; return; }
     reject("INVALID_JSON");
   }

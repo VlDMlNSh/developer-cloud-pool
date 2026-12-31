@@ -166,6 +166,29 @@ describe("Cloud Pool Task Contract canonical seal v1", () => {
       .rejects.toThrow("TASK_CONTRACT_UNICODE_INVALID");
   });
 
+  it("accepts integer-valued decimal JSON number lexemes", async () => {
+    let source = JSON.stringify(validContract());
+    expect(source).toContain('"schemaVersion":1,');
+    expect(source).toContain('"maxRunDurationSeconds":1800,');
+    source = source
+      .replace('"schemaVersion":1,', '"schemaVersion":1.0,')
+      .replace('"maxRunDurationSeconds":1800,', '"maxRunDurationSeconds":1800.0,');
+
+    await expect(sealTaskContract(source)).resolves.toMatchObject({
+      schema: "cloud-pool.development-task-contract-seal",
+      version: 1
+    });
+  });
+
+  it("passes valid non-integral number syntax to schema validation", async () => {
+    const source = JSON.stringify(validContract())
+      .replace('"maxRunDurationSeconds":1800,', '"maxRunDurationSeconds":1800.5,');
+
+    await expect(sealTaskContract(source)).rejects.toMatchObject({
+      code: "TASK_CONTRACT_SCHEMA_INVALID"
+    });
+  });
+
   it("rejects malformed or non-SHA-256 digest values", async () => {
     await expect(verifyTaskContractSeal(JSON.stringify(validContract()), "not-a-digest"))
       .rejects.toThrow("TASK_CONTRACT_DIGEST_INVALID");
