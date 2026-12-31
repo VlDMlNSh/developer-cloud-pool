@@ -102,6 +102,13 @@ describe("Cloud Pool Task Contract canonical seal v1", () => {
     expect(second.digest).toBe(first.digest);
   });
 
+  it("normalizes insignificant JSON whitespace", async () => {
+    const compact = await sealTaskContract(JSON.stringify(validContract()));
+    const pretty = await sealTaskContract(JSON.stringify(validContract(), null, 2));
+    expect(pretty.canonicalJson).toBe(compact.canonicalJson);
+    expect(pretty.digest).toBe(compact.digest);
+  });
+
   it("verifies the exact canonical content and returns a read-only decision", async () => {
     const source = JSON.stringify(validContract());
     const seal = await sealTaskContract(source);
