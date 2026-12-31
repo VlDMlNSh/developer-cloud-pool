@@ -4,7 +4,7 @@ import { buildGitTreeSymlinkInventory } from "../src/git-tree-symlink-inventory.
 const COMMIT = "a".repeat(40);
 const ROOT = "b".repeat(40);
 const NESTED = "c".repeat(40);
-const BLOB = "d".repeat(40);
+const BLOB = "1de565933b05f74c75ff9a6520af5f9f8a5a2f1d";
 
 function provider(overrides = {}) {
   const calls = { commits: [], trees: [], blobs: [] };
@@ -22,7 +22,7 @@ function provider(overrides = {}) {
       sha: NESTED,
       truncated: false,
       tree: [
-        { path: "link", mode: "120000", type: "blob", sha: BLOB, size: 5 },
+        { path: "link", mode: "120000", type: "blob", sha: BLOB, size: 6 },
         { path: "worker.mjs", mode: "100755", type: "blob", sha: "f".repeat(40), size: 20 }
       ]
     },
@@ -192,7 +192,7 @@ describe("bounded Git-tree symlink inventory producer", () => {
 
   it("rejects symlink blob SHA or size mismatches", async () => {
     const source = provider({
-      blob: { sha: "9".repeat(40), size: 5, encoding: "base64", content: "dGFyZ2V0" }
+      blob: { sha: "9".repeat(40), size: 6, encoding: "base64", content: "dGFyZ2V0" }
     });
     await expect(buildGitTreeSymlinkInventory({
       targetCommitSha: COMMIT,
@@ -200,6 +200,31 @@ describe("bounded Git-tree symlink inventory producer", () => {
       getTree: source.getTree,
       getBlob: source.getBlob
     })).rejects.toThrow("SYMLINK_BLOB_OBJECT_MISMATCH");
+  });
+
+  it("rejects content whose Git blob hash differs from the referenced object SHA", async () => {
+    const source = provider({
+      blob: { sha: BLOB, size: 6, encoding: "base64", content: "b3RoZXI=" }
+    });
+    await expect(buildGitTreeSymlinkInventory({
+      targetCommitSha: COMMIT,
+      getCommit: source.getCommit,
+      getTree: source.getTree,
+      getBlob: source.getBlob
+    })).rejects.toThrow("SYMLINK_BLOB_CONTENT_HASH_MISMATCH");
+  });
+
+  it("returns an immutable manifest and immutable symlink records", async () => {
+    const source = provider();
+    const result = await buildGitTreeSymlinkInventory({
+      targetCommitSha: COMMIT,
+      getCommit: source.getCommit,
+      getTree: source.getTree,
+      getBlob: source.getBlob
+    });
+    expect(Object.isFrozen(result.manifest)).toBe(true);
+    expect(Object.isFrozen(result.manifest.symlinks)).toBe(true);
+    expect(Object.isFrozen(result.manifest.symlinks[0])).toBe(true);
   });
 
   it("rejects tree cycles", async () => {
