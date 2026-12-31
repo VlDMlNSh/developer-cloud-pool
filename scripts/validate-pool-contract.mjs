@@ -66,9 +66,9 @@ if (!/fork head repository/.test(eventPolicyTests) ||
     !/PR requires numeric ID and full name/.test(eventPolicyTests) ||
     !/REPOSITORY_ID = 1445644538/.test(eventPolicy) ||
     !/function repositoryIdentityMatches/.test(eventPolicy) ||
-    !/repositoryIdentityMatches\\(event\\.repository\\)/.test(eventPolicy) ||
-    !/repositoryIdentityMatches\\(pr\\.head\\?\\.repo\\)/.test(eventPolicy) ||
-    !/repositoryIdentityMatches\\(pr\\.base\\?\\.repo\\)/.test(eventPolicy)) {
+    !eventPolicy.includes("repositoryIdentityMatches(event.repository)") ||
+    !eventPolicy.includes("repositoryIdentityMatches(pr.head?.repo)") ||
+    !eventPolicy.includes("repositoryIdentityMatches(pr.base?.repo)")) {
   fail("PASS419 event-policy repository identity binding or adversarial regression cases are missing");
 }
 if (!callerWorkflow.includes("node --test scripts/pass419-event-policy.test.mjs")) {
