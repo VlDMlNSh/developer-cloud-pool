@@ -1,3 +1,37 @@
+# CURRENT CONTEXT — PASS422 (2026-12-31)
+
+> Latest continuation snapshot. Re-read canonical refs, PRs, CI, rulesets and executor routes before each pass. This working branch is stacked on PASS421; it is not the canonical branch.
+
+## Current GitHub state
+- Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS421 branch `security/pass421-event-policy-and-validator-2026-12-31`: `e9e7a7bb6b00d7af5032a554bcd3ca41b3271a61`.
+- PASS421 PR #301: OPEN/DRAFT/UNMERGED, base `Основной`, reviews 0. Exact-head run `53023228192` SUCCESS at `e9e7a7bb6b00d7af5032a554bcd3ca41b3271a61`; validation job `164181324994` SUCCESS; trusted proof job `164181325718` SUCCESS; browser lifecycle job `164181327085` SKIPPED.
+- PASS419 immutable reusable workflow SHA currently pinned by PASS421: `9a385d122500d2a7e4481b2cdd115d7d9e11410c`.
+- PASS422 working branch: `security/pass422-consumer-attestation-replay-contract-2026-12-31`, created from PASS421 exact head above. PASS422 is documentation/design only.
+- PR #299: OPEN/DRAFT/UNMERGED, head `727155e9db3bc638fc60bb4f20baa82abc771ee1`, base `Основной`, reviews 0.
+- PR #300: OPEN/DRAFT/UNMERGED, head `eb58bc57e8ef13f7dda1c9e7deb2a0d1dd51e61c`, base PASS419 branch.
+- PRs #294–#298 remain OPEN/DRAFT per latest open-PR listing; refresh exact state/CI before any merge/integration decision.
+- Ruleset #26550182 ACTIVE; required approving review count 0, no required status checks in returned rules, bypass actors none.
+- Gemini controller workflow not found in canonical `.github/workflows` listing; dispatch NOT RUN.
+- Cloudflare write/deploy remains BLOCKED by account identity mismatch.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## PASS422 — consumer-side attestation and replay policy review
+- Status: design review SUCCEEDED; implementation NOT RUN; no signing permissions or execution authority.
+- Target PASS421 SHA: `e9e7a7bb6b00d7af5032a554bcd3ca41b3271a61`.
+- Normative contract: `docs/contracts/CONSUMER-ATTESTATION-AND-REPLAY-POLICY-V1.md`.
+- Report: `docs/reports/2026-12-31-pass422-consumer-attestation-replay-policy-review.md`.
+- Checkpoint: `docs/checkpoints/2026-12-31-pass422-consumer-attestation-replay-policy.md`.
+- Reuse: GitHub Artifact Attestations + GitHub CLI `gh attestation verify` for cryptographic verification; `actions/attest@v4` producer candidate (PASS418 immutable action SHA); adapt PASS419 reusable workflow as trusted builder; adapt existing isolated D1 atomic admission patterns. Build only project-specific post-verification policy and atomic replay consumer in a later pass.
+- Critical newly verified CLI security finding: versions <=2.101.0 had signer-workflow prefix-match and case-insensitive source-ref policy bypasses; both advisories list 2.102.0 as patched. PASS423 must pin reviewed gh CLI >=2.102.0 by immutable release asset digest and regression-test both.
+- Trust decomposition: cryptographic verification; exact signer/source identity; strict application claim policy. GitHub docs warn predicate fields are user-controllable; only certificate and verified timestamp material are immutable from originating workflow.
+- Subject must be exact inner evidence JSON byte digest, not ZIP digest or artifact ID.
+- Anti-replay must atomically consume verified proof identity with approval/admission/task/attempt/outbox; unique replay key and exact immutable binding; ambiguous commit resolved by durable read-back.
+- PASS422 tests/CI: NOT RUN (docs-only pass). No attestation, permissions, D1 mutation, dispatch, merge, deployment, provider call or production change.
+- Actual and estimated engineering time: NOT RECORDED.
+- Next: PASS423 — implement a pure post-cryptographic policy adapter for `gh attestation verify --format json`, pin gh >=2.102.0 by asset digest, add adversarial tests for identity/digests/ref/predicate/timestamps/subject/malformed results. Helper must not claim to perform cryptographic verification. Keep signing permissions and dispatch disabled.
+- Sources: https://cli.github.com/manual/gh_attestation_verify ; https://docs.github.com/en/actions/concepts/security/artifact-attestations ; https://github.com/cli/cli/security/advisories/GHSA-wjmr-j3rp-mh2g ; https://github.com/cli/cli/security/advisories/GHSA-4mq3-hpgx-9cx8
+
 # CURRENT CONTEXT — PASS421 (2026-12-31)
 
 > Latest continuation snapshot. Re-read GitHub refs, PRs, CI and governance before each subsequent pass. Historical context follows.
