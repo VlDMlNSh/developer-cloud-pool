@@ -11,6 +11,8 @@ on:
   push:
     branches:
       - "Основной"
+      - "security/pass423-consumer-attestation-policy-adapter-2026-12-31"
+      - "security/pass424-gh-attestation-invocation-contract-2026-12-31"
     paths:
       - ".github/workflows/**"
       - "scripts/**"
@@ -56,6 +58,14 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/validate-pool-contract.mjs
+          node --test scripts/attestation-consumer-policy.test.mjs
+          node --test scripts/attestation-verify-invocation.test.mjs
+
+  trusted-runner-proof:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@9a385d122500d2a7e4481b2cdd115d7d9e11410c
+    permissions:
+      contents: read
 
   browser-smoke:
     name: Chrome lifecycle as isolated SentinelX service user
