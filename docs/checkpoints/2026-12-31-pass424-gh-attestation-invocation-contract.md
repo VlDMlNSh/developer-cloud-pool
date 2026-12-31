@@ -14,7 +14,7 @@
 - Returned contract keeps `authority=NONE`, `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`.
 - Official CLI documentation: https://cli.github.com/manual/gh_attestation_verify ; GitHub reusable workflow verification guidance: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/increase-security-rating
 - PRs #299, #301, #302, #303, #304 remain OPEN/DRAFT/UNMERGED; formal reviews 0 at latest read.
-- Ruleset #26550182 ACTIVE but approvals configured 0 and no required status checks. Gemini controller absent on canonical; dispatch NOT RUN. No secrets read, no OIDC write permissions, no production mutation, no merge/deployment.
+- Ruleset #26550182 ACTIVE but approvals configured 0 and no required status checks. Gemini controller absent on canonical; dispatch NOT RUN. SentinelX recheck: 0 connected, 8 offline, 3 disabled; Free plan, one active slot; capabilities NOT VERIFIED because all agents are offline. No secrets read, no OIDC write permissions, no production mutation, no merge/deployment.
 - Actual and estimated engineering time: NOT RECORDED.
 - Progress estimate: 39/100 qualitative Jarvis task-execution readiness; not a completion percentage.
 - Contour A NOT ACCEPTED; Contour B BLOCKED.
