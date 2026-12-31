@@ -245,3 +245,17 @@ This is still a local compatibility proof. It does not configure or migrate the 
 - Adversarial tests cover existing pattern forms, wildcard scope, zero-segment globstar, allow requirement, deny-overrides overlap, case sensitivity, malformed/unsupported patterns, traversal/absolute/empty-segment paths, symlink component rejection, incomplete/mismatched inventory, duplicate patterns and non-mutation.
 
 Reuse First: `picomatch` 4.0.7 exists in the lockfile under MIT but only as a transitive test-tool dependency; it is not a declared production dependency. Its broad glob semantics exceed this v1 contract. The constrained matcher uses no external dependency and does not import an undeclared transitive package.
+
+
+## PASS413 — bounded Git-tree symlink inventory producer
+
+`src/git-tree-symlink-inventory.mjs` exposes a read-only producer that accepts injected Git object readers. It pins the exact commit SHA, verifies the returned commit/tree/blob object identifiers, traverses each tree non-recursively, rejects truncated or malformed responses, enforces traversal bounds, and inventories Git symlink entries (mode `120000`). Symlink blob objects are fetched and checked against the tree entry SHA and size. Paths that cannot be represented by the Task Contract path-policy alphabet fail closed; they are never silently omitted.
+
+The producer emits:
+- the PASS411-compatible `{ targetSha, complete, paths }` inventory;
+- a deterministic manifest containing the immutable commit/root-tree SHAs, visited-object counts and sorted symlink path/blob-SHA pairs;
+- a SHA-256 digest of the canonical manifest.
+
+**Trust boundary:** `provenanceStatus` is always `NOT_VERIFIED`. A digest detects manifest changes but is not an authenticated attestation. The producer does not grant dispatch or execution authority; both flags remain false. A future caller must independently authenticate the provider/run identity and verify a trusted attestation before consuming the inventory. No dispatcher, worker or file-write integration is included.
+
+The traversal uses the GitHub Git Trees/Blobs object model through an injected adapter and adds no runtime dependency. Tests use synthetic object fixtures; they do not prove a live GitHub provider adapter or provenance.
