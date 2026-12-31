@@ -4,6 +4,7 @@
 - Target PASS422 SHA: `5e4b699194759c73c6650f85edac13e8ccb01d41`.
 - Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
 - PASS423 branch: `security/pass423-consumer-attestation-policy-adapter-2026-12-31`.
+- PR #303: https://github.com/VlDMlNSh/developer-cloud-pool/pull/303 — OPEN/DRAFT/UNMERGED, base PASS422 SHA `5e4b699194759c73c6650f85edac13e8ccb01d41`, mergeable true, reviews 0. No merge.
 - Exact tested final code SHA: `dbe8edd588d4530e4da2430fc9351e9de4f1ce60`.
 - Exact-head push run [53025376182](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53025376182) SUCCESS; Pool Contract Validation job [164188468628](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53025376182/job/164188468628) SUCCESS.
 - Tests: 22 PASS / 0 FAIL; all 8 workflow YAML files parsed; Pool Contract Validation PASS. Trusted proof and browser smoke skipped for push event/by design.
