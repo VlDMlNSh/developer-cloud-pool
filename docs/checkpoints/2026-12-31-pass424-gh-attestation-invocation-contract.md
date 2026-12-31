@@ -1,0 +1,21 @@
+# PASS424 checkpoint — GitHub CLI attestation invocation contract (2026-12-31)
+
+- Status: implementation SUCCEEDED; exact-head push CI VERIFIED; real attestation and trusted context NOT VERIFIED.
+- Target PASS423 SHA: `9e80ca824aff5f4b23230cdfd446f0508b89b243`.
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS424 branch: `security/pass424-gh-attestation-invocation-contract-2026-12-31`.
+- PASS424 tested HEAD: `a3593b227850ef6dc8cd88a8b4b186f14af66ec2`.
+- PR #304: https://github.com/VlDMlNSh/developer-cloud-pool/pull/304 — OPEN/DRAFT/UNMERGED, canonical base, mergeable true at last read, 0 formal reviews. Cumulative PASS421→PASS424 validation PR; do not merge standalone.
+- Exact-head push run [53028235463](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53028235463) SUCCESS; validation job [164197966181](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53028235463/job/164197966181) SUCCESS.
+- Test evidence: PASS423 suite 22/22; PASS424 suite 8/8; 0 failures; all 8 workflow YAML files parse; `POOL_CONTRACT_VALIDATION=PASS`.
+- Added `scripts/attestation-verify-invocation.mjs` and `scripts/attestation-verify-invocation.test.mjs`; updated `scripts/validate-pool-contract.mjs` and `.github/workflows/pool-contract-validation.yml`.
+- Invocation uses fixed argv without shell, exact repo/signer/predicate/OIDC selectors, GitHub-hosted runner constraint, bounded output, minimal environment and fail-closed errors.
+- No CLI archive download/hash/install/readback, no authenticated expected-context adapter, no artifact acquisition, no actual attestation, no real certificate mapping, no immutable PASS424 trusted workflow revision, no replay ledger.
+- Returned contract keeps `authority=NONE`, `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`.
+- Official CLI documentation: https://cli.github.com/manual/gh_attestation_verify ; GitHub reusable workflow verification guidance: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/increase-security-rating
+- PRs #299, #301, #302, #303, #304 remain OPEN/DRAFT/UNMERGED; formal reviews 0 at latest read.
+- Ruleset #26550182 ACTIVE but approvals configured 0 and no required status checks. Gemini controller absent on canonical; dispatch NOT RUN. No secrets read, no OIDC write permissions, no production mutation, no merge/deployment.
+- Actual and estimated engineering time: NOT RECORDED.
+- Progress estimate: 39/100 qualitative Jarvis task-execution readiness; not a completion percentage.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: PASS425 — derive trusted expected context from authenticated GitHub event/run metadata with adversarial tests; continue to keep signing/dispatch/execution disabled.
