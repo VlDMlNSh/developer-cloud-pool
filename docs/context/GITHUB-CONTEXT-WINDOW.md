@@ -1,3 +1,32 @@
+# CURRENT CONTEXT — PASS425 RECOVERY (2026-12-31)
+
+> This recovery header supersedes historical PASS424/PASS423 snapshots below. Current branch state and CI were rechecked through GitHub API. Documentation commits below this header may have advanced the branch beyond the code SHA whose CI is cited; recheck exact-head CI before claiming the documentation-updated head is verified.
+
+## Current GitHub state
+- Repository: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical default branch: `Основной`; last context-recorded SHA `a831f4a76c66ef12474f8ab4a7ea899d751de4fd` (current canonical ref not freshly confirmed by this pass).
+- Working branch: `security/pass425-authenticated-expected-context-2026-12-31`.
+- PR #305: OPEN / DRAFT / UNMERGED; head before recovery documentation commits `045441260a52e35ce86a985f33f98496e0cebc97`; 0 formal reviews.
+- Latest PR-head CI at that code SHA: run [53035274765](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53035274765) SUCCESS; validation job [164221290674](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53035274765/job/164221290674) SUCCESS; trusted proof job [164221291327](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53035274765/job/164221291327) SUCCESS.
+- Same-SHA push run [53035271509](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53035271509): Pool Contract Validation SUCCESS; trusted proof skipped by event condition.
+- Previous failed expected-context run [53035261644](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53035261644), job 164221227223: exact error message/root cause NOT VERIFIED because job logs could not be retrieved through the connected GitHub read interface. Do not infer the cause.
+- Ruleset #26550182 ACTIVE; required approving reviews = 0; no required status checks in returned configuration; bypass actors none.
+- PR #305 remains unreviewed and must not be merged.
+- Gemini controller and executor state are not newly verified in this recovery pass; dispatch NOT RUN.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## PASS425 recovery disposition
+- Expected-context integration: exact code-head CI VERIFIED.
+- Authenticated Runs API derivation, immutable run identity, event payload binding, called workflow identity, expected-context file creation, adversarial tests and object graph steps all passed in trusted proof job 164221291327.
+- Read-only permissions remain actions:read and contents:read; no OIDC/signing permissions.
+- PASS425 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2026-12-31-pass425-recovery.md
+- PASS425 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2026-12-31-pass425-recovery.md
+- Historical failure diagnosis: NOT VERIFIED; current successful rerun does not establish why the earlier execution failed.
+- Actual and estimated engineering time: NOT RECORDED.
+- Next: focused independent security review of PASS425 expected-context adapter and workflow wiring. Do not start PASS426 before review disposition and exact-head CI for the final documentation-updated branch SHA.
+
+---
+
 # CURRENT CONTEXT — PASS424 (2026-12-31)
 
 > Latest verified continuation snapshot. This is a working branch stacked on PASS423; it is not canonical production state. Recheck all refs, PRs, CI, rulesets and executor state before the next pass.
