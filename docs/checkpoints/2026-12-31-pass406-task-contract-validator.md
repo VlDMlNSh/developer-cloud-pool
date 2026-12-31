@@ -1,7 +1,7 @@
 # PASS406 checkpoint — 2026-12-31
 
 - Phase: Cloud Development Pool / Contour A only.
-- Status: Task Contract validator implementation SUCCEEDED in draft PR #291; previous candidate exact-head D1 CI VERIFIED 189/189; final hardened SHA exact-head CI NOT VERIFIED (run 52936855830 PENDING); dispatch NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Status: Task Contract validator implementation SUCCEEDED in draft PR #291; final hardened SHA exact-head D1 CI VERIFIED (run 52936855830 SUCCESS, 13/13 files, 190/190 tests); dispatch NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
 - Canonical Cloud Pool Основной: a831f4a76c66ef12474f8ab4a7ea899d751de4fd.
 - Parent PR #290: 6efcc3b45a74d8afeb7720f3526b246e26f10999.
 - PR #291: OPEN/DRAFT/UNMERGED; branch security/pass406-task-contract-validator-2026-12-31; final head bc2c97f7bc3bde38cf1eadb3ededdf895e22327a; base PR #290; formal reviews 0.
@@ -15,5 +15,5 @@
 - Ruleset #26550182 ACTIVE; PR required; deletion/non-fast-forward blocked; review-thread resolution required; no bypass; current-user bypass never.
 - Cloudflare connector sees only c3bdc38d5b8dd4a3525add3674f4536a; intended Pages owner account 236595d3-f486-4aff-b485-f1c06dad2ea2 unavailable.
 - No secrets read, provider calls, agent dispatch, hosted D1 writes, Cloudflare writes, deployment, merge or production mutation. Actual elapsed time not instrumented.
-- Next: verify final SHA run 52936855830; then continue bounded admission/lease/fencing/recovery qualification without enabling dispatch.
+- Next: retain PR #291 in Draft pending independent review; inspect canonical Task Contract digest/sealing boundary and add adversarial canonicalization tests without enabling dispatch.
 - MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
