@@ -95,6 +95,7 @@ jobs:
         run: |
           set -euo pipefail
           node --test scripts/pass419-trusted-runner-proof.test.mjs
+          node --test scripts/pass419-event-policy.test.mjs
 
       - name: Verify complete bounded Git object graph
         working-directory: trusted-source
