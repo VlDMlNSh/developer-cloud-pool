@@ -3370,3 +3370,18 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: PASS416 — bounded raw-object acquisition adapter with immutable object pinning and provider identity/provenance contract. No executor integration until attestation verification.
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
+
+
+## PASS416 — raw object acquisition and provider provenance feasibility (2026-12-31)
+
+- Status: read-only API capability investigation SUCCEEDED; REST raw commit/tree byte acquisition NOT VERIFIED/insufficient; GitHub-hosted runner Git plumbing is the next candidate, not qualified. Source changes 0; tests 0; external dispatches 0.
+- Target PASS415 PR #297 HEAD `12b66e3f993286538ee4fcd15df06257c82d85d7`; canonical `Основной` HEAD `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; docs base `c5d03eb5154418bf8f6328384fd4e9668834a8ef`.
+- Git Commit API exposes structured metadata plus verification payload/signature fields, not a proven complete raw commit-object byte buffer. Git Trees API exposes JSON path/mode/type/SHA projection (`truncated:false`), not raw binary tree serialization. Connector UTF-8 transport is not proven lossless for arbitrary binary objects. Provider principal/attestation binding NOT VERIFIED.
+- Reuse First: use native Git object database/plumbing (`git fetch`, `git cat-file`) on ephemeral GitHub-hosted runner rather than custom pack parser; reuse PASS415 verifier and PASS413 traversal. Runner provenance and consumer-side attestation still need proof.
+- PR #297 exact-head check SUCCESS: run 53007516992/job 164128812553, 17/17 files, 262/262 tests, npm check, pinned zizmor. PRs #294–#297 remain OPEN/DRAFT/UNMERGED; reviews 0 each.
+- Ruleset #26550182 ACTIVE on canonical; Gemini controller absent; dispatch NOT RUN. No secrets, hosted D1, Cloudflare writes, deployments, production changes or merges.
+- Keep `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`. Contour A NOT ACCEPTED; Contour B BLOCKED. Actual engineering time NOT RECORDED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass416-raw-object-acquisition-provider-provenance-2026-12-31/docs/reports/2026-12-31-pass416-raw-object-acquisition-provider-provenance.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass416-raw-object-acquisition-provider-provenance-2026-12-31/docs/checkpoints/2026-12-31-pass416-raw-object-acquisition-provider-provenance.md
+- Next: PASS417 — bounded read-only GitHub-hosted-runner proof using native Git plumbing, immutable SHA pinning, PASS415 verification and provenance investigation. No executor integration or dispatch.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
