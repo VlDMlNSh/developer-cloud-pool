@@ -1,3 +1,16 @@
+## PASS409 — Task Contract and canonical-seal review — 2026-12-31
+
+- Review activity SUCCEEDED WITH FINDINGS. PR #292 has one correctness blocker: the reused duplicate-key JSON scanner over-escapes the decimal-point regex and rejects valid number spellings such as 1.0 / 1800.0 even though JSON.parse and Task Contract validation accept the resulting integers. Fix and exact-head CI required before PR #292 is qualified.
+- PR #291 path scope is structural only: safe relative glob strings are validated, but glob overlap, candidate-path matching, normalization and deny-overrides precedence are not defined. Resolve before any executor consumes allowedPaths/deniedPaths; no runtime matcher is wired.
+- Canonical branch Основной remains a831f4a76c66ef12474f8ab4a7ea899d751de4fd. PR #291 OPEN/DRAFT/UNMERGED @ bc2c97f7bc3bde38cf1eadb3ededdf895e22327a; PR #292 OPEN/DRAFT/UNMERGED @ e46cea9cfd84bc49445bde5bcb38cb40f1adb902, base PR #291. Both have 0 formal reviews. Do not merge this stack.
+- Exact-head run 52972927275 for reviewed PR #292 SHA e46cea9cfd84bc49445bde5bcb38cb40f1adb902 remains SUCCESS: 14/14 test files, 200/200 tests, npm run check, pinned zizmor and Pages staging-package validation successful. This run predates F-409-01 and does not close it. Push-only artifact build/upload skipped; no deployment.
+- Ruleset #26550182 ACTIVE on refs/heads/Основной: PR required; deletion/non-fast-forward prohibited; review-thread resolution required; no bypass actors; required approvals 0. Independent-review gate remains unmet.
+- Issues #94/#96 OPEN. Five profiles remain Gemini CLI RESEARCH, Claude Code single IMPLEMENTATION owner, conditional Aider PATCHES, OpenHands TESTING and Goose AUDIT. Five profiles do not mean five mandatory child jobs per /next. Dispatch remains disabled.
+- PASS409 report: [2026-12-31-pass409-task-contract-review.md](../reports/2026-12-31-pass409-task-contract-review.md); checkpoint: [2026-12-31-pass409-task-contract-review.md](../checkpoints/2026-12-31-pass409-task-contract-review.md).
+- Gemini CLI, Claude Code, Aider, OpenHands and Goose: NOT RUN; agent run IDs none. Provider calls 0; secret values read 0; hosted D1 operations 0; Cloudflare writes/deployments 0; production mutations 0; merges 0. Actual engineering wall time NOT RECORDED.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next: fix the JSON numeric-token scanner and add lexical-number regression tests; specify/test deny-overrides path-scope semantics before executor integration. Keep dispatch disabled.
+
 ## PASS407 — close PASS406 exact-head CI verification (2026-12-31)
 
 - Status: PASS406 final exact-head D1 CI VERIFIED; PASS407 state reconciliation/documentation SUCCEEDED; PR review/merge NOT VERIFIED; executor dispatch NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
