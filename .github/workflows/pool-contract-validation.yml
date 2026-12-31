@@ -59,6 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/validate-pool-contract.mjs
+          node --test scripts/pass419-event-policy.test.mjs
           node --test scripts/attestation-consumer-policy.test.mjs
           node --test scripts/attestation-verify-invocation.test.mjs
           node --test scripts/attestation-expected-context.test.mjs
