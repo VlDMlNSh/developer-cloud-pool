@@ -93,7 +93,7 @@ jobs:
           if (!/^[a-f0-9]{40}$/.test(targetSha ?? "")) {
             throw new Error("PASS419_TARGET_SHA_INVALID");
           }
-          fs.appendFileSync(process.env.GITHUB_ENV, `PASS419_TARGET_SHA=${targetSha}\nPASS419_CANDIDATE_SHA=${targetSha}\n`);
+          fs.appendFileSync(process.env.GITHUB_ENV, `PASS419_TARGET_SHA=${targetSha}\nPASS419_CANDIDATE_SHA=${targetSha}\nPASS419_BASE_SHA=${baseSha}\n`);
           console.log("Event-bound target SHA accepted: " + targetSha);
           NODE
 
