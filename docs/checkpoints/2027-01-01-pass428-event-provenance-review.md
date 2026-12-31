@@ -16,6 +16,8 @@ Date: 2027-01-01
 - Final docs-updated head `d188cc6a52b6839ce9abcfd2f7319143cb5d3b3a` exact PR-head run [53043296873](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043296873): SUCCESS; validation job 164247722559 and trusted proof job 164247723090 SUCCESS; 18 tests PASS / 0 FAIL / 0 skipped.
 - Corrected run-status gate to accept only `queued` or `in_progress`; added regression test and validator enforcement. Historical failure at SHA `1692ef142f8dd1285ff5e98ee0e0a0a9ae83fe86` remains recorded; exact API status value at failure instant NOT VERIFIED.
 - Trusted reusable workflow immutable pin: `a1fb6ebfea0d366ebf38a802c30a802d748d509c`.
+- Pool validation workflow now triggers for `docs/context/**`, `docs/checkpoints/**`, and `docs/reports/**` on both PR and push; validator asserts these patterns.
+- Latest exact PR-head run [53043468276](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043468276) at `2fc11471eb2d47f421a4c2d2cd583da2cccc4699`: SUCCESS; validation job 164248310311 and trusted proof job 164248310597 SUCCESS; 18 tests PASS / 0 FAIL / 0 skipped.
 - F-01 PASS427 repository identity binding: VERIFIED for supported same-repository PRs. Fork PRs remain intentionally rejected.
 - F-02 cryptographic consumer handoff: HIGH / NOT VERIFIED.
 - F-03 independent review/governance: BLOCKER. PR #305 Draft, 0 formal reviews; active ruleset requires PR but 0 approving reviews; canonical branch API protected=false.
