@@ -221,3 +221,14 @@ This is still a local compatibility proof. It does not configure or migrate the 
 - `test/task-contract.test.ts` covers valid contracts, exact owner event fields, invalid SHA, path traversal/backslashes/absolute paths, unique artifacts, disabled/approved Aider behavior, single-writer policy, merge/deploy prohibition, unknown credential fields and malformed budgets.
 - Validation is pure and non-dispatching. It does not authenticate GitHub events, resolve target refs, acquire leases, prove account/quota identity or authorize execution. Those remain separate controller/security gates.
 - Local proof is isolated in the D1/Vitest package. No migration, hosted D1, provider call, worker dispatch or production mutation is introduced.
+
+
+## Pass 408 — canonical Task Contract seal
+
+- \`src/task-contract-seal.mjs\` validates bounded raw JSON, rejects duplicate keys, malformed JSON, unknown Task Contract fields and invalid Unicode scalar strings, then emits deterministic recursive key ordering.
+- SHA-256 is domain-separated with \`cloud-pool.development-task-contract/v1\` and computed with the existing Web Crypto runtime. The same contract content produces the same canonical JSON and digest regardless of input key order or insignificant whitespace.
+- Verification detects content changes and rejects malformed digest values. The digest is an integrity checksum only: it is not a signature, owner authentication, provider attestation, execution authorization or dispatch permission.
+- The implementation reuses the existing duplicate-key JSON scanner from \`owner-next-envelope.mjs\`; no package or migration is added.
+- The fixed raw JSON input limit is 64 KiB. No secret values or credential fields are accepted by the Task Contract schema.
+- Tests cover key-order determinism, verification, changed content, malformed JSON, duplicate/escaped duplicate keys, unknown fields, oversized UTF-8 input, invalid Unicode and malformed digest values.
+- This remains a pure local proof. No dispatcher, provider, hosted D1, deployment or production path is wired.
