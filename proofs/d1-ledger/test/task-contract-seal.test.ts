@@ -146,8 +146,8 @@ describe("Cloud Pool Task Contract canonical seal v1", () => {
   it("rejects inputs larger than the fixed UTF-8 byte limit", async () => {
     const source = JSON.stringify(validContract());
     const oversized = source + " ".repeat(TASK_CONTRACT_MAX_JSON_BYTES);
-    await expect(canonicalizeTaskContractJson(oversized))
-      .rejects.toThrow("TASK_CONTRACT_JSON_TOO_LARGE");
+    expect(() => canonicalizeTaskContractJson(oversized))
+      .toThrow("TASK_CONTRACT_JSON_TOO_LARGE");
   });
 
   it("rejects unpaired Unicode surrogates before UTF-8 hashing", async () => {
