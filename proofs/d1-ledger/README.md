@@ -232,3 +232,16 @@ This is still a local compatibility proof. It does not configure or migrate the 
 - The fixed raw JSON input limit is 64 KiB. No secret values or credential fields are accepted by the Task Contract schema.
 - Tests cover key-order determinism, verification, changed content, malformed JSON, duplicate/escaped duplicate keys, unknown fields, oversized UTF-8 input, invalid Unicode and malformed digest values.
 - This remains a pure local proof. No dispatcher, provider, hosted D1, deployment or production path is wired.
+
+## PASS411 — bounded repository path-policy evaluator
+
+- Added `src/task-contract-path-policy.mjs`, a pure evaluator separate from the structural Task Contract validator and canonical seal.
+- Normative v1 glob grammar: literal ASCII path-segment characters plus `*` (zero or more characters within one segment) and `**` (zero or more complete path segments, only when it occupies a whole segment). Matching is case-sensitive. Single-star matches dotfiles; `?`, character classes, braces, escapes, extglobs and partial/double-star tokens are unsupported and rejected.
+- Candidate paths must already be canonical repository-relative POSIX paths. The evaluator rejects absolute/tilde paths, Windows separators or drive prefixes, empty segments, trailing separators, `.`/`..`, control characters, unsupported characters, overlong paths and excessive depth; it does not repair malformed input.
+- At least one allow pattern must match. Any deny-pattern match overrides all allow matches, including broad-parent/narrow-child overlap.
+- A complete symlink inventory is mandatory and must name the same target commit SHA. A candidate equal to or beneath any inventoried symlink path is denied to prevent traversal through symlink components. A mismatched or incomplete inventory returns `NOT_VERIFIED`, never ALLOW.
+- The evaluator returns `ALLOW` / `DENY` / `NOT_VERIFIED` with `dispatch: false` and `executionAuthorized: false` in every result.
+- Important trust boundary: the module validates the inventory's shape and target-SHA equality but cannot authenticate who produced it or prove the tree walk was exhaustive. A future caller must obtain the inventory from a trusted complete Git tree inspection pinned to the same immutable target SHA and independently verify that provenance. The evaluator is not integrated into a worker, dispatcher or write path; it does not itself authorize file writes or establish runtime symlink safety.
+- Adversarial tests cover existing pattern forms, wildcard scope, zero-segment globstar, allow requirement, deny-overrides overlap, case sensitivity, malformed/unsupported patterns, traversal/absolute/empty-segment paths, symlink component rejection, incomplete/mismatched inventory, duplicate patterns and non-mutation.
+
+Reuse First: `picomatch` 4.0.7 exists in the lockfile under MIT but only as a transitive test-tool dependency; it is not a declared production dependency. Its broad glob semantics exceed this v1 contract. The constrained matcher uses no external dependency and does not import an undeclared transitive package.
