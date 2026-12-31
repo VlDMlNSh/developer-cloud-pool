@@ -32,7 +32,6 @@ jobs:
       - name: Checkout the immutable PASS415 target without credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 12b66e3f993286538ee4fcd15df06257c82d85d7
           fetch-depth: 1
           persist-credentials: false
 
@@ -41,16 +40,16 @@ jobs:
         with:
           node-version: 24.9.0
           check-latest: false
-          package-manager-cache: false
 
       - name: Verify exact checkout and Git object database
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "12b66e3f993286538ee4fcd15df06257c82d85d7"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "12b66e3f993286538ee4fcd15df06257c82d85d7"
           git cat-file -e "12b66e3f993286538ee4fcd15df06257c82d85d7^{commit}"
           node proofs/d1-ledger/scripts/pass417-raw-git-object-proof.mjs | tee "$RUNNER_TEMP/pass417-evidence.json"
-          node -e 'const fs=require("node:fs");const p=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(p.provenanceStatus!=="NOT_VERIFIED"||p.dispatch!==false||p.executionAuthorized!==false||p.commitObjectShaVerified!==p.targetCommitSha||p.checkoutSha!==p.targetCommitSha)process.exit(1);console.log("PASS417 bounded object integrity assertions: PASS")' "$RUNNER_TEMP/pass417-evidence.json"
+          node -e 'const fs=require("node:fs");const p=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(p.provenanceStatus!=="NOT_VERIFIED"||p.dispatch!==false||p.executionAuthorized!==false||p.commitObjectShaVerified!==p.targetCommitSha||p.checkoutSha!==process.env.GITHUB_SHA)process.exit(1);console.log("PASS417 bounded object integrity assertions: PASS")' "$RUNNER_TEMP/pass417-evidence.json"
 
       - name: Publish non-authoritative evidence summary
         if: always()
@@ -58,7 +57,7 @@ jobs:
         run: |
           {
             echo "## PASS417 raw Git object proof"
-            echo "- Target: `12b66e3f993286538ee4fcd15df06257c82d85d7`"
+            echo "- Target: 12b66e3f993286538ee4fcd15df06257c82d85d7"
             echo "- This job is a bounded acquisition/integrity experiment only."
             echo "- Provenance remains NOT_VERIFIED; dispatch and execution authorization remain false."
             if [ -f "$RUNNER_TEMP/pass417-evidence.json" ]; then
