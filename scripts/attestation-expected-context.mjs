@@ -123,7 +123,7 @@ export function deriveTrustedAttestationRunContext({
       runMetadata.run_attempt !== Number(runAttempt) ||
       runMetadata.event !== eventName ||
       runMetadata.path !== CALLER_WORKFLOW_PATH ||
-      runMetadata.status !== "in_progress") {
+      !new Set(["queued", "in_progress"]).has(runMetadata.status)) {
     reject("PASS425_API_RUN_BINDING_MISMATCH");
   }
   exactRepository(runMetadata.repository, REPOSITORY_ID, "PASS425_API_REPOSITORY_MISMATCH");
