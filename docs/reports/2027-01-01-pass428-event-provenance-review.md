@@ -49,6 +49,9 @@ Official references:
 - PASS428 correction exact PR-head run [53043159163](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043159163): SUCCESS at `2020e4984aafe6dfc0e0eb684d83f33aa8605372`.
 - Validation job [164247306126](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043159163/job/164247306126): SUCCESS.
 - Trusted runner proof job [164247306436](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043159163/job/164247306436): SUCCESS; PASS425 suite 18 passed, 0 failed, 0 skipped; immutable object acquisition, event-bound verification, and bounded Git object graph verification passed.
+- Final PASS428 documentation-updated head `d188cc6a52b6839ce9abcfd2f7319143cb5d3b3a` exact PR-head run [53043296873](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043296873): SUCCESS.
+- Final-head validation job [164247722559](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043296873/job/164247722559): SUCCESS.
+- Final-head trusted proof job [164247723090](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043296873/job/164247723090): SUCCESS; 18 tests passed, 0 failed, 0 skipped.
 - Browser smoke: SKIPPED by explicit condition; not part of this review.
 
 ## Review findings
