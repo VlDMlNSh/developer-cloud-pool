@@ -81,6 +81,61 @@ jobs:
           console.log("Event-bound target SHA accepted: " + result.targetSha);
           NODE
 
+      - name: Derive attestation context from authenticated GitHub run metadata
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PASS425_REPOSITORY: ${{ github.repository }}
+          PASS425_REPOSITORY_ID: ${{ github.repository_id }}
+          PASS425_EVENT_NAME: ${{ github.event_name }}
+          PASS425_GITHUB_SHA: ${{ github.sha }}
+          PASS425_GITHUB_REF: ${{ github.ref }}
+          PASS425_RUN_ID: ${{ github.run_id }}
+          PASS425_RUN_ATTEMPT: ${{ github.run_attempt }}
+          PASS425_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          PASS425_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}
+          PASS425_WORKFLOW_SHA: ${{ job.workflow_sha }}
+          PASS425_WORKFLOW_REF: ${{ job.workflow_ref }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import {
+            deriveTrustedAttestationRunContext,
+            fetchAuthenticatedWorkflowRun
+          } from "./trusted-source/scripts/attestation-expected-context.mjs";
+
+          const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
+          const runMetadata = await fetchAuthenticatedWorkflowRun({
+            repository: process.env.PASS425_REPOSITORY,
+            runId: process.env.PASS425_RUN_ID,
+            token: process.env.GITHUB_TOKEN
+          });
+          const expected = deriveTrustedAttestationRunContext({
+            event,
+            eventName: process.env.PASS425_EVENT_NAME,
+            repository: process.env.PASS425_REPOSITORY,
+            repositoryId: process.env.PASS425_REPOSITORY_ID,
+            githubSha: process.env.PASS425_GITHUB_SHA,
+            githubRef: process.env.PASS425_GITHUB_REF,
+            runId: process.env.PASS425_RUN_ID,
+            runAttempt: process.env.PASS425_RUN_ATTEMPT,
+            runMetadata,
+            trustedWorkflow: {
+              repository: process.env.PASS425_WORKFLOW_REPOSITORY,
+              filePath: process.env.PASS425_WORKFLOW_FILE_PATH,
+              sha: process.env.PASS425_WORKFLOW_SHA,
+              ref: process.env.PASS425_WORKFLOW_REF
+            }
+          });
+          fs.writeFileSync(
+            process.env.RUNNER_TEMP + "/pass425-expected-context.json",
+            JSON.stringify(expected),
+            { encoding: "utf8", mode: 0o600, flag: "wx" }
+          );
+          console.log("PASS425 authenticated event/run context: PASS");
+          NODE
+
       - name: Acquire immutable target objects
         shell: bash
         run: |
@@ -95,7 +150,7 @@ jobs:
         run: |
           set -euo pipefail
           node --test scripts/pass419-trusted-runner-proof.test.mjs
-          node --test scripts/pass419-event-policy.test.mjs
+          node --test scripts/pass419-event-policy.test.mjs\n          node --test scripts/attestation-expected-context.test.mjs
 
       - name: Verify complete bounded Git object graph
         working-directory: trusted-source
