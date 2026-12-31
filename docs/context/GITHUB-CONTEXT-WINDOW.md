@@ -3203,3 +3203,21 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: PASS401 — after the Cloudflare integration is authorized for the exact account owning Pages project `developer-cloud-pool`, re-read project/deployment metadata and verify the least-privilege Pages credential path. Preview deployment still requires explicit authorization.
 
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS408 — canonical Task Contract seal and exact-head verification — 2026-12-31
+
+- Canonical Cloud Pool default branch remains Основной at a831f4a76c66ef12474f8ab4a7ea899d751de4fd. Active ruleset #26550182 still applies to refs/heads/Основной; PR required, deletion/non-fast-forward prohibited, review-thread resolution required, no bypass actor, required approval count 0. This does not replace the project's independent-review gate.
+- The five-profile Agent Orchestration Contract is the target operating model: Gemini CLI RESEARCH, Claude Code single IMPLEMENTATION owner, Aider conditional PATCHES, OpenHands TESTING, Goose independent AUDIT. Five registered profiles are not five mandatory child dispatches per /next. No shared writable worktree; all output is SHA/digest-bound.
+- PASS405 records the five-profile orchestration contract. PASS406 adds a pure strict Task Contract validator. PASS407 reconciles exact-head CI and keeps dispatch fail-closed. See the corresponding reports/checkpoints in docs/reports and docs/checkpoints.
+- PASS408 adds proofs/d1-ledger/src/task-contract-seal.mjs and proofs/d1-ledger/test/task-contract-seal.test.ts. It reuses the duplicate-key scanner in owner-next-envelope.mjs, exports that scanner for reuse, fixes its JSON whitespace parser to accept exactly space/tab/CR/LF, and adds bounded canonical JSON plus domain-separated SHA-256 integrity verification.
+- PASS408 exact candidate: branch security/pass408-task-contract-seal-2026-12-31; final HEAD e46cea9cfd84bc49445bde5bcb38cb40f1adb902; PR #292 OPEN/DRAFT/UNMERGED, based on PR #291 candidate SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a. PR #292 has 5 changed files, 334 additions, 3 deletions; formal reviews 0. Parent PR #291 remains OPEN/DRAFT/UNMERGED with 0 formal reviews. Do not merge this stack.
+- Exact-head push CI run 52972927275 for SHA e46cea9cfd84bc49445bde5bcb38cb40f1adb902: SUCCESS; 14/14 test files and 200/200 tests; npm run check SUCCESS; pinned zizmor v1.33.1 reports no findings; deterministic Pages staging-package test SUCCESS. Preview artifact build/upload were SKIPPED on push; no deployment.
+- Earlier PASS408 runs: 52972465641 failed due a synchronous test assertion mismatch; 52972594357 passed 199/199; added whitespace regression then exposed the duplicate-key scanner's whitespace regex defect in 52972831533 (199/200); corrected the scanner and verified the final SHA/run above.
+- The Task Contract digest is an unkeyed, domain-separated SHA-256 integrity checksum only. It is not a signature, owner authentication, provider attestation, quota proof, execution authorization or dispatch permission. The seal remains a pure proof and is not wired into the live dispatcher.
+- Issue #96 remains OPEN and fail-closed; provider/executor dispatch is disabled. Gemini CLI, Claude Code, Aider, OpenHands and Goose were all NOT RUN; no controller dispatch was attempted and no agent run IDs exist.
+- Cloudflare identity mismatch remains unresolved: current connector account c3bdc38d5b8dd4a3525add3674f4536a is not the recorded Pages owner account 236595d3-f486-4aff-b485-f1c06dad2ea2. Cloudflare project inspection/deployment remains BLOCKED; do not retry using another account.
+- PASS408: provider calls 0; secret values read 0; hosted D1 operations 0; Cloudflare writes/deployments 0; production mutations 0; merges 0. Actual engineering wall time NOT RECORDED.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- Next bounded step: independent review of PR #291/#292 Task Contract schema, canonicalization, duplicate-key parser and path-scope semantics; keep dispatch disabled and do not integrate the seal into admission until review and all Issue #96 gates are evidenced.
+
