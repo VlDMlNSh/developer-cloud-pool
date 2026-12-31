@@ -1,0 +1,24 @@
+# PASS422 checkpoint — consumer-side attestation and replay policy (2026-12-31)
+
+- Status: design review SUCCEEDED; implementation NOT RUN; no signing permissions or execution authority.
+- Target PASS421 SHA: `e9e7a7bb6b00d7af5032a554bcd3ca41b3271a61`.
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS421 PR #301: OPEN/DRAFT/UNMERGED; exact-head CI run `53023228192` SUCCESS. Jobs: `164181324994` validation SUCCESS; `164181325718` trusted proof SUCCESS; `164181327085` browser lifecycle SKIPPED. Reviews 0.
+- PASS419 reusable workflow SHA pinned by PASS421: `9a385d122500d2a7e4481b2cdd115d7d9e11410c`.
+- New normative contract: `docs/contracts/CONSUMER-ATTESTATION-AND-REPLAY-POLICY-V1.md`.
+- Contract commit: `da5d2b91ac7b8f6274688f2eba056e768ecc5c64`.
+- PASS422 report: `docs/reports/2026-12-31-pass422-consumer-attestation-replay-policy-review.md`.
+- Report commit: `237cb2c41785b0b777894d4b3f58df5b0471bf82`.
+- REUSE: GitHub Artifact Attestations + `gh attestation verify`; `actions/attest@v4` producer candidate (immutable SHA from PASS418); adapt PASS419 reusable workflow as trusted builder; adapt existing isolated D1 atomic admission patterns; build a project-specific post-verification policy and atomic replay consumer later.
+- Critical finding: GitHub CLI <=2.101.0 has two relevant policy bypass advisories fixed in 2.102.0: signer-workflow prefix matching and case-insensitive source-ref comparison. PASS423 must pin a reviewed CLI release >=2.102.0 by asset digest and regression-test both.
+- Trust decomposition: cryptographic Sigstore verification; signer/source identity selectors; strict application policy. GitHub docs explicitly state certificate and verified timestamp fields are unmodifiable by originating workflow, but predicate is user-controllable.
+- Subject must be exact inner evidence JSON bytes SHA-256, never ZIP/artifact ID/outer archive digest.
+- Anti-replay must atomically consume verified proof identity with approval/admission/task/attempt/outbox; unique replay key, exact binding, deterministic read-back on ambiguous commit.
+- No verifier code, attestation, permissions, D1 mutation, dispatch, merge, deployment, provider call or production change in PASS422.
+- PASS422 tests/CI: NOT RUN (docs-only pass).
+- Actual and estimated engineering time: NOT RECORDED.
+- Ruleset #26550182 ACTIVE; approvals 0, required status checks absent, bypass actors none. PR #299/#301 reviews 0. Gemini controller absent from canonical workflow directory; dispatch NOT RUN. Cloudflare write/deploy BLOCKED by account mismatch.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass422-consumer-attestation-replay-contract-2026-12-31/docs/reports/2026-12-31-pass422-consumer-attestation-replay-policy-review.md
+- Contract: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass422-consumer-attestation-replay-contract-2026-12-31/docs/contracts/CONSUMER-ATTESTATION-AND-REPLAY-POLICY-V1.md
+- Next: PASS423 — implement a pure policy adapter for already-verified `gh attestation verify --format json` output, pin gh >=2.102.0 by digest, add adversarial policy tests; keep signing permissions and dispatch disabled.
