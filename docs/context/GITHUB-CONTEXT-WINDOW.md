@@ -1,3 +1,92 @@
+# CURRENT CONTEXT — PASS428 EVENT PROVENANCE REVIEW + RUN-STATE RACE FIX (2027-01-01)
+
+> PASS428 reviewed PASS427 repository identity binding against GitHub's documented Actions event contract and a live trusted-runner execution. It also corrected a narrow startup race in the authenticated workflow-run status check. Source CI passed at SHA `2020e4984aafe6dfc0e0eb684d83f33aa8605372`; subsequent report/checkpoint/context-only commits must receive exact-head CI before the final documentation-updated head is marked VERIFIED.
+
+## Current repository and PR state
+
+- Cloud Pool: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Working branch: `security/pass425-authenticated-expected-context-2026-12-31`.
+- PR #305: OPEN / DRAFT / UNMERGED; base `Основной`; formal reviews 0.
+- PASS428 source/code/CI head: `2020e4984aafe6dfc0e0eb684d83f33aa8605372`.
+- Exact PR-head run [53043159163](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043159163): SUCCESS.
+- Validation job [164247306126](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043159163/job/164247306126): SUCCESS.
+- Trusted runner proof job [164247306436](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043159163/job/164247306436): SUCCESS; PASS425 expected-context suite 18 passed, 0 failed, 0 skipped; immutable object acquisition and bounded Git object graph verification passed.
+- Browser smoke SKIPPED by explicit condition.
+- Current Context Window/report/checkpoint commits after that tested SHA require fresh exact-head CI.
+
+## PASS428 scope and findings
+
+### GitHub event and workflow provenance review
+
+- PASS427 F-01 repository identity binding VERIFIED against official GitHub Actions/webhook documentation and a live same-repository PR run.
+- Live run [53041564425](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53041564425) at SHA `2fa65507c38f03ea787266ba1e5f761072eeaf02`:
+  - event `pull_request`;
+  - ref `refs/pull/305/merge`;
+  - merge SHA `89d11df0aca0db5cad10f4ff066dee5644919f5e`;
+  - candidate/head SHA `2fa65507c38f03ea787266ba1e5f761072eeaf02`;
+  - base SHA `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`;
+  - called workflow `.github/workflows/pass419-trusted-runner-proof.yml` at SHA `acb36618b0907273ba525804be60abdc1141cc58`;
+  - run ID `53041564425`, attempt `1`.
+- GitHub documents `github.event_path` as the runner's webhook-payload file; `github.sha` and `github.ref` for `pull_request` represent the synthetic merge commit and PR merge ref, while the candidate is `pull_request.head.sha`.
+- GitHub documents `job.workflow_repository`, `job.workflow_file_path`, `job.workflow_ref`, and `job.workflow_sha` as reusable-workflow identity metadata.
+- Fork-originated PRs are intentionally excluded from this trusted proof path. Do not silently relax the fixed root/head/base repository ID/name checks.
+
+Official docs:
+- https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+- https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+- https://docs.github.com/en/webhooks/webhook-events-and-payloads
+
+### Runtime race correction
+
+- An execution at SHA `1692ef142f8dd1285ff5e98ee0e0a0a9ae83fe86` failed at `PASS425_API_RUN_BINDING_MISMATCH` during expected-context derivation.
+- The previous guard accepted only `runMetadata.status === "in_progress"`.
+- The exact API status value at the failure instant was not captured in job output; exact historical value NOT VERIFIED.
+- Adapter now accepts only `queued` or `in_progress`, preserving all other exact run identity and repository checks.
+- Added a regression test for `queued`; completed and other statuses remain rejected.
+- Validator enforces the narrow allowed-status contract and regression-test marker.
+- Trusted reusable workflow is pinned to immutable revision `a1fb6ebfea0d366ebf38a802c30a802d748d509c`.
+- Final source-head CI at `2020e4984aafe6dfc0e0eb684d83f33aa8605372` passed. The earlier failed run remains recorded and was not erased.
+
+### Remaining blockers
+
+- F-02 HIGH: derived expected context is not yet consumed by a demonstrated end-to-end cryptographic attestation verifier. Artifact retrieval, exact subject digest, certificate/SAN, predicate, and verifier-to-policy binding remain NOT VERIFIED.
+- F-03 BLOCKER for qualification: PR #305 Draft, 0 formal reviews. Ruleset #26550182 is ACTIVE but requires 0 approving reviews; no required reviewers. Canonical branch API reports `protected=false`.
+- Independent security review: NOT VERIFIED. PASS428 is internal review only.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+## Governance, executors, and controls
+
+- Active ruleset #26550182: PR required; deletion and non-fast-forward blocked; `required_approving_review_count=0`; no bypass actors.
+- PR #305 OPEN / DRAFT / UNMERGED; no merge.
+- Other current security stack PRs #299, #301, #302, #303, #304 remain OPEN / DRAFT / UNMERGED; do not merge stack piecemeal.
+- Gemini controller `.github/workflows/gemini-batch-dispatch-controller.yml` on canonical branch: NOT FOUND (404); dispatch NOT RUN.
+- SentinelX: 0 connected hosts, 8 offline, 3 disabled; Free plan, one active slot; capability response `agent_offline`.
+- Claude Server 3: NOT VERIFIED / NOT RUN.
+- No secrets read; no OIDC/signing permissions; no task dispatch or execution authorization; no production mutation.
+
+## Metrics
+
+- Actual engineering time: NOT RECORDED.
+- Estimated engineering time: NOT RECORDED.
+- PASS425 context tests after correction: 18 PASS / 0 FAIL / 0 skipped.
+- Exact-head CI: PASS at source SHA `2020e4984aafe6dfc0e0eb684d83f33aa8605372`; latest docs-updated head pending exact-head CI.
+- Progress estimate: 39/100 qualitative readiness only; not completion percentage.
+
+## PASS428 artifacts
+
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2027-01-01-pass428-event-provenance-review.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2027-01-01-pass428-event-provenance-review.md
+
+## Next bounded step — PASS429
+
+1. Close governance prerequisite: identify an independent security reviewer and enforce at least one approving review on the canonical target branch/ruleset.
+2. Do not start F-02 cryptographic consumer integration until governance and independent review are evidenced.
+3. No ruleset mutation was performed in PASS428; obtain explicit owner authorization before changing repository-level governance.
+4. Keep Contour B blocked until Contour A is ACCEPTED.
+
+---
+
 # CURRENT CONTEXT — PASS427 REPOSITORY IDENTITY BINDING (2027-01-01)
 
 > PASS427 implementation and exact PR-head CI are complete. This header supersedes earlier snapshots below. The docs-only commits added after the tested code head require a fresh exact-head CI check before claiming the documentation-updated head is verified.
