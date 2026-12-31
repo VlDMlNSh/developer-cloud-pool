@@ -1,12 +1,21 @@
 const SHA = /^[a-f0-9]{40}$/;
+const REPOSITORY_NAME = "VlDMlNSh/developer-cloud-pool";
+const REPOSITORY_ID = 1445644538;
 const ALLOWED_PULL_REQUEST_ACTIONS = new Set(["opened", "synchronize", "reopened"]);
 
 function reject(code) {
   throw new Error(code);
 }
 
+function repositoryIdentityMatches(value) {
+  return value !== null && typeof value === "object" &&
+    !Array.isArray(value) &&
+    value.full_name === REPOSITORY_NAME &&
+    value.id === REPOSITORY_ID;
+}
+
 export function evaluatePass419EventPolicy({ eventName, event, repository, githubSha, githubRef }) {
-  if (typeof repository !== "string" || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
+  if (repository !== REPOSITORY_NAME) {
     reject("PASS419_REPOSITORY_INVALID");
   }
   if (!event || typeof event !== "object" || Array.isArray(event)) {
@@ -15,10 +24,11 @@ export function evaluatePass419EventPolicy({ eventName, event, repository, githu
 
   if (eventName === "pull_request") {
     const pr = event.pull_request;
-    if (!pr || typeof pr !== "object" || Array.isArray(pr) ||
+    if (!repositoryIdentityMatches(event.repository) ||
+        !pr || typeof pr !== "object" || Array.isArray(pr) ||
         !ALLOWED_PULL_REQUEST_ACTIONS.has(event.action) ||
-        pr.base?.repo?.full_name !== repository ||
-        pr.head?.repo?.full_name !== repository ||
+        !repositoryIdentityMatches(pr.base?.repo) ||
+        !repositoryIdentityMatches(pr.head?.repo) ||
         pr.base?.ref !== "Основной") {
       reject("PASS419_PULL_REQUEST_TRUST_BOUNDARY_REJECTED");
     }
@@ -30,7 +40,7 @@ export function evaluatePass419EventPolicy({ eventName, event, repository, githu
   }
 
   if (eventName === "push") {
-    if (event.repository?.full_name !== repository ||
+    if (!repositoryIdentityMatches(event.repository) ||
         githubRef !== "refs/heads/Основной" ||
         event.ref !== githubRef ||
         event.deleted === true ||
