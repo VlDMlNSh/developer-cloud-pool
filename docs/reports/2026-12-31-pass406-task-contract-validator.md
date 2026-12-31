@@ -47,7 +47,7 @@ This is a pure structural/policy validator. It does NOT authenticate GitHub even
    - deterministic Pages staging-package validation passed.
    - preview artifact build/upload steps were SKIPPED on push; no deployment.
 3. Added final hardening after that successful candidate: exact Cloud Pool repository pin and an adversarial test for a single raw backslash path pattern.
-4. Final current HEAD bc2c97f7bc3bde38cf1eadb3ededdf895e22327a has workflow run 52936855830 observed as PENDING; the immediately preceding commit run 52936849855 was IN_PROGRESS with no job steps yet. Therefore exact-head CI for the final SHA is NOT VERIFIED. The prior 189/189 result must not be attributed to the final SHA.
+4. Final current HEAD bc2c97f7bc3bde38cf1eadb3ededdf895e22327a was tested by exact-head D1 run 52936855830 and completed SUCCESS. The job reports 13/13 test files and 190/190 tests passed, including 22 Task Contract tests; npm run check passed; pinned zizmor v1.33.1 reported no findings; deterministic Pages staging-package validation passed. Push-only artifact build/upload steps were SKIPPED. Exact-head D1 CI is VERIFIED for the final SHA.
 5. The final D1 workflow is driven by the existing security/pass* push filter. Pool Contract Validation is not triggered by this proofs/d1-ledger-only diff; no result is claimed for that workflow.
 
 ## Governance and current refs
@@ -78,7 +78,7 @@ This is a pure structural/policy validator. It does NOT authenticate GitHub even
 
 ## Next bounded step
 
-Reconcile the final Actions queue and verify CI on exact SHA bc2c97f7bc3bde38cf1eadb3ededdf895e22327a. If it passes, keep PR #291 DRAFT/UNMERGED pending independent review and continue the next bounded admission/lease/fencing integration slice. Do not enable dispatch. Contour B remains BLOCKED.
+Keep PR #291 DRAFT/UNMERGED pending independent review; inspect the immutable Task Contract seal/digest boundary and add adversarial canonicalization tests without wiring dispatch. Do not enable dispatch. Contour B remains BLOCKED.
 
 Related:
 - PR #291: https://github.com/VlDMlNSh/developer-cloud-pool/pull/291
