@@ -12,6 +12,7 @@
 - Ruleset #26550182 ACTIVE; PR required; deletion/non-fast-forward blocked; review-thread resolution required; no bypass; configured approvals 0.
 - Issues #94/#96 OPEN.
 - Trusted inventory design specified: immutable commit/root tree binding; complete Git object traversal; detect symlink mode 120000; preserve lossless path encoding; reject truncation/missing objects/unsupported entries; deterministic manifest/digest; authenticated producer and attestation verification; independent verifier; fail-closed on any incomplete evidence.
+- Read-only GitHub Git Trees API probe on exact candidate `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`: root tree `561ee8e746735606912e060f2c411816657cb118`, recursive response `truncated=false`, 163 entries, zero mode-120000 symlinks. This is scoped API evidence, not an attested reusable inventory artifact; second per-subtree cross-check NOT RUN due orchestration call limit.
 - Reuse First: Git plumbing and supported GitHub Actions artifact provenance/attestation mechanisms; no new dependencies. Platform entitlement and attestation workflow still need verification.
 - No source/workflow changes, no formal PR review/approval, no agent dispatch, provider calls, secret reads, hosted D1, Cloudflare writes/deployments, production mutations or merges.
 - Actual engineering wall time NOT RECORDED; no invented estimate.
