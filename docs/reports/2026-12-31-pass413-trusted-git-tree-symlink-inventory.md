@@ -23,7 +23,7 @@ The exported `buildGitTreeSymlinkInventory` accepts injected read-only `getCommi
 2. Traverses Git trees non-recursively, checking every returned tree SHA and requiring explicit `truncated === false`.
 3. Enforces limits: 10,000 tree occurrences, 100,000 entries, depth 128, 4,096 symlinks, and 4,096 bytes per symlink blob.
 4. Validates tree entry names, SHA values, and Git mode/type combinations; rejects duplicate materialized paths and tree cycles.
-5. Detects symlinks only by Git mode `120000`; fetches each referenced blob and verifies SHA and size.
+5. Detects symlinks only by Git mode `120000`; fetches each referenced blob, verifies the API object SHA/size, decodes its base64 bytes and recomputes the Git blob SHA-1 over the canonical `blob <size>\\0<bytes>` object framing.
 6. Rejects symlink paths that cannot be represented by PASS411's ASCII path grammar rather than silently omitting them.
 7. Emits the PASS411-compatible inventory `{ targetSha, complete, paths }`, plus a deterministic sorted manifest and SHA-256 digest.
 
@@ -44,12 +44,12 @@ REUSE Git object model and GitHub Git Trees/Blobs APIs through an injected provi
 
 ## Verification
 
-- Exact candidate SHA: `6b66cf0e53f46c2aec85b6fcbaa796d9fb40d699`.
-- GitHub Actions run [53002896428](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53002896428): COMPLETED / SUCCESS; run head SHA matches candidate.
-- Job [164113352296](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53002896428/job/164113352296): COMPLETED / SUCCESS; exact SHA matches.
+- Exact final candidate SHA: `85b0678ed9afbcf86a1895773f0198b1b7211433`. Earlier candidate `adad5027de45ea2b7fc6546c296a2a074507d05e` failed 3 new-suite tests because the synthetic base blob fixture declared the wrong byte length; the fixture was corrected and the final exact-head run below passed.
+- GitHub Actions run [53003705563](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53003705563): COMPLETED / SUCCESS; run head SHA matches final candidate.
+- Job [164115998440](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53003705563/job/164115998440): COMPLETED / SUCCESS; exact SHA matches.
 - Workflow steps verified successful: pinned zizmor workflow audit, pinned Node setup, exact lockfile dependency install, inert Worker check, fresh local D1 migration and authority tests, deterministic Pages staging-package validation.
 - Preview artifact build/upload steps SKIPPED; no deployment.
-- Test suite and package checks completed successfully within the workflow. Individual test totals are NOT VERIFIED from the available job summary; no count is inferred.
+- Vitest: 16/16 test files and 251/251 tests passed. `npm run check` passed. Package checks completed successfully within the workflow.
 - PR #296 is OPEN/DRAFT/UNMERGED, base PASS411 branch at `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`, head exact `6b66cf0e53f46c2aec85b6fcbaa796d9fb40d699`; mergeable=true after CI; formal reviews 0.
 - Ruleset #26550182 re-read ACTIVE on canonical `Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, configured approvals 0, no bypass actors, current-user bypass never.
 - GitHub combined commit-status endpoint reports `pending` with zero status contexts; this is separate from the successful Actions check run and is not represented as a green combined status.
