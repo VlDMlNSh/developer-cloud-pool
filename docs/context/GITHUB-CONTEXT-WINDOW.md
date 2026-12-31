@@ -1,3 +1,40 @@
+# CURRENT CONTEXT — PASS418 (2026-12-31)
+
+> This is the current continuation snapshot. Historical PASS413 and earlier notes remain below; refresh primary GitHub refs before each new pass.
+
+## Current repository and governance
+- Cloud Pool repository: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical default branch: `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Current docs branch: `docs/pass418-attestation-trust-boundary-2026-12-31` (based on PASS417 docs SHA `111ba0a50eeba2d40ce9a64557e60003ebea189a`).
+- Ruleset #26550182: ACTIVE on `refs/heads/Основной`; PR required; deletion and non-fast-forward prohibited; review-thread resolution required; configured approvals 0; no bypass actors; current-user bypass never.
+- PR #298 PASS417: OPEN/DRAFT/UNMERGED, candidate `67758615cf8b082cef51d621c5687e57aab04f84`, formal reviews 0. PRs #297–#294 remain open/unmerged per latest metadata read. Recheck all refs and exact-head CI before further work.
+- Gemini controller `.github/workflows/gemini-batch-dispatch-controller.yml` absent on canonical (404); Gemini dispatch NOT RUN. No executor agents dispatched.
+- Free-tier constraint: repository is public; no paid fallback. Cloudflare account mismatch remains a hard block on writes/deployments.
+
+## PASS417 current technical baseline
+- PASS417 raw Git object proof candidate: `67758615cf8b082cef51d621c5687e57aab04f84`; PR #298.
+- Immutable target PASS415 SHA: `12b66e3f993286538ee4fcd15df06257c82d85d7`.
+- Exact branch-head run #53018808688 and PR merge-ref run #53018816222 succeeded; Pool Contract Validation #53018808679 succeeded at exact candidate SHA.
+- Verified target root tree `014ea25bf374d869c8d3092547cf72c01f4eed06`; 24 unique tree objects, 24 occurrences, 167 entries, 0 symlinks; manifest SHA-256 `77c1c7adac68c86c506dbf53dcb9eaf425dc695b262cec26fe9e1378859b121d`.
+- Raw commit/tree SHA-1 verification on GitHub-hosted runner is VERIFIED. Workflow provenance and consumer-side attestation remain NOT VERIFIED. Candidate workflow/script can be changed by candidate branch; process environment fields are not an authenticated proof. Keep `dispatch=false` and `executionAuthorized=false`.
+
+## PASS418 — attestation feasibility and trust decision
+- GitHub Artifact Attestations are documented as available on all current plans; GitHub Free is limited to public repositories. This repository is public, so no paid plan is needed for a future experiment.
+- Reuse selected: GitHub `actions/attest` + Sigstore/in-toto; consumer verifier `gh attestation verify`; Cosign as independent alternative. `actions/attest` v4 currently resolves to commit `1e69f48acb82d1966a394da916b4c1698aa569d6`; future usage must pin full SHA.
+- Required minimal generation permissions: `id-token: write`, `attestations: write`, `contents: read`. No `artifact-metadata: write` unless later explicitly required.
+- No code/workflow integration or attestation generation in PASS418. Signing a candidate-controlled workflow's own output would not establish trust in its claims. Do not add signing permissions to PASS417.
+- Future implementation must use a reviewed reusable workflow in protected canonical revision, pinned by full SHA; trusted code itself performs acquisition and verification; attest deterministic evidence JSON; consumer verifies subject digest, signer repo/workflow/revision, predicate claims, target SHA and challenge/run binding; anti-replay state is atomically consumed. Attestation does not grant authority.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass418-attestation-trust-boundary-2026-12-31/docs/reports/2026-12-31-pass418-attestation-trust-boundary.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass418-attestation-trust-boundary-2026-12-31/docs/checkpoints/2026-12-31-pass418-attestation-trust-boundary.md
+- PASS418 status: design/feasibility QUALIFIED; runtime attestation NOT RUN; provenance NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: PASS419 — implement a reviewable trusted reusable runner-proof workflow and adversarial tests, without enabling attestation until the trusted workflow is in canonical protected revision.
+
+## Project boundary and MediaHub OS
+- Contour B remains blocked until Contour A is formally ACCEPTED.
+- MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 ## PASS413 — bounded Git-tree symlink inventory producer (2026-12-31)
 
 - Status: implementation SUCCEEDED; exact-head Actions CI VERIFIED; PR #296 OPEN/DRAFT/UNMERGED; independent review NOT VERIFIED; provenance NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
