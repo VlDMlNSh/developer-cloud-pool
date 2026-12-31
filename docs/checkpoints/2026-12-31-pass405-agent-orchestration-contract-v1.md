@@ -1,0 +1,21 @@
+# PASS405 checkpoint — 2026-12-31
+
+- Phase: Cloud Development Pool / Contour A only.
+- Status: Agent Orchestration Contract v1 specification SUCCEEDED; runtime NOT IMPLEMENTED; agent dispatch NOT RUN; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Canonical Cloud Pool `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Candidate code SHA reviewed: PR #290 `6efcc3b45a74d8afeb7720f3526b246e26f10999`.
+- Documentation branch start: `docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27` @ `2d8cc278f3920afa7645287fc66122aa61335cc2`; PR #283 OPEN/DRAFT/UNMERGED.
+- PR #288/#289/#290 all OPEN/DRAFT/UNMERGED with 0 formal reviews. PR #290 exact-head runs 52714797886 (Pool Contract Validation) and 52714797858 (Isolated D1 Ledger Proof) remain SUCCESS on exactly `6efcc3b45a74d8afeb7720f3526b246e26f10999`.
+- Issue #96 OPEN/fail-closed. `next-event-controller.yml` is read-only owner-event attestation, not a dispatcher. `pool-supervisor.yml` is retired/heartbeat-only. `gemini-batch-dispatch-controller.yml` is NOT FOUND in canonical Cloud Pool workflows.
+- Issue #94/#96 retain historical four-child/four-agent wording. Five-profile roles are documented, but no fan-out count is assumed. A reviewed issue/schema migration is required before dispatcher implementation.
+- Ruleset #26550182 ACTIVE on canonical: PR required; deletion/non-fast-forward denied; review-thread resolution required; no bypass actors; current-user bypass never.
+- Cloudflare connection sees only `c3bdc38d5b8dd4a3525add3674f4536a`; existing Pages owner account `236595d3-f486-4aff-b485-f1c06dad2ea2` remains unavailable.
+- Reuse First: existing Gemini CLI, Claude Code, Aider, OpenHands and Goose capabilities mapped from official documentation. No runtime installed; no dependencies added; no vendor source copied.
+- Contract: `docs/architecture/AGENT-ORCHESTRATION-CONTRACT-V1.md`.
+- Report: `docs/reports/2026-12-31-pass405-agent-orchestration-contract-v1.md`.
+- Documentation-only: no code/workflow/schema changes. Markdown manual review only. Tests and docs-branch CI: NOT RUN.
+- No dispatch/provider calls/secrets reads/D1 writes/Cloudflare writes/deployment/merge/production mutation.
+- Actual elapsed time not instrumented. Deliverables: one contract, one report, one checkpoint, one Context Window refresh.
+- Next: reconcile Issue #96 role/fan-out model, then implement a pure immutable Task Contract schema/validator and adversarial no-secret tests on an isolated branch. Keep dispatch disabled.
+- Contour B remains BLOCKED.
+- MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
