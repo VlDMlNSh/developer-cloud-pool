@@ -12,6 +12,7 @@ on:
     branches:
       - "Основной"
       - "security/pass423-consumer-attestation-policy-adapter-2026-12-31"
+      - "security/pass424-gh-attestation-invocation-contract-2026-12-31"
     paths:
       - ".github/workflows/**"
       - "scripts/**"
@@ -58,6 +59,7 @@ jobs:
           set -euo pipefail
           node scripts/validate-pool-contract.mjs
           node --test scripts/attestation-consumer-policy.test.mjs
+          node --test scripts/attestation-verify-invocation.test.mjs
 
   trusted-runner-proof:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
