@@ -132,7 +132,7 @@ test("pins exact reviewed GitHub CLI release and Linux x86_64 archive digest", (
 
 test("computes archive SHA-256 from actual bytes", () => {
   assert.equal(sha256Hex(Buffer.from("pass423-fixture")),
-    "d3b8f5a1640b15179c3a9a2c39fe87a4fa1f80a7d8e3fbb3c2a9fae6ab8e");
+    "455a002e2403df2742e043b705dc9ee037cd0c12c53c0da17081cc2adc7dd4d2");
 });
 
 test("accepts exactly one policy-compliant verified result but grants no authority", () => {
