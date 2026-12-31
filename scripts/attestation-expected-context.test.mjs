@@ -127,6 +127,13 @@ test("rejects a changed run ID, attempt, event, status or workflow path", () => 
   }
 });
 
+test("accepts live PR pointers that advanced after this immutable run started", () => {
+  const input = fixture();
+  input.runMetadata.pull_requests[0].head.sha = "d".repeat(40);
+  input.runMetadata.pull_requests[0].base.sha = "e".repeat(40);
+  assert.equal(deriveTrustedAttestationRunContext(input).candidateSha, HEAD);
+});
+
 test("accepts abbreviated repository objects in the authenticated Runs API PR mapping", () => {
   const input = fixture();
   input.runMetadata.pull_requests[0].head.repo = { id: REPOSITORY_ID };
@@ -138,8 +145,8 @@ test("rejects changed PR head/base, branch or run API pull request mapping", () 
   const mutations = [
     (x) => { x.runMetadata.head_sha = BASE; },
     (x) => { x.runMetadata.head_branch = "attacker"; },
-    (x) => { x.runMetadata.pull_requests[0].head.sha = BASE; },
-    (x) => { x.runMetadata.pull_requests[0].base.sha = HEAD; },
+    (x) => { x.event.pull_request.head.sha = BASE; },
+    (x) => { x.event.pull_request.base.sha = HEAD; },
     (x) => { x.runMetadata.pull_requests[0].number = 302; },
     (x) => { x.runMetadata.pull_requests = []; },
     (x) => { x.runMetadata.pull_requests.push(x.runMetadata.pull_requests[0]); }
