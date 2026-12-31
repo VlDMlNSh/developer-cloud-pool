@@ -3266,3 +3266,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
 - Next bounded step: independent review of PR #291/#292 Task Contract schema, canonicalization, duplicate-key parser and path-scope semantics; keep dispatch disabled and do not integrate the seal into admission until review and all Issue #96 gates are evidenced.
 
+
+
+## PASS411 — bounded Task Contract repository path policy — 2026-12-31
+
+- Canonical Cloud Pool `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. PASS411 is a stacked candidate, not canonical.
+- PR #295: OPEN / DRAFT / UNMERGED; branch `security/pass411-task-contract-path-policy-2026-12-31`; final HEAD `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`; base PR #294 HEAD `b7e5c98a7d703deb7a94bfe73106dda1e32465ec`; 4 files changed, 532 additions / 1 deletion; formal reviews 0.
+- PASS411 adds a pure bounded repository-relative path-policy evaluator and adversarial tests. Grammar is limited to ASCII POSIX path segments, `*` within one segment and whole-segment `**`; matching is case-sensitive, at least one allow must match, deny overrides allow, malformed paths/patterns are rejected.
+- Symlink inventory must be complete and target-SHA matched; candidates equal to or beneath an inventoried symlink are denied. Mismatched/incomplete inventory returns NOT_VERIFIED. The evaluator does not authenticate the inventory producer or prove tree-walk completeness; no worker/dispatcher/write-path integration is present.
+- Reuse First: picomatch 4.0.7 (MIT) was assessed but not adopted because its glob grammar is broader than this contract; no runtime dependency added.
+- Exact-head Actions run [52979715597](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52979715597), job [164035611968](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/52979715597/job/164035611968), on exact SHA `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`: COMPLETED / SUCCESS. The checkpoint records 15/15 test files, 238/238 tests, path-policy suite 36/36, `npm run check` success, pinned zizmor no findings and deterministic Pages staging validation success. Preview build/upload skipped; no deployment.
+- PR #295 description refreshed with exact-head evidence. PR remains DRAFT/UNMERGED pending independent review; do not merge.
+- Active ruleset #26550182 applies to canonical `refs/heads/Основной`; PR required, deletion/non-fast-forward prohibited, review-thread resolution required, configured approval count 0, no bypass actors. Project independent-review gate remains mandatory.
+- Secrets read 0; provider calls 0; dispatches 0; hosted D1 writes 0; deployments 0; production mutations 0; merges 0. Actual engineering time NOT RECORDED.
+- Contour A remains NOT ACCEPTED; Contour B remains BLOCKED.
+- PASS411 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/reports/2026-12-31-pass411-task-contract-path-policy.md
+- PASS411 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/docs/pass372-current-runtime-and-persistent-host-audit-2026-12-27/docs/checkpoints/2026-12-31-pass411-task-contract-path-policy.md
+- Next bounded step: PASS412 independent composed review of PRs #291–#295, including schema, duplicate-key/canonical JSON scanner, seal, decimal lexemes, path-policy semantics, exact-head CI and trusted symlink-inventory provenance. Keep dispatch/write integration fail-closed.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
