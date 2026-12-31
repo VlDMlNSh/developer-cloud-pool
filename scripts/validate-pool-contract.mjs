@@ -136,14 +136,16 @@ if (!attestationExpectedContext.includes("export async function fetchAuthenticat
     !attestationExpectedContext.includes("export function deriveTrustedAttestationRunContext") ||
     !attestationExpectedContext.includes("evaluatePass419EventPolicy") ||
     !attestationExpectedContext.includes("sourceRepositorySha: githubSha") ||
-    !attestationExpectedContext.includes("candidateSha: eventBinding.candidateSha")) {
+    !attestationExpectedContext.includes("candidateSha: eventBinding.candidateSha") ||
+    !attestationExpectedContext.includes('new Set(["queued", "in_progress"])')) {
   fail("PASS425 must derive event-bound expected context from the authenticated GitHub run API");
 }
 if (!attestationExpectedContextTests.includes("rejects changed PR head/base") ||
     !attestationExpectedContextTests.includes("changed run ID, attempt") ||
     !attestationExpectedContextTests.includes("forked head or base") ||
     !attestationExpectedContextTests.includes("fixed GitHub run endpoint") ||
-    !attestationExpectedContextTests.includes("does not reflect transport")) {
+    !attestationExpectedContextTests.includes("does not reflect transport") ||
+    !attestationExpectedContextTests.includes("accepts queued status")) {
   fail("PASS425 authenticated context adversarial tests are incomplete");
 }
 if (!callerWorkflow.includes("node --test scripts/attestation-expected-context.test.mjs") ||
