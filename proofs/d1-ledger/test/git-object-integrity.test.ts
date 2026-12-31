@@ -46,6 +46,16 @@ describe("raw Git object integrity verifier", () => {
     expect(Object.isFrozen(result)).toBe(true);
   });
 
+
+  it("accepts non-UTF-8 commit metadata and message bytes after hashing", async () => {
+    const treeLine = encoder.encode("tree " + "d".repeat(40) + "\\n");
+    const authorLine = Uint8Array.from([0x61, 0x75, 0x74, 0x68, 0x6f, 0x72, 0x20, 0xff, 0x0a]);
+    const raw = concat(treeLine, authorLine, encoder.encode("\\n"), Uint8Array.from([0xff, 0xfe]));
+    const expectedSha = await gitSha("commit", raw);
+    const result = await verifyGitCommitObject({ expectedSha, rawBytes: raw });
+    expect(result.rootTreeSha).toBe("d".repeat(40));
+  });
+
   it("rejects a forged commit body carrying a copied expected SHA label", async () => {
     const genuine = encoder.encode("tree " + "b".repeat(40) + "\n\na\n");
     const forged = encoder.encode("tree " + "c".repeat(40) + "\n\na\n");
