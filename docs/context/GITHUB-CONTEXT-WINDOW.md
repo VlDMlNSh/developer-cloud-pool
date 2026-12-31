@@ -1,3 +1,46 @@
+# CURRENT CONTEXT — PASS427 REPOSITORY IDENTITY BINDING (2027-01-01)
+
+> PASS427 implementation and exact PR-head CI are complete. This header supersedes earlier snapshots below. The docs-only commits added after the tested code head require a fresh exact-head CI check before claiming the documentation-updated head is verified.
+
+## Current GitHub state
+- Repository: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Working branch: `security/pass425-authenticated-expected-context-2026-12-31`.
+- PR #305: OPEN / DRAFT / UNMERGED; base `Основной`; formal reviews 0.
+- PASS427 code/test/CI head: `c70b8e0e912e315240e12618c2c51fbcddda4bb5`.
+- PASS427 exact PR-head run [53041376967](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53041376967): SUCCESS.
+- Validation job [164241461864](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53041376967/job/164241461864): SUCCESS; included YAML parsing, pool contract validator and PASS419/PASS423/PASS424/PASS425 suites.
+- Trusted runner proof job [164241462342](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53041376967/job/164241462342): SUCCESS; event binding, expected-context derivation, immutable object acquisition, adversarial tests and object graph verification all passed.
+- Browser smoke SKIPPED by explicit condition.
+- Intermediate runs: 53041268826 had expected-context step failure; 53041347155 had pool contract validator failure. Exact diagnostics unavailable, root causes NOT VERIFIED. Later exact PR-head run passed.
+- Ruleset #26550182 ACTIVE; required approvals 0; no required status checks in returned configuration. No merge.
+- PR #305 remains Draft and unreviewed. No independent review evidence.
+
+## PASS427 scope and disposition
+- Baseline: `2846b7a1cbea2d0694a24d268fe81d61c2b19c22`.
+- Fixed repository identity: `VlDMlNSh/developer-cloud-pool`, numeric ID `1445644538`.
+- `scripts/pass419-event-policy.mjs`: strict identity guard now requires exact numeric ID and full name on root `event.repository`, PR `head.repo` and `base.repo`; push event also requires the same identity.
+- `scripts/pass419-event-policy.test.mjs`: adversarial cases for wrong ID/name, missing ID and null root/head/base repository objects, plus push identity mismatches.
+- `.github/workflows/pool-contract-validation.yml`: direct PASS419 event-policy test execution in normal validation job.
+- `scripts/validate-pool-contract.mjs`: enforces fixed ID, identity guard calls, test marker and CI wiring.
+- Reuse First: existing Node.js built-in test runner and authenticated GitHub Actions event payload retained; no dependency added.
+- F-01 implementation addressed; independent security disposition remains NOT VERIFIED.
+- F-02 remains HIGH: expected context is produced but not consumed by an end-to-end cryptographic verifier; cryptographic attestation verification NOT VERIFIED.
+- F-03 remains BLOCKER for qualification: independent formal review NOT RUN; PR reviews 0.
+- Report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2027-01-01-pass427-repository-identity-binding.md
+- Checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2027-01-01-pass427-repository-identity-binding.md
+- Latest source CI SHA is `c70b8e0e912e315240e12618c2c51fbcddda4bb5`; subsequent report/checkpoint/context commits are docs-only and not yet exact-head verified at the time of this snapshot.
+- Actual and estimated engineering time NOT RECORDED.
+- Gemini controller on canonical branch: NOT FOUND (404); dispatch NOT RUN.
+- SentinelX recheck: 0 connected, 8 offline, 3 disabled; Free plan, one active slot. Claude Server 3 NOT VERIFIED / NOT RUN.
+- No OIDC/signing, task dispatch, execution authorization, production mutation or merge.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## Next bounded step
+- PASS428: verify actual GitHub webhook payload shape and event provenance in the immutable trusted reusable workflow; review F-01 implementation. Do not start F-02 until that review confirms trust-boundary binding. Recheck exact-head CI after documentation commits.
+
+---
+
 # CURRENT CONTEXT — PASS426 SECURITY REVIEW (2027-01-01)
 
 > PASS426 completed a bounded static security review of PASS425. This header supersedes prior continuation snapshots below. No source code was changed. Documentation commits have advanced the branch beyond the code SHA whose CI was previously verified; exact-head CI must be checked for the final documentation-updated head.
