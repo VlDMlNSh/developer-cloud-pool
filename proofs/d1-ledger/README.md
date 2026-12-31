@@ -221,3 +221,14 @@ This is still a local compatibility proof. It does not configure or migrate the 
 - `test/task-contract.test.ts` covers valid contracts, exact owner event fields, invalid SHA, path traversal/backslashes/absolute paths, unique artifacts, disabled/approved Aider behavior, single-writer policy, merge/deploy prohibition, unknown credential fields and malformed budgets.
 - Validation is pure and non-dispatching. It does not authenticate GitHub events, resolve target refs, acquire leases, prove account/quota identity or authorize execution. Those remain separate controller/security gates.
 - Local proof is isolated in the D1/Vitest package. No migration, hosted D1, provider call, worker dispatch or production mutation is introduced.
+
+## PASS408 — canonical Task Contract JSON and digest
+
+- Added `canonicalizeTaskContractJson`, `digestTaskContractJson` and `verifyTaskContractDigest` to the pure Task Contract module.
+- The raw JSON boundary rejects non-string, malformed and over-limit payloads; the UTF-8 payload limit is 32 KiB. Schema validation runs before canonicalization, so unknown fields (including credential/token fields) remain rejected.
+- Canonicalization sorts object keys deterministically, preserves array order and uses the platform JSON primitive encoding. SHA-256 uses the existing Node.js/Workers Web Crypto API and `TextEncoder`; no third-party dependency is added.
+- The digest format is lowercase `sha256:<64 hex>`. Verification recomputes the digest from the current validated contract and compares the expected value.
+- Adversarial tests cover insertion-order determinism, changed content, array-order preservation, malformed JSON, size bounds, unknown fields, non-disclosure of rejected credential values, and digest match/mismatch.
+- **Security boundary:** a digest detects content changes only when the expected digest is obtained from a trusted source. It is not a signature, HMAC, source-event authentication, durable seal, lease, provenance proof, dispatch authorization or acceptance decision. The code does not invoke providers or workers.
+
+Reuse First: existing built-in JSON serialization, `TextEncoder` and Web Crypto SHA-256 are sufficient for this constrained schema. No external canonical-JSON package or new dependency is required.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assertValidTaskContract, validateTaskContract } from "../src/task-contract.mjs";
+import { assertValidTaskContract, validateTaskContract, canonicalizeTaskContractJson, digestTaskContractJson, verifyTaskContractDigest, MAX_TASK_CONTRACT_JSON_BYTES } from "../src/task-contract.mjs";
 
 const SHA = "a".repeat(40);
 const PATCH_SHA = "b".repeat(40);
@@ -251,4 +251,81 @@ describe("Cloud Pool immutable Task Contract v1", () => {
     expect(() => assertValidTaskContract(validContract({ targetSha: "bad" })))
       .toThrow("INVALID_TASK_CONTRACT");
   });
+
+  function reverseObjectKeys(value) {
+    if (Array.isArray(value)) return value.map(reverseObjectKeys);
+    if (value !== null && typeof value === "object") {
+      return Object.fromEntries(
+        Object.keys(value).reverse().map((key) => [key, reverseObjectKeys(value[key])])
+      );
+    }
+    return value;
+  }
+
+  it("canonicalizes equivalent contracts independently of object key insertion order", async () => {
+    const first = JSON.stringify(validContract());
+    const second = JSON.stringify(reverseObjectKeys(validContract()));
+
+    expect(canonicalizeTaskContractJson(first)).toBe(canonicalizeTaskContractJson(second));
+    expect(await digestTaskContractJson(first)).toBe(await digestTaskContractJson(second));
+  });
+
+  it("changes the SHA-256 digest when validated contract content changes", async () => {
+    const original = JSON.stringify(validContract());
+    const changed = JSON.stringify(validContract({
+      scope: { objective: "Validate a changed bounded contract digest without dispatch." }
+    }));
+
+    const digest = await digestTaskContractJson(original);
+    const changedDigest = await digestTaskContractJson(changed);
+    expect(digest).toMatch(/^sha256:[a-f0-9]{64}$/);
+    expect(changedDigest).not.toBe(digest);
+  });
+
+  it("preserves array order in canonical contract JSON", () => {
+    const first = JSON.stringify(validContract());
+    const reversed = validContract();
+    reversed.scope.nonGoals.reverse();
+
+    expect(canonicalizeTaskContractJson(first))
+      .not.toBe(canonicalizeTaskContractJson(JSON.stringify(reversed)));
+  });
+
+  it("rejects malformed, oversized and schema-invalid JSON before canonicalization", () => {
+    expect(() => canonicalizeTaskContractJson('{"schemaVersion":1,'))
+      .toThrow("INVALID_TASK_CONTRACT_JSON: malformed JSON");
+
+    const validJson = JSON.stringify(validContract());
+    const oversized = validJson + " ".repeat(MAX_TASK_CONTRACT_JSON_BYTES - validJson.length + 1);
+    expect(() => canonicalizeTaskContractJson(oversized))
+      .toThrow("32768-byte limit");
+
+    const invalid = validContract();
+    invalid.providerApiKey = "must-not-leak";
+    expect(() => canonicalizeTaskContractJson(JSON.stringify(invalid)))
+      .toThrow("INVALID_TASK_CONTRACT:");
+  });
+
+  it("does not echo credential values when rejecting unknown contract fields", () => {
+    const invalid = validContract();
+    invalid.providerApiKey = "sensitive-test-sentinel";
+    let message = "";
+    try {
+      canonicalizeTaskContractJson(JSON.stringify(invalid));
+    } catch (error) {
+      message = String(error);
+    }
+    expect(message).toContain("providerApiKey");
+    expect(message).not.toContain("sensitive-test-sentinel");
+  });
+
+  it("verifies the expected digest and rejects a different or malformed digest", async () => {
+    const input = JSON.stringify(validContract());
+    const digest = await digestTaskContractJson(input);
+
+    expect(await verifyTaskContractDigest(input, digest)).toBe(true);
+    expect(await verifyTaskContractDigest(input, "sha256:" + "0".repeat(64))).toBe(false);
+    expect(await verifyTaskContractDigest(input, "not-a-digest")).toBe(false);
+  });
+
 });

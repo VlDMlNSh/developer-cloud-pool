@@ -329,3 +329,100 @@ export function assertValidTaskContract(input) {
   }
   return input;
 }
+
+/**
+ * Maximum UTF-8 size accepted by the raw Task Contract JSON boundary.
+ * This bounds parsing and hashing work before schema validation.
+ */
+export const MAX_TASK_CONTRACT_JSON_BYTES = 32768;
+
+function parseValidatedTaskContractJson(jsonText) {
+  if (typeof jsonText !== "string") {
+    throw new TypeError("INVALID_TASK_CONTRACT_JSON: expected a JSON string");
+  }
+  if (jsonText.length === 0 || jsonText.length > MAX_TASK_CONTRACT_JSON_BYTES) {
+    throw new RangeError("INVALID_TASK_CONTRACT_JSON: payload exceeds the 32768-byte limit");
+  }
+
+  const encoded = new TextEncoder().encode(jsonText);
+  if (encoded.byteLength > MAX_TASK_CONTRACT_JSON_BYTES) {
+    throw new RangeError("INVALID_TASK_CONTRACT_JSON: payload exceeds the 32768-byte limit");
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(jsonText);
+  } catch {
+    throw new SyntaxError("INVALID_TASK_CONTRACT_JSON: malformed JSON");
+  }
+
+  return assertValidTaskContract(parsed);
+}
+
+/**
+ * Produces a deterministic JSON representation for an already schema-valid
+ * contract. Object keys use JavaScript's deterministic UTF-16 lexical sort;
+ * arrays retain their original order; primitive encoding uses JSON.stringify.
+ *
+ * The function is intentionally fed only JSON.parse output, so getters,
+ * prototypes, cycles, sparse arrays and non-JSON values cannot enter this
+ * canonicalization boundary.
+ */
+function canonicalizeJsonValue(value) {
+  if (value === null || typeof value === "boolean" || typeof value === "string") {
+    return JSON.stringify(value);
+  }
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) {
+      throw new TypeError("INVALID_TASK_CONTRACT_JSON: non-finite number");
+    }
+    return JSON.stringify(value);
+  }
+  if (Array.isArray(value)) {
+    return "[" + value.map(canonicalizeJsonValue).join(",") + "]";
+  }
+  if (isPlainObject(value)) {
+    const keys = Object.keys(value).sort();
+    return "{" + keys.map((key) =>
+      JSON.stringify(key) + ":" + canonicalizeJsonValue(value[key])
+    ).join(",") + "}";
+  }
+  throw new TypeError("INVALID_TASK_CONTRACT_JSON: unsupported JSON value");
+}
+
+/**
+ * Parses, size-bounds and validates raw contract JSON, then returns its
+ * deterministic canonical JSON representation.
+ */
+export function canonicalizeTaskContractJson(jsonText) {
+  return canonicalizeJsonValue(parseValidatedTaskContractJson(jsonText));
+}
+
+/**
+ * Computes SHA-256 over the canonical, schema-valid Task Contract JSON.
+ * The result is a lowercase "sha256:<hex>" identifier.
+ */
+export async function digestTaskContractJson(jsonText) {
+  const canonical = canonicalizeTaskContractJson(jsonText);
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle || typeof subtle.digest !== "function") {
+    throw new Error("TASK_CONTRACT_DIGEST_UNAVAILABLE: Web Crypto SHA-256 is required");
+  }
+
+  const digest = await subtle.digest("SHA-256", new TextEncoder().encode(canonical));
+  const hex = Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, "0")
+  ).join("");
+  return "sha256:" + hex;
+}
+
+/**
+ * Verifies a previously recorded SHA-256 digest against the current canonical
+ * contract JSON. This is a digest comparison, not a signature or authorization.
+ */
+export async function verifyTaskContractDigest(jsonText, expectedDigest) {
+  if (typeof expectedDigest !== "string" || !/^sha256:[a-f0-9]{64}$/.test(expectedDigest)) {
+    return false;
+  }
+  return (await digestTaskContractJson(jsonText)) === expectedDigest;
+}
