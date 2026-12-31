@@ -211,3 +211,13 @@ The hosted PASS209 preview database has a separate observer migration history in
 The PASS394 fixture uses a separate `pool_admission_schema_migrations` bookkeeping table via Cloudflare's supported `applyD1Migrations(db, migrations, migrationTableName)` API. A dedicated local-only `PASS209_BRIDGE_DB` binding is initialized with the exact hosted observer DDL and sentinel rows captured by read-only inspection. The fixture applies all 20 migrations, repeats the application, and checks observer DDL/data/history, append-only triggers, SQLite integrity and foreign-key integrity.
 
 This is still a local compatibility proof. It does not configure or migrate the deployed Pages Worker, and it does not authorize a hosted D1 migration. Hosted apply requires verified storage-version and recovery-point eligibility, a rehearsed restore procedure, dual-version Worker compatibility, governance approval and explicit authorization. D1 Time Travel restore overwrites the database; it is not a schema rollback. See the PASS394 report and checkpoint in `docs/reports/` and `docs/checkpoints/`.
+
+
+## Pass 406 — immutable Development Task Contract v1
+
+- `src/task-contract.mjs` exposes a pure validator for version-1 task contracts. It validates exact owner Issue #96 event fields, immutable Git SHA shape, bounded scope/path patterns, the five fixed tool-to-role mappings, a single Claude Code implementation owner, one active source writer, read-only tester/auditor roles, mandatory exact-head CI/QA/security/provenance requirements, and bounded run/output/provider budgets.
+- Aider is disabled by default. Enabling it requires a distinct patch-task ID, a valid immutable patch base SHA and an explicit approval flag in the contract. The flag is structural input only; trusted controller code must independently authenticate the owner approval.
+- Unknown fields are rejected, including credential/token fields. The task contract stores no secret values or credential-slot contents. This validator does not read secrets or provider credentials.
+- `test/task-contract.test.ts` covers valid contracts, exact owner event fields, invalid SHA, path traversal/backslashes/absolute paths, unique artifacts, disabled/approved Aider behavior, single-writer policy, merge/deploy prohibition, unknown credential fields and malformed budgets.
+- Validation is pure and non-dispatching. It does not authenticate GitHub events, resolve target refs, acquire leases, prove account/quota identity or authorize execution. Those remain separate controller/security gates.
+- Local proof is isolated in the D1/Vitest package. No migration, hosted D1, provider call, worker dispatch or production mutation is introduced.
