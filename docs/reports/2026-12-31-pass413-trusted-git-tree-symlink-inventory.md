@@ -8,7 +8,7 @@ Status: implementation SUCCEEDED; exact-head Actions CI VERIFIED; PR #296 OPEN/D
 
 - Base/target: PASS411 PR #295 candidate `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`.
 - Work branch: `security/pass413-trusted-git-tree-symlink-inventory-2026-12-31`.
-- Resulting HEAD: `6b66cf0e53f46c2aec85b6fcbaa796d9fb40d699`.
+- Resulting HEAD: `85b0678ed9afbcf86a1895773f0198b1b7211433`.
 - PR #296: https://github.com/VlDMlNSh/developer-cloud-pool/pull/296
 - Scope: read-only Git object traversal helper, synthetic adversarial tests, syntax-check coverage and documentation.
 - No dispatcher, worker, executor, file-write path, workflow dispatch, provider execution, secrets, hosted D1, Cloudflare write/deploy or production mutation.
@@ -27,7 +27,7 @@ The exported `buildGitTreeSymlinkInventory` accepts injected read-only `getCommi
 6. Rejects symlink paths that cannot be represented by PASS411's ASCII path grammar rather than silently omitting them.
 7. Emits the PASS411-compatible inventory `{ targetSha, complete, paths }`, plus a deterministic sorted manifest and SHA-256 digest.
 
-The package `check` script now syntax-checks the new module. Added `git-tree-symlink-inventory.test.ts` with synthetic fixtures for valid traversal, deterministic digest independent of entry ordering, commit/tree/blob mismatches, truncated/unverified trees, malformed mode/type, duplicate paths, unsupported symlink paths and tree cycles.
+The package `check` script now syntax-checks the new module. Added `git-tree-symlink-inventory.test.ts` with synthetic fixtures for valid traversal, deterministic digest independent of entry ordering, commit/tree/blob mismatches, Git blob content-hash mismatch, immutable manifest, truncated/unverified trees, malformed mode/type, duplicate paths, unsupported symlink paths and tree cycles.
 
 ## Trust and security boundary
 
@@ -50,7 +50,7 @@ REUSE Git object model and GitHub Git Trees/Blobs APIs through an injected provi
 - Workflow steps verified successful: pinned zizmor workflow audit, pinned Node setup, exact lockfile dependency install, inert Worker check, fresh local D1 migration and authority tests, deterministic Pages staging-package validation.
 - Preview artifact build/upload steps SKIPPED; no deployment.
 - Vitest: 16/16 test files and 251/251 tests passed. `npm run check` passed. Package checks completed successfully within the workflow.
-- PR #296 is OPEN/DRAFT/UNMERGED, base PASS411 branch at `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`, head exact `6b66cf0e53f46c2aec85b6fcbaa796d9fb40d699`; mergeable=true after CI; formal reviews 0.
+- PR #296 is OPEN/DRAFT/UNMERGED, base PASS411 branch at `d0c3b35213dbe9f889d63df79b8def6f13b67bd7`, head exact `85b0678ed9afbcf86a1895773f0198b1b7211433`; mergeable=true after CI; formal reviews 0.
 - Ruleset #26550182 re-read ACTIVE on canonical `Основной`: PR required, deletion/non-fast-forward blocked, review-thread resolution required, configured approvals 0, no bypass actors, current-user bypass never.
 - GitHub combined commit-status endpoint reports `pending` with zero status contexts; this is separate from the successful Actions check run and is not represented as a green combined status.
 - No executor integration, provenance attestation, agent dispatch, secrets access, provider calls, hosted D1, Cloudflare writes/deployments, production changes or merges.
@@ -59,8 +59,8 @@ REUSE Git object model and GitHub Git Trees/Blobs APIs through an injected provi
 
 - Actual engineering wall time: NOT RECORDED.
 - Estimate: NOT PROVIDED; no reliable timer evidence.
-- Changed files: 4; 449 additions / 1 deletion.
-- Defects confirmed in this pass: none demonstrated by the available synthetic tests and CI; external-provider authenticity remains an open security requirement.
+- Changed files: 4; 505 additions / 1 deletion.
+- CI initially exposed a synthetic fixture size mismatch (run 53003622574; 3 new-suite failures); the fixture was corrected and the final exact-head run passed 251/251. No remaining test failures; external-provider authenticity remains an open security requirement.
 - Critical path: authenticated provenance and trusted object-provider implementation → independent verifier → safe caller integration → end-to-end execution boundary.
 - Risk: a correctly hashed manifest can still be supplied by an untrusted or compromised producer; consumers must not treat `complete: true` or digest presence as trust.
 
