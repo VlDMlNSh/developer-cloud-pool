@@ -26,7 +26,7 @@ function provider(overrides = {}) {
         { path: "worker.mjs", mode: "100755", type: "blob", sha: "f".repeat(40), size: 20 }
       ]
     },
-    blob: { sha: BLOB, size: 5, encoding: "base64", content: "dGFyZ2V0" }
+    blob: { sha: BLOB, size: 6, encoding: "base64", content: "dGFyZ2V0" }
   };
   return {
     calls,
@@ -204,7 +204,7 @@ describe("bounded Git-tree symlink inventory producer", () => {
 
   it("rejects content whose Git blob hash differs from the referenced object SHA", async () => {
     const source = provider({
-      blob: { sha: BLOB, size: 6, encoding: "base64", content: "b3RoZXI=" }
+      blob: { sha: BLOB, size: 6, encoding: "base64", content: "c2VjcmV0" }
     });
     await expect(buildGitTreeSymlinkInventory({
       targetCommitSha: COMMIT,
