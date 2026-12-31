@@ -95,6 +95,26 @@ if (/Sigstore.*verify|DSSE.*verify|Rekor.*verify/i.test(attestationConsumerPolic
 }
 if (failures.length === 0) pass("PASS423 consumer policy pins gh v2.108.0 and denies authority escalation");
 
+const attestationInvocation = read("scripts/attestation-verify-invocation.mjs");
+const attestationInvocationTests = read("scripts/attestation-verify-invocation.test.mjs");
+if (!/export function buildGhAttestationVerifyArgs/.test(attestationInvocation) ||
+    !/export function runGhAttestationVerify/.test(attestationInvocation) ||
+    !/shell: false/.test(attestationInvocation) ||
+    !/maxBuffer: MAX_OUTPUT_BYTES/.test(attestationInvocation) ||
+    !/GH_ATTESTATION_CRYPTO_VERIFIER_FAILED/.test(attestationInvocation) ||
+    !/authority: "NONE"/.test(attestationInvocation) ||
+    !/dispatch: false/.test(attestationInvocation) ||
+    !/executionAuthorized: false/.test(attestationInvocation)) {
+  fail("PASS424 invocation wrapper must use bounded argv execution and preserve no-authority output");
+}
+if (!/builds exact CLI selectors as an argv vector/.test(attestationInvocationTests) ||
+    !/without a shell/.test(attestationInvocationTests) ||
+    !/rejects non-zero verifier exits/.test(attestationInvocationTests) ||
+    !/unpinned CLI release/.test(attestationInvocationTests)) {
+  fail("PASS424 invocation wrapper adversarial tests are incomplete");
+}
+if (failures.length === 0) pass("PASS424 gh attestation invocation contract is present and fail-closed");
+
 for (const [path, source] of workflows) {
   const lines = source.split(/\r?\n/);
   let runIndent = null;
