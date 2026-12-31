@@ -1,3 +1,47 @@
+# CURRENT CONTEXT — PASS424 (2026-12-31)
+
+> Latest verified continuation snapshot. This is a working branch stacked on PASS423; it is not canonical production state. Recheck all refs, PRs, CI, rulesets and executor state before the next pass.
+
+## Current GitHub state
+- Cloud Pool: https://github.com/VlDMlNSh/developer-cloud-pool
+- Canonical branch `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS423 branch `security/pass423-consumer-attestation-policy-adapter-2026-12-31`: HEAD `9e80ca824aff5f4b23230cdfd446f0508b89b243`; PR #303 OPEN/DRAFT/UNMERGED, base PASS422 SHA `5e4b699194759c73c6650f85edac13e8ccb01d41`, 0 formal reviews.
+- PASS424 branch `security/pass424-gh-attestation-invocation-contract-2026-12-31`: tested source HEAD `a3593b227850ef6dc8cd88a8b4b186f14af66ec2`; docs/checkpoint/context commits follow.
+- PR #304: https://github.com/VlDMlNSh/developer-cloud-pool/pull/304 — OPEN/DRAFT/UNMERGED, canonical base `Основной`, cumulative PASS421→PASS424 stack, mergeable true at last read, 0 formal reviews. This is a validation PR to trigger the canonical-base workflow; do not merge it as an isolated replacement for predecessor PRs.
+- PR #301: OPEN/DRAFT/UNMERGED, head `e9e7a7bb6b00d7af5032a554bcd3ca41b3271a61`, 0 formal reviews.
+- PR #302: OPEN/DRAFT/UNMERGED, head `5e4b699194759c73c6650f85edac13e8ccb01d41`, 0 formal reviews.
+- PR #299: OPEN/DRAFT/UNMERGED, head `727155e9db3bc638fc60bb4f20baa82abc771ee1`, 0 formal reviews.
+- PASS424 exact-head push run [53028235463](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53028235463) SUCCESS at tested SHA `a3593b227850ef6dc8cd88a8b4b186f14af66ec2`; validation job [164197966181](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53028235463/job/164197966181) SUCCESS.
+- CI evidence: PASS423 consumer suite 22/22; PASS424 invocation suite 8/8; 0 failed/skipped; all 8 workflow YAML files parsed; `POOL_CONTRACT_VALIDATION=PASS`. Trusted runner proof and browser smoke skipped for the push event.
+- Ruleset #26550182 ACTIVE on canonical. PR required; deletion/non-fast-forward prohibited; conversation resolution required; approvals configured 0; no required status checks; bypass actors none; current-user bypass never.
+- Gemini controller `.github/workflows/gemini-batch-dispatch-controller.yml` absent on canonical: dispatch NOT RUN.
+- SentinelX dispatch NOT RUN; no executor qualified in PASS424. Cloudflare writes/deploy remain BLOCKED by previously observed account identity mismatch.
+- Contour A NOT ACCEPTED. Contour B BLOCKED.
+
+## PASS424 — GitHub CLI attestation invocation contract
+- Status: implementation SUCCEEDED; exact-head push CI VERIFIED; actual cryptographic attestation, authenticated expected context and trusted workflow integration NOT VERIFIED.
+- Target PASS423 SHA: `9e80ca824aff5f4b23230cdfd446f0508b89b243`.
+- Added `scripts/attestation-verify-invocation.mjs` and `scripts/attestation-verify-invocation.test.mjs`.
+- Updated `scripts/validate-pool-contract.mjs` and `.github/workflows/pool-contract-validation.yml`.
+- Wrapper builds a fixed argv vector for official `gh attestation verify`; no shell; fixed repository and signer workflow; exact signer/source digest and case-sensitive source ref; project predicate and GitHub OIDC issuer; `--deny-self-hosted-runners`; bounded output; minimal PATH/HOME/GH_TOKEN environment; generic fail-closed errors that do not reflect stderr.
+- Existing CLI pin is GitHub CLI v2.108.0, tag commit `2f28d66fec4786d7e0fe6e549407932b73435b81`; Linux amd64 archive SHA-256 `09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e`.
+- PASS424 invocation tests: 8/8 PASS; PASS423 policy regression tests: 22/22 PASS.
+- PASS424 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass424-gh-attestation-invocation-contract-2026-12-31/docs/reports/2026-12-31-pass424-gh-attestation-invocation-contract.md
+- PASS424 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass424-gh-attestation-invocation-contract-2026-12-31/docs/checkpoints/2026-12-31-pass424-gh-attestation-invocation-contract.md
+- The wrapper accepts caller-supplied CLI version/archive digest; it does not download/hash/install the archive or independently read `gh --version`. Expected context is not derived from authenticated GitHub event/API; artifact is not acquired/hashed; no real attestation or certificate claim mapping was tested. Candidate-side wrapper is not yet incorporated into a newly reviewed immutable trusted reusable workflow.
+- No D1/replay ledger, OIDC signing permission, dispatch, execution authorization, secret read, merge, deployment or production mutation.
+- Actual and estimated engineering time NOT RECORDED.
+- Qualitative Jarvis readiness estimate remains 39/100; this is not project completion percentage and does not indicate live task execution.
+- Next: PASS425 — derive trusted expected context from authenticated GitHub event and run metadata with adversarial tests. Keep signing and execution disabled.
+
+## PASS424 external technical references
+- GitHub CLI verify manual: https://cli.github.com/manual/gh_attestation_verify
+- GitHub CLI v2.108.0 release: https://github.com/cli/cli/releases/tag/v2.108.0
+- GitHub reusable workflow verification guidance: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/increase-security-rating
+- Canonical MediaHub map (Contour B remains deferred): https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 # CURRENT CONTEXT — PASS423 (2026-12-31)
 
 > Latest continuation snapshot. This is a working branch stacked through PASS422, not canonical production state. Re-read canonical refs, PRs, CI, governance and executor status before each subsequent pass.
