@@ -40,8 +40,8 @@ function fixture() {
     head_repository: repo,
     pull_requests: [{
       number: 301,
-      head: { ...event.pull_request.head, repo },
-      base: { ...event.pull_request.base, repo }
+      head: { ...event.pull_request.head, repo: { id: REPOSITORY_ID } },
+      base: { ...event.pull_request.base, repo: { id: REPOSITORY_ID } }
     }]
   };
   const trustedWorkflow = {
@@ -125,6 +125,13 @@ test("rejects a changed run ID, attempt, event, status or workflow path", () => 
     mutate(input);
     assert.throws(() => deriveTrustedAttestationRunContext(input));
   }
+});
+
+test("accepts abbreviated repository objects in the authenticated Runs API PR mapping", () => {
+  const input = fixture();
+  input.runMetadata.pull_requests[0].head.repo = { id: REPOSITORY_ID };
+  input.runMetadata.pull_requests[0].base.repo = { id: REPOSITORY_ID };
+  assert.equal(deriveTrustedAttestationRunContext(input).candidateSha, HEAD);
 });
 
 test("rejects changed PR head/base, branch or run API pull request mapping", () => {
