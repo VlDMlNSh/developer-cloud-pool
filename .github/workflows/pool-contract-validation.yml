@@ -71,7 +71,7 @@ jobs:
 
   trusted-runner-proof:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    uses: VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@a1fb6ebfea0d366ebf38a802c30a802d748d509c
+    uses: VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@4158ef6a7f46b3af39df63ce8bb52a6a3033aae0
     permissions:
       actions: read
       contents: read
