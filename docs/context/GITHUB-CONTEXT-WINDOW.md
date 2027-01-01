@@ -1,3 +1,30 @@
+# CURRENT CONTEXT — PASS429 GOVERNANCE PREREQUISITE (2027-01-01)
+
+> PASS429 rechecked live PR #305 metadata/reviews, canonical branch, active ruleset #26550182 and exact-head CI. Governance is BLOCKED: PR #305 is OPEN/DRAFT/UNMERGED with zero formal reviews and no requested reviewers; ruleset approvals remain 0 and the canonical branch API reports protected=false. No ruleset mutation was made because explicit owner authorization and an independent reviewer GitHub login are absent. F-02 remains NOT STARTED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## Current refs and evidence
+- Working branch: `security/pass425-authenticated-expected-context-2026-12-31`
+- PASS429 target before docs: `c19020aa5e6b1e014d3e57db624fa30c7744ac8c`
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`
+- PR #305: OPEN / DRAFT / UNMERGED; head `c19020aa5e6b1e014d3e57db624fa30c7744ac8c`; base `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; 0 formal reviews; no requested reviewers.
+- Exact target-head CI run [53043566663](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043566663): SUCCESS; validation job 164248622583 SUCCESS; trusted-runner proof job 164248622983 SUCCESS; browser lifecycle job 164248624578 SKIPPED by condition.
+- Active ruleset #26550182: PR required; `required_approving_review_count=0`; `required_reviewers=[]`; bypass actors empty. Canonical branch API: `protected=false`.
+- PASS429 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2027-01-01-pass429-governance-prerequisite.md
+- PASS429 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2027-01-01-pass429-governance-prerequisite.md
+
+## PASS429 disposition
+- Governance prerequisite F-03: BLOCKED pending owner authorization and independent reviewer identity.
+- Independent security review: NOT VERIFIED.
+- F-02 end-to-end cryptographic attestation consumer: NOT STARTED / NOT VERIFIED.
+- No source or ruleset changes, merge, dispatch, signing permission, production mutation, or secret access.
+- Actual and estimated engineering time: NOT RECORDED.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+## Next bounded step
+Obtain explicit owner authorization to set ruleset #26550182 to at least one required approving review, plus the GitHub login of an independent security reviewer. Only then change/verify governance and request the independent review. Do not start F-02 before the gate is evidenced.
+
+---
+
 # CURRENT CONTEXT — PASS428 EVENT PROVENANCE REVIEW + RUN-STATE RACE FIX (2027-01-01)
 
 > PASS428 reviewed PASS427 repository identity binding against GitHub's documented Actions event contract and a live trusted-runner execution. It also corrected a narrow startup race in the authenticated workflow-run status check. Source/code CI passed at SHA `2020e4984aafe6dfc0e0eb684d83f33aa8605372` (run 53043159163). The first final documentation-updated head `d188cc6a52b6839ce9abcfd2f7319143cb5d3b3a` passed exact PR-head CI in run 53043296873 (18 tests PASS, 0 FAIL, 0 skipped). Report/checkpoint were then updated with that evidence. Pool validation now explicitly triggers on `docs/context/**`, `docs/checkpoints/**`, and `docs/reports/**`, with validator enforcement. Latest exact PR-head run [53043468276](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53043468276) at `2fc11471eb2d47f421a4c2d2cd583da2cccc4699` passed (validation job 164248310311; trusted proof job 164248310597; 18 tests PASS / 0 FAIL / 0 skipped). The current Context Window refresh commit will receive its own exact-head CI check.
