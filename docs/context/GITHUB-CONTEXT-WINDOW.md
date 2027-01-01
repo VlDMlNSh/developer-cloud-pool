@@ -2800,3 +2800,17 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - PASS434 report: [2027-01-01-pass434-trusted-runner-test-command-repair.md](../reports/2027-01-01-pass434-trusted-runner-test-command-repair.md); checkpoint: [2027-01-01-pass434-trusted-runner-test-command-repair.md](../checkpoints/2027-01-01-pass434-trusted-runner-test-command-repair.md).
 - PR: https://github.com/VlDMlNSh/developer-cloud-pool/pull/305
 - MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS435 — isolated browser lifecycle evidence reconciliation — 2027-01-01
+
+- Documentation reconciliation target: PR #305 HEAD `93a94f8c6b3140bf41f00ba0da51c707ed55a933`; canonical base `Основной` @ `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Exact-head run `53193283410` completed SUCCESS with all three jobs SUCCESS: validator `164723362844`, authenticated trusted-runner proof `164723363034`, isolated Chrome lifecycle `164723363043`.
+- Browser evidence: Agent Browser `0.45.0`, Chrome `159.0.8154.112`, ephemeral Ubuntu 24.04 runner, dedicated unprivileged `sentinelx` identity and isolated state/socket paths; doctor 8 PASS / 0 FAIL / 1 optional ffmpeg warning; launch 2.22s; about:blank open, snapshot, URL assertion and close PASS. Narrow AppArmor profile; global AppArmor and Chrome sandbox retained; temporary user/paths cleaned.
+- Qualification boundary: ephemeral-runner compatibility proof only. No connected/persistent SentinelX host, remote browser service, deployed UI, task execution, model routing, quota enforcement or durable pool state is proven.
+- Ruleset #26550182 remains active; PR required; 0 approvals and 0 required reviewers. PR #305 has 0 formal reviews. No reviewer requested or added in this pass.
+- No secrets/provider credentials read, provider calls, dispatch, D1 writes, deployment or merge. No dependencies added.
+- PR #305 remains OPEN, non-draft, mergeable=true, UNMERGED; candidate head at time of evidence `93a94f8c6b3140bf41f00ba0da51c707ed55a933`; canonical base `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Pass435 report: [2027-01-01-pass435-browser-lifecycle-evidence.md](../reports/2027-01-01-pass435-browser-lifecycle-evidence.md); checkpoint: [2027-01-01-pass435-browser-lifecycle-evidence.md](../checkpoints/2027-01-01-pass435-browser-lifecycle-evidence.md).
+- Next: inspect the remaining F-02 provenance/attestation consumer boundary and select one bounded code-level qualification step; executor dispatch remains disabled.
+- MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
