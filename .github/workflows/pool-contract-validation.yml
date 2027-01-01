@@ -10,9 +10,6 @@ on:
       - "docs/context/**"
       - "docs/checkpoints/**"
       - "docs/reports/**"
-      - "docs/context/**"
-      - "docs/checkpoints/**"
-      - "docs/reports/**"
   push:
     branches:
       - "Основной"
@@ -22,6 +19,9 @@ on:
     paths:
       - ".github/workflows/**"
       - "scripts/**"
+      - "docs/context/**"
+      - "docs/checkpoints/**"
+      - "docs/reports/**"
 
 permissions:
   contents: read
