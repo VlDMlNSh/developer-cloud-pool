@@ -1,3 +1,32 @@
+# CURRENT CONTEXT — PASS430 CI VERIFIED; GOVERNANCE BLOCKED (2027-01-01)
+
+> PASS430 found delayed exact-head CI for PASS429 target SHA `596e7974097de258798eb96e8322749b2973307e`: run [53073161896](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53073161896) SUCCESS; validation job 164345156317 SUCCESS; trusted-runner proof job 164345156840 SUCCESS; Chrome lifecycle job 164345157508 SKIPPED by condition. PR #305 remains OPEN/DRAFT/UNMERGED with 0 formal reviews and no requested reviewers. Ruleset #26550182 remains active but approvals required = 0; canonical branch API reports protected=false. Gemini controller workflow is NOT FOUND (404). SentinelX has 0 connected, 8 offline and 3 disabled hosts; capability response agent_offline. No governance mutation, dispatch, merge, production change or secret access.
+
+## PASS430 refs and evidence
+- Working branch: `security/pass425-authenticated-expected-context-2026-12-31`
+- PASS430 target before docs: `596e7974097de258798eb96e8322749b2973307e`
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`
+- PR #305: OPEN / DRAFT / UNMERGED; head `596e7974097de258798eb96e8322749b2973307e`; base canonical; 0 formal reviews; no requested reviewers.
+- Exact-head CI run [53073161896](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53073161896): SUCCESS.
+- Validation job 164345156317: SUCCESS; trusted-runner proof job 164345156840: SUCCESS; browser lifecycle job 164345157508: SKIPPED.
+- PASS430 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2027-01-01-pass430-ci-governance-revalidation.md
+- PASS430 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2027-01-01-pass430-ci-governance-revalidation.md
+
+## Current blockers
+- Governance F-03: BLOCKED pending explicit owner authorization to require >=1 approving review and an independent reviewer GitHub login.
+- Independent security review: NOT VERIFIED.
+- F-02 cryptographic attestation consumer: NOT STARTED / NOT VERIFIED.
+- Gemini controller: NOT FOUND; dispatch NOT RUN.
+- SentinelX executor: 0 connected; 8 offline; 3 disabled; Free plan; agent_offline.
+- Claude Server 3: NOT VERIFIED / NOT RUN.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+- Actual/estimated engineering time: NOT RECORDED.
+
+## Next bounded step
+Obtain owner authorization and independent reviewer identity; restore and verify an authorized executor/controller. Do not mutate governance or dispatch agents without the required authority. Do not start F-02 or Contour B before gates are satisfied.
+
+---
+
 # CURRENT CONTEXT — PASS429 GOVERNANCE PREREQUISITE (2027-01-01)
 
 > PASS429 rechecked live PR #305 metadata/reviews, canonical branch, active ruleset #26550182 and exact-head CI. Governance is BLOCKED: PR #305 is OPEN/DRAFT/UNMERGED with zero formal reviews and no requested reviewers; ruleset approvals remain 0 and the canonical branch API reports protected=false. No ruleset mutation was made because explicit owner authorization and an independent reviewer GitHub login are absent. F-02 remains NOT STARTED; Contour A NOT ACCEPTED; Contour B BLOCKED.
