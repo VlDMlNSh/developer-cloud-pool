@@ -2781,3 +2781,22 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Pass 310 documentation integration caveat: PR #249 remains OPEN/DRAFT/UNMERGED, current head at last PR read-back `961a804dc844285bfe08586a45a02937f2df5f09`, base `c0ab6a2e610901e3f070c59e895897416416c9a1`; GitHub reports `mergeable=false`, and no exact-head Actions runs were returned. Pass 310 report/checkpoint are read-back verified on this branch only and are not canonical.
+
+
+## PASS434 — trusted runner repair and current browser-smoke qualification — 2027-01-01
+
+- PR #305 is OPEN, non-draft, mergeable=true; canonical base `Основной` at `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Candidate HEAD before browser-smoke enablement: `cd065d6fc5c17b1cdad93fb1c5eee53043839394`.
+- Fixed malformed literal `\\n` between two Node test commands in PASS419 reusable workflow. Corrected immutable reusable-workflow SHA: `4158ef6a7f46b3af39df63ce8bb52a6a3033aae0`. Caller and static validator pin the same SHA.
+- Exact-head CI at `e5daf1e84a12c07296f1b6137d3232aa3d758e8c`: run `53192684110` SUCCESS. Validation job `164721452947` SUCCESS; trusted-runner job `164721453337` SUCCESS. Node test summaries in trusted job: 5, 9, 18; validator job: 9, 22, 8, 18. Browser smoke was skipped because opt-in marker absent.
+- Report commit `78b9ccb0ed42161abf0c88e42518073b1562ed38`; checkpoint commit `cd065d6fc5c17b1cdad93fb1c5eee53043839394`.
+- Exact-head CI on checkpoint commit: run `53192867917` SUCCESS; validation job `164722047632` SUCCESS; trusted runner `164722048082` SUCCESS; browser smoke `164722049175` SKIPPED.
+- PR #305 body now contains opt-in marker `[run-agent-browser-smoke]` to enable isolated Chrome lifecycle test. This metadata change alone does not trigger a new PR workflow run; a subsequent branch commit is required.
+- Active ruleset #26550182 requires PR but 0 approving reviews and 0 required reviewers. No reviewer requested or added. Branch-protection endpoint is not accessible to the current GitHub integration (403); do not infer legacy protection state.
+- PR mergeable=true, non-draft, not merged. Exact checks on latest commit before smoke trigger: two SUCCESS, one SKIPPED per workflow run (push + PR event). Run `53192867917` overall SUCCESS. Combined status endpoint reported pending with zero statuses; check-runs are the authoritative visible evidence here.
+- No secrets read, provider calls, dispatch, D1 writes, merge or deployment. No new dependencies.
+- Actual engineering time NOT RECORDED.
+- Next: append this checkpoint to Context Window to create a new branch commit and trigger browser smoke on the current PR head; verify all jobs and then reassess merge readiness.
+- PASS434 report: [2027-01-01-pass434-trusted-runner-test-command-repair.md](../reports/2027-01-01-pass434-trusted-runner-test-command-repair.md); checkpoint: [2027-01-01-pass434-trusted-runner-test-command-repair.md](../checkpoints/2027-01-01-pass434-trusted-runner-test-command-repair.md).
+- PR: https://github.com/VlDMlNSh/developer-cloud-pool/pull/305
+- MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
