@@ -1,3 +1,33 @@
+# CURRENT CONTEXT — PASS431 EXACT-HEAD CI VERIFIED; GOVERNANCE BLOCKED (2027-01-01)
+
+> PASS431 resolves PASS430's final-head CI uncertainty. PR-event run [53073621274](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53073621274) is SUCCESS for candidate SHA `f1d69c5b76701e8fbc6317e48702b1432d43c360` against base `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Validation job 164346662820 SUCCESS (57 logged tests); trusted-runner proof job 164346663085 SUCCESS (23 logged tests); browser lifecycle job 164346664096 SKIPPED by condition. Trusted proof checked 1 commit, 17 trees and 105 blobs / 1,091,353 bytes, but explicitly leaves `provenanceStatus=NOT_VERIFIED`. PR #305 remains OPEN/DRAFT/UNMERGED with 0 formal reviews and no requested reviewers. Ruleset #26550182 ACTIVE but approval count 0; canonical branch API says `protected=false`. Detailed branch-protection endpoint is NOT VERIFIED because integration returned 403. Gemini controller remains 404; SentinelX 0 connected, 8 offline, 3 disabled; capabilities agent_offline. No source/governance mutation, merge, dispatch, secret access or production action.
+
+## PASS431 refs and evidence
+- Working branch: `security/pass425-authenticated-expected-context-2026-12-31`
+- PASS431 frozen target candidate SHA: `f1d69c5b76701e8fbc6317e48702b1432d43c360`
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`
+- PR #305: OPEN / DRAFT / UNMERGED; 0 formal reviews; no requested reviewers.
+- Exact-head PR-event CI: run [53073621274](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53073621274) SUCCESS; validator 164346662820 SUCCESS; trusted proof 164346663085 SUCCESS; browser job 164346664096 SKIPPED. Push event: no run returned.
+- Trusted proof evidence artifact ID 18374162823; proof object graph: 1 commit, 17 trees, 105 blobs, 1,091,353 bytes; provenance remains NOT_VERIFIED.
+- Ruleset #26550182: ACTIVE; approvals required 0; required reviewers empty. Canonical branch API protected=false; detailed protection NOT VERIFIED (403).
+- PASS431 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2027-01-01-pass431-exact-head-ci-governance-revalidation.md
+- PASS431 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2027-01-01-pass431-exact-head-ci-governance-revalidation.md
+
+## Current blockers
+- Governance F-03: BLOCKED pending explicit owner authorization to require >=1 approving review and an independent reviewer GitHub login.
+- Independent security review: NOT VERIFIED.
+- F-02 cryptographic attestation consumer: NOT STARTED / NOT VERIFIED.
+- Gemini controller: NOT FOUND; dispatch NOT RUN.
+- SentinelX executor: Free plan; 0 connected, 8 offline, 3 disabled; capabilities agent_offline.
+- Claude Server 3: NOT VERIFIED / NOT RUN.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+- Actual/estimated engineering time: NOT RECORDED.
+
+## Next bounded step
+Obtain owner authorization and independent reviewer identity; verify the approval rule and independent review. Do not mutate governance or dispatch agents without the required authority. Do not start F-02 or Contour B before gates are satisfied.
+
+---
+
 # CURRENT CONTEXT — PASS430 CI VERIFIED; GOVERNANCE BLOCKED (2027-01-01)
 
 > PASS430 found delayed exact-head CI for PASS429 target SHA `596e7974097de258798eb96e8322749b2973307e`: run [53073161896](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53073161896) SUCCESS; validation job 164345156317 SUCCESS; trusted-runner proof job 164345156840 SUCCESS; Chrome lifecycle job 164345157508 SKIPPED by condition. PR #305 remains OPEN/DRAFT/UNMERGED with 0 formal reviews and no requested reviewers. Ruleset #26550182 remains active but approvals required = 0; canonical branch API reports protected=false. Gemini controller workflow is NOT FOUND (404). SentinelX has 0 connected, 8 offline and 3 disabled hosts; capability response agent_offline. No governance mutation, dispatch, merge, production change or secret access.
