@@ -9,7 +9,8 @@
 - Reuse First: native GitHub Actions path filters + existing Node validator; no new dependencies.
 - Read-back verified: all three path patterns occur once in each trigger.
 - Compare from start target to source-change commit: exactly 2 files changed (workflow + validator); no unrelated files.
-- Exact-head CI for final docs-integrated head: pending verification; do not claim passed until Actions result is complete.
+- Exact PR-event CI on docs-integrated SHA `9ba31cafd9bfb6b9134fb6cdebe2bbe3f1e86bb3`: run 53185245102 SUCCESS; validator 57/57, trusted proof 23/23; total 80/80 tests passed; browser lifecycle SKIPPED by condition.
+- Push-event run 53185238980 was created for the same SHA but remains pending with no jobs; push execution NOT VERIFIED.
 - PR #305 OPEN / DRAFT / UNMERGED; 0 formal reviews. Ruleset #26550182 ACTIVE but approvals 0. Branch protection detail NOT VERIFIED (integration 403).
 - Gemini controller NOT FOUND; dispatch NOT RUN. SentinelX Free: 0 connected, 8 offline, 3 disabled; agent_offline. Claude Server 3 NOT VERIFIED / NOT RUN.
 - No governance change, merge, secret access, provider dispatch, production mutation or deployment.
