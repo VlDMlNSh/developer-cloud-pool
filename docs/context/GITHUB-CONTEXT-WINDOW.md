@@ -1,3 +1,32 @@
+# CURRENT CONTEXT — PASS432 DOCS PATH-FILTER REPAIR; EXACT-HEAD CI PENDING (2027-01-01)
+
+> PASS432 fixes a verified workflow-trigger coverage gap on PR #305. Start target SHA `cc0ae8c5497174e0ccdc909b9badd5248b7090fb`; source-change commit `26ff36d1be546572edd22a4e7ffc98edd0e5c474`. `.github/workflows/pool-contract-validation.yml` now has each of `docs/context/**`, `docs/checkpoints/**`, and `docs/reports/**` exactly once in both `pull_request.paths` and `push.paths`. `scripts/validate-pool-contract.mjs` enforces each trigger's path list independently, including duplicate rejection. GitHub read-back verifies counts. No external dependency added. Exact-head CI for final docs-integrated HEAD is pending and must be checked before declaring this pass verified.
+
+## PASS432 refs and evidence
+- Working branch: `security/pass425-authenticated-expected-context-2026-12-31`; PR #305 targets canonical `Основной`.
+- Canonical base SHA: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Start target: `cc0ae8c5497174e0ccdc909b9badd5248b7090fb`.
+- Source-change commit: `26ff36d1be546572edd22a4e7ffc98edd0e5c474`.
+- Workflow blob: `d6146e9215b3500f70cc6a3e58b7c57b70b1fb91`; validator blob: `3236dd722149002f5b21d1c8c3c210df3161c36e`.
+- Compare showed only the workflow and validator changed; 2 files; no unrelated changes.
+- PASS432 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2027-01-01-pass432-docs-path-filter-contract.md
+- PASS432 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2027-01-01-pass432-docs-path-filter-contract.md
+
+## Governance and execution blockers
+- PR #305: OPEN / DRAFT / UNMERGED; formal reviews 0; no requested reviewers.
+- Ruleset #26550182 ACTIVE; required approving reviews 0; required reviewers empty.
+- Canonical branch ref: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`; API reports protected=false; detailed branch protection NOT VERIFIED due integration 403.
+- Gemini controller: NOT FOUND (404); dispatch NOT RUN.
+- SentinelX Free: 0 connected, 8 offline, 3 disabled; capabilities `agent_offline`; Claude Server 3 NOT VERIFIED / NOT RUN.
+- F-02 cryptographic attestation consumer: NOT STARTED until owner authorization + independent reviewer gate; provenance remains NOT_VERIFIED.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+- Actual and estimated engineering time: NOT RECORDED.
+
+## Next bounded step
+Verify exact-head CI on the documentation-integrated HEAD. Obtain explicit owner authorization for at least one approving review and an independent reviewer GitHub login. Do not change governance, dispatch agents, start F-02, merge or begin Contour B without the required gates.
+
+---
+
 # CURRENT CONTEXT — PASS431 EXACT-HEAD CI VERIFIED; GOVERNANCE BLOCKED (2027-01-01)
 
 > PASS431 resolves PASS430's final-head CI uncertainty. PR-event run [53073621274](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53073621274) is SUCCESS for candidate SHA `f1d69c5b76701e8fbc6317e48702b1432d43c360` against base `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`. Validation job 164346662820 SUCCESS (57 logged tests); trusted-runner proof job 164346663085 SUCCESS (23 logged tests); browser lifecycle job 164346664096 SKIPPED by condition. Trusted proof checked 1 commit, 17 trees and 105 blobs / 1,091,353 bytes, but explicitly leaves `provenanceStatus=NOT_VERIFIED`. PR #305 remains OPEN/DRAFT/UNMERGED with 0 formal reviews and no requested reviewers. Ruleset #26550182 ACTIVE but approval count 0; canonical branch API says `protected=false`. Detailed branch-protection endpoint is NOT VERIFIED because integration returned 403. Gemini controller remains 404; SentinelX 0 connected, 8 offline, 3 disabled; capabilities agent_offline. No source/governance mutation, merge, dispatch, secret access or production action.
