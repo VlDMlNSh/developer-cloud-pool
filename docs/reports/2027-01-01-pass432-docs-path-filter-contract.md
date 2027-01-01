@@ -3,7 +3,8 @@
 ## Status
 
 - Implementation: SUCCEEDED; read-back VERIFIED.
-- Exact-head CI for final documentation-integrated HEAD: pending verification in GitHub Actions.
+- PR-event exact-head CI on documentation-integrated SHA `9ba31cafd9bfb6b9134fb6cdebe2bbe3f1e86bb3`: SUCCESS, run [53185245102](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53185245102). Validator job 164697907431 SUCCESS (57 tests: 57 pass, 0 fail/skipped); trusted-runner proof job 164697907741 SUCCESS (23 tests: 23 pass, 0 fail/skipped); browser lifecycle job 164697909172 SKIPPED by condition. Total: 80/80 tests pass.
+- Push-event run [53185238980](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53185238980) was created for the same SHA, confirming path-trigger scheduling, but remained `pending` with no jobs returned. Push execution: NOT VERIFIED.
 - Governance: BLOCKED; independent review NOT VERIFIED.
 - Executors: NOT RUN.
 - Contour A: NOT ACCEPTED. Contour B: BLOCKED.
@@ -47,7 +48,7 @@ Validator blob: `3236dd722149002f5b21d1c8c3c210df3161c36e`.
   - workflow: 3 additions / 3 deletions;
   - validator: 18 additions / 4 deletions.
 - No dependency additions.
-- CI execution is delegated to the exact-head GitHub Actions workflow; final run identity and job results are to be recorded after completion. Until then, source runtime tests are NOT VERIFIED in this pass.
+- CI evidence: PR-event exact-head run 53185245102 succeeded with 80/80 tests and trusted proof. Push-event run 53185238980 was observed but remains pending with no jobs; do not treat push execution as verified. Earlier push run 53185104746 on the preceding workflow-only commit remained in progress and its log endpoint returned BlobNotFound; cause NOT VERIFIED.
 - Existing browser lifecycle job remains opt-in via PR-body marker; it is not asserted as passed.
 - No source secrets, credentials or sensitive values accessed.
 
