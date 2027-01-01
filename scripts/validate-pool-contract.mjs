@@ -31,7 +31,7 @@ const attestationConsumerPolicy = read("scripts/attestation-consumer-policy.mjs"
 const attestationConsumerPolicyTests = read("scripts/attestation-consumer-policy.test.mjs");
 const attestationExpectedContext = read("scripts/attestation-expected-context.mjs");
 const attestationExpectedContextTests = read("scripts/attestation-expected-context.test.mjs");
-const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@a1fb6ebfea0d366ebf38a802c30a802d748d509c";
+const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@4158ef6a7f46b3af39df63ce8bb52a6a3033aae0";
 
 const triggerBlock = (name) => {
   const lines = callerWorkflow.split(/\r?\n/);
