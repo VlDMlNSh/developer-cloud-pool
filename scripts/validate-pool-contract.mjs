@@ -33,10 +33,24 @@ const attestationExpectedContext = read("scripts/attestation-expected-context.mj
 const attestationExpectedContextTests = read("scripts/attestation-expected-context.test.mjs");
 const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@a1fb6ebfea0d366ebf38a802c30a802d748d509c";
 
-if (!callerWorkflow.includes('"docs/context/**"') ||
-    !callerWorkflow.includes('"docs/checkpoints/**"') ||
-    !callerWorkflow.includes('"docs/reports/**"')) {
-  fail("Pool Contract Validation must run for Context Window, checkpoint and report updates");
+const triggerBlock = (name) => {
+  const lines = callerWorkflow.split(/\r?\n/);
+  const start = lines.indexOf("  " + name + ":");
+  if (start === -1) return "";
+  const end = lines.findIndex((line, index) =>
+    index > start && /^  [A-Za-z0-9_-]+:\s*$/.test(line)
+  );
+  return lines.slice(start, end === -1 ? lines.length : end).join("\n");
+};
+
+for (const trigger of ["pull_request", "push"]) {
+  const block = triggerBlock(trigger);
+  for (const pattern of ['"docs/context/**"', '"docs/checkpoints/**"', '"docs/reports/**"']) {
+    const occurrences = block.split(pattern).length - 1;
+    if (occurrences !== 1) {
+      fail("Pool Contract Validation must include exactly one " + pattern + " path in " + trigger);
+    }
+  }
 }
 
 if (!/^  trusted-runner-proof:\s*$/m.test(callerWorkflow)) {
