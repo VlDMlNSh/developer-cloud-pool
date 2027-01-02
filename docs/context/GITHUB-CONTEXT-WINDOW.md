@@ -2814,3 +2814,23 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Pass435 report: [2027-01-01-pass435-browser-lifecycle-evidence.md](../reports/2027-01-01-pass435-browser-lifecycle-evidence.md); checkpoint: [2027-01-01-pass435-browser-lifecycle-evidence.md](../checkpoints/2027-01-01-pass435-browser-lifecycle-evidence.md).
 - Next: inspect the remaining F-02 provenance/attestation consumer boundary and select one bounded code-level qualification step; executor dispatch remains disabled.
 - MediaHub canonical map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS436 — PR #305 exact-head and governance gate revalidation — 2027-01-02
+
+- Start target SHA: `53088952e789e82aa2d7cd8113c11d6a6fe2de87`; canonical `Основной` base: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #305 is OPEN, non-draft, mergeable=true, UNMERGED; 47 changed files, 4,931 additions, 1 deletion. Head branch: `security/pass425-authenticated-expected-context-2026-12-31`.
+- Exact-head PR-event Actions run [53193770998](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53193770998) SUCCESS: validation job `164725011073`, isolated browser lifecycle job `164725011422`, and trusted-runner proof job `164725011720` all SUCCESS.
+- Formal reviews: 0; requested reviewers: none; inline review threads: 0.
+- Active ruleset #26550182 re-read: target `refs/heads/Основной`, PR required, required approvals=0, required reviewers=[], code-owner review=false, review-thread resolution=true, bypass actors=[]; current user cannot bypass.
+- Owner authorization to require at least one approval exists in prior project conversation. Connected GitHub integration exposes ruleset read but no ruleset mutation action; no unsupported write route used. Reviewer string `[GITHUB_LOGIN]` remains a placeholder, not a usable GitHub login. Approval gate remains NOT CONFIGURED.
+- PASS426 F-02 remains HIGH / NOT VERIFIED: expected context is produced in the trusted workflow but no end-to-end cryptographic verifier consumes that exact context. PASS428 reconfirmed this. F-02 remains blocked pending enforced governance and independent review.
+- No source/runtime changes, secrets, provider calls, signing/OIDC permissions, attestation production, replay ledger, dispatch, merge, deployment, or production mutation.
+- Gemini controller absent from Cloud Pool canonical branch in prior read-back; dispatch NOT RUN. Claude/Server 3 NOT VERIFIED. Browser evidence is ephemeral GitHub-hosted compatibility only.
+- MediaHub Issue #301 remains open; PR #437 merged; PR #441 open and mergeable=false at current read-back. Contour B remains blocked.
+- Reuse First: native GitHub Actions, PR review and ruleset controls; no dependencies added.
+- Actual engineering wall time NOT RECORDED; remaining time NOT ESTIMATED.
+- Decision: PR #305 is not ready to merge; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: use an admin-capable GitHub settings interface to apply the already-authorized one-approval rule, read back `required_approving_review_count=1`, obtain an actual independent reviewer and formal review on exact HEAD. Only then begin PASS437 F-02.
+- Report: [PASS436 report](../reports/2027-01-02-pass436-pr305-governance-revalidation.md); checkpoint: [PASS436 checkpoint](../checkpoints/2027-01-02-pass436-pr305-governance-revalidation.md).
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
