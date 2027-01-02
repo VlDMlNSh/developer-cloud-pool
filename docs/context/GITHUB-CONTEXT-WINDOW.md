@@ -2966,3 +2966,26 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
 
 - Report: [PASS440 report](../reports/2027-01-02-pass440-current-head-ci-governance-revalidation.md).
+
+
+## PASS441 — exact-head CI closure and governance revalidation — 2027-01-02
+
+- Revalidation target PR #305 HEAD: `503822f4f4ed894530ea40cd657b628b12c315cc`; canonical base `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR #305 remains OPEN, non-draft, UNMERGED, mergeable=true; 165 commits, 57 changed files, 5,516 additions, 1 deletion.
+- Exact-head PR-event run [53321375777](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53321375777), run 1708: SUCCESS, all 3/3 jobs SUCCESS:
+  - validation/security invariants `165130803558`;
+  - authenticated trusted-runner proof `165130803899`;
+  - isolated Chrome lifecycle `165130803964`.
+- Exact-head push run [53321370811](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53321370811), run 1707: SUCCESS.
+- Chrome evidence remains an ephemeral GitHub-hosted runner compatibility proof only; it does not establish a persistent SentinelX executor, remote UI, live task routing, durable state, quota enforcement, or end-to-end task execution.
+- Ruleset #26550182 re-read ACTIVE, but `required_approving_review_count=0`, `required_reviewers=[]`, `require_code_owner_review=false`; bypass actors empty. Prior owner authorization for at least one approval remains recorded, but the connected GitHub toolset has no ruleset mutation action.
+- PR formal reviews: 0; inline review threads: 0; requested reviewers: none. `[GITHUB_LOGIN]` remains a placeholder, not a reviewer identity.
+- Governance gate remains BLOCKED. F-02 cryptographic attestation consumer remains HIGH / NOT VERIFIED / NOT STARTED; PASS422 is normative. Do not start F-02 before enforced one-approval governance and independent review.
+- No source/runtime/governance mutation, secret read, provider call, Gemini dispatch, executor dispatch, merge, deployment, or production mutation in this pass. Gemini NOT RUN; Claude/server 3 NOT VERIFIED.
+- Reuse First: used native GitHub Actions run/job evidence, PR review records and ruleset readback; no dependencies added.
+- Actual engineering wall time NOT RECORDED; remaining estimate NOT ESTIMATED.
+- Decision: PR #305 CI VERIFIED at exact HEAD (PR-event 3/3 and push SUCCESS); governance BLOCKED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: owner-authorized ruleset update must be applied through an admin-capable GitHub Settings interface, then read back as approvals=1; provide a real independent reviewer GitHub login and obtain a formal review of exact HEAD. Only then reassess F-02 entry.
+- PR: https://github.com/VlDMlNSh/developer-cloud-pool/pull/305
+- Ruleset: https://github.com/VlDMlNSh/developer-cloud-pool/settings/rules/26550182
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
