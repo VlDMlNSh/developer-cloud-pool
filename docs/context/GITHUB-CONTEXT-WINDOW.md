@@ -2989,3 +2989,23 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - PR: https://github.com/VlDMlNSh/developer-cloud-pool/pull/305
 - Ruleset: https://github.com/VlDMlNSh/developer-cloud-pool/settings/rules/26550182
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+## PASS442 — exact-head CI closure and governance gate — 2027-01-02
+
+- Start target PR #305 HEAD: `32fc112e600a1a154b77620a67fd1407956fd157`; canonical base `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Exact-head PR-event run [53330983534](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53330983534): SUCCESS, 3/3 jobs SUCCESS — validation `165161248078`, trusted-runner proof `165161248108`, Chrome lifecycle `165161247654`.
+- Exact-head push run [53330979328](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53330979328): SUCCESS; validator SUCCESS; trusted-runner and Chrome jobs SKIPPED by event conditions.
+- PR #305 OPEN / non-draft / UNMERGED / mergeable=true; 166 commits, 57 changed files, 5,539 additions, 1 deletion. Formal reviews=0; review threads=0; requested reviewers=none.
+- Ruleset #26550182 ACTIVE; required approvals=0; required reviewers=[]; code-owner review=false; thread resolution=true; bypass actors empty. Prior owner authorization for one approval exists, but connected GitHub integration exposes ruleset read only.
+- F-02 remains HIGH / NOT VERIFIED / NOT STARTED; PASS422 is normative. PASS425 expected-context derivation is not an end-to-end cryptographic attestation verifier.
+- Chrome lifecycle is ephemeral GitHub-hosted runner compatibility evidence only. Persistent executor, remote UI, live task routing/execution, durable state, quota enforcement, live secret/authority isolation and independent Contour A qualification remain NOT VERIFIED.
+- No source/runtime/governance mutation, secret read, provider call, signing/OIDC permission change, dispatch, merge, deployment or production mutation. Gemini NOT RUN; Claude/server 3 NOT VERIFIED.
+- Actual engineering wall time NOT RECORDED; remaining estimate NOT ESTIMATED.
+- Decision: exact-head PR-event CI VERIFIED 3/3; push validation SUCCESS with event-conditional jobs skipped; governance BLOCKED; independent review NOT VERIFIED; Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: apply/read back the already-authorized one-approval ruleset change via admin-capable GitHub Settings, obtain a real independent reviewer login and formal review, then reassess PASS422-conformant F-02 entry.
+- PASS442 report: [2027-01-02-pass442-exact-head-ci-governance-closure.md](../reports/2027-01-02-pass442-exact-head-ci-governance-closure.md).
+- PASS442 checkpoint: [2027-01-02-pass442-exact-head-ci-governance-closure.md](../checkpoints/2027-01-02-pass442-exact-head-ci-governance-closure.md).
+- PR: https://github.com/VlDMlNSh/developer-cloud-pool/pull/305
+- Ruleset: https://github.com/VlDMlNSh/developer-cloud-pool/settings/rules/26550182
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
