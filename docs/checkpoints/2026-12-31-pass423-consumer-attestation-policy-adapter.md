@@ -1,0 +1,23 @@
+# PASS423 checkpoint — consumer-side attestation policy adapter (2026-12-31)
+
+- Status: implementation SUCCEEDED; exact-head CI VERIFIED; consumer policy suite 22/22 PASS; no cryptographic verifier integration or execution authority.
+- Target PASS422 SHA: `5e4b699194759c73c6650f85edac13e8ccb01d41`.
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PASS423 branch: `security/pass423-consumer-attestation-policy-adapter-2026-12-31`.
+- PR #303: https://github.com/VlDMlNSh/developer-cloud-pool/pull/303 — OPEN/DRAFT/UNMERGED, base PASS422 SHA `5e4b699194759c73c6650f85edac13e8ccb01d41`, mergeable true, reviews 0. No merge.
+- Exact tested final code SHA: `dbe8edd588d4530e4da2430fc9351e9de4f1ce60`.
+- Exact-head push run [53025376182](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53025376182) SUCCESS; Pool Contract Validation job [164188468628](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53025376182/job/164188468628) SUCCESS.
+- Tests: 22 PASS / 0 FAIL; all 8 workflow YAML files parsed; Pool Contract Validation PASS. Trusted proof and browser smoke skipped for push event/by design.
+- Added `scripts/attestation-consumer-policy.mjs`, `scripts/attestation-consumer-policy.test.mjs`; updated `scripts/validate-pool-contract.mjs` and `.github/workflows/pool-contract-validation.yml`.
+- Reviewed GitHub CLI v2.108.0, tag commit `2f28d66fec4786d7e0fe6e549407932b73435b81`; Linux amd64 archive SHA-256 `09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e`. Official release asset digest pinned; binary not downloaded/installed/run in PASS423.
+- Module is a pure post-cryptographic adapter for successful `gh attestation verify --format json` output. It does not verify signatures, DSSE, Rekor or certificates.
+- Enforces exact single-result CLI JSON schema, OIDC issuer, repository/owner/repo ID, workflow signer URI and digest, hosted runner, source repository digest/ref (case-sensitive), run invocation ID/attempt, verified timestamp, in-toto type, project predicate type, exact one inner evidence JSON subject digest, predicate binding/allowlist, object bounds and no authority escalation.
+- Output always `authority=NONE`, `provenanceStatus=NOT_VERIFIED`, `dispatch=false`, `executionAuthorized=false`.
+- Expected policy context is a trusted-input boundary and is not authenticated by the helper. Actual adapter from GitHub event/API and actual certificate extension mapping are NOT VERIFIED.
+- Two earlier failed CI runs `53025076299` and `53025153366` were caused by two test expectation defects; corrected. Run `53025220001` at `3ab0080f22372bffd55f4ef454cd3be8b9c38497` also SUCCESS; final run `53025376182` at `dbe8edd588d4530e4da2430fc9351e9de4f1ce60` SUCCESS.
+- PASS423 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass423-consumer-attestation-policy-adapter-2026-12-31/docs/reports/2026-12-31-pass423-consumer-attestation-policy-adapter.md
+- No staging attestation, CLI binary installation, OIDC/attestation permissions, D1 mutation, replay consumption, dispatch, merge, deployment, secret read or production operation.
+- Actual and estimated engineering time: NOT RECORDED.
+- Ruleset #26550182 remains approvals 0 / no required checks; independent PR reviews 0 at initial check. Executor dispatch NOT RUN; SentinelX connected hosts 0 at initial check; Cloudflare writes BLOCKED.
+- Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Next: PASS424 — add trusted runner invocation wrapper for pinned gh archive/hash/version, exact `gh attestation verify` policy selectors, safe JSON capture and inner subject digest; test event/API expected context. Do not grant signing permissions or execution authority.

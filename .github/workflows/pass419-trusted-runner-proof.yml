@@ -1,0 +1,215 @@
+name: PASS419 Trusted Runner Git Object Proof
+
+on:
+  workflow_call:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: pass419-trusted-runner-proof-${{ github.event.pull_request.number || github.ref }}-${{ github.run_attempt }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify event-bound commit using reusable-workflow revision
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Enforce reusable workflow identity
+        shell: bash
+        env:
+          PASS419_REPOSITORY: ${{ github.repository }}
+          PASS419_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          PASS419_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}
+          PASS419_WORKFLOW_REF: ${{ job.workflow_ref }}
+          PASS419_WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          set -euo pipefail
+          test "$PASS419_REPOSITORY" = "VlDMlNSh/developer-cloud-pool"
+          test "$PASS419_WORKFLOW_REPOSITORY" = "$PASS419_REPOSITORY"
+          test "$PASS419_WORKFLOW_FILE_PATH" = ".github/workflows/pass419-trusted-runner-proof.yml"
+          [[ "$PASS419_WORKFLOW_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test "$PASS419_WORKFLOW_REF" = "$PASS419_WORKFLOW_REPOSITORY/$PASS419_WORKFLOW_FILE_PATH@$PASS419_WORKFLOW_SHA"
+          {
+            echo "PASS419_WORKFLOW_REPOSITORY=$PASS419_WORKFLOW_REPOSITORY"
+            echo "PASS419_WORKFLOW_FILE_PATH=$PASS419_WORKFLOW_FILE_PATH"
+            echo "PASS419_WORKFLOW_REF=$PASS419_WORKFLOW_REF"
+            echo "PASS419_WORKFLOW_SHA=$PASS419_WORKFLOW_SHA"
+          } >> "$GITHUB_ENV"
+          echo "Reusable workflow identity matches the immutable called-workflow revision."
+
+      - name: Checkout trusted verifier from called workflow revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: trusted-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify checked-out reusable workflow source SHA
+        shell: bash
+        env:
+          PASS419_WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C trusted-source rev-parse HEAD)" = "$PASS419_WORKFLOW_SHA"
+
+      - name: Bind target commit to authenticated GitHub event
+        shell: bash
+        env:
+          PASS419_REPOSITORY: ${{ github.repository }}
+          PASS419_EVENT_NAME: ${{ github.event_name }}
+          PASS419_GITHUB_SHA: ${{ github.sha }}
+          PASS419_GITHUB_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import { evaluatePass419EventPolicy } from "./trusted-source/scripts/pass419-event-policy.mjs";
+          const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
+          const result = evaluatePass419EventPolicy({
+            eventName: process.env.PASS419_EVENT_NAME,
+            event,
+            repository: process.env.PASS419_REPOSITORY,
+            githubSha: process.env.PASS419_GITHUB_SHA,
+            githubRef: process.env.PASS419_GITHUB_REF
+          });
+          fs.appendFileSync(process.env.GITHUB_ENV,
+            `PASS419_TARGET_SHA=${result.targetSha}\nPASS419_CANDIDATE_SHA=${result.candidateSha}\nPASS419_BASE_SHA=${result.baseSha}\n`);
+          console.log("Event-bound target SHA accepted: " + result.targetSha);
+          NODE
+
+      - name: Derive attestation context from immutable run metadata and event payload
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PASS425_REPOSITORY: ${{ github.repository }}
+          PASS425_REPOSITORY_ID: ${{ github.repository_id }}
+          PASS425_EVENT_NAME: ${{ github.event_name }}
+          PASS425_GITHUB_SHA: ${{ github.sha }}
+          PASS425_GITHUB_REF: ${{ github.ref }}
+          PASS425_RUN_ID: ${{ github.run_id }}
+          PASS425_RUN_ATTEMPT: ${{ github.run_attempt }}
+          PASS425_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          PASS425_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}
+          PASS425_WORKFLOW_SHA: ${{ job.workflow_sha }}
+          PASS425_WORKFLOW_REF: ${{ job.workflow_ref }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import {
+            deriveTrustedAttestationRunContext,
+            fetchAuthenticatedWorkflowRun
+          } from "./trusted-source/scripts/attestation-expected-context.mjs";
+
+          const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
+          const runMetadata = await fetchAuthenticatedWorkflowRun({
+            repository: process.env.PASS425_REPOSITORY,
+            runId: process.env.PASS425_RUN_ID,
+            token: process.env.GITHUB_TOKEN
+          });
+          const expected = deriveTrustedAttestationRunContext({
+            event,
+            eventName: process.env.PASS425_EVENT_NAME,
+            repository: process.env.PASS425_REPOSITORY,
+            repositoryId: process.env.PASS425_REPOSITORY_ID,
+            githubSha: process.env.PASS425_GITHUB_SHA,
+            githubRef: process.env.PASS425_GITHUB_REF,
+            runId: process.env.PASS425_RUN_ID,
+            runAttempt: process.env.PASS425_RUN_ATTEMPT,
+            runMetadata,
+            trustedWorkflow: {
+              repository: process.env.PASS425_WORKFLOW_REPOSITORY,
+              filePath: process.env.PASS425_WORKFLOW_FILE_PATH,
+              sha: process.env.PASS425_WORKFLOW_SHA,
+              ref: process.env.PASS425_WORKFLOW_REF
+            }
+          });
+          fs.writeFileSync(
+            process.env.RUNNER_TEMP + "/pass425-expected-context.json",
+            JSON.stringify(expected),
+            { encoding: "utf8", mode: 0o600, flag: "wx" }
+          );
+          console.log("PASS425 authenticated event/run context: PASS");
+          NODE
+
+      - name: Acquire immutable target objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C trusted-source fetch --no-tags --depth=1 \
+            "https://github.com/${GITHUB_REPOSITORY}.git" "$PASS419_TARGET_SHA"
+          git -C trusted-source cat-file -e "$PASS419_TARGET_SHA^{commit}"
+
+      - name: Run trusted verifier adversarial tests
+        working-directory: trusted-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test scripts/pass419-trusted-runner-proof.test.mjs
+          node --test scripts/pass419-event-policy.test.mjs
+          node --test scripts/attestation-expected-context.test.mjs
+
+      - name: Verify complete bounded Git object graph
+        working-directory: trusted-source
+        shell: bash
+        env:
+          PASS419_REPOSITORY: ${{ github.repository }}
+          PASS419_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          PASS419_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}
+          PASS419_WORKFLOW_REF: ${{ job.workflow_ref }}
+          PASS419_WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          set -euo pipefail
+          node scripts/pass419-trusted-runner-proof.mjs "$PASS419_TARGET_SHA" \
+            > "$RUNNER_TEMP/pass419-evidence.json"
+          node - "$RUNNER_TEMP/pass419-evidence.json" <<'NODE'
+          const fs = require("node:fs");
+          const e = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+          const checks = [
+            e.repository === process.env.PASS419_REPOSITORY,
+            e.targetCommitSha === process.env.PASS419_TARGET_SHA,
+            e.candidateSha === process.env.PASS419_CANDIDATE_SHA,
+            e.baseCommitSha === (process.env.PASS419_BASE_SHA || null),
+            e.trustedWorkflowRepository === process.env.PASS419_WORKFLOW_REPOSITORY,
+            e.trustedWorkflowFilePath === process.env.PASS419_WORKFLOW_FILE_PATH,
+            e.trustedWorkflowRef === process.env.PASS419_WORKFLOW_REF,
+            e.trustedWorkflowSha === process.env.PASS419_WORKFLOW_SHA,
+            e.provenanceStatus === "NOT_VERIFIED",
+            e.dispatch === false,
+            e.executionAuthorized === false
+          ];
+          if (checks.some(value => value !== true)) {
+            throw new Error("PASS419_EVIDENCE_ASSERTION_FAILED");
+          }
+          console.log("PASS419 evidence invariants: PASS");
+          console.log(JSON.stringify(e, null, 2));
+          NODE
+
+      - name: Publish non-authoritative evidence artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pass419-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pass419-evidence.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Add evidence summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## PASS419 trusted reusable-workflow proof"
+            echo "- Called workflow: ${{ job.workflow_ref }}"
+            echo "- Called workflow SHA: ${{ job.workflow_sha }}"
+            echo "- Evidence remains non-authoritative: provenance NOT_VERIFIED; dispatch=false; executionAuthorized=false."
+            if [ -f "$RUNNER_TEMP/pass419-evidence.json" ]; then
+              echo '~~~json'
+              cat "$RUNNER_TEMP/pass419-evidence.json"
+              echo '~~~'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

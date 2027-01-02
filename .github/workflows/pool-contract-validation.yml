@@ -7,13 +7,21 @@ on:
     paths:
       - ".github/workflows/**"
       - "scripts/**"
-      - "docs/reports/2026-11-18-contour-a-broad-plan-and-legacy-dispatch-retirement.md"
+      - "docs/context/**"
+      - "docs/checkpoints/**"
+      - "docs/reports/**"
   push:
     branches:
       - "Основной"
+      - "security/pass423-consumer-attestation-policy-adapter-2026-12-31"
+      - "security/pass424-gh-attestation-invocation-contract-2026-12-31"
+      - "security/pass425-authenticated-expected-context-2026-12-31"
     paths:
       - ".github/workflows/**"
       - "scripts/**"
+      - "docs/context/**"
+      - "docs/checkpoints/**"
+      - "docs/reports/**"
 
 permissions:
   contents: read
@@ -56,6 +64,17 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/validate-pool-contract.mjs
+          node --test scripts/pass419-event-policy.test.mjs
+          node --test scripts/attestation-consumer-policy.test.mjs
+          node --test scripts/attestation-verify-invocation.test.mjs
+          node --test scripts/attestation-expected-context.test.mjs
+
+  trusted-runner-proof:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@4158ef6a7f46b3af39df63ce8bb52a6a3033aae0
+    permissions:
+      actions: read
+      contents: read
 
   browser-smoke:
     name: Chrome lifecycle as isolated SentinelX service user

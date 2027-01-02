@@ -16,11 +16,171 @@ const resource = read(".github/workflows/runner-resource-probe.yml");
 
 const workflows = [
   ".github/workflows/pool-contract-validation.yml",
+  ".github/workflows/pass419-trusted-runner-proof.yml",
   ".github/workflows/pool-supervisor.yml",
   ".github/workflows/pool-worker.yml",
   ".github/workflows/dsh-runtime-evaluation.yml",
   ".github/workflows/runner-resource-probe.yml"
 ].map((path) => [path, read(path)]);
+
+const callerWorkflow = workflows.find(([path]) => path === ".github/workflows/pool-contract-validation.yml")?.[1] ?? "";
+const trustedWorkflow = read(".github/workflows/pass419-trusted-runner-proof.yml");
+const eventPolicy = read("scripts/pass419-event-policy.mjs");
+const eventPolicyTests = read("scripts/pass419-event-policy.test.mjs");
+const attestationConsumerPolicy = read("scripts/attestation-consumer-policy.mjs");
+const attestationConsumerPolicyTests = read("scripts/attestation-consumer-policy.test.mjs");
+const attestationExpectedContext = read("scripts/attestation-expected-context.mjs");
+const attestationExpectedContextTests = read("scripts/attestation-expected-context.test.mjs");
+const trustedWorkflowRef = "VlDMlNSh/developer-cloud-pool/.github/workflows/pass419-trusted-runner-proof.yml@4158ef6a7f46b3af39df63ce8bb52a6a3033aae0";
+
+const triggerBlock = (name) => {
+  const lines = callerWorkflow.split(/\r?\n/);
+  const start = lines.indexOf("  " + name + ":");
+  if (start === -1) return "";
+  const end = lines.findIndex((line, index) =>
+    index > start && /^  [A-Za-z0-9_-]+:\s*$/.test(line)
+  );
+  return lines.slice(start, end === -1 ? lines.length : end).join("\n");
+};
+
+for (const trigger of ["pull_request", "push"]) {
+  const block = triggerBlock(trigger);
+  for (const pattern of ['"docs/context/**"', '"docs/checkpoints/**"', '"docs/reports/**"']) {
+    const occurrences = block.split(pattern).length - 1;
+    if (occurrences !== 1) {
+      fail("Pool Contract Validation must include exactly one " + pattern + " path in " + trigger);
+    }
+  }
+}
+
+if (!/^  trusted-runner-proof:\s*$/m.test(callerWorkflow)) {
+  fail("Pool Contract Validation must retain the trusted-runner-proof job");
+}
+if (!/^    if: github\.event_name == 'pull_request' && github\.event\.pull_request\.head\.repo\.full_name == github\.repository\s*$/m.test(callerWorkflow)) {
+  fail("Trusted runner proof must be limited to same-repository pull requests");
+}
+if (!callerWorkflow.split(/\r?\n/).some((line) => line.trim() === "uses: " + trustedWorkflowRef)) {
+  fail("Trusted runner proof must call the approved immutable reusable-workflow revision");
+}
+if (!callerWorkflow.includes("    permissions:\n      actions: read\n      contents: read")) {
+  fail("Trusted runner proof must declare only actions: read and contents: read");
+}
+if (!trustedWorkflow.includes("permissions:\n  actions: read\n  contents: read")) {
+  fail("Trusted reusable workflow must declare only actions: read and contents: read");
+}
+if (!/workflow_call:/.test(trustedWorkflow) ||
+    !/node --test scripts\/pass419-event-policy\.test\.mjs/.test(trustedWorkflow) ||
+    !/scripts\/pass419-event-policy\.mjs/.test(trustedWorkflow)) {
+  fail("Trusted reusable workflow must run the pinned event-policy evaluator and adversarial tests");
+}
+if (!/export function evaluatePass419EventPolicy/.test(eventPolicy) ||
+    !/PASS419_EVENT_TYPE_UNSUPPORTED/.test(eventPolicy) ||
+    !/PASS419_PUSH_TRUST_BOUNDARY_REJECTED/.test(eventPolicy) ||
+    !/PASS419_PULL_REQUEST_TRUST_BOUNDARY_REJECTED/.test(eventPolicy)) {
+  fail("PASS419 event-policy evaluator must expose fail-closed event branches");
+}
+if (!/fork head repository/.test(eventPolicyTests) ||
+    !/unsupported action/.test(eventPolicyTests) ||
+    !/push rejects repository identity/.test(eventPolicyTests) ||
+    !/synthetic merge SHA/.test(eventPolicyTests) ||
+    !/PR requires numeric ID and full name/.test(eventPolicyTests) ||
+    !/REPOSITORY_ID = 1445644538/.test(eventPolicy) ||
+    !/function repositoryIdentityMatches/.test(eventPolicy) ||
+    !eventPolicy.includes("repositoryIdentityMatches(event.repository)") ||
+    !eventPolicy.includes("repositoryIdentityMatches(pr.head?.repo)") ||
+    !eventPolicy.includes("repositoryIdentityMatches(pr.base?.repo)")) {
+  fail("PASS419 event-policy repository identity binding or adversarial regression cases are missing");
+}
+if (!callerWorkflow.includes("node --test scripts/pass419-event-policy.test.mjs")) {
+  fail("Pool Contract Validation must execute PASS419 repository identity adversarial tests");
+}
+if (failures.length === 0) pass("trusted runner job, immutable pin, read-only permissions and event-policy tests are enforced");
+
+if (!/export function evaluateGhAttestationConsumerPolicy/.test(attestationConsumerPolicy) ||
+    !/function validateCertificate/.test(attestationConsumerPolicy) ||
+    !/function validateTimestamps/.test(attestationConsumerPolicy) ||
+    !/function validatePredicate/.test(attestationConsumerPolicy) ||
+    !/authority: "NONE"/.test(attestationConsumerPolicy) ||
+    !/provenanceStatus: "NOT_VERIFIED"/.test(attestationConsumerPolicy) ||
+    !/dispatch: false/.test(attestationConsumerPolicy) ||
+    !/executionAuthorized: false/.test(attestationConsumerPolicy)) {
+  fail("PASS423 consumer policy must validate the verified result and preserve no-authority output");
+}
+if (!/version: "2\.108\.0"/.test(attestationConsumerPolicy) ||
+    !/platformAssetSha256: "09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e"/.test(attestationConsumerPolicy)) {
+  fail("PASS423 must pin the reviewed GitHub CLI v2.108.0 Linux x86_64 archive digest");
+}
+if (!/rejects signer SAN prefix/.test(attestationConsumerPolicyTests) ||
+    !/case-sensitively/.test(attestationConsumerPolicyTests) ||
+    !/inner JSON digest/.test(attestationConsumerPolicyTests) ||
+    !/run invocation URI to exact run ID and attempt/.test(attestationConsumerPolicyTests) ||
+    !/predicate attempts to escalate/.test(attestationConsumerPolicyTests)) {
+  fail("PASS423 consumer policy adversarial regression tests are incomplete");
+}
+
+if (!/node --test scripts\/attestation-consumer-policy\.test\.mjs/.test(callerWorkflow)) {
+  fail("Pool Contract Validation must execute the PASS423 consumer policy adversarial suite");
+}
+if (/id-token:\s*write|attestations:\s*write|artifact-metadata:\s*write|actions\/attest@/i.test(callerWorkflow)) {
+  fail("PASS423 must not enable signing permissions or invoke an attestation producer");
+}
+if (/Sigstore.*verify|DSSE.*verify|Rekor.*verify/i.test(attestationConsumerPolicy)) {
+  fail("PASS423 helper must remain a post-cryptographic policy adapter, not claim cryptographic verification");
+}
+if (failures.length === 0) pass("PASS423 consumer policy pins gh v2.108.0 and denies authority escalation");
+
+const attestationInvocation = read("scripts/attestation-verify-invocation.mjs");
+const attestationInvocationTests = read("scripts/attestation-verify-invocation.test.mjs");
+if (!/export function buildGhAttestationVerifyArgs/.test(attestationInvocation) ||
+    !/export function runGhAttestationVerify/.test(attestationInvocation) ||
+    !/shell: false/.test(attestationInvocation) ||
+    !/maxBuffer: MAX_OUTPUT_BYTES/.test(attestationInvocation) ||
+    !/GH_ATTESTATION_CRYPTO_VERIFIER_FAILED/.test(attestationInvocation) ||
+    !/authority: "NONE"/.test(attestationInvocation) ||
+    !/dispatch: false/.test(attestationInvocation) ||
+    !/executionAuthorized: false/.test(attestationInvocation)) {
+  fail("PASS424 invocation wrapper must use bounded argv execution and preserve no-authority output");
+}
+if (!/builds exact CLI selectors as an argv vector/.test(attestationInvocationTests) ||
+    !/without a shell/.test(attestationInvocationTests) ||
+    !/rejects non-zero verifier exits/.test(attestationInvocationTests) ||
+    !/unpinned CLI release/.test(attestationInvocationTests)) {
+  fail("PASS424 invocation wrapper adversarial tests are incomplete");
+}
+if (failures.length === 0) pass("PASS424 gh attestation invocation contract is present and fail-closed");
+
+if (!attestationExpectedContext.includes("export async function fetchAuthenticatedWorkflowRun") ||
+    !attestationExpectedContext.includes("https://api.github.com/repos/VlDMlNSh/developer-cloud-pool/actions/runs/") ||
+    !attestationExpectedContext.includes('redirect: "error"') ||
+    !attestationExpectedContext.includes('Authorization: "Bearer " + token') ||
+    !attestationExpectedContext.includes("export function deriveTrustedAttestationRunContext") ||
+    !attestationExpectedContext.includes("evaluatePass419EventPolicy") ||
+    !attestationExpectedContext.includes("sourceRepositorySha: githubSha") ||
+    !attestationExpectedContext.includes("candidateSha: eventBinding.candidateSha") ||
+    !attestationExpectedContext.includes('new Set(["queued", "in_progress"])')) {
+  fail("PASS425 must derive event-bound expected context from the authenticated GitHub run API");
+}
+if (!attestationExpectedContextTests.includes("rejects changed PR head/base") ||
+    !attestationExpectedContextTests.includes("changed run ID, attempt") ||
+    !attestationExpectedContextTests.includes("forked head or base") ||
+    !attestationExpectedContextTests.includes("fixed GitHub run endpoint") ||
+    !attestationExpectedContextTests.includes("does not reflect transport") ||
+    !attestationExpectedContextTests.includes("accepts queued status")) {
+  fail("PASS425 authenticated context adversarial tests are incomplete");
+}
+if (!callerWorkflow.includes("node --test scripts/attestation-expected-context.test.mjs") ||
+    !trustedWorkflow.includes("node --test scripts/attestation-expected-context.test.mjs") ||
+    !trustedWorkflow.includes("GITHUB_TOKEN: ${{ github.token }}") ||
+    !trustedWorkflow.includes("pass425-expected-context.json") ||
+    !trustedWorkflow.includes("mode: 0o600")) {
+  fail("PASS425 expected-context suite and protected trusted-runner integration are incomplete");
+}
+if (trustedWorkflow.includes("id-token: write") ||
+    trustedWorkflow.includes("attestations: write") ||
+    trustedWorkflow.includes("artifact-metadata: write")) {
+  fail("PASS425 must not enable OIDC or attestation signing permissions");
+}
+if (failures.length === 0) pass("PASS425 authenticated expected context is fail-closed and read-only");
 
 for (const [path, source] of workflows) {
   const lines = source.split(/\r?\n/);
