@@ -1,3 +1,36 @@
+# CURRENT CONTEXT — PASS438 PR CI VERIFIED AT PRE-DOC SHA; FINAL DOCS HEAD CI NOT VERIFIED; GOVERNANCE BLOCKED (2027-01-02)
+
+> PASS438 verified PR-event run [53320166606](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53320166606) SUCCESS at pre-documentation PR head `cc2b9ef3d785283179391368e256458c41c3d6ce`: Chrome lifecycle job 165126952289 SUCCESS, workflow/security validation job 165126952576 SUCCESS, trusted runner proof job 165126952888 SUCCESS (3/3). Push run [53320162801](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53320162801) completed SUCCESS but two conditional jobs were skipped. PASS438 report/checkpoint and this Context Window update added documentation commits; current PR head after those commits is `cdb7fb2427a3842ccccebc24d51b2f3564187df0`. No push or pull_request run was returned for that final documentation HEAD at readback; exact-head CI for final docs HEAD is NOT VERIFIED. PR #305 remains OPEN / non-draft / UNMERGED; mergeable=false at latest readback. Formal reviews 0, requested reviewers 0, review threads 0. Active ruleset #26550182 still requires 0 approvals, despite prior owner authorization to set at least 1. Connected GitHub toolset has no repository-ruleset mutation action; `[GITHUB_LOGIN]` remains a placeholder, not a reviewer identity. F-02 remains HIGH / NOT VERIFIED / NOT STARTED. No source/runtime or governance mutation, dispatch, merge, deployment, secret access or production operation. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## PASS438 refs and evidence
+- Working branch: `security/pass425-authenticated-expected-context-2026-12-31`.
+- Pre-documentation PR head with full PR-event CI: `cc2b9ef3d785283179391368e256458c41c3d6ce`.
+- Current final documentation HEAD: `cdb7fb2427a3842ccccebc24d51b2f3564187df0`.
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR-event run [53320166606](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53320166606): SUCCESS, 3/3 jobs SUCCESS on pre-documentation SHA.
+- Push run [53320162801](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53320162801): SUCCESS; validation SUCCESS; trusted-runner and Chrome jobs SKIPPED by event conditions.
+- Final docs SHA `cdb7fb2427a3842ccccebc24d51b2f3564187df0`: no push or PR-event run returned at readback; exact-head CI NOT VERIFIED.
+- Ruleset #26550182: ACTIVE; required approvals 0; required reviewers empty; bypass actors none.
+- PR #305: OPEN / UNMERGED / mergeable=false; formal reviews 0; requested reviewers 0; review threads 0.
+- PASS438 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2027-01-02-pass438-exact-head-ci-governance-revalidation.md
+- PASS438 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2027-01-02-pass438-exact-head-ci-governance-revalidation.md
+
+## PASS438 disposition
+- CI: VERIFIED on pre-documentation SHA; final docs SHA CI NOT VERIFIED.
+- Governance: BLOCKED; one-approval rule not configured.
+- Independent review: NOT VERIFIED; no actual reviewer identity supplied.
+- F-02 crypto consumer: NOT STARTED / NOT VERIFIED; PASS422 remains normative.
+- Persistent executor, remote UI, task routing, durable state, quotas and independent qualification: NOT VERIFIED.
+- Actual engineering time: NOT RECORDED; remaining estimate: NOT ESTIMATED.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+## Next bounded step
+First obtain exact-head CI for final documentation SHA `cdb7fb2427a3842ccccebc24d51b2f3564187df0` (do not infer it from the previous SHA). Separately, use an admin-capable GitHub interface to apply the already-authorized one-approval ruleset change and verify the read-back; obtain the real independent reviewer GitHub login and request formal review. Do not begin F-02 before governance is evidenced.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 # CURRENT CONTEXT — PASS438 PR CI VERIFIED; GOVERNANCE BLOCKED (2027-01-02)
 
 > PASS438 resolved PASS437's final-head CI uncertainty. PR-event run [53320166606](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53320166606) is SUCCESS for PR #305 head `cc2b9ef3d785283179391368e256458c41c3d6ce`: Chrome lifecycle job 165126952289 SUCCESS, workflow/security validation job 165126952576 SUCCESS, trusted runner proof job 165126952888 SUCCESS (3/3). Push run [53320162801](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53320162801) also completed SUCCESS, but two event-conditional jobs were skipped. PR #305 remains OPEN / non-draft / mergeable / UNMERGED; formal reviews 0, requested reviewers 0, review threads 0. Active ruleset #26550182 still requires 0 approvals, despite prior owner authorization to set at least 1. The connected GitHub toolset has no ruleset mutation operation; `[GITHUB_LOGIN]` remains a placeholder, not a reviewer identity. F-02 remains HIGH / NOT VERIFIED / NOT STARTED. No source/runtime or governance mutation, dispatch, merge, deployment, secret access or production operation. Contour A NOT ACCEPTED; Contour B BLOCKED.
