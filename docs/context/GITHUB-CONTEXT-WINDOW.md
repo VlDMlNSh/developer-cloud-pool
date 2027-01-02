@@ -1,3 +1,36 @@
+# CURRENT CONTEXT — PASS438 PR CI VERIFIED; GOVERNANCE BLOCKED (2027-01-02)
+
+> PASS438 resolved PASS437's final-head CI uncertainty. PR-event run [53320166606](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53320166606) is SUCCESS for PR #305 head `cc2b9ef3d785283179391368e256458c41c3d6ce`: Chrome lifecycle job 165126952289 SUCCESS, workflow/security validation job 165126952576 SUCCESS, trusted runner proof job 165126952888 SUCCESS (3/3). Push run [53320162801](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53320162801) also completed SUCCESS, but two event-conditional jobs were skipped. PR #305 remains OPEN / non-draft / mergeable / UNMERGED; formal reviews 0, requested reviewers 0, review threads 0. Active ruleset #26550182 still requires 0 approvals, despite prior owner authorization to set at least 1. The connected GitHub toolset has no ruleset mutation operation; `[GITHUB_LOGIN]` remains a placeholder, not a reviewer identity. F-02 remains HIGH / NOT VERIFIED / NOT STARTED. No source/runtime or governance mutation, dispatch, merge, deployment, secret access or production operation. Contour A NOT ACCEPTED; Contour B BLOCKED.
+
+## PASS438 refs and evidence
+- Working branch: `security/pass425-authenticated-expected-context-2026-12-31`.
+- PR #305 head: `cc2b9ef3d785283179391368e256458c41c3d6ce`.
+- Canonical `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- PR-event exact-head run [53320166606](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53320166606): SUCCESS, 3/3 jobs SUCCESS (165126952289, 165126952576, 165126952888).
+- Push run [53320162801](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53320162801): SUCCESS; validation SUCCESS; trusted-runner and Chrome jobs SKIPPED by event conditions.
+- Ruleset #26550182: ACTIVE; required approvals 0; required reviewers empty; bypass actors none.
+- PR #305: OPEN / UNMERGED; formal reviews 0; requested reviewers 0; review threads 0.
+- PASS438 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2027-01-02-pass438-exact-head-ci-governance-revalidation.md
+- PASS438 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2027-01-02-pass438-exact-head-ci-governance-revalidation.md
+- PASS437 report: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/reports/2027-01-02-pass437-governance-ci-revalidation.md
+- PASS437 checkpoint: https://github.com/VlDMlNSh/developer-cloud-pool/blob/security/pass425-authenticated-expected-context-2026-12-31/docs/checkpoints/2027-01-02-pass437-governance-ci-revalidation.md
+
+## PASS438 disposition
+- CI: VERIFIED on exact PR head, 3/3 jobs SUCCESS.
+- Governance: BLOCKED; one-approval rule not yet configured.
+- Independent review: NOT VERIFIED; no actual reviewer identity supplied.
+- F-02 crypto consumer: NOT STARTED / NOT VERIFIED; PASS422 remains normative.
+- Persistent executor, remote UI, task routing, durable state, quotas and independent qualification: NOT VERIFIED.
+- Actual engineering time: NOT RECORDED; remaining estimate: NOT ESTIMATED.
+- Contour A: NOT ACCEPTED. Contour B: BLOCKED.
+
+## Next bounded step
+Use an admin-capable GitHub interface to apply the already-authorized one-approval ruleset change and verify the API read-back; obtain the real independent reviewer GitHub login and request formal review of the exact PR head. Do not begin F-02 before this gate is evidenced.
+
+Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+---
+
 # CURRENT CONTEXT — PASS432 DOCS PATH-FILTER REPAIR; PR CI VERIFIED, PUSH RUN PENDING (2027-01-01)
 
 > PASS432 fixes a verified workflow-trigger coverage gap on PR #305. Start target SHA `cc0ae8c5497174e0ccdc909b9badd5248b7090fb`; source-change commit `26ff36d1be546572edd22a4e7ffc98edd0e5c474`. `.github/workflows/pool-contract-validation.yml` now has each of `docs/context/**`, `docs/checkpoints/**`, and `docs/reports/**` exactly once in both `pull_request.paths` and `push.paths`. `scripts/validate-pool-contract.mjs` enforces each trigger's path list independently, including duplicate rejection. GitHub read-back verifies counts. No external dependency added. PR-event exact-head CI on docs-integrated SHA `9ba31cafd9bfb6b9134fb6cdebe2bbe3f1e86bb3` succeeded: run [53185245102](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53185245102); validator job 164697907431 SUCCESS (57/57 tests), trusted-runner proof job 164697907741 SUCCESS (23/23 tests), browser job 164697909172 SKIPPED by condition. Total 80/80 tests passed. Push-event run [53185238980](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53185238980) was created for the same SHA but remains `pending` with no jobs returned; push execution NOT VERIFIED.
