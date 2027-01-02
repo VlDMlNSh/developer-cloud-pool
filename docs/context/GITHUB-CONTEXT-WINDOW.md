@@ -2834,3 +2834,20 @@ Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediah
 - Next: use an admin-capable GitHub settings interface to apply the already-authorized one-approval rule, read back `required_approving_review_count=1`, obtain an actual independent reviewer and formal review on exact HEAD. Only then begin PASS437 F-02.
 - Report: [PASS436 report](../reports/2027-01-02-pass436-pr305-governance-revalidation.md); checkpoint: [PASS436 checkpoint](../checkpoints/2027-01-02-pass436-pr305-governance-revalidation.md).
 - Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
+
+
+
+## PASS437 — exact-head CI and governance revalidation — 2027-01-02
+
+- PR #305 remains OPEN, non-draft, mergeable=true, UNMERGED; head SHA at revalidation: `5c5dbfe3d228144899f7126202cdbc2f34fab355`; canonical base `Основной`: `a831f4a76c66ef12474f8ab4a7ea899d751de4fd`.
+- Exact-head PR-event Actions run [53295177415](https://github.com/VlDMlNSh/developer-cloud-pool/actions/runs/53295177415): completed SUCCESS at the exact PR head. Chrome lifecycle job `165048331062`, workflow/security validation job `165048331354`, trusted runner proof job `165048331379`: all SUCCESS (3/3).
+- Active ruleset #26550182 targets `refs/heads/Основной`, enforcement active, PR required, but required approvals=0; required reviewers=[]; code-owner review=false; thread resolution=true.
+- Formal reviews=0; requested reviewers=0; review threads=0.
+- Owner authorization to require at least one approval exists in prior project conversation. Available GitHub connector exposes ruleset read but no ruleset mutation action. The prior `[GITHUB_LOGIN]` value remains a placeholder, not a usable reviewer identity; no reviewer request was sent.
+- PASS426 F-02 remains HIGH / NOT VERIFIED / NOT STARTED. PASS422 consumer attestation and durable replay policy remains normative. Do not start F-02 before enforced governance and independent review.
+- Chrome evidence is ephemeral GitHub-hosted runner compatibility only; no persistent SentinelX executor, deployed remote UI, live task routing, durable state, quota enforcement or independent Contour A qualification is proven.
+- No source/runtime, ruleset, permission, secret, signing/OIDC, attestation, replay ledger, dispatch, merge, deployment or production mutation. No dependencies added.
+- Actual engineering time NOT RECORDED; remaining time NOT ESTIMATED. Contour A NOT ACCEPTED; Contour B BLOCKED.
+- Report: [2027-01-02-pass437-governance-ci-revalidation.md](../reports/2027-01-02-pass437-governance-ci-revalidation.md); checkpoint: [2027-01-02-pass437-governance-ci-revalidation.md](../checkpoints/2027-01-02-pass437-governance-ci-revalidation.md).
+- Next: read back required approvals=1 after owner-authorized settings change, obtain actual independent reviewer login, request formal review against exact PR head; then reassess F-02.
+- Canonical MediaHub map: https://github.com/VlDMlNSh/mediahub-os/blob/docs/mediahub-chat-tree-map-20261012/docs/architecture/MEDIAHUB-CHAT-TREE-MAP.md
